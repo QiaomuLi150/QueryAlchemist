@@ -114,7 +114,7 @@ python scripts/release/demo_offline.py A   # interactive: the journey shown abov
 python -m pytest -q tests/test_v121_corrections.py
 ```
 
-Run as a non-root user; nothing above needs a GPU or a model (the model-backed configuration needs an OpenAI-compatible endpoint you provide: [`INSTALL.md`](docs/guide/INSTALL.md)). `app/` and `nl2sql/` are no longer byte-identical to the frozen V1.2.1 runtime (commit `fdd33505765ec67db6b374878a905a2c0ecc652a`): version 1.3.0 on `main` adds a lint-only cleanup (19 files, no behaviour change) and an operator guard in `nl2sql/m22/consultant.py` that stops a plan column asking to divide one column by another; the release tag is byte-identical to the frozen commit ([`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json)); held-out references are not distributed.
+Run as a non-root user; nothing above needs a GPU or a model (the model-backed configuration needs an OpenAI-compatible endpoint you provide: [`INSTALL.md`](docs/guide/INSTALL.md)). `app/` and `nl2sql/` are no longer byte-identical to the frozen V1.2.1 runtime (commit `fdd33505765ec67db6b374878a905a2c0ecc652a`): version 1.3.0 on `main` adds a lint-only cleanup (19 files, no behaviour change) and an operator guard in `nl2sql/m22/consultant.py` that stops a plan column asking to divide one column by another; the release tag is byte-identical to the frozen commit ([`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json)); held-out references are not distributed. The reproduction guide, by tier, is [`docs/REPRODUCE.md`](docs/REPRODUCE.md). The evaluation harness checks those frozen-runtime hashes, so run it from the source archive of the release tag `v1.2.1-research-prototype`, not from `main`.
 
 ## Scope and limitations
 
