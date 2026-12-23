@@ -5,16 +5,16 @@ The application under `app/` and `nl2sql/` is **byte-identical** to the frozen c
 ## Reading paths
 
 - **Two minutes:** [README.md](README.md) (problem, contributions, architecture, results, articles, repository map), then [docs/demo/APPLICATION_WALKTHROUGH.md](docs/demo/APPLICATION_WALKTHROUGH.md).
-- **Ten minutes:** [docs/articles/](docs/articles/) (four write-ups, each answering one technical question), [showcase/transcripts/](showcase/transcripts/) (four scripted demonstrations), [docs/LIMITATIONS_AND_BOUNDARIES.md](docs/LIMITATIONS_AND_BOUNDARIES.md), [docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md), [docs/related-work/](docs/related-work/), [docs/evidence/CLAIM_MATRIX.md](docs/evidence/CLAIM_MATRIX.md), [figures/](figures/).
-- **Inspect and reproduce:** [docs/REPRODUCE.md](docs/REPRODUCE.md), [evaluation/](evaluation/README.md) (harness, raw receipts, reports), [tests/](tests/) (the offline suite), [docs/evidence/EVALUATION_REGISTER.md](docs/evidence/EVALUATION_REGISTER.md). [docs/INDEX.md](docs/INDEX.md) groups every document by purpose.
+- **Ten minutes:** [docs/articles/](docs/articles/) (four write-ups, each answering one technical question), [demo/transcripts/](demo/transcripts/) (four scripted demonstrations), [docs/LIMITATIONS_AND_BOUNDARIES.md](docs/LIMITATIONS_AND_BOUNDARIES.md), [docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md), [docs/related-work/](docs/related-work/), [docs/evidence/CLAIM_MATRIX.md](docs/evidence/CLAIM_MATRIX.md), [figures/](figures/).
+- **Inspect and reproduce:** [docs/REPRODUCE.md](docs/REPRODUCE.md), [evaluation/](evaluation/README.md) (harness, raw receipts, reports), [tests/](tests/) (the offline suite), [docs/evidence/EVALUATION_REGISTER.md](docs/evidence/EVALUATION_REGISTER.md). [docs/INDEX.md](docs/README.md) groups every document by purpose.
 
 ## What is here, by purpose
 
 | purpose | where |
 |---|---|
-| essential application code | `app/`, `nl2sql/`, `demo/` (synthetic fixture), build configuration |
+| essential application code | `app/`, `nl2sql/`, `demo/fixture.json` (synthetic fixture), build configuration |
 | reproducibility infrastructure | `tests/`, the `eval/` modules and `scripts/` that the tests import, and `evaluation/` (`harness`, `ep1`, `live_runners`, `workload`, `l1_harness_v3`, `l2_harness_v2`, `tools`, raw receipts in `evidence` and `receipts`, `data`) |
-| representative demonstrations | `showcase/` (scripts and transcripts), `docs/demo/` (application walkthrough, sanitized screenshot crops and panels, journey receipts), `figures/` (eleven figures with their verification receipt, and two README excerpts of verified figures in `figures/readme_excerpts/`) |
+| representative demonstrations | `demo/` (`run_demos.py` and its transcripts), `docs/demo/` (application walkthrough, sanitized screenshot crops and panels, journey receipts), `figures/` (eleven figures with their verification receipt, and two README excerpts of verified figures in `figures/readme_excerpts/`) |
 | documentation and evidence for readers | `docs/` (architecture, decision records, authorization boundary, articles, evaluation report, related work, evidence register, claim matrix) and `evaluation/reports` |
 
 ## Left out
@@ -29,7 +29,7 @@ This repository is a curated public copy. The main categories not published:
 - the held-out reference datasets, which the implementers never opened and which are not distributed;
 - the independent reviewer's full audit narrative and findings, which are internal review material. An extract of the verified values is shipped (`evaluation/evidence/independent_review/AUDIT_VERIFIED_VALUES.json`), and the qualifiers the audit required are carried into the evaluation report, the register and the claim matrix.
 
-Nothing was modified to hide anything: receipts are copied byte for byte or excluded; code and prose carry only the path and role-name rewrites listed in [docs/SANITIZATION_SUMMARY.md](docs/SANITIZATION_SUMMARY.md).
+Nothing was modified to hide anything: receipts are copied byte for byte or excluded; code and prose carry only the path and role-name rewrites listed in [docs/release/SANITIZATION_SUMMARY.md](docs/release/SANITIZATION_SUMMARY.md).
 
 ## Licence, and what was not run
 

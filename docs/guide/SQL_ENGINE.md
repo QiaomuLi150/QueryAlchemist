@@ -107,7 +107,7 @@ The fake LLM (`scripts/qa_fake_llm.py`) returns canned answers for the demo data
 do we have?", "What is our revenue?" (asks for clarification) and "What is each mechanic's hourly wage?" (declines).
 
 Tested on CPython 3.12.3, Linux x86_64 (see `.python-version`; other versions and platforms are untested). `pgserver` ships an embedded PostgreSQL; it needs a
-writable temp directory and a non-root user. A developer install check is recorded in [docs/INSTALL_CHECK.md](../INSTALL_CHECK.md).
+writable temp directory and a non-root user. A developer install check is recorded in [docs/guide/INSTALL_CHECK.md](INSTALL_CHECK.md).
 
 ## Quickstart (OpenAI-compatible endpoint)
 

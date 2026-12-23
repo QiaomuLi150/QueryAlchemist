@@ -44,7 +44,7 @@ The matrix refuses to run a period case if the fixture has no record exactly on 
 | Independent M25 and M26-F reviewer controls | Reviewer-authored; the 22 exposed controls are now known to the developer and must not be reused as fresh evidence | Summary tables in the report; the developer-authored 31-case matrix is shipped |
 | Model-facing prompt bodies and wire captures | Held by the maintainer only; not retained by the LIVE broker for the paired run | none |
 | Phase E raw traces | Include model replies; kept with the development record | `docs/m22_4/PHASE_E_REPORT.md` *(research archive, not in this repository)* |
-| The four restricted files above and the Track B embedding cache (`eval/trackB/emb_cache.*`) | Model-output terms, gold-set generation and cache provenance are not established (`release/DATA_PROVENANCE.md` of the research archive; see also [../DATA_PROVENANCE.md](../DATA_PROVENANCE.md)) | Kept in the private research archive; the tables derived from them are reported in prose |
+| The four restricted files above and the Track B embedding cache (`eval/trackB/emb_cache.*`) | Model-output terms, gold-set generation and cache provenance are not established (`release/DATA_PROVENANCE.md` of the research archive; see also [../DATA_PROVENANCE.md](../release/DATA_PROVENANCE.md)) | Kept in the private research archive; the tables derived from them are reported in prose |
 | A real-model run of the M26-F mechanism | Not done (zero LIVE inference after the paired run) | none; this is a stated gap |
 
 ## Offline studies and the artifacts they need

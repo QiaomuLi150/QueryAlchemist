@@ -75,7 +75,7 @@ The [first edition](docs/articles/first_edition/) of the articles and its genera
 - **Core implementation:** [`nl2sql/m22/`](nl2sql/m22/) is the consultant (typed actions in `consultant.py` and `service.py`, plan versions in `workspace.py`, reviewed SQL operators in `compile.py`, the verifier in `verify.py`; `m22` is a development milestone label); [`nl2sql/qa/`](nl2sql/qa/) is the approval-bound execution gateway; [`app/consultant_app.py`](app/consultant_app.py) is the Streamlit interface.
 - **Tests:** [`tests/`](tests/) holds the offline suite, 1,875 tests collected, 1,872 passing and 3 skipped for documented reasons, on embedded PostgreSQL with no model; it runs in CI. The contract's regression tests include [`test_v121_corrections.py`](tests/test_v121_corrections.py), [`test_m26f.py`](tests/test_m26f.py) and [`test_m22_4r1.py`](tests/test_m22_4r1.py).
 - **Methodology and results:** the [evaluation report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md), the [claim matrix](docs/evidence/CLAIM_MATRIX.md), and the raw receipts and harnesses in [`evaluation/`](evaluation/).
-- **Reproduction and limits:** [`docs/REPRODUCE.md`](docs/REPRODUCE.md) by tier, [`docs/LIMITATIONS_AND_BOUNDARIES.md`](docs/LIMITATIONS_AND_BOUNDARIES.md). Everything else: the [documentation index](docs/INDEX.md) and the [manifest](MANIFEST.md).
+- **Reproduction and limits:** [`docs/REPRODUCE.md`](docs/REPRODUCE.md) by tier, [`docs/LIMITATIONS_AND_BOUNDARIES.md`](docs/LIMITATIONS_AND_BOUNDARIES.md). Everything else: the [documentation index](docs/README.md) and the [manifest](MANIFEST.md).
 
 ## Application demonstration
 
@@ -93,7 +93,7 @@ The screens are the real Streamlit application on a synthetic lending database, 
 
 *The dataset arrives with its checks and the application's own caveat that they do not show the definitions match what the analyst meant.*
 
-The [application walkthrough](docs/demo/APPLICATION_WALKTHROUGH.md) adds revision, stale approvals, an unsupported objective and a known semantic failure; four scripted demonstrations are in [`showcase/transcripts/`](showcase/transcripts/).
+The [application walkthrough](docs/demo/APPLICATION_WALKTHROUGH.md) adds revision, stale approvals, an unsupported objective and a known semantic failure; four scripted demonstrations are in [`demo/transcripts/`](demo/transcripts/).
 
 ## Quick start and reproduction
 
@@ -102,7 +102,7 @@ git clone https://github.com/QiaomuLi150/QueryAlchemist.git
 cd QueryAlchemist
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-python showcase/run_demos.py               # four scripted demonstrations, about a minute
+python demo/run_demos.py               # four scripted demonstrations, about a minute
 python scripts/release/demo_offline.py A   # interactive: the journey shown above (scripted model); open the printed URL, Ctrl-C to stop
 python -m pytest -q tests/test_v121_corrections.py
 ```
@@ -116,4 +116,4 @@ Run as a non-root user; nothing above needs a GPU or a model (the model-backed c
 - **Small, shared evidence, tested ranges only:** 20 supported cases, one run each, a shared GPU, and no correctness advantage over direct LLM-to-SQL. Nothing was measured beyond 32 sessions, 8 processes, 8 concurrent real-model consultations or 10,027,398 aggregate rows.
 - **Disclosed, not fixed:** the frozen V1.2.1 has ten known limitations, listed with the precise authorization-boundary wording in [`LIMITATIONS_AND_BOUNDARIES.md`](docs/LIMITATIONS_AND_BOUNDARIES.md).
 
-*Licence: Apache-2.0 ([LICENSE](LICENSE)). The schema is modeled on a public consumer-credit dataset; no original data is distributed ([data provenance](docs/DATA_PROVENANCE.md)).*
+*Licence: Apache-2.0 ([LICENSE](LICENSE)). The schema is modeled on a public consumer-credit dataset; no original data is distributed ([data provenance](docs/release/DATA_PROVENANCE.md)).*
