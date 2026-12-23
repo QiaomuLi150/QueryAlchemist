@@ -22,6 +22,7 @@ from . import windows as W
 
 APPROACHES = ["descriptive", "segmentation", "utilization_analysis", "payment_behavior", "factor_analysis", "classification", "regression", "forecasting", "survival", "other"]
 NEEDS_CALENDAR = {"forecasting": "forecasting needs a calendar time series", "survival": "survival analysis needs event times"}
+FEASIBILITY = ["feasible", "conditional", "unsupported"]
 
 # A row-level quotient of two columns is outside the plan vocabulary (combine: difference, sum, product; divide_by is a constant), so a column whose OWN quoted
 # words ask for one is stopped instead of being given another operator (EP1-D02: "divided by" was planned as a product and published after 13 of 13 checks).
@@ -37,7 +38,6 @@ def division_request(col: dict, sources: list[str]) -> str:
         return ""
     m = _DIVISION_WORDS.search(_DIVIDED_BY_CONSTANT.sub(" ", quote))
     return m.group(0).strip() if m else ""
-FEASIBILITY = ["feasible", "conditional", "unsupported"]
 
 
 def _obj(props: dict) -> dict:
