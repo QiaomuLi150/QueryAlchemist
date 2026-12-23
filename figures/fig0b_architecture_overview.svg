@@ -21,11 +21,12 @@
 <circle cx="68" cy="192" r="14" fill="#9a5b00" stroke="#ffffff" stroke-width="3"/>
 <text x="68.0" y="197.5" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" >1</text>
 <circle cx="236" cy="192" r="14" fill="#9a5b00" stroke="#ffffff" stroke-width="3"/><circle cx="236" cy="188" r="3.8" fill="#ffffff"/><path d="M228.5,200 Q228.5,193.5 236,193.5 Q243.5,193.5 243.5,200 Z" fill="#ffffff"/>
-<rect x="284" y="192" width="216" height="139" rx="10" fill="#ffffff" stroke="#2a62b8" stroke-width="2"/>
+<rect x="284" y="192" width="216" height="161" rx="10" fill="#ffffff" stroke="#2a62b8" stroke-width="2"/>
 <text x="300.0" y="238.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >Conversational</text>
 <text x="300.0" y="263.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >consultation</text>
 <text x="300.0" y="291.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >One typed model</text>
-<text x="300.0" y="313.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >action per turn.</text>
+<text x="300.0" y="313.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >action per model</text>
+<text x="300.0" y="335.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >call.</text>
 <circle cx="308" cy="192" r="14" fill="#2a62b8" stroke="#ffffff" stroke-width="3"/>
 <text x="308.0" y="197.5" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" >2</text>
 <rect x="524" y="192" width="216" height="284" rx="10" fill="#ffffff" stroke="#2a62b8" stroke-width="2"/>
@@ -48,9 +49,9 @@
 <text x="780.0" y="288.0" font-size="20" fill="#374151" text-anchor="start" font-weight="700" >discovery</text>
 <text x="780.0" y="316.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >Authorized</text>
 <text x="780.0" y="338.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >relations only.</text>
-<rect x="44" y="380" width="456" height="92" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="60.0" y="426.0" font-size="20" fill="#374151" text-anchor="start" font-weight="700" >Model endpoint</text>
-<text x="60.0" y="454.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >Proposes plans and judgements.</text>
+<rect x="44" y="383" width="456" height="92" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="60.0" y="429.0" font-size="20" fill="#374151" text-anchor="start" font-weight="700" >Model endpoint</text>
+<text x="60.0" y="457.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >Proposes plans and judgements.</text>
 <rect x="44" y="612" width="216" height="183" rx="10" fill="#ffffff" stroke="#0b7a62" stroke-width="2"/>
 <text x="60.0" y="658.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >Governed SQL</text>
 <text x="60.0" y="683.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >compilation</text>
@@ -99,7 +100,7 @@
 <path d="M500.0,703.5 L524.0,703.5" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
 <path d="M740.0,703.5 L764.0,703.5" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
 <path d="M980.0,703.5 L1004.0,703.5" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
-<path d="M392.0,380.0 L392.0,331.0" fill="none" stroke="#4b5563" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<path d="M392.0,383.0 L392.0,353.0" fill="none" stroke="#4b5563" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)" marker-start="url(#ahs)"/>
 <path d="M764.0,264.0 L740.0,264.0" fill="none" stroke="#4b5563" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
 <path d="M632.0,192.0 L632.0,160.0 L152.0,160.0 L152.0,192.0" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
 <text x="392.0" y="152.0" font-size="16.5" fill="#1f2430" text-anchor="middle" font-weight="700" >iterate: review, revise, confirm</text>

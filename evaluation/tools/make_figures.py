@@ -656,7 +656,7 @@ def fig0b():
     col = [X0 + i * (CW + GAP) for i in range(5)]
     cx = [c + CW / 2 for c in col]
     ROW1 = [("Data scientist", "Sets the objective; revises, confirms, approves.", 1, True, [("app/consultant_app.py", r"Approve and run")]),
-            ("Conversational consultation", "One typed model action per turn.", 2, False, [("nl2sql/m22/service.py", r"class Consultation"), ("nl2sql/m22/consultant.py", r"def system_prompt")]),
+            ("Conversational consultation", "One typed model action per model call.", 2, False, [("nl2sql/m22/service.py", r"class Consultation"), ("nl2sql/m22/consultant.py", r"def system_prompt")]),
             ("Versioned intent contract", "", 3, False, [("nl2sql/m22/workspace.py", r"class Workspace"), ("nl2sql/m22/requirements.py", r"def find_quote")])]
     ROW2 = [("Governed SQL compilation", "Reviewed operators write the SQL.", 4, False, [("nl2sql/m22/compile.py", r"def compile_plan")]),
             ("Human approval", "Bound to the exact SQL; single use.", 5, True, [("nl2sql/qa/session.py", r"def approval_digest"), ("nl2sql/qa/session.py", r"def approve")]),

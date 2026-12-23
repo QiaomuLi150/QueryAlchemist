@@ -36,7 +36,7 @@ The [application walkthrough](docs/demo/APPLICATION_WALKTHROUGH.md) adds revisio
 
 ![QueryAlchemist system architecture: a model-assisted interpretation stage with an iterative review loop produces a versioned intent contract; deterministic application code compiles, approves, executes, verifies and delivers](figures/fig0b_architecture_overview.png)
 
-The model interprets: it proposes one typed action per turn in a loop where the analyst reviews, revises and confirms. Once the contract is confirmed, deterministic code compiles the SQL, binds the approval, executes read-only and verifies; the model writes none of the SQL on this path. Verification checks a dataset against the confirmed contract, not against what the analyst meant. Detail: [`fig0_architecture.png`](figures/fig0_architecture.png), [SVG](figures/fig0b_architecture_overview.svg).
+The model interprets: it proposes one typed action per model call in a loop where the analyst reviews, revises and confirms. Once the contract is confirmed, deterministic code compiles the SQL, binds the approval, executes read-only and verifies; the model writes none of the SQL on this path. Verification checks a dataset against the confirmed contract, not against what the analyst meant. Detail: [`fig0_architecture.png`](figures/fig0_architecture.png), [SVG](figures/fig0b_architecture_overview.svg).
 
 Engineering decisions, not claims of novelty or superiority:
 
@@ -105,6 +105,8 @@ The evidence comes in four classes that are not interchangeable:
 ## Quick start and reproduction
 
 ```bash
+git clone https://github.com/QiaomuLi150/QueryAlchemist.git
+cd QueryAlchemist
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
 python showcase/run_demos.py               # four scripted demonstrations, about a minute
