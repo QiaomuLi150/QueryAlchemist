@@ -33,10 +33,9 @@ from sqlglot import exp
 from sqlglot.optimizer.qualify import qualify
 from sqlglot.optimizer.scope import build_scope
 
-from ..diag.arms import check_sql
 from ..diag.d4 import fix_reserved_aliases, schema_map
 from ..m20 import verify as V
-from ..m20.verify import EvidenceError, Meta, _Ev, _and, _conj, _sql
+from ..m20.verify import EvidenceError, _Ev, _and, _conj, _sql
 
 VERSION = "1.0"
 Ask = Callable[[str, str, str, str], str]
@@ -561,7 +560,6 @@ class IntentVerifier:
         gcols = [g for g in top.args["group"].expressions if isinstance(g, exp.Column)]
         if len(gcols) != len(top.args["group"].expressions):
             return []
-        fks = {tuple(fk.get("columns") or []): fk.get("references_table") for t in self.base.meta.tables.values() for fk in (t.get("foreign_keys") or [])}
         ok = False
         for g in gcols:
             gt = ctx.tid_of(g)

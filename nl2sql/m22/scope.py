@@ -37,7 +37,6 @@ __all__ = ["OutOfScope", "of_plan"]
 def _feature_conditions(plan: dict, disc, base: str) -> dict[str, object]:
     """{relation: [condition SQL on alias x, ...] (OR-ed) | None (every population row) | str (why it cannot be scoped)} for the relations the columns read."""
     out: dict[str, object] = {}
-    plan_ = plan if plan.get("grain") else {**plan, "grain": "applicant"}
     for c in plan.get("columns", []):
         rels = V.tables(c)
         for r in rels:

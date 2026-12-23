@@ -29,7 +29,6 @@ from nl2sql.m22 import dataset as D
 from nl2sql.m22 import faults
 from nl2sql.m22 import intent as I
 from nl2sql.m22 import requirements as R
-from nl2sql.m22 import temporal as T
 from nl2sql.m22 import wording as P
 from nl2sql.m22.data import LendingDB
 from nl2sql.m22.service import Consultation, default_engine
@@ -297,7 +296,7 @@ def contract_panel(plan: dict, key: str):
     if out:
         shown = {c["name"] for c in plan["columns"]}
         with st.form(f"contract_{key}"):
-            deliver, undecided = {}, set()
+            deliver = {}
             for c in [*plan["columns"], *out["left_out"]]:
                 if c["name"] in out.get("pending", []):
                     pick = st.radio(f"`{c['name']}`: {I.basis_text(c)}", ["undecided", "deliver", "leave out"], horizontal=True, key=f"ct_{key}_{c['name']}")

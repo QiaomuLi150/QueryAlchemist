@@ -16,7 +16,6 @@ also an operand or a filter is delivered exactly when it is a requested output, 
 from __future__ import annotations
 
 import copy
-import re
 
 from . import consultant as C
 from . import governance as G

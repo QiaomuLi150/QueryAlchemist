@@ -457,7 +457,7 @@ def _assemble(ix: SchemaIndex, st: dict, cfg: ContextConfig, budget: int) -> Con
     sel = list(st["sel"]); roles = st["roles"]
     reduce_all = set(st.get("reduce", set()))
     vals_on = {k for k in st["values"] if st["values"][k]}
-    notes_on, joins_on = cfg.emit_join_evidence, cfg.emit_join_evidence
+    joins_on = cfg.emit_join_evidence
     fan_on = True
     dropped: list[str] = []
     steps_b: list[str] = []
@@ -495,7 +495,6 @@ def _assemble(ix: SchemaIndex, st: dict, cfg: ContextConfig, budget: int) -> Con
 
     text, cols, ev = render()
     n = _count(cfg, text)
-    ops = []
     while n > budget:
         if vals_on:                                   # 1. discovered values, weakest tables first
             k = sorted(vals_on, key=lambda k: (roles.get(k[0]) == "anchor", k))[0]

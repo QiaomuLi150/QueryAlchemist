@@ -14,7 +14,6 @@ from ..qa.sqlguard import check_functions
 from ..diag import arms as A
 from . import verify as V
 from . import wording as P
-from . import methodology as M
 from . import sqlchecks
 from . import views
 from . import canonical

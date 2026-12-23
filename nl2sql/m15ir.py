@@ -25,7 +25,7 @@ import re
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 VERSION = "m15-ir-1"
 _IDENT = re.compile(r"^[a-z_][a-z0-9_]*$")

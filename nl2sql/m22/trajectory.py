@@ -32,12 +32,10 @@ evaluator or infrastructure. Results scored with version 1 are kept as they are 
 """
 from __future__ import annotations
 
-import json
-import math
 import re
 import time
 
-from ..qa.session import AWAITING, CLARIFY, FAILED, PUBLISHED
+from ..qa.session import AWAITING, CLARIFY, FAILED
 from . import claims
 from . import dataset as D
 from . import sqlchecks
