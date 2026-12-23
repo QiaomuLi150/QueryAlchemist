@@ -1,6 +1,6 @@
 # Related work and engineering differentiation
 
-Date 2026-12-23 (final; first drafted 2026-12-22). Status: **final draft for independent review and owner approval; not published.** Purpose: place QueryAlchemist (frozen V1.2.1, `fdd33505765e`) among established approaches, say honestly where it follows them and where its design differs, and keep every statement tied to a verified source or to our own evidence. **This is not a novelty claim, and nothing here claims superiority or state-of-the-art performance.**
+Date 2026-12-23 (final; first drafted 2026-12-22). Status: **part of the published repository; the statement-by-statement source check is in [REFERENCE_VERIFICATION.md](REFERENCE_VERIFICATION.md).** Purpose: place QueryAlchemist (frozen V1.2.1, `fdd33505765e`) among established approaches, say honestly where it follows them and where its design differs, and keep every statement tied to a verified source or to our own evidence. **This is not a novelty claim, and nothing here claims superiority or state-of-the-art performance.**
 
 ## 0. Method, coverage and limits of this review
 

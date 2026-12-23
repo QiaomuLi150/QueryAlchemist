@@ -182,24 +182,25 @@ make lint            # errors only (ruff E9, F63, F7, F82)
 ```
 
 The tests need no LLM endpoint, browser or network. CI (`.github/workflows/ci.yml`) runs `make lint`, `make test` and `make smoke` on Python 3.12.
-The browser scripts (`scripts/qa_browser_qualification*.py`) are manual: they need `playwright` and a headless browser (`--fake` on the `_m21` one uses the fake LLM).
+The browser qualification scripts of the research archive (`scripts/qa_browser_qualification*.py`) are not distributed here. The shipped browser journeys are `scripts/release/journeys.py` (they need `playwright` and a headless browser).
 
-## Reproduce the offline studies (Track A / B / C)
+## The offline studies (Track A / B / C)
 
 The repository also carries three feature-flagged research modules (`nl2sql/m20/`: adaptive test-time computation, adaptive relational context, evidence-driven
 verification) and a minimal evaluation harness with synthetic assets only (`eval/`: a 100-table synthetic catalogue, a seeded 300-question gold sample, a
-relationship-critical bundle and a 30-case end-to-end bundle, plus one stored baseline run). Install the pinned dependencies and run:
+relationship-critical bundle and a 30-case end-to-end bundle, plus one stored baseline run). Install the pinned dependencies and run the tests:
 
 ```bash
 pip install -r requirements-dev.txt
 make test
-make eval-offline-b    # Track B context recall/size study (cached embeddings, no network), ~15 s, output eval/out/trackB. NEEDS eval/trackB/emb_cache.*: omitted from the clean-source distribution (docs/guide/REPRODUCIBILITY.md)
-make eval-offline-c    # Track C verifier: counterfactuals, stored outputs, controls (disposable PostgreSQL), output eval/out/trackC. NEEDS restricted files omitted from the clean-source distribution (docs/guide/REPRODUCIBILITY.md)
-make eval-offline-a    # Track A risk-signal calibration on the shipped synthetic subset, output eval/out/trackA. NEEDS restricted files omitted from the clean-source distribution (docs/guide/REPRODUCIBILITY.md)
 ```
 
-Results and caveats: docs/EVALUATION.md *(research archive, not in this repository)* (section "M20 engineering qualification") and docs/m20/ *(research archive, not in this repository)*. The offline targets reproduce the
-synthetic subset of each study; the pooled headline numbers also used two small held-out workloads that are not shipped.
+The Track A, B and C studies themselves are **not reproducible from this repository**: their scripts (`scripts/track_a_calibrate.py`, `scripts/track_b_context.py`,
+`scripts/track_c_verify.py`) and the restricted inputs they read are not distributed, so the former `make eval-offline*` targets were removed
+([REPRODUCIBILITY.md](REPRODUCIBILITY.md) lists what each study needs).
+
+Results and caveats: docs/EVALUATION.md *(research archive, not in this repository)* (section "M20 engineering qualification") and docs/m20/ *(research archive, not in this repository)*.
+The pooled headline numbers also used two small held-out workloads that are not shipped.
 
 Environment variables used by the harness (all optional):
 
@@ -209,7 +210,7 @@ Environment variables used by the harness (all optional):
 | `QA_PG_BIN` | tests, Track C, driver | PostgreSQL `bin` directory; default: the binaries bundled with the `pgserver` wheel |
 | `QA_TOKENIZER_DIR`, `QA_TOKENIZER_PYTHON` | Track B, bundle preparation | local Hugging Face tokenizer directory (and an interpreter with `transformers`, see `requirements-optional.txt`) for exact prompt-token counts; unset = approximate counter |
 | `QA_EMBED_URL`, `QA_EMBED_MODEL` | Track B | embedding endpoint, only for texts missing from `eval/trackB/emb_cache.*` |
-| `QA_GOLD_FULL` | `scripts/prepare_*.py` | path of the full gold question file (not shipped), to regenerate the bundles and the 300-question sample |
+| `QA_GOLD_FULL` | `scripts/prepare_*.py` (not distributed here) | path of the full gold question file (not shipped), to regenerate the bundles and the 300-question sample |
 | `QA_EVAL_OUT`, `QA_RUNS_DIR` | scripts | output / runs directories (default `eval/out`) |
 
 ### Live evaluation
@@ -219,12 +220,12 @@ token/call/wall ceilings and a resumable ledger:
 ```bash
 python scripts/diag_live.py prepare --bundle <your task bundle>.json --cases <ids> --arms D0,B4 --arms-module nl2sql.m20.registry --out eval/out/packet.json
 python scripts/diag_live.py run --live --bundle <your task bundle>.json --packet eval/out/packet.json --out eval/out/run1
-python scripts/analyze_runs.py eval/out/run1 eval/relcritical/bundle.json
 ```
 
+The driver writes per-start records and a ledger to `--out`. The analysis script of the research archive (`scripts/analyze_runs.py`) is not distributed here.
+
 **Not included:** the blind task workloads and held-out small workloads of the original development (held out), the run outputs of the live comparisons
-(`eval/runs/graph-e2e/`, one baseline run on a 100-table bundle, is **omitted from the clean-source distribution**), the full 10,000-question gold file (regenerate the sample with `scripts/sample_gold.py`
-if you have it), the model weights and tokenizer, and the fresh blind comparison analysis (to be added when published).
+(`eval/runs/graph-e2e/`, one baseline run on a 100-table bundle, is **omitted from the clean-source distribution**), the full 10,000-question gold file (the scripts that regenerate the sample from it are not distributed here), the model weights and tokenizer, and the fresh blind comparison analysis (to be added when published).
 
 ## Known limitations
 

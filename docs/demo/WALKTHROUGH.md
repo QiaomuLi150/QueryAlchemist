@@ -26,7 +26,7 @@ Evidence report sections 5.5 (paired ablation: successive contrasts p = 1.0, B0 
 ## Likely deep questions
 | Question | Where the answer is |
 |---|---|
-| Why not derive scope from the SQL? | ADR-0003; `docs/m22_4r2/DECISION.md` |
+| Why not derive scope from the SQL? | ADR-0003; `docs/m22_4r2/DECISION.md` *(research archive, not in this repository)* |
 | What exactly invalidates an approval? | ADR-0002, ADR-0005; `workspace._core` excludes title and display-only fields |
-| How is workspace state replaced on an access change? | ADR-0004; `docs/m24q_r1/ARCHITECTURE.md` |
-| What would a real-model evaluation need? | `docs/m26f/ASSESSMENT_PROPOSAL.md` (not authorized) |
+| How is workspace state replaced on an access change? | ADR-0004; `docs/m24q_r1/ARCHITECTURE.md` *(research archive, not in this repository)* |
+| What would a real-model evaluation need? | `docs/m26f/ASSESSMENT_PROPOSAL.md` *(research archive, not in this repository; not authorized)* |

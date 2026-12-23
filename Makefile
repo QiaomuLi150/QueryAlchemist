@@ -1,8 +1,9 @@
-# Targets: test, lint, smoke, demo, eval-offline-a, eval-offline-b, eval-offline-c.  Override the interpreter with PYTHON=/path/to/python.
+# Targets: test, lint, smoke, demo, consultant.  Override the interpreter with PYTHON=/path/to/python.
+# The offline Track A/B/C studies and the gold-sample script are not part of this repository (docs/guide/REPRODUCIBILITY.md).
 PYTHON ?= python
 export PYTHONPATH := $(CURDIR)
 
-.PHONY: consultant test lint smoke eval-offline eval-offline-a eval-offline-b eval-offline-c demo sample-gold
+.PHONY: consultant test lint smoke demo
 
 test:
 	$(PYTHON) -m pytest tests -q
@@ -20,24 +21,6 @@ lint:
 smoke:
 	$(PYTHON) scripts/run_demo.py --smoke
 
-# Track A: calibration of the risk signals on stored model SQL (synthetic subset). Output: eval/out/trackA
-eval-offline-a:
-	$(PYTHON) scripts/track_a_calibrate.py
-
-# Track B: context-selection recall/size study (cached embeddings, no network; approximate token counts unless QA_TOKENIZER_DIR is set). Output: eval/out/trackB
-eval-offline-b:
-	$(PYTHON) scripts/track_b_context.py --no-embed
-
-# Track C: evidence-driven verifier on controls, stored outputs and counterfactual fixtures (disposable PostgreSQL). Output: eval/out/trackC
-eval-offline-c:
-	$(PYTHON) scripts/track_c_verify.py
-
-eval-offline: eval-offline-a eval-offline-b eval-offline-c
-
 # Uses NL2SQL_LLM_URL if set, otherwise the bundled fake LLM (canned answers).
 demo:
 	$(PYTHON) scripts/run_demo.py
-
-# Needs the full synthetic gold file (not shipped): make sample-gold GOLD=/path/to/gold.json
-sample-gold:
-	$(PYTHON) scripts/sample_gold.py --gold $(GOLD)

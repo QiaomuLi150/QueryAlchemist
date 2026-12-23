@@ -103,7 +103,7 @@ cd QueryAlchemist
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
 python showcase/run_demos.py               # four scripted demonstrations, about a minute
-python scripts/release/demo_offline.py A   # the journey shown above (scripted model)
+python scripts/release/demo_offline.py A   # interactive: the journey shown above (scripted model); open the printed URL, Ctrl-C to stop
 python -m pytest -q tests/test_v121_corrections.py
 ```
 

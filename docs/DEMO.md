@@ -48,7 +48,7 @@ python -m pytest tests/test_qa_session.py tests/test_qa_app.py -q
 
 ## Experimental: evidence-driven repair (flagged)
 
-`QA_ARM=A9C5X QA_ARM_REGISTRY=m21 streamlit run app/qa_app.py` runs the governed single agent with the evidence-driven verifier (version 2.0) and one targeted repair per answer. The verifier only acts when a read-only evidence query on authorized data confirms a defect; the repaired SQL is adopted only if it passes the security check, executes and no confirmed finding remains. Every statement still goes through the same proposal, approval and read-only execution lifecycle. It is OFF by default; the default arm is unchanged. Measured trade-offs are in `docs/EVALUATION.md`.
+`QA_ARM=A9C5X QA_ARM_REGISTRY=m21 streamlit run app/qa_app.py` runs the governed single agent with the evidence-driven verifier (version 2.0) and one targeted repair per answer. The verifier only acts when a read-only evidence query on authorized data confirms a defect; the repaired SQL is adopted only if it passes the security check, executes and no confirmed finding remains. Every statement still goes through the same proposal, approval and read-only execution lifecycle. It is OFF by default; the default arm is unchanged. Measured trade-offs are in `docs/EVALUATION.md` *(research archive, not in this repository)*.
 
 ## Recommended opt-in arm
 

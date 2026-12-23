@@ -13,3 +13,5 @@ Retrospective records of the main design decisions and the alternatives that wer
 | [0007](0007-context-full-schema-default.md) | Keep the full authorized schema (or the reviewed semantic layer) as context; do not adopt adaptive retrieval |
 | [0008](0008-structured-outputs-for-validity-not-correctness.md) | Use schema-constrained output for validity; do not claim it improves correctness |
 | [0009](0009-release-scope-analyst-assisted.md) | Release as an analyst-assisted research prototype; make no autonomous claim |
+
+The source lists at the end of each record cite working documents of earlier stages (for example `docs/m22_4/PHASE_E_REPORT.md` and `docs/EVALUATION.md`). They are not in this repository. The current evaluation record is [../evaluation/COMPREHENSIVE_EVALUATION_REPORT.md](../evaluation/COMPREHENSIVE_EVALUATION_REPORT.md), with the register and claim matrix in [../evidence/](../evidence/).

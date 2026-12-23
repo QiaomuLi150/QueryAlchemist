@@ -1,10 +1,10 @@
 # Public authorization and reliability claims: corrected wording and audit coverage
 
-Date 2026-12-22. Status: **corrected drafts for the README, the articles and any talk.** They supersede every earlier prospective wording (including `publication_program/01` P2 and `02` A1). Frozen subject: V1.2.1 `fdd33505765ec67db6b374878a905a2c0ecc652a`. Owner decision D-04: the defects in section 4 are **disclosed, not fixed**, in this cycle.
+Date 2026-12-22. Status: **the corrected wording of these claims, as used in the README and the articles.** It supersedes every earlier prospective wording (including wording in planning documents that are not published). Frozen subject: V1.2.1 `fdd33505765ec67db6b374878a905a2c0ecc652a`. Maintainer decision D-04: the defects in section 4 are **disclosed, not fixed**, in this cycle.
 
 ## 1. What the authorization boundary actually is
 
-The application mediates analytical reads: the SQL the user approves is executed once, as that exact statement, by a read-only database role, and the application's own verification reads follow the approval. The product documentation states that this is "mediation inside the application, backed by the database's read-only role and grants", not a sandbox against code in the same process that opens its own connection (`docs/m22_4r1/BOUNDARY.md`, section 5). The same table lists the **reads outside the approval gate** (documented there):
+The application mediates analytical reads: the SQL the user approves is executed once, as that exact statement, by a read-only database role, and the application's own verification reads follow the approval. The product documentation states that this is "mediation inside the application, backed by the database's read-only role and grants", not a sandbox against code in the same process that opens its own connection (`docs/m22_4r1/BOUNDARY.md` *(research archive, not in this repository)*, section 5; the shipped statement of the boundary is [authorization/BOUNDARY.md](../authorization/BOUNDARY.md)). The same table lists the **reads outside the approval gate** (documented there):
 
 | path | what it touches | approval gate |
 |---|---|---|
