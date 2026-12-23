@@ -1,0 +1,96 @@
+{
+ "tier": "10k",
+ "labelled_applicants": 235,
+ "gen_s": 0.4,
+ "load_s": 1.5,
+ "source_rows": 9761,
+ "by_table": {
+  "hc.application": 258,
+  "hc.bureau": 751,
+  "hc.bureau_balance": 3915,
+  "hc.previous_application": 383,
+  "hc.installments_payments": 1810,
+  "hc.credit_card_balance": 834,
+  "hc.pos_cash_balance": 1810
+ },
+ "pgdata": "/tmp/qa_ep/pg_10k",
+ "pg_bytes": 48722454,
+ "cells": {
+  "F:all": {
+   "family": "F",
+   "size": "all",
+   "q": null,
+   "expected_rows": 211,
+   "digest": "c81b645ec1a9cc7baa1fa182452a780bce5a34772feb6db6e175637c3dd779be",
+   "columns": [
+    "amt_credit",
+    "amt_income_total",
+    "days_birth",
+    "ext_source_2",
+    "name_education_type",
+    "sk_id_curr",
+    "target"
+   ],
+   "key": [
+    "sk_id_curr"
+   ],
+   "oracle_s": 0.0
+  },
+  "J:all": {
+   "family": "J",
+   "size": "all",
+   "q": null,
+   "expected_rows": 211,
+   "digest": "363481c6363f2367b532af372bf6b833848ce99cca2175fb535069b7c6bad4c2",
+   "columns": [
+    "amt_income_total",
+    "bureau_credits",
+    "bureau_total",
+    "instalments",
+    "prev_approved",
+    "prev_apps",
+    "sk_id_curr",
+    "target"
+   ],
+   "key": [
+    "sk_id_curr"
+   ],
+   "oracle_s": 0.01
+  },
+  "T:all": {
+   "family": "T",
+   "size": "all",
+   "q": null,
+   "expected_rows": 211,
+   "digest": "23827e5d243a5305206d5073a4a75a6f2c22321474e0122853a18a5373c85292",
+   "columns": [
+    "amt_income_total",
+    "instal_180",
+    "recent_open",
+    "sk_id_curr",
+    "target",
+    "year_amount",
+    "year_open"
+   ],
+   "key": [
+    "sk_id_curr"
+   ],
+   "oracle_s": 0.01
+  },
+  "G:fixed": {
+   "family": "G",
+   "size": "fixed",
+   "q": null,
+   "expected_rows": 2,
+   "digest": "f873405b4c0e584189cf06754c7421949313c37b5919a9ff61c768976c6c172f",
+   "columns": [
+    "code_gender",
+    "measure"
+   ],
+   "key": [
+    "code_gender"
+   ],
+   "oracle_s": 0.01
+  }
+ }
+}

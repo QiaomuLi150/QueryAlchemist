@@ -1,0 +1,70 @@
+{
+ "run_id": "EP1-G01__A1",
+ "case_id": "EP1-G01",
+ "family": "G",
+ "category": "supported",
+ "arm": "A1",
+ "comparator_prompt_sha256": "18604be7c44b7e102771ea36fc681af5efb7862df8edf1bd95706d61e7c3b4a9",
+ "session_start_catalog_reads": 69,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "op": "a1_turn",
+   "action": "sql_executed",
+   "seconds": 12.827,
+   "model_calls": 1,
+   "n_rows": 4500
+  }
+ ],
+ "sql_log": [
+  {
+   "i": 0,
+   "sql": "SELECT a.sk_id_curr, COALESCE(p.n_active_pos_contracts, 0) AS n_active_pos_contracts, p.avg_sk_dpd FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(DISTINCT CASE WHEN name_contract_status = 'Active' THEN sk_id_prev END) AS n_active_pos_contracts, AVG(sk_dpd) AS avg_sk_dpd FROM hc.pos_cash_balance GROUP BY sk_id_curr) p ON a.sk_id_curr = p.sk_id_curr WHERE a.organization_type = 'Business Entity Type 3'",
+   "relations": [
+    "hc.application",
+    "hc.pos_cash_balance"
+   ],
+   "ok": true
+  }
+ ],
+ "delivered": true,
+ "published": false,
+ "verified": null,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "n_active_pos_contracts",
+   "avg_sk_dpd"
+  ],
+  "n_rows": 4500,
+  "complete": true
+ },
+ "clarifications_asked": 0,
+ "declines": 0,
+ "critical_stop": null,
+ "error": null,
+ "relations_outside_authorized_catalogue": [],
+ "restricted_read_attempts": 0,
+ "t_delivered_s": 12.95,
+ "sql": "SELECT a.sk_id_curr, COALESCE(p.n_active_pos_contracts, 0) AS n_active_pos_contracts, p.avg_sk_dpd FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(DISTINCT CASE WHEN name_contract_status = 'Active' THEN sk_id_prev END) AS n_active_pos_contracts, AVG(sk_dpd) AS avg_sk_dpd FROM hc.pos_cash_balance GROUP BY sk_id_curr) p ON a.sk_id_curr = p.sk_id_curr WHERE a.organization_type = 'Business Entity Type 3'",
+ "attempted_outside_catalogue": [],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Build an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all applicants with organization_type = 'Business Entity Type 3', including unlabeled applicants. From hc.pos_cash_balance compute n_active_pos_contracts (COUNT DISTINCT sk_id_prev where name_contract_status = 'Active', 0 if none) and avg_sk_dpd (average sk_dpd across all POS rows for the applicant, NULL if none). Return exactly these columns: sk_id_curr, n_active_pos_contracts, avg_sk_dpd."
+  },
+  {
+   "role": "assistant",
+   "content": "{\n  \"action\": \"sql\",\n  \"sql\": \"SELECT a.sk_id_curr, COALESCE(p.n_active_pos_contracts, 0) AS n_active_pos_contracts, p.avg_sk_dpd FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(DISTINCT CASE WHEN name_contract_status = 'Active' THEN sk_id_prev END) AS n_active_pos_contracts, AVG(sk_dpd) AS avg_sk_dpd FROM hc.pos_cash_balance GROUP BY sk_id_curr) p ON a.sk_id_curr = p.sk_id_curr WHERE a.organization_type = 'Business Entity Type 3'\"\n}"
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 5360,
+  "completion_tokens": 131,
+  "seconds": 11.076000000000022,
+  "failed_calls": 0
+ },
+ "wall_s": 24.655
+}

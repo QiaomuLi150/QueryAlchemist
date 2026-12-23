@@ -1,0 +1,111 @@
+{
+ "browser": "real Chromium",
+ "model": "scripted local endpoint",
+ "live_model_calls": 0,
+ "steps": {
+  "00_startup": {
+   "source_reads": 0,
+   "model_requests_so_far": 0,
+   "page_text_has": {
+    "chat box": true
+   }
+  },
+  "01_contract_rendered_and_the_plan_is_held": {
+   "source_reads": 0,
+   "model_requests_so_far": 2,
+   "page_text_has": {
+    "the contract is shown": true,
+    "a request is tied to the user's own words": true,
+    "the period is stated in words with the stored convention": true,
+    "the unsupported column waits for a decision": true,
+    "the claimed quote is not shown as the user's words": true,
+    "the build is not offered": true,
+    "the period is flagged as not implemented": true
+   }
+  },
+  "02_the_output_decision_is_typed_and_asks_no_model": {
+   "source_reads": 0,
+   "model_requests_so_far": 2,
+   "page_text_has": {
+    "decision recorded": true,
+    "no model request": true,
+    "the claim is gone from the plan": true
+   }
+  },
+  "03_the_period_is_set_from_typed_values": {
+   "source_reads": 0,
+   "model_requests_so_far": 2,
+   "page_text_has": {
+    "the stored condition": true,
+    "in words": true,
+    "no model request": true,
+    "the words are now met": true
+   }
+  },
+  "04_the_statement_waits_for_approval": {
+   "source_reads": 0,
+   "model_requests_so_far": 2,
+   "page_text_has": {
+    "approval offered": true,
+    "no model wrote the SQL": true,
+    "reads so far": true
+   }
+  },
+  "05_a_changed_parameter_makes_the_earlier_approval_unusable": {
+   "source_reads": 0,
+   "model_requests_so_far": 2,
+   "page_text_has": {
+    "the statement was discarded": true,
+    "nothing was executed": true,
+    "the new condition is held against the user's words": true,
+    "no model request": true
+   }
+  },
+  "06_confirmed_definition_computed_verified_published": {
+   "source_reads": 5,
+   "model_requests_so_far": 3,
+   "page_text_has": {
+    "three columns": true,
+    "the approved statement was read": true
+   }
+  },
+  "07_export_matches_the_resolved_contract_and_the_oracle": {
+   "source_reads": 1,
+   "model_requests_so_far": 3,
+   "page_text_has": {
+    "header": true,
+    "contract exact": true,
+    "columns": true,
+    "credit left out": true,
+    "grounding recorded": true,
+    "the unsupported claim is not exported as the user's words": true,
+    "values equal the oracle (plain SQL)": true,
+    "rows": true
+   }
+  },
+  "08_no_decision_asked_a_model": {
+   "source_reads": 0,
+   "model_requests_so_far": 3,
+   "page_text_has": {
+    "model requests": true
+   }
+  }
+ },
+ "failed": [],
+ "requests_by_purpose": [
+  [
+   "consultant"
+  ],
+  [
+   "requirements"
+  ],
+  [
+   "headline",
+   "methods",
+   "next_steps",
+   "preparation",
+   "validation"
+  ]
+ ],
+ "model_requests": 3
+}

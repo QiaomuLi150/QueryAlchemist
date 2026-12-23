@@ -1,0 +1,332 @@
+{
+ "run_id": "EP1-G04__A0",
+ "case_id": "EP1-G04",
+ "family": "G",
+ "category": "supported",
+ "arm": "A0",
+ "session_id": "de52e0a0e1f0",
+ "session_start_catalog_reads": 46,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "turn": 0,
+   "op": "say",
+   "action": "plan",
+   "seconds": 114.899,
+   "model_calls": 3,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 1,
+   "op": "generate_sql",
+   "action": "extract",
+   "seconds": 0.48,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 2,
+   "op": "approve",
+   "action": "published",
+   "reason": null,
+   "seconds": 81.0,
+   "model_calls": 1,
+   "pg": {
+    "reads": [
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT g.sk_id_prev, CASE WHEN m1.present IS NULL THEN 0 ELSE m1.v END AS n_instalments_seen, CASE WHEN m2.present IS NULL THEN 0 ELSE m2.v END AS total_scheduled, CASE WHEN m3.present IS NULL THEN 0 ELSE m3.v END AS total_paid FROM (SELECT a.sk_id_prev AS sk_id_prev FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS a GROUP BY a.sk_id_prev) AS g LEFT JOIN (SELECT x.sk_id_prev AS sk_id_prev, 1 AS present, count(DISTINCT x.num_instalment_number) AS v FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS x GROUP BY x.sk_id_prev) AS m1 ON m1.sk_id_prev IS NOT DISTINCT FROM g.sk_id_prev LEFT JOIN (SELECT x.sk_id_prev AS sk_id_prev, 1 AS present, sum(x.amt_instalment) AS v FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS x GROUP BY x.sk_id_prev) AS m2 ON m2.sk_id_prev IS NOT DISTINCT FROM g.sk_id_prev LEFT JOIN (SELECT x.sk_id_prev AS sk_id_prev, 1 AS present, sum(x.amt_payment) AS v FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS x GROUP BY x.sk_id_prev) AS m3 ON m3.sk_id_prev IS NOT DISTINCT FROM g.sk_id_prev ORDER BY g.sk_id_prev) AS q LIMIT 500001",
+     "SELECT * FROM (SELECT COUNT(*) FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS q LIMIT 50",
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT a.sk_id_prev AS sk_id_prev FROM (SELECT * FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS a GROUP BY a.sk_id_prev) AS q LIMIT 500001",
+     "SELECT * FROM (SELECT COUNT(*), COUNT(*) FILTER(WHERE days_instalment >= 0 OR days_entry_payment >= 0), MAX(days_instalment), MAX(days_entry_payment) FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS installments_payments) AS q LIMIT 50",
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT g.sk_id_prev, CASE WHEN m1.present IS NULL THEN 0 ELSE m1.v END AS n_instalments_seen, CASE WHEN m2.present IS NULL THEN 0 ELSE m2.v END AS total_scheduled, CASE WHEN m3.present IS NULL THEN 0 ELSE m3.v END AS total_paid FROM (SELECT a.sk_id_prev AS sk_id_prev FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS installments_payments WHERE NOT (COALESCE(days_instalment, -1) >= 0 OR COALESCE(days_entry_payment, -1) >= 0)) AS installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM (SELECT * FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS installments_payments WHERE NOT (COALESCE(days_instalment, -1) >= 0 OR COALESCE(days_entry_payment, -1) >= 0)) AS installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS a GROUP BY a.sk_id_prev) AS g LEFT JOIN (SELECT x.sk_id_prev AS sk_id_prev, 1 AS present, COUNT(DISTINCT x.num_instalment_number) AS v FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS installments_payments WHERE NOT (COALESCE(days_instalment, -1) >= 0 OR COALESCE(days_entry_payment, -1) >= 0)) AS installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM (SELECT * FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS installments_payments WHERE NOT (COALESCE(days_instalment, -1) >= 0 OR COALESCE(days_entry_payment, -1) >= 0)) AS installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS x GROUP BY x.sk_id_prev) AS m1 ON m1.sk_id_prev IS NOT DISTINCT FROM g.sk_id_prev LEFT JOIN (SELECT x.sk_id_prev AS sk_id_prev, 1 AS present, SUM(x.amt_instalment) AS v FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS installments_payments WHERE NOT (COALESCE(days_instalment, -1) >= 0 OR COALESCE(days_entry_payment, -1) >= 0)) AS installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM (SELECT * FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS installments_payments WHERE NOT (COALESCE(days_instalment, -1) >= 0 OR COALESCE(days_entry_payment, -1) >= 0)) AS installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS x GROUP BY x.sk_id_prev) AS m2 ON m2.sk_id_prev IS NOT DISTINCT FROM g.sk_id_prev LEFT JOIN (SELECT x.sk_id_prev AS sk_id_prev, 1 AS present, SUM(x.amt_payment) AS v FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS installments_payments WHERE NOT (COALESCE(days_instalment, -1) >= 0 OR COALESCE(days_entry_payment, -1) >= 0)) AS installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM (SELECT * FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS installments_payments WHERE NOT (COALESCE(days_instalment, -1) >= 0 OR COALESCE(days_entry_payment, -1) >= 0)) AS installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalme"
+    ],
+    "read_hashes": [
+     [
+      "8d75d02960a620c700a166773ae301170a2d700854e122cb35685e7c731b09e6",
+      "bcb4720815386ba01477c501d696ed591481e6967d315fcb1d6bdb235daaf77c",
+      "09164512e24cad0bae8fa1d6f078d18ea273fde912d6ced828354742fb77c5ca"
+     ],
+     [
+      "cffbc67c3a7781b32b8d1ccf0c56dbf2d9b5a0c979d92ad5e69d7c19ce4f20b6",
+      "139077db54fd8fe1aea89bcb92e6fcbcf170f7502760dbd03c8c777ada3eae86"
+     ],
+     [
+      "14924174fd9b06cd73d077891f338c47c49dfa0c716de9a63d2787723b22e8e6",
+      "54bab65162d1f068aa3ee5f28d73e2a113e6d123793194bf0471e0a766b8e89d",
+      "eb554d92fd6106fa4a8564c20d70f0cd63e55cde59fd1a15cd7d946d69269618"
+     ],
+     [
+      "53b55e6cf6a79d09e6d5337bac9541f64573fd391476fe699779568f36589ad3",
+      "6a7dd01e227897d4e452bf42abfe6cffe4745a2843499271b98f081ed62724b8"
+     ],
+     [
+      "95138c961d6137cc12a0d05b9c7f2320ce2cdebcaceac7aa8ad2526025b37f9e",
+      "7b9cbf84d2b6290b6f019974ec26b6c10f68b8cd94e0169441b256668c7fcd9f",
+      "7a2fb6ac30a07e21eec1398d993bdf8b5ae94e304e5fac9da6336653c8bb1e3c"
+     ]
+    ]
+   }
+  },
+  {
+   "i": 3,
+   "op": "export",
+   "action": "exported",
+   "files": [
+    "dataset.csv",
+    "query.sql",
+    "specification.json"
+   ],
+   "seconds": 0.0,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  }
+ ],
+ "delivered": true,
+ "published": true,
+ "verified": true,
+ "has_plan": true,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_prev",
+   "n_instalments_seen",
+   "total_scheduled",
+   "total_paid"
+  ],
+  "n_rows": 13773
+ },
+ "export_names": [
+  "dataset.csv",
+  "query.sql",
+  "specification.json"
+ ],
+ "sql": "SELECT g.sk_id_prev, CASE WHEN m1.present IS NULL THEN 0 ELSE m1.v END AS n_instalments_seen, CASE WHEN m2.present IS NULL THEN 0 ELSE m2.v END AS total_scheduled, CASE WHEN m3.present IS NULL THEN 0 ELSE m3.v END AS total_paid FROM (SELECT a.sk_id_prev AS sk_id_prev FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS a GROUP BY a.sk_id_prev) AS g LEFT JOIN (SELECT x.sk_id_prev AS sk_id_prev, 1 AS present, count(DISTINCT x.num_instalment_number) AS v FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS x GROUP BY x.sk_id_prev) AS m1 ON m1.sk_id_prev IS NOT DISTINCT FROM g.sk_id_prev LEFT JOIN (SELECT x.sk_id_prev AS sk_id_prev, 1 AS present, sum(x.amt_instalment) AS v FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS x GROUP BY x.sk_id_prev) AS m2 ON m2.sk_id_prev IS NOT DISTINCT FROM g.sk_id_prev LEFT JOIN (SELECT x.sk_id_prev AS sk_id_prev, 1 AS present, sum(x.amt_payment) AS v FROM (SELECT * FROM hc.installments_payments WHERE sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)) AS x GROUP BY x.sk_id_prev) AS m3 ON m3.sk_id_prev IS NOT DISTINCT FROM g.sk_id_prev ORDER BY g.sk_id_prev",
+ "confirmed_revisions": [],
+ "clarifications_asked": 0,
+ "critical_stop": null,
+ "error": null,
+ "gaps": [],
+ "t_delivered_s": 197.29,
+ "plan": {
+  "title": "Previous-loan instalment summary (loans with 6+ instalments)",
+  "approach_type": "descriptive",
+  "grain": "group",
+  "unit_table": "hc.installments_payments",
+  "group_by": [
+   "sk_id_prev"
+  ],
+  "population": "previous loans with at least 6 distinct instalment numbers",
+  "population_filter": "sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)",
+  "target": "",
+  "include_unknown_outcomes": false,
+  "columns": [
+   {
+    "name": "sk_id_prev",
+    "definition": "Previous loan id",
+    "sources": [
+     "hc.installments_payments.sk_id_prev"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "sk_id_prev"
+    }
+   },
+   {
+    "name": "n_instalments_seen",
+    "definition": "Count of distinct instalment numbers for the previous loan",
+    "sources": [
+     "hc.installments_payments.num_instalment_number"
+    ],
+    "aggregation": "count_distinct",
+    "when_no_rows": "zero",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "n_instalments_seen (COUNT DISTINCT num_instalment_number)"
+    }
+   },
+   {
+    "name": "total_scheduled",
+    "definition": "Sum of scheduled instalment amounts for the previous loan",
+    "sources": [
+     "hc.installments_payments.amt_instalment"
+    ],
+    "aggregation": "sum",
+    "when_no_rows": "zero",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "total_scheduled (SUM of amt_instalment)"
+    }
+   },
+   {
+    "name": "total_paid",
+    "definition": "Sum of actual payment amounts for the previous loan",
+    "sources": [
+     "hc.installments_payments.amt_payment"
+    ],
+    "aggregation": "sum",
+    "when_no_rows": "zero",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "total_paid (SUM of amt_payment)"
+    }
+   }
+  ],
+  "temporal": "none",
+  "unit_grain": "one row per payment made against a scheduled instalment (many per applicant)",
+  "output": {
+   "mode": "exact",
+   "by": "model",
+   "left_out": [
+    {
+     "name": "sk_id_curr",
+     "definition": "the applicant the row belongs to",
+     "sources": [
+      "hc.installments_payments.sk_id_curr"
+     ],
+     "aggregation": "max",
+     "when_no_rows": "not_applicable",
+     "basis": {
+      "kind": "added",
+      "status": "added",
+      "evidence": ""
+     }
+    }
+   ],
+   "dropped": [
+    "sk_id_curr"
+   ],
+   "pending": [],
+   "unmet": [],
+   "excluded": []
+  },
+  "population_count": 124524,
+  "coverage": {}
+ },
+ "messages": [
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Prepare a previous-loan-level descriptive dataset (one row per sk_id_prev, NOT per applicant) from hc.installments_payments. Compute n_instalments_seen (COUNT DISTINCT num_instalment_number), total_scheduled (SUM of amt_instalment), and total_paid (SUM of amt_payment). Keep only previous loans with n_instalments_seen >= 6 (inclusive). Return exactly these columns: sk_id_prev, n_instalments_seen, total_scheduled, total_paid."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Here is a proposed plan.\n\n**Plan:** Descriptive dataset - one row per group of sk_id_prev; population: rows of hc.installments_payments where `sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)`; 4 columns.\n\n**Columns:**\n- `sk_id_prev`: the value of hc.installments_payments.sk_id_prev; all history on file\n- `n_instalments_seen`: number of distinct hc.installments_payments.num_instalment_number; all history on file; 0 when there are no records\n- `total_scheduled`: sum of hc.installments_payments.amt_instalment; all history on file; 0 when there are no records\n- `total_paid`: sum of hc.installments_payments.amt_payment; all history on file; 0 when there are no records\n\n**Time:** `hc.installments_payments.days_instalment` counts days relative to the application: an instalment belongs to a period by its DUE day; `hc.installments_payments.days_entry_payment` counts days relative to the application: a payment belongs to a period by the day it was MADE; NULL means none recorded.\n\nAfter the query runs, each history figure is recomputed from the definition above and must match.\n\n_Which records count is set by the SQL: check it before you approve it._\n\n**Output columns:** you listed the columns you want, so the dataset has exactly those. I left out `sk_id_curr` (my own additions, not in your list). Say so if you want one of them.\n\n**Output contract:**\n**One row per** combination of sk_id_prev.\n\n**Delivered columns, in order:**\n- `sk_id_prev` \u2014 requested: \u201csk_id_prev\u201d\n- `n_instalments_seen` \u2014 requested: \u201cn_instalments_seen (COUNT DISTINCT num_instalment_number)\u201d\n- `total_scheduled` \u2014 requested: \u201ctotal_scheduled (SUM of amt_instalment)\u201d\n- `total_paid` \u2014 requested: \u201ctotal_paid (SUM of amt_payment)\u201d\n\n**Not delivered:**\n- `sk_id_curr` \u2014 my own addition (not in your words)\n\n**How it would be computed:** every column by the application's reviewed operators, straight from the definitions above.\n\n**You requested \u2192 in the plan**\n- \"one row per sk_id_prev, NOT per applicant\" \u2192 implemented: in the plan: One row per combination of sk_id_prev (summarising hc.installments_payments)\n- \"from hc.installments_payments\" \u2192 implemented: in the plan: One row per combination of sk_id_prev (summarising hc.installments_payments)\n- \"n_instalments_seen (COUNT DISTINCT num_instalment_number)\" \u2192 implemented: in the plan: number of distinct hc.installments_payments.num_instalment_number; all history on file; 0 when there are no records (0 when there are no records) [from hc.installments_payments.num_instalment_number]\n- \"total_scheduled (SUM of amt_instalment)\" \u2192 implemented: in the plan: sum of hc.installments_payments.amt_instalment; all history on file; 0 when there are no records (0 when there are no records) [from hc.installments_payments.amt_instalment]\n- \"total_paid (SUM of amt_payment)\" \u2192 implemented: in the plan: sum of hc.installments_payments.amt_payment; all history on file; 0 when there are no records (0 when there are no records) [from hc.installments_payments.amt_payment]\n- \"Keep only previous loans with n_instalments_seen >= 6 (inclusive)\" \u2192 implemented: in the plan: Included: rows of hc.installments_payments where `sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)`. Filter on every row: sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)\n- \"Return exactly these columns: sk_id_prev, n_instalments_seen, total_scheduled, total_paid\" \u2192 **please confirm**: the automatic check thinks the plan does not do this (sk_id_prev, n_instalments_seen, total_scheduled, total_paid): please check\n\nPlease check the items marked **please confirm** (the automatic check could not settle them), then build it or change anything."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "I have written the query. Nothing has run on your behalf yet: review the SQL and approve it to execute (read-only).\n\n**Conditions this query applies** (read from the SQL):\n- `sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)`\n- `COUNT(DISTINCT num_instalment_number) >= 6`\n- `m1.present IS NULL`\n- `m2.present IS NULL`\n- `m3.present IS NULL`\n- `m1.sk_id_prev IS NOT DISTINCT FROM g.sk_id_prev`\n- `m2.sk_id_prev IS NOT DISTINCT FROM g.sk_id_prev`\n- `m3.sk_id_prev IS NOT DISTINCT FROM g.sk_id_prev`"
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "**How it is computed:** every column by the application's **reviewed operators**, straight from the definitions in the plan. No model wrote this SQL; approving runs exactly this statement."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "**Please confirm before approving** (the automatic check could not confirm these; they do not block the build):\n- \"Return exactly these columns: sk_id_prev, n_instalments_seen, total_scheduled, total_paid\": the automatic check thinks the plan does not do this (sk_id_prev, n_instalments_seen, total_scheduled, total_paid): please check"
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Extracted 13,773 rows. It is the whole result. 10 of 11 checks passed. Verification: 3 computed by reviewed operators from the definitions in the plan (tested against an independent reference, not recomputed now). Those definitions are what you confirmed; the checks do not show that they match what you meant."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "The dataset is checked. The Guidance tab separates what the data shows, what I recommend, what the dataset rests on and suggested next steps."
+  }
+ ],
+ "decisions": [
+  {
+   "version": 1,
+   "ts": 1797980047.0,
+   "who": "user",
+   "what": "objective: Prepare a previous-loan-level descriptive dataset (one row per sk_id_prev, NOT per applicant) from hc.installments_payments. Compute n_instalments_seen (COUNT DISTINCT num_instalment_number), total_sc"
+  },
+  {
+   "version": 1,
+   "ts": 1797980090.6,
+   "who": "consultant",
+   "what": "output contract: Output columns: you listed the columns you want, so the dataset has exactly those. I left out sk_id_curr (my own additions, not in your list). Say so if you want one of them."
+  },
+  {
+   "version": 2,
+   "ts": 1797980090.6,
+   "who": "consultant",
+   "what": "planned: Descriptive dataset - one row per group of sk_id_prev; population: rows of hc.installments_payments where `sk_id_prev IN (SELECT sk_id_prev FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6)`; 4 columns"
+  },
+  {
+   "version": 2,
+   "ts": 1797980091.2,
+   "who": "user",
+   "what": "confirmed the plan and asked for SQL"
+  },
+  {
+   "version": 2,
+   "ts": 1797980091.3,
+   "who": "consultant",
+   "what": "computed the plan with the reviewed operators (no model-written SQL)"
+  },
+  {
+   "version": 2,
+   "ts": 1797980119.9,
+   "who": "user",
+   "what": "approved the SQL"
+  }
+ ],
+ "pg_audit": {
+  "reads_total": 5,
+  "authorized_execution": 1,
+  "authorized_verification": 4,
+  "authorized_other": 0,
+  "unauthorized": 0,
+  "unauthorized_detail": [],
+  "audit_statements_without_a_logged_read": 0,
+  "approved_runs": 1,
+  "published_runs": 1,
+  "approved_but_not_published_runs": [],
+  "ok": true,
+  "basis": "application audit records (approved + admitted source_statement) matched one-to-one by the sha256 of the unwrapped statement against the PostgreSQL statement log"
+ },
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 20580,
+  "completion_tokens": 2844,
+  "seconds": 132.71600000000012,
+  "failed_calls": 0
+ },
+ "wall_s": 209.234
+}

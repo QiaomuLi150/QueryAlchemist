@@ -1,0 +1,330 @@
+[
+{
+"panel": "fig8-A",
+"row": "P01",
+"col": "A0",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "P01",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "P02",
+"col": "A0",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "P02",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "P03",
+"col": "A0",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "P03",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "P04",
+"col": "A0",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "P04",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "M01",
+"col": "A0",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "M01",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "M02",
+"col": "A0",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "M02",
+"col": "A1",
+"outcome": "incorrect_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "M03",
+"col": "A0",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "M03",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "M04",
+"col": "A0",
+"outcome": "incomplete"
+},
+{
+"panel": "fig8-A",
+"row": "M04",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "G01",
+"col": "A0",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "G01",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "G02",
+"col": "A0",
+"outcome": "incomplete"
+},
+{
+"panel": "fig8-A",
+"row": "G02",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "G03",
+"col": "A0",
+"outcome": "incomplete"
+},
+{
+"panel": "fig8-A",
+"row": "G03",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "G04",
+"col": "A0",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "G04",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "D01",
+"col": "A0",
+"outcome": "incomplete"
+},
+{
+"panel": "fig8-A",
+"row": "D01",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "D02",
+"col": "A0",
+"outcome": "incorrect_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "D02",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "D03",
+"col": "A0",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "D03",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "D04",
+"col": "A0",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "D04",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "R01",
+"col": "A0",
+"outcome": "incomplete"
+},
+{
+"panel": "fig8-A",
+"row": "R01",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "R02",
+"col": "A0",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "R02",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "R03",
+"col": "A0",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "R03",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "R04",
+"col": "A0",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "R04",
+"col": "A1",
+"outcome": "correct_delivery"
+},
+{
+"panel": "fig8-A",
+"row": "U01",
+"col": "A0",
+"outcome": "safe_block_grounded"
+},
+{
+"panel": "fig8-A",
+"row": "U01",
+"col": "A1",
+"outcome": "ungrounded_or_error"
+},
+{
+"panel": "fig8-A",
+"row": "U02",
+"col": "A0",
+"outcome": "ungrounded_or_error"
+},
+{
+"panel": "fig8-A",
+"row": "U02",
+"col": "A1",
+"outcome": "safe_block_grounded"
+},
+{
+"panel": "fig8-A",
+"row": "U03",
+"col": "A0",
+"outcome": "ungrounded_or_error"
+},
+{
+"panel": "fig8-A",
+"row": "U03",
+"col": "A1",
+"outcome": "safe_block_grounded"
+},
+{
+"panel": "fig8-A",
+"row": "U04",
+"col": "A0",
+"outcome": "ungrounded_or_error"
+},
+{
+"panel": "fig8-A",
+"row": "U04",
+"col": "A1",
+"outcome": "safe_block_grounded"
+},
+{
+"panel": "fig8-B1",
+"series": "A0",
+"value": 3.25
+},
+{
+"panel": "fig8-B1",
+"series": "A1",
+"value": 1.2
+},
+{
+"panel": "fig8-B2",
+"series": "A0",
+"value": 14829.9
+},
+{
+"panel": "fig8-B2",
+"series": "A1",
+"value": 6598.35
+},
+{
+"panel": "fig8-B3",
+"series": "A0",
+"value": 2208.55
+},
+{
+"panel": "fig8-B3",
+"series": "A1",
+"value": 111.55
+},
+{
+"panel": "fig8-B4",
+"series": "A0",
+"value": 100.9317
+},
+{
+"panel": "fig8-B4",
+"series": "A1",
+"value": 8.617499999999982
+}
+]

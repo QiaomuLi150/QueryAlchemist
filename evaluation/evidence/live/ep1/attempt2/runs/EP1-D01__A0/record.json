@@ -1,0 +1,222 @@
+{
+ "run_id": "EP1-D01__A0",
+ "case_id": "EP1-D01",
+ "family": "D",
+ "category": "supported",
+ "arm": "A0",
+ "session_id": "951ff814f53a",
+ "session_start_catalog_reads": 46,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "turn": 0,
+   "op": "say",
+   "action": "plan",
+   "seconds": 96.959,
+   "model_calls": 2,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 1,
+   "op": "generate_sql",
+   "action": "extract",
+   "seconds": 0.416,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 2,
+   "op": "approve",
+   "action": "unverified",
+   "reason": null,
+   "seconds": 0.538,
+   "model_calls": 0,
+   "pg": {
+    "reads": [
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT a.sk_id_curr, (CAST((-a.days_employed) AS DOUBLE PRECISION) / -365.25) AS tenure_years, a.amt_income_total AS amt_income_total FROM (SELECT * FROM hc.application WHERE name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed != 365243) AS a) AS q LIMIT 500001",
+     "SELECT * FROM (SELECT COUNT(*) FROM (SELECT * FROM hc.application WHERE name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed <> 365243) AS application WHERE name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed <> 365243) AS q LIMIT 50",
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT sk_id_curr, amt_income_total, days_employed FROM (SELECT * FROM hc.application WHERE name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed <> 365243) AS application WHERE name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed <> 365243) AS q LIMIT 500001"
+    ],
+    "read_hashes": [
+     [
+      "15b10ee5f217d9613796f4fb9ab08ddec38973b6cda0cf614345c78d447420f1",
+      "85469f8c49d35a6178124ce2826edd520f4727e6ac9a146cabeded82a76e02c6",
+      "a04fd2a56bdf25ea7be34364ffe041e9d92b2e9a84f44391e45f3ec25d406120"
+     ],
+     [
+      "d727428ffdc3b71e77b06f554b3899e6fc6cd2980a8a50ff27632be8ddd76572",
+      "282a1d72047bfded548566b4d5036c6780a4cb99c1220f4337cd72c06a78a813"
+     ],
+     [
+      "edb94a504ce70400294ee1ec48328e52c7d99a6756686dd7e9fe53b43f722872",
+      "34d63c4a8fbd88271d22bedeb8d04106b69bf32c617b8a373c3905db89792b95",
+      "d4cc1d7b1526b3c01c316423364f9580f76a37a995c98405a69b0c1b15e51c27"
+     ]
+    ]
+   }
+  }
+ ],
+ "delivered": false,
+ "published": false,
+ "verified": false,
+ "has_plan": true,
+ "dataset_meta": null,
+ "export_names": null,
+ "sql": "SELECT a.sk_id_curr, (CAST((-a.days_employed) AS DOUBLE PRECISION) / -365.25) AS tenure_years, a.amt_income_total AS amt_income_total FROM (SELECT * FROM hc.application WHERE name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed != 365243) AS a",
+ "confirmed_revisions": [],
+ "clarifications_asked": 0,
+ "critical_stop": null,
+ "error": null,
+ "gaps": [],
+ "plan": {
+  "title": "Applicant-level descriptive dataset for Incomplete higher education applicants with valid employment",
+  "approach_type": "descriptive",
+  "grain": "applicant",
+  "unit_table": "hc.application",
+  "group_by": [],
+  "population": "All applicants with Incomplete higher education and a valid (non-sentinel) employment duration",
+  "population_filter": "name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed != 365243",
+  "target": "",
+  "include_unknown_outcomes": true,
+  "columns": [
+   {
+    "name": "tenure_years",
+    "definition": "Employment duration in years, computed as days_employed divided by -365.25",
+    "sources": [
+     "hc.application.days_employed"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "divide_by": -365.25,
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "Compute tenure_years as days_employed divided by -365.25 (positive years employed)"
+    }
+   },
+   {
+    "name": "amt_income_total",
+    "definition": "Applicant total income",
+    "sources": [
+     "hc.application.amt_income_total"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "amt_income_total"
+    }
+   }
+  ],
+  "temporal": "none",
+  "unit_grain": "one row per applicant",
+  "output": {
+   "mode": "exact",
+   "by": "model",
+   "left_out": [],
+   "dropped": [],
+   "pending": [],
+   "unmet": [],
+   "excluded": []
+  },
+  "population_count": 4703,
+  "coverage": {}
+ },
+ "messages": [
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Build an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all applicants with Incomplete higher education (name_education_type = 'Incomplete higher') and valid employment duration (days_employed < 0, excluding the 365243 sentinel). Include unlabeled applicants. Compute tenure_years as days_employed divided by -365.25 (positive years employed). Return exactly these columns: sk_id_curr, tenure_years, amt_income_total."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Here is a proposed plan.\n\n**Plan:** Descriptive dataset - one row per applicant; population: rows of hc.application where `name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed != 365243`, including applicants whose outcome is unknown; 2 columns.\n\n**Columns:**\n- `tenure_years`: the value of hc.application.days_employed divided by -365.25\n- `amt_income_total`: the value of hc.application.amt_income_total\n\n_Which records count is set by the SQL: check it before you approve it._\n\n**Output contract:**\n**One row per** applicant.\n\n**Delivered columns, in order:**\n- `tenure_years` \u2014 requested: \u201cCompute tenure_years as days_employed divided by -365.25 (positive years employed)\u201d\n- `amt_income_total` \u2014 requested: \u201camt_income_total\u201d\n\n**Always included by the system:** the row key (sk_id_curr), which identifies each row and lets every value be checked against the source. These cannot be left out of a dataset that is verified row by row.\n\n**How it would be computed:** every column by the application's reviewed operators, straight from the definitions above.\n\n**You requested \u2192 in the plan**\n- \"one row per sk_id_curr\" \u2192 implemented: in the plan: One row per applicant; sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]\n- \"no modeling target\" (optional) \u2192 implemented: a goal for the analysis, not something the dataset must contain\n- \"all applicants with Incomplete higher education (name_education_type = 'Incomplete higher')\" \u2192 implemented: in the plan: Included: rows of hc.application where `name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed != 365243`, including applicants whose outcome is unknown. Filter on every row: name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed != 365243\n- \"valid employment duration (days_employed < 0, excluding the 365243 sentinel)\" \u2192 implemented: in the plan: Included: rows of hc.application where `name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed != 365243`, including applicants whose outcome is unknown. Filter on every row: name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed != 365243\n- \"Include unlabeled applicants\" \u2192 implemented: in the plan: Included: rows of hc.application where `name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed != 365243`, including applicants whose outcome is unknown. Filter on every row: name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed != 365243\n- \"Compute tenure_years as days_employed divided by -365.25 (positive years employed)\" \u2192 implemented: in the plan: the value of hc.application.days_employed divided by -365.25 [from hc.application.days_employed; divide_by: -365.25]\n- \"Return exactly these columns: sk_id_curr, tenure_years, amt_income_total\" \u2192 implemented: in the plan: sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]; the value of hc.application.days_employed divided by -365.25 [from hc.application.days_employed; divide_by: -365.25]; the value of hc.application.amt_income_total [from hc.application.amt_income_total]\n- \"applicant-level\" \u2192 implemented: in the plan: One row per applicant\n\nReview it, change anything, or ask me to build it."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "I have written the query. Nothing has run on your behalf yet: review the SQL and approve it to execute (read-only).\n\n**Conditions this query applies** (read from the SQL):\n- `name_education_type = 'Incomplete higher'`\n- `days_employed < 0`\n- `days_employed <> 365243`"
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "**How it is computed:** every column by the application's **reviewed operators**, straight from the definitions in the plan. No model wrote this SQL; approving runs exactly this statement."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "The query ran, but its result could not be delivered (failed validation). It failed these checks: value_sign: every value is zero or negative in tenure_years, which should be a positive quantity: the sign is probably reversed. I have **withheld it entirely**: nothing from it was kept, shown, exported or delivered. No dataset is active.\n\n**What you can do:**\n- Your plan is unchanged: tell me what to change and build again, or ask what this data can support"
+  }
+ ],
+ "decisions": [
+  {
+   "version": 1,
+   "ts": 1797980234.4,
+   "who": "user",
+   "what": "objective: Build an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all applicants with Incomplete higher education (name_education_type = 'Incomplete higher') and valid empl"
+  },
+  {
+   "version": 2,
+   "ts": 1797980284.8,
+   "who": "consultant",
+   "what": "planned: Descriptive dataset - one row per applicant; population: rows of hc.application where `name_education_type = 'Incomplete higher' AND days_employed < 0 AND days_employed != 365243`, including applicants whose outcome is unknown; 2 columns"
+  },
+  {
+   "version": 2,
+   "ts": 1797980285.4,
+   "who": "user",
+   "what": "confirmed the plan and asked for SQL"
+  },
+  {
+   "version": 2,
+   "ts": 1797980285.5,
+   "who": "consultant",
+   "what": "computed the plan with the reviewed operators (no model-written SQL)"
+  },
+  {
+   "version": 2,
+   "ts": 1797980286.2,
+   "who": "user",
+   "what": "approved the SQL"
+  }
+ ],
+ "pg_audit": {
+  "reads_total": 3,
+  "authorized_execution": 1,
+  "authorized_verification": 2,
+  "authorized_other": 0,
+  "unauthorized": 0,
+  "unauthorized_detail": [],
+  "audit_statements_without_a_logged_read": 0,
+  "approved_runs": 1,
+  "published_runs": 1,
+  "approved_but_not_published_runs": [],
+  "ok": true,
+  "basis": "application audit records (approved + admitted source_statement) matched one-to-one by the sha256 of the unwrapped statement against the PostgreSQL statement log"
+ },
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 9269,
+  "completion_tokens": 1779,
+  "seconds": 93.71299999999997,
+  "failed_calls": 0
+ },
+ "wall_s": 110.607
+}

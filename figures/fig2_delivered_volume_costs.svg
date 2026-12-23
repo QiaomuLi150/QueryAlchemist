@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="571" viewBox="0 0 1260 571" font-family="'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="Delivered dataset volume versus execution, verification and export cost (10.0 M source rows)">
+<title>Delivered dataset volume versus execution, verification and export cost (10.0 M source rows)</title><desc>[&#x27;Left bar of each pair: direct PostgreSQL (execute+fetch, write CSV). Right bar: governed V1.2.1 stages. Seconds, median of 5 repetitions; the number above a bar is the median total.&#x27;]</desc>
+<rect width="1260" height="571" fill="#ffffff"/>
+<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600" >Delivered dataset volume versus execution, verification and export cost (10.0 M source rows)</text>
+<text x="24.0" y="52.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >Left bar of each pair: direct PostgreSQL (execute+fetch, write CSV). Right bar: governed V1.2.1 stages. Seconds, median of 5</text>
+<text x="24.0" y="68.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >repetitions; the number above a bar is the median total.</text>
+<rect x="1030.7" y="14" width="205.3" height="22" rx="4" fill="#4a4a4a"/>
+<text x="1133.3" y="29.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600" >SCRIPTED MODEL / OFFLINE</text>
+<rect x="24.0" y="89.0" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="42.0" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >compile (generate SQL)</text>
+<rect x="225.7" y="89.0" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="243.7" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >execute approved statement</text>
+<rect x="457.1" y="89.0" width="12" height="12" rx="2" fill="#00b894"/>
+<text x="475.1" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >verification</text>
+<rect x="584.4" y="89.0" width="12" height="12" rx="2" fill="#f2a600"/>
+<text x="602.4" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >profile, guidance, save, gateway</text>
+<rect x="860.5" y="89.0" width="12" height="12" rx="2" fill="#ee7fac"/>
+<text x="878.5" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >export</text>
+<g data-panel="fig2-F" data-xscale="linear" data-yscale="linear" data-x0="-0.6" data-x1="3.6" data-y0="0" data-y1="6" data-px0="84.00" data-px1="414.00" data-py0="435.00" data-py1="165.00">
+<line x1="84.0" y1="435.0" x2="414.0" y2="435.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="76.0" y="439.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="84.0" y1="345.0" x2="414.0" y2="345.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="76.0" y="349.0" font-size="11" fill="#666666" text-anchor="end">2</text>
+<line x1="84.0" y1="255.0" x2="414.0" y2="255.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="76.0" y="259.0" font-size="11" fill="#666666" text-anchor="end">4</text>
+<line x1="84.0" y1="165.0" x2="414.0" y2="165.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="76.0" y="169.0" font-size="11" fill="#666666" text-anchor="end">6</text>
+<line x1="131.1" y1="435.0" x2="131.1" y2="439.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="131.1" y="452.0" font-size="11" fill="#666666" text-anchor="middle">1,000</text>
+<line x1="209.7" y1="435.0" x2="209.7" y2="439.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="209.7" y="452.0" font-size="11" fill="#666666" text-anchor="middle">10,000</text>
+<line x1="288.3" y1="435.0" x2="288.3" y2="439.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="288.3" y="452.0" font-size="11" fill="#666666" text-anchor="middle">100,000</text>
+<line x1="366.9" y1="435.0" x2="366.9" y2="439.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="366.9" y="452.0" font-size="11" fill="#666666" text-anchor="middle">211,318</text>
+<line x1="84.0" y1="435.0" x2="414.0" y2="435.0" stroke="#b3b3b3" stroke-width="1"/>
+<line x1="84.0" y1="165.0" x2="84.0" y2="435.0" stroke="#b3b3b3" stroke-width="1"/>
+<rect x="105.2" y="433.7" width="22.0" height="1.3" fill="#f47230" data-series="execute approved statement" data-group="F:1000 direct" data-value="0.0514"><title>F:1000 direct / execute approved statement: 0.0514 s</title></rect>
+<rect x="105.2" y="432.6" width="22.0" height="0.8" fill="#ee7fac" data-series="export" data-group="F:1000 direct" data-value="0.0027"><title>F:1000 direct / export: 0.0027 s</title></rect>
+<rect x="135.1" y="431.9" width="22.0" height="3.1" fill="#257de0" data-series="compile (generate SQL)" data-group="F:1000 governed" data-value="0.09"><title>F:1000 governed / compile (generate SQL): 0.09 s</title></rect>
+<rect x="135.1" y="425.6" width="22.0" height="4.3" fill="#f47230" data-series="execute approved statement" data-group="F:1000 governed" data-value="0.14"><title>F:1000 governed / execute approved statement: 0.14 s</title></rect>
+<rect x="135.1" y="414.9" width="22.0" height="8.8" fill="#00b894" data-series="verification" data-group="F:1000 governed" data-value="0.24"><title>F:1000 governed / verification: 0.24 s</title></rect>
+<rect x="135.1" y="411.0" width="22.0" height="1.9" fill="#f2a600" data-series="profile, guidance, save, gateway" data-group="F:1000 governed" data-value="0.0862"><title>F:1000 governed / profile, guidance, save, gateway: 0.0862 s</title></rect>
+<rect x="135.1" y="409.0" width="22.0" height="0.8" fill="#ee7fac" data-series="export" data-group="F:1000 governed" data-value="0.0222"><title>F:1000 governed / export: 0.0222 s</title></rect>
+<rect x="183.8" y="433.0" width="22.0" height="2.0" fill="#f47230" data-series="execute approved statement" data-group="F:10000 direct" data-value="0.0665"><title>F:10000 direct / execute approved statement: 0.0665 s</title></rect>
+<rect x="183.8" y="431.0" width="22.0" height="0.8" fill="#ee7fac" data-series="export" data-group="F:10000 direct" data-value="0.0214"><title>F:10000 direct / export: 0.0214 s</title></rect>
+<rect x="213.6" y="431.8" width="22.0" height="3.2" fill="#257de0" data-series="compile (generate SQL)" data-group="F:10000 governed" data-value="0.0927"><title>F:10000 governed / compile (generate SQL): 0.0927 s</title></rect>
+<rect x="213.6" y="424.6" width="22.0" height="5.2" fill="#f47230" data-series="execute approved statement" data-group="F:10000 governed" data-value="0.16"><title>F:10000 governed / execute approved statement: 0.16 s</title></rect>
+<rect x="213.6" y="412.0" width="22.0" height="10.6" fill="#00b894" data-series="verification" data-group="F:10000 governed" data-value="0.28"><title>F:10000 governed / verification: 0.28 s</title></rect>
+<rect x="213.6" y="405.9" width="22.0" height="4.1" fill="#f2a600" data-series="profile, guidance, save, gateway" data-group="F:10000 governed" data-value="0.1360999999999999"><title>F:10000 governed / profile, guidance, save, gateway: 0.136 s</title></rect>
+<rect x="213.6" y="402.0" width="22.0" height="1.9" fill="#ee7fac" data-series="export" data-group="F:10000 governed" data-value="0.0642"><title>F:10000 governed / export: 0.0642 s</title></rect>
+<rect x="262.4" y="424.1" width="22.0" height="10.9" fill="#f47230" data-series="execute approved statement" data-group="F:100000 direct" data-value="0.2639"><title>F:100000 direct / execute approved statement: 0.264 s</title></rect>
+<path d="M262.4,422.1 L262.4,417.5 Q262.4,413.5 266.4,413.5 L280.4,413.5 Q284.4,413.5 284.4,417.5 L284.4,422.1 Z" fill="#ee7fac" data-series="export" data-group="F:100000 direct" data-value="0.2142"><title>F:100000 direct / export: 0.214 s</title></path>
+<rect x="292.2" y="431.8" width="22.0" height="3.2" fill="#257de0" data-series="compile (generate SQL)" data-group="F:100000 governed" data-value="0.0925"><title>F:100000 governed / compile (generate SQL): 0.0925 s</title></rect>
+<rect x="292.2" y="412.9" width="22.0" height="16.9" fill="#f47230" data-series="execute approved statement" data-group="F:100000 governed" data-value="0.42"><title>F:100000 governed / execute approved statement: 0.42 s</title></rect>
+<rect x="292.2" y="371.1" width="22.0" height="39.9" fill="#00b894" data-series="verification" data-group="F:100000 governed" data-value="0.93"><title>F:100000 governed / verification: 0.93 s</title></rect>
+<rect x="292.2" y="322.0" width="22.0" height="47.1" fill="#f2a600" data-series="profile, guidance, save, gateway" data-group="F:100000 governed" data-value="1.0907"><title>F:100000 governed / profile, guidance, save, gateway: 1.09 s</title></rect>
+<path d="M292.2,320.0 L292.2,303.0 Q292.2,299.0 296.2,299.0 L310.2,299.0 Q314.2,299.0 314.2,303.0 L314.2,320.0 Z" fill="#ee7fac" data-series="export" data-group="F:100000 governed" data-value="0.4883"><title>F:100000 governed / export: 0.488 s</title></path>
+<rect x="340.9" y="415.8" width="22.0" height="19.2" fill="#f47230" data-series="execute approved statement" data-group="F:all direct" data-value="0.4497"><title>F:all direct / execute approved statement: 0.45 s</title></rect>
+<path d="M340.9,413.8 L340.9,397.4 Q340.9,393.4 344.9,393.4 L358.9,393.4 Q362.9,393.4 362.9,397.4 L362.9,413.8 Z" fill="#ee7fac" data-series="export" data-group="F:all direct" data-value="0.4747"><title>F:all direct / export: 0.475 s</title></path>
+<rect x="370.8" y="432.1" width="22.0" height="2.9" fill="#257de0" data-series="compile (generate SQL)" data-group="F:all governed" data-value="0.0875"><title>F:all governed / compile (generate SQL): 0.0875 s</title></rect>
+<rect x="370.8" y="400.6" width="22.0" height="29.5" fill="#f47230" data-series="execute approved statement" data-group="F:all governed" data-value="0.7"><title>F:all governed / execute approved statement: 0.7 s</title></rect>
+<rect x="370.8" y="337.6" width="22.0" height="61.0" fill="#00b894" data-series="verification" data-group="F:all governed" data-value="1.4"><title>F:all governed / verification: 1.4 s</title></rect>
+<rect x="370.8" y="253.6" width="22.0" height="81.9" fill="#f2a600" data-series="profile, guidance, save, gateway" data-group="F:all governed" data-value="1.8652000000000002"><title>F:all governed / profile, guidance, save, gateway: 1.87 s</title></rect>
+<path d="M370.8,251.6 L370.8,210.7 Q370.8,206.7 374.8,206.7 L388.8,206.7 Q392.8,206.7 392.8,210.7 L392.8,251.6 Z" fill="#ee7fac" data-series="export" data-group="F:all governed" data-value="1.0199"><title>F:all governed / export: 1.02 s</title></path>
+<text x="116.2" y="426.6" font-size="10.5" fill="#191919" text-anchor="middle">0.05</text>
+<text x="146.1" y="403.0" font-size="10.5" fill="#191919" text-anchor="middle">0.6</text>
+<text x="116.2" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">D</text>
+<text x="146.1" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">G</text>
+<text x="194.8" y="425.0" font-size="10.5" fill="#191919" text-anchor="middle">0.09</text>
+<text x="224.6" y="396.0" font-size="10.5" fill="#191919" text-anchor="middle">0.7</text>
+<text x="194.8" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">D</text>
+<text x="224.6" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">G</text>
+<text x="273.4" y="407.5" font-size="10.5" fill="#191919" text-anchor="middle">0.48</text>
+<text x="303.2" y="293.0" font-size="10.5" fill="#191919" text-anchor="middle">3.0</text>
+<text x="273.4" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">D</text>
+<text x="303.2" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">G</text>
+<text x="351.9" y="387.4" font-size="10.5" fill="#191919" text-anchor="middle">0.92</text>
+<text x="381.8" y="200.7" font-size="10.5" fill="#191919" text-anchor="middle">5.1</text>
+<text x="351.9" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">D</text>
+<text x="381.8" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">G</text>
+<text x="84.0" y="155.0" font-size="13" fill="#191919" font-weight="600">Filter and projection</text>
+<text x="249.0" y="481.0" font-size="11.5" fill="#666666" text-anchor="middle">delivered rows (D = direct, G = governed)</text>
+<text x="38.0" y="300.0" font-size="11.5" fill="#666666" text-anchor="middle" transform="rotate(-90 38.0 300.0)">seconds</text>
+</g>
+<g data-panel="fig2-J" data-xscale="linear" data-yscale="linear" data-x0="-0.6" data-x1="3.6" data-y0="0" data-y1="15" data-px0="486.00" data-px1="816.00" data-py0="435.00" data-py1="165.00">
+<line x1="486.0" y1="435.0" x2="816.0" y2="435.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="478.0" y="439.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="486.0" y1="345.0" x2="816.0" y2="345.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="478.0" y="349.0" font-size="11" fill="#666666" text-anchor="end">5</text>
+<line x1="486.0" y1="255.0" x2="816.0" y2="255.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="478.0" y="259.0" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="486.0" y1="165.0" x2="816.0" y2="165.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="478.0" y="169.0" font-size="11" fill="#666666" text-anchor="end">15</text>
+<line x1="533.1" y1="435.0" x2="533.1" y2="439.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="533.1" y="452.0" font-size="11" fill="#666666" text-anchor="middle">1,000</text>
+<line x1="611.7" y1="435.0" x2="611.7" y2="439.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="611.7" y="452.0" font-size="11" fill="#666666" text-anchor="middle">10,000</text>
+<line x1="690.3" y1="435.0" x2="690.3" y2="439.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="690.3" y="452.0" font-size="11" fill="#666666" text-anchor="middle">100,000</text>
+<line x1="768.9" y1="435.0" x2="768.9" y2="439.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="768.9" y="452.0" font-size="11" fill="#666666" text-anchor="middle">211,318</text>
+<line x1="486.0" y1="435.0" x2="816.0" y2="435.0" stroke="#b3b3b3" stroke-width="1"/>
+<line x1="486.0" y1="165.0" x2="486.0" y2="435.0" stroke="#b3b3b3" stroke-width="1"/>
+<rect x="507.2" y="431.2" width="22.0" height="3.8" fill="#f47230" data-series="execute approved statement" data-group="J:1000 direct" data-value="0.2685"><title>J:1000 direct / execute approved statement: 0.269 s</title></rect>
+<rect x="507.2" y="430.1" width="22.0" height="0.8" fill="#ee7fac" data-series="export" data-group="J:1000 direct" data-value="0.0017"><title>J:1000 direct / export: 0.0017 s</title></rect>
+<rect x="537.1" y="431.9" width="22.0" height="3.1" fill="#257de0" data-series="compile (generate SQL)" data-group="J:1000 governed" data-value="0.2279"><title>J:1000 governed / compile (generate SQL): 0.228 s</title></rect>
+<rect x="537.1" y="420.6" width="22.0" height="9.3" fill="#f47230" data-series="execute approved statement" data-group="J:1000 governed" data-value="0.63"><title>J:1000 governed / execute approved statement: 0.63 s</title></rect>
+<rect x="537.1" y="390.7" width="22.0" height="27.9" fill="#00b894" data-series="verification" data-group="J:1000 governed" data-value="1.66"><title>J:1000 governed / verification: 1.66 s</title></rect>
+<rect x="537.1" y="389.0" width="22.0" height="0.8" fill="#f2a600" data-series="profile, guidance, save, gateway" data-group="J:1000 governed" data-value="0.0959000000000001"><title>J:1000 governed / profile, guidance, save, gateway: 0.0959 s</title></rect>
+<rect x="537.1" y="387.5" width="22.0" height="0.8" fill="#ee7fac" data-series="export" data-group="J:1000 governed" data-value="0.0226"><title>J:1000 governed / export: 0.0226 s</title></rect>
+<rect x="585.8" y="428.2" width="22.0" height="6.8" fill="#f47230" data-series="execute approved statement" data-group="J:10000 direct" data-value="0.4349"><title>J:10000 direct / execute approved statement: 0.435 s</title></rect>
+<rect x="585.8" y="426.9" width="22.0" height="0.8" fill="#ee7fac" data-series="export" data-group="J:10000 direct" data-value="0.015"><title>J:10000 direct / export: 0.015 s</title></rect>
+<rect x="615.6" y="431.8" width="22.0" height="3.2" fill="#257de0" data-series="compile (generate SQL)" data-group="J:10000 governed" data-value="0.2342"><title>J:10000 governed / compile (generate SQL): 0.234 s</title></rect>
+<rect x="615.6" y="411.6" width="22.0" height="18.2" fill="#f47230" data-series="execute approved statement" data-group="J:10000 governed" data-value="1.12"><title>J:10000 governed / execute approved statement: 1.12 s</title></rect>
+<rect x="615.6" y="372.4" width="22.0" height="37.2" fill="#00b894" data-series="verification" data-group="J:10000 governed" data-value="2.18"><title>J:10000 governed / verification: 2.18 s</title></rect>
+<rect x="615.6" y="369.6" width="22.0" height="0.8" fill="#f2a600" data-series="profile, guidance, save, gateway" data-group="J:10000 governed" data-value="0.15579999999999972"><title>J:10000 governed / profile, guidance, save, gateway: 0.156 s</title></rect>
+<rect x="615.6" y="367.6" width="22.0" height="0.8" fill="#ee7fac" data-series="export" data-group="J:10000 governed" data-value="0.0524"><title>J:10000 governed / export: 0.0524 s</title></rect>
+<rect x="664.4" y="408.1" width="22.0" height="26.9" fill="#f47230" data-series="execute approved statement" data-group="J:100000 direct" data-value="1.5482"><title>J:100000 direct / execute approved statement: 1.55 s</title></rect>
+<rect x="664.4" y="404.6" width="22.0" height="1.5" fill="#ee7fac" data-series="export" data-group="J:100000 direct" data-value="0.1399"><title>J:100000 direct / export: 0.14 s</title></rect>
+<rect x="694.2" y="431.9" width="22.0" height="3.1" fill="#257de0" data-series="compile (generate SQL)" data-group="J:100000 governed" data-value="0.23"><title>J:100000 governed / compile (generate SQL): 0.23 s</title></rect>
+<rect x="694.2" y="399.3" width="22.0" height="30.6" fill="#f47230" data-series="execute approved statement" data-group="J:100000 governed" data-value="1.81"><title>J:100000 governed / execute approved statement: 1.81 s</title></rect>
+<rect x="694.2" y="305.3" width="22.0" height="92.0" fill="#00b894" data-series="verification" data-group="J:100000 governed" data-value="5.22"><title>J:100000 governed / verification: 5.22 s</title></rect>
+<rect x="694.2" y="286.5" width="22.0" height="16.8" fill="#f2a600" data-series="profile, guidance, save, gateway" data-group="J:100000 governed" data-value="1.0467000000000004"><title>J:100000 governed / profile, guidance, save, gateway: 1.05 s</title></rect>
+<rect x="694.2" y="279.4" width="22.0" height="5.1" fill="#ee7fac" data-series="export" data-group="J:100000 governed" data-value="0.3376"><title>J:100000 governed / export: 0.338 s</title></rect>
+<rect x="742.9" y="399.7" width="22.0" height="35.3" fill="#f47230" data-series="execute approved statement" data-group="J:all direct" data-value="2.015"><title>J:all direct / execute approved statement: 2.02 s</title></rect>
+<rect x="742.9" y="393.2" width="22.0" height="4.5" fill="#ee7fac" data-series="export" data-group="J:all direct" data-value="0.3077"><title>J:all direct / export: 0.308 s</title></rect>
+<rect x="772.8" y="431.9" width="22.0" height="3.1" fill="#257de0" data-series="compile (generate SQL)" data-group="J:all governed" data-value="0.2288"><title>J:all governed / compile (generate SQL): 0.229 s</title></rect>
+<rect x="772.8" y="388.7" width="22.0" height="41.2" fill="#f47230" data-series="execute approved statement" data-group="J:all governed" data-value="2.4"><title>J:all governed / execute approved statement: 2.4 s</title></rect>
+<rect x="772.8" y="265.9" width="22.0" height="120.8" fill="#00b894" data-series="verification" data-group="J:all governed" data-value="6.82"><title>J:all governed / verification: 6.82 s</title></rect>
+<rect x="772.8" y="231.3" width="22.0" height="32.6" fill="#f2a600" data-series="profile, guidance, save, gateway" data-group="J:all governed" data-value="1.9212999999999987"><title>J:all governed / profile, guidance, save, gateway: 1.92 s</title></rect>
+<path d="M772.8,229.3 L772.8,222.0 Q772.8,218.0 776.8,218.0 L790.8,218.0 Q794.8,218.0 794.8,222.0 L794.8,229.3 Z" fill="#ee7fac" data-series="export" data-group="J:all governed" data-value="0.6849"><title>J:all governed / export: 0.685 s</title></path>
+<text x="518.2" y="424.1" font-size="10.5" fill="#191919" text-anchor="middle">0.27</text>
+<text x="548.1" y="381.5" font-size="10.5" fill="#191919" text-anchor="middle">2.6</text>
+<text x="518.2" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">D</text>
+<text x="548.1" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">G</text>
+<text x="596.8" y="420.9" font-size="10.5" fill="#191919" text-anchor="middle">0.45</text>
+<text x="626.6" y="361.6" font-size="10.5" fill="#191919" text-anchor="middle">3.8</text>
+<text x="596.8" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">D</text>
+<text x="626.6" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">G</text>
+<text x="675.4" y="398.6" font-size="10.5" fill="#191919" text-anchor="middle">1.69</text>
+<text x="705.2" y="273.4" font-size="10.5" fill="#191919" text-anchor="middle">8.6</text>
+<text x="675.4" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">D</text>
+<text x="705.2" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">G</text>
+<text x="753.9" y="387.2" font-size="10.5" fill="#191919" text-anchor="middle">2.32</text>
+<text x="783.8" y="212.0" font-size="10.5" fill="#191919" text-anchor="middle">12.1</text>
+<text x="753.9" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">D</text>
+<text x="783.8" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">G</text>
+<text x="486.0" y="155.0" font-size="13" fill="#191919" font-weight="600">Multi-table features</text>
+<text x="651.0" y="481.0" font-size="11.5" fill="#666666" text-anchor="middle">delivered rows (D = direct, G = governed)</text>
+</g>
+<g data-panel="fig2-T" data-xscale="linear" data-yscale="linear" data-x0="-0.6" data-x1="3.6" data-y0="0.0" data-y1="12.5" data-px0="888.00" data-px1="1218.00" data-py0="435.00" data-py1="165.00">
+<line x1="888.0" y1="435.0" x2="1218.0" y2="435.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="880.0" y="439.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="888.0" y1="381.0" x2="1218.0" y2="381.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="880.0" y="385.0" font-size="11" fill="#666666" text-anchor="end">2.5</text>
+<line x1="888.0" y1="327.0" x2="1218.0" y2="327.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="880.0" y="331.0" font-size="11" fill="#666666" text-anchor="end">5</text>
+<line x1="888.0" y1="273.0" x2="1218.0" y2="273.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="880.0" y="277.0" font-size="11" fill="#666666" text-anchor="end">7.5</text>
+<line x1="888.0" y1="219.0" x2="1218.0" y2="219.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="880.0" y="223.0" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="888.0" y1="165.0" x2="1218.0" y2="165.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="880.0" y="169.0" font-size="11" fill="#666666" text-anchor="end">12.5</text>
+<line x1="935.1" y1="435.0" x2="935.1" y2="439.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="935.1" y="452.0" font-size="11" fill="#666666" text-anchor="middle">1,000</text>
+<line x1="1013.7" y1="435.0" x2="1013.7" y2="439.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="1013.7" y="452.0" font-size="11" fill="#666666" text-anchor="middle">10,000</text>
+<line x1="1092.3" y1="435.0" x2="1092.3" y2="439.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="1092.3" y="452.0" font-size="11" fill="#666666" text-anchor="middle">100,000</text>
+<line x1="1170.9" y1="435.0" x2="1170.9" y2="439.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="1170.9" y="452.0" font-size="11" fill="#666666" text-anchor="middle">211,318</text>
+<line x1="888.0" y1="435.0" x2="1218.0" y2="435.0" stroke="#b3b3b3" stroke-width="1"/>
+<line x1="888.0" y1="165.0" x2="888.0" y2="435.0" stroke="#b3b3b3" stroke-width="1"/>
+<rect x="909.2" y="431.3" width="22.0" height="3.7" fill="#f47230" data-series="execute approved statement" data-group="T:1000 direct" data-value="0.2158"><title>T:1000 direct / execute approved statement: 0.216 s</title></rect>
+<rect x="909.2" y="430.3" width="22.0" height="0.8" fill="#ee7fac" data-series="export" data-group="T:1000 direct" data-value="0.0017"><title>T:1000 direct / export: 0.0017 s</title></rect>
+<rect x="939.1" y="431.5" width="22.0" height="3.5" fill="#257de0" data-series="compile (generate SQL)" data-group="T:1000 governed" data-value="0.2063"><title>T:1000 governed / compile (generate SQL): 0.206 s</title></rect>
+<rect x="939.1" y="419.7" width="22.0" height="9.9" fill="#f47230" data-series="execute approved statement" data-group="T:1000 governed" data-value="0.55"><title>T:1000 governed / execute approved statement: 0.55 s</title></rect>
+<rect x="939.1" y="390.5" width="22.0" height="27.2" fill="#00b894" data-series="verification" data-group="T:1000 governed" data-value="1.35"><title>T:1000 governed / verification: 1.35 s</title></rect>
+<rect x="939.1" y="388.7" width="22.0" height="0.8" fill="#f2a600" data-series="profile, guidance, save, gateway" data-group="T:1000 governed" data-value="0.08479999999999976"><title>T:1000 governed / profile, guidance, save, gateway: 0.0848 s</title></rect>
+<rect x="939.1" y="387.2" width="22.0" height="0.8" fill="#ee7fac" data-series="export" data-group="T:1000 governed" data-value="0.0212"><title>T:1000 governed / export: 0.0212 s</title></rect>
+<rect x="987.8" y="428.1" width="22.0" height="6.9" fill="#f47230" data-series="execute approved statement" data-group="T:10000 direct" data-value="0.3671"><title>T:10000 direct / execute approved statement: 0.367 s</title></rect>
+<rect x="987.8" y="426.5" width="22.0" height="0.8" fill="#ee7fac" data-series="export" data-group="T:10000 direct" data-value="0.0244"><title>T:10000 direct / export: 0.0244 s</title></rect>
+<rect x="1017.6" y="431.7" width="22.0" height="3.3" fill="#257de0" data-series="compile (generate SQL)" data-group="T:10000 governed" data-value="0.1992"><title>T:10000 governed / compile (generate SQL): 0.199 s</title></rect>
+<rect x="1017.6" y="412.3" width="22.0" height="17.4" fill="#f47230" data-series="execute approved statement" data-group="T:10000 governed" data-value="0.9"><title>T:10000 governed / execute approved statement: 0.9 s</title></rect>
+<rect x="1017.6" y="368.2" width="22.0" height="42.1" fill="#00b894" data-series="verification" data-group="T:10000 governed" data-value="2.04"><title>T:10000 governed / verification: 2.04 s</title></rect>
+<rect x="1017.6" y="363.0" width="22.0" height="3.2" fill="#f2a600" data-series="profile, guidance, save, gateway" data-group="T:10000 governed" data-value="0.23960000000000026"><title>T:10000 governed / profile, guidance, save, gateway: 0.24 s</title></rect>
+<rect x="1017.6" y="361.1" width="22.0" height="0.8" fill="#ee7fac" data-series="export" data-group="T:10000 governed" data-value="0.0447"><title>T:10000 governed / export: 0.0447 s</title></rect>
+<rect x="1066.4" y="410.9" width="22.0" height="24.1" fill="#f47230" data-series="execute approved statement" data-group="T:100000 direct" data-value="1.1627"><title>T:100000 direct / execute approved statement: 1.16 s</title></rect>
+<rect x="1066.4" y="407.3" width="22.0" height="1.6" fill="#ee7fac" data-series="export" data-group="T:100000 direct" data-value="0.1188"><title>T:100000 direct / export: 0.119 s</title></rect>
+<rect x="1096.2" y="431.5" width="22.0" height="3.5" fill="#257de0" data-series="compile (generate SQL)" data-group="T:100000 governed" data-value="0.2084"><title>T:100000 governed / compile (generate SQL): 0.208 s</title></rect>
+<rect x="1096.2" y="396.9" width="22.0" height="32.6" fill="#f47230" data-series="execute approved statement" data-group="T:100000 governed" data-value="1.6"><title>T:100000 governed / execute approved statement: 1.6 s</title></rect>
+<rect x="1096.2" y="312.7" width="22.0" height="82.2" fill="#00b894" data-series="verification" data-group="T:100000 governed" data-value="3.9"><title>T:100000 governed / verification: 3.9 s</title></rect>
+<rect x="1096.2" y="292.7" width="22.0" height="18.0" fill="#f2a600" data-series="profile, guidance, save, gateway" data-group="T:100000 governed" data-value="0.9265999999999992"><title>T:100000 governed / profile, guidance, save, gateway: 0.927 s</title></rect>
+<rect x="1096.2" y="285.8" width="22.0" height="4.9" fill="#ee7fac" data-series="export" data-group="T:100000 governed" data-value="0.2717"><title>T:100000 governed / export: 0.272 s</title></rect>
+<rect x="1144.9" y="408.5" width="22.0" height="26.5" fill="#f47230" data-series="execute approved statement" data-group="T:all direct" data-value="1.2736"><title>T:all direct / execute approved statement: 1.27 s</title></rect>
+<rect x="1144.9" y="402.4" width="22.0" height="4.1" fill="#ee7fac" data-series="export" data-group="T:all direct" data-value="0.2364"><title>T:all direct / export: 0.236 s</title></rect>
+<rect x="1174.8" y="431.7" width="22.0" height="3.3" fill="#257de0" data-series="compile (generate SQL)" data-group="T:all governed" data-value="0.1985"><title>T:all governed / compile (generate SQL): 0.199 s</title></rect>
+<rect x="1174.8" y="390.5" width="22.0" height="39.3" fill="#f47230" data-series="execute approved statement" data-group="T:all governed" data-value="1.91"><title>T:all governed / execute approved statement: 1.91 s</title></rect>
+<rect x="1174.8" y="279.4" width="22.0" height="109.0" fill="#00b894" data-series="verification" data-group="T:all governed" data-value="5.14"><title>T:all governed / verification: 5.14 s</title></rect>
+<rect x="1174.8" y="242.4" width="22.0" height="35.1" fill="#f2a600" data-series="profile, guidance, save, gateway" data-group="T:all governed" data-value="1.7153"><title>T:all governed / profile, guidance, save, gateway: 1.72 s</title></rect>
+<path d="M1174.8,240.4 L1174.8,233.8 Q1174.8,229.8 1178.8,229.8 L1192.8,229.8 Q1196.8,229.8 1196.8,233.8 L1196.8,240.4 Z" fill="#ee7fac" data-series="export" data-group="T:all governed" data-value="0.537"><title>T:all governed / export: 0.537 s</title></path>
+<text x="920.2" y="424.3" font-size="10.5" fill="#191919" text-anchor="middle">0.22</text>
+<text x="950.1" y="381.2" font-size="10.5" fill="#191919" text-anchor="middle">2.2</text>
+<text x="920.2" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">D</text>
+<text x="950.1" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">G</text>
+<text x="998.8" y="420.5" font-size="10.5" fill="#191919" text-anchor="middle">0.39</text>
+<text x="1028.6" y="355.1" font-size="10.5" fill="#191919" text-anchor="middle">3.4</text>
+<text x="998.8" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">D</text>
+<text x="1028.6" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">G</text>
+<text x="1077.4" y="401.3" font-size="10.5" fill="#191919" text-anchor="middle">1.28</text>
+<text x="1107.2" y="279.8" font-size="10.5" fill="#191919" text-anchor="middle">6.9</text>
+<text x="1077.4" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">D</text>
+<text x="1107.2" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">G</text>
+<text x="1155.9" y="396.4" font-size="10.5" fill="#191919" text-anchor="middle">1.51</text>
+<text x="1185.8" y="223.8" font-size="10.5" fill="#191919" text-anchor="middle">9.5</text>
+<text x="1155.9" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">D</text>
+<text x="1185.8" y="465.0" font-size="10.5" fill="#666666" text-anchor="middle">G</text>
+<text x="888.0" y="155.0" font-size="13" fill="#191919" font-weight="600">Temporal features</text>
+<text x="1053.0" y="481.0" font-size="11.5" fill="#666666" text-anchor="middle">delivered rows (D = direct, G = governed)</text>
+</g>
+<text x="24.0" y="505.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >Source: v1_2_1_ep/evidence/ep2/runs_10m.jsonl (234 runs). Segments are medians of each stage timer; &#x27;profile, guidance, save, gateway&#x27; = approve minus execute minus verification.</text>
+<text x="24.0" y="520.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >Segment sums differ from the plotted total by under 3%.</text>
+<text x="24.0" y="535.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >Delivered sizes: 1,000 / 10,000 / 100,000 / 211,318 rows (the whole eligible population). Tested range only. Scripted deterministic plans, synthetic data, 30 pinned cores on a shared</text>
+<text x="24.0" y="550.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >host. Data plane, not workflow throughput.</text>
+</svg>

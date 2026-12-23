@@ -1,0 +1,272 @@
+[
+{
+"panel": "fig5-A",
+"series": "1 process(es)",
+"x": 1,
+"y": 63.45,
+"ymin": 63.1,
+"ymax": 63.83,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "1 process(es)",
+"x": 2,
+"y": 80.73,
+"ymin": 80.19,
+"ymax": 82.26,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "1 process(es)",
+"x": 4,
+"y": 87.55,
+"ymin": 85.64,
+"ymax": 88.14,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "1 process(es)",
+"x": 8,
+"y": 82.47,
+"ymin": 81.0,
+"ymax": 82.66,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "1 process(es)",
+"x": 16,
+"y": 76.18,
+"ymin": 75.15,
+"ymax": 76.24,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "1 process(es)",
+"x": 32,
+"y": 73.51,
+"ymin": 72.36,
+"ymax": 73.63,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "2 process(es)",
+"x": 2,
+"y": 127.12,
+"ymin": 126.95,
+"ymax": 128.39,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "2 process(es)",
+"x": 4,
+"y": 154.41,
+"ymin": 152.49,
+"ymax": 154.95,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "2 process(es)",
+"x": 8,
+"y": 171.95,
+"ymin": 170.19,
+"ymax": 173.9,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "2 process(es)",
+"x": 16,
+"y": 158.49,
+"ymin": 157.71,
+"ymax": 159.08,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "2 process(es)",
+"x": 32,
+"y": 151.54,
+"ymin": 149.29,
+"ymax": 155.17,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "4 process(es)",
+"x": 4,
+"y": 227.98,
+"ymin": 227.21,
+"ymax": 231.35,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "4 process(es)",
+"x": 8,
+"y": 313.87,
+"ymin": 311.89,
+"ymax": 316.84,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "4 process(es)",
+"x": 16,
+"y": 321.29,
+"ymin": 318.12,
+"ymax": 326.35,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "4 process(es)",
+"x": 32,
+"y": 305.36,
+"ymin": 302.6,
+"ymax": 312.15,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "8 process(es)",
+"x": 8,
+"y": 477.45,
+"ymin": 474.28,
+"ymax": 483.31,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "8 process(es)",
+"x": 16,
+"y": 534.32,
+"ymin": 532.35,
+"ymax": 535.8,
+"hollow": false
+},
+{
+"panel": "fig5-A",
+"series": "8 process(es)",
+"x": 32,
+"y": 552.61,
+"ymin": 543.25,
+"ymax": 562.69,
+"hollow": false
+},
+{
+"panel": "fig5-B",
+"series": "32 sessions",
+"x": 1,
+"y": 73.51,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig5-B",
+"series": "32 sessions",
+"x": 2,
+"y": 151.54,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig5-B",
+"series": "32 sessions",
+"x": 4,
+"y": 305.36,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig5-B",
+"series": "32 sessions",
+"x": 8,
+"y": 552.61,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig5-B",
+"series": "8 sessions",
+"x": 1,
+"y": 82.47,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig5-B",
+"series": "8 sessions",
+"x": 2,
+"y": 171.95,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig5-B",
+"series": "8 sessions",
+"x": 4,
+"y": 313.87,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig5-B",
+"series": "8 sessions",
+"x": 8,
+"y": 477.45,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig5-C",
+"series": "capacity, no model latency",
+"group": "8 sessions",
+"value": 82.47
+},
+{
+"panel": "fig5-C",
+"series": "with simulated 20 s model calls",
+"group": "8 sessions",
+"value": 7.4399999999999995
+},
+{
+"panel": "fig5-C",
+"series": "capacity, no model latency",
+"group": "16 sessions",
+"value": 76.18
+},
+{
+"panel": "fig5-C",
+"series": "with simulated 20 s model calls",
+"group": "16 sessions",
+"value": 13.57
+},
+{
+"panel": "fig5-C",
+"series": "capacity, no model latency",
+"group": "32 sessions",
+"value": 73.51
+},
+{
+"panel": "fig5-C",
+"series": "with simulated 20 s model calls",
+"group": "32 sessions",
+"value": 23.865000000000002
+}
+]

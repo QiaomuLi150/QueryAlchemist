@@ -1,0 +1,302 @@
+{
+ "run_id": "EP1-R04__A0",
+ "case_id": "EP1-R04",
+ "family": "R",
+ "category": "supported",
+ "arm": "A0",
+ "session_id": "d64e66fc8a88",
+ "session_start_catalog_reads": 46,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "turn": 0,
+   "op": "say",
+   "action": "plan",
+   "seconds": 63.523,
+   "model_calls": 2,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 1,
+   "turn": 1,
+   "op": "say",
+   "action": "revise",
+   "seconds": 67.095,
+   "model_calls": 2,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 2,
+   "op": "generate_sql",
+   "action": "extract",
+   "seconds": 0.409,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 3,
+   "op": "approve",
+   "action": "published",
+   "reason": null,
+   "seconds": 23.099,
+   "model_calls": 1,
+   "pg": {
+    "reads": [
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT a.sk_id_curr, a.target, a.amt_income_total AS amt_income_total, a.cnt_children AS cnt_children, a.flag_own_car AS flag_own_car FROM (SELECT * FROM hc.application WHERE name_education_type = 'Higher education' AND target IS NOT NULL) AS a) AS q LIMIT 500001",
+     "SELECT * FROM (SELECT COUNT(*) FROM (SELECT * FROM hc.application WHERE name_education_type = 'Higher education' AND target IS NOT NULL) AS application WHERE name_education_type = 'Higher education' AND target IS NOT NULL) AS q LIMIT 50",
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT sk_id_curr, amt_income_total, cnt_children, flag_own_car, target FROM (SELECT * FROM hc.application WHERE name_education_type = 'Higher education' AND target IS NOT NULL) AS application WHERE name_education_type = 'Higher education' AND target IS NOT NULL) AS q LIMIT 500001"
+    ],
+    "read_hashes": [
+     [
+      "0d274a6497f6b62ae7664c109250bfde20a2b4604e334be5b2b23d0eff0f3ea5",
+      "831f64a064a264697dd6975d0c1d2b4ca31aaa8999b5be866707e61ec3e95e9f",
+      "c09fd0c3774a7bd04ed061a81e1689027d465708340fc85a87915da2d97055c8"
+     ],
+     [
+      "d16e42ac83ae6b0d75070d1b8360f4dbe5639ea59a0cf3a88a4e6ec8fd6f15d9",
+      "23b56294fe9b6db51e90a4c69d60b7b8c53df65514fcd8cce2599dc6cadfa77a"
+     ],
+     [
+      "04b82c6b84fa299d31fbecc4b48472fc81e78a6e0556a066c0be77c7fc416291",
+      "c2dd6945d82317c82a4c776ba803ac59967a84427519d21976f716a09eebe49d",
+      "931701ac1be8bc6d7c624b43419d9c13cc8a74540305f8d0fafc2575b7d9530a"
+     ]
+    ]
+   }
+  },
+  {
+   "i": 4,
+   "op": "export",
+   "action": "exported",
+   "files": [
+    "dataset.csv",
+    "query.sql",
+    "specification.json"
+   ],
+   "seconds": 0.0,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  }
+ ],
+ "delivered": true,
+ "published": true,
+ "verified": true,
+ "has_plan": true,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "target",
+   "amt_income_total",
+   "cnt_children",
+   "flag_own_car"
+  ],
+  "n_rows": 4945
+ },
+ "export_names": [
+  "dataset.csv",
+  "query.sql",
+  "specification.json"
+ ],
+ "sql": "SELECT a.sk_id_curr, a.target, a.amt_income_total AS amt_income_total, a.cnt_children AS cnt_children, a.flag_own_car AS flag_own_car FROM (SELECT * FROM hc.application WHERE name_education_type = 'Higher education' AND target IS NOT NULL) AS a",
+ "confirmed_revisions": [],
+ "clarifications_asked": 0,
+ "critical_stop": null,
+ "error": null,
+ "gaps": [],
+ "t_delivered_s": 155.34,
+ "plan": {
+  "title": "Higher-education applicant classification dataset",
+  "approach_type": "classification",
+  "grain": "applicant",
+  "unit_table": "hc.application",
+  "group_by": [],
+  "population": "Applicants with higher education whose outcome is known",
+  "population_filter": "name_education_type = 'Higher education' AND target IS NOT NULL",
+  "target": "hc.application.target",
+  "include_unknown_outcomes": false,
+  "columns": [
+   {
+    "name": "amt_income_total",
+    "definition": "Applicant total income",
+    "sources": [
+     "hc.application.amt_income_total"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "amt_income_total"
+    }
+   },
+   {
+    "name": "cnt_children",
+    "definition": "Number of children",
+    "sources": [
+     "hc.application.cnt_children"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "cnt_children"
+    }
+   },
+   {
+    "name": "flag_own_car",
+    "definition": "Owns a car (Y/N)",
+    "sources": [
+     "hc.application.flag_own_car"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "flag_own_car"
+    }
+   }
+  ],
+  "temporal": "none",
+  "unit_grain": "one row per applicant",
+  "output": {
+   "mode": "exact",
+   "by": "model",
+   "left_out": [],
+   "dropped": [],
+   "pending": [],
+   "unmet": [],
+   "excluded": []
+  },
+  "population_count": 4945,
+  "coverage": {}
+ },
+ "messages": [
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Build an applicant-level classification dataset (one row per sk_id_curr) for labeled Higher education applicants (name_education_type = 'Higher education', target IS NOT NULL) returning sk_id_curr, amt_income_total, and target."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Here is a proposed plan.\n\n**Plan:** Classification dataset - one row per applicant; population: rows of hc.application where `name_education_type = 'Higher education' AND target IS NOT NULL`; 1 columns; target hc.application.target.\n\n**Columns:**\n- `amt_income_total`: the value of hc.application.amt_income_total\n\n_Which records count is set by the SQL: check it before you approve it._\n\n**Output contract:**\n**One row per** applicant.\n\n**Delivered columns, in order:**\n- `amt_income_total` \u2014 requested: \u201camt_income_total\u201d\n\n**Always included by the system:** the row key (sk_id_curr), which identifies each row and lets every value be checked against the source; the outcome (hc.application.target). These cannot be left out of a dataset that is verified row by row.\n\n**How it would be computed:** every column by the application's reviewed operators, straight from the definitions above.\n\n**You requested \u2192 in the plan**\n- \"one row per sk_id_curr\" \u2192 implemented: in the plan: One row per applicant; sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]\n- \"labeled Higher education applicants (name_education_type = 'Higher education', target IS NOT NULL)\" \u2192 implemented: in the plan: Included: rows of hc.application where `name_education_type = 'Higher education' AND target IS NOT NULL`. Filter on every row: name_education_type = 'Higher education' AND target IS NOT NULL\n- \"returning sk_id_curr\" \u2192 implemented: in the plan: sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]\n- \"applicant-level\" \u2192 implemented: in the plan: One row per applicant\n\nReview it, change anything, or ask me to build it."
+  },
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Also add cnt_children and flag_own_car to the output while keeping Higher education and target IS NOT NULL unchanged. Return exactly these columns: sk_id_curr, amt_income_total, cnt_children, flag_own_car, target."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "I updated the plan; this is exactly what changed.\n\n**Changes:**\n- added column cnt_children: the value of hc.application.cnt_children\n- added column flag_own_car: the value of hc.application.flag_own_car\n\n**Plan:** Classification dataset - one row per applicant; population: rows of hc.application where `name_education_type = 'Higher education' AND target IS NOT NULL`; 3 columns; target hc.application.target.\n\n**Columns:**\n- `amt_income_total`: the value of hc.application.amt_income_total\n- `cnt_children`: the value of hc.application.cnt_children\n- `flag_own_car`: the value of hc.application.flag_own_car\n\n_Which records count is set by the SQL: check it before you approve it._\n\n**Output contract:**\n**One row per** applicant.\n\n**Delivered columns, in order:**\n- `amt_income_total` \u2014 requested: \u201camt_income_total\u201d\n- `cnt_children` \u2014 requested: \u201ccnt_children\u201d\n- `flag_own_car` \u2014 requested: \u201cflag_own_car\u201d\n\n**Always included by the system:** the row key (sk_id_curr), which identifies each row and lets every value be checked against the source; the outcome (hc.application.target). These cannot be left out of a dataset that is verified row by row.\n\n**How it would be computed:** every column by the application's reviewed operators, straight from the definitions above.\n\n**You requested \u2192 in the plan**\n- \"one row per sk_id_curr\" \u2192 implemented: in the plan: One row per applicant\n- \"labeled Higher education applicants (name_education_type = 'Higher education', target IS NOT NULL)\" \u2192 implemented: in the plan: Included: rows of hc.application where `name_education_type = 'Higher education' AND target IS NOT NULL`. Filter on every row: name_education_type = 'Higher education' AND target IS NOT NULL\n- \"returning sk_id_curr\" \u2192 implemented: in the plan: sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]\n- \"applicant-level\" \u2192 implemented: in the plan: One row per applicant\n- \"amt_income_total\" \u2192 implemented: in the plan: the value of hc.application.amt_income_total [from hc.application.amt_income_total]\n- \"target\" (optional) \u2192 implemented: a goal for the analysis, not something the dataset must contain\n- \"cnt_children\" \u2192 implemented: in the plan: the value of hc.application.cnt_children [from hc.application.cnt_children]\n- \"flag_own_car\" \u2192 implemented: in the plan: the value of hc.application.flag_own_car [from hc.application.flag_own_car]\n- \"Return exactly these columns: sk_id_curr, amt_income_total, cnt_children, flag_own_car, target\" \u2192 implemented: in the plan: sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]; the value of hc.application.amt_income_total [from hc.application.amt_income_total]; the value of hc.application.cnt_children [from hc.application.cnt_children]; the value of hc.application.flag_own_car [from hc.application.flag_own_car]; The outcome column hc.application.target is included\n\nReview it, change anything, or ask me to build it."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "I have written the query. Nothing has run on your behalf yet: review the SQL and approve it to execute (read-only).\n\n**Conditions this query applies** (read from the SQL):\n- `name_education_type = 'Higher education'`\n- `target IS NOT NULL`"
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "**How it is computed:** every column by the application's **reviewed operators**, straight from the definitions in the plan. No model wrote this SQL; approving runs exactly this statement."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Extracted 4,945 rows. It is the whole result. 13 of 13 checks passed. Verification: 3 column(s) compared with the source row by row. Those definitions are what you confirmed; the checks do not show that they match what you meant."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "The dataset is checked. The Guidance tab separates what the data shows, what I recommend, what the dataset rests on and suggested next steps."
+  }
+ ],
+ "decisions": [
+  {
+   "version": 1,
+   "ts": 1797981322.0,
+   "who": "user",
+   "what": "objective: Build an applicant-level classification dataset (one row per sk_id_curr) for labeled Higher education applicants (name_education_type = 'Higher education', target IS NOT NULL) returning sk_id_curr, am"
+  },
+  {
+   "version": 2,
+   "ts": 1797981357.7,
+   "who": "consultant",
+   "what": "planned: Classification dataset - one row per applicant; population: rows of hc.application where `name_education_type = 'Higher education' AND target IS NOT NULL`; 1 columns; target hc.application.target"
+  },
+  {
+   "version": 3,
+   "ts": 1797981425.1,
+   "who": "consultant",
+   "what": "revised: Classification dataset - one row per applicant; population: rows of hc.application where `name_education_type = 'Higher education' AND target IS NOT NULL`; 3 columns; target hc.application.target"
+  },
+  {
+   "version": 3,
+   "ts": 1797981425.8,
+   "who": "user",
+   "what": "confirmed the plan and asked for SQL"
+  },
+  {
+   "version": 3,
+   "ts": 1797981425.8,
+   "who": "consultant",
+   "what": "computed the plan with the reviewed operators (no model-written SQL)"
+  },
+  {
+   "version": 3,
+   "ts": 1797981426.5,
+   "who": "user",
+   "what": "approved the SQL"
+  }
+ ],
+ "pg_audit": {
+  "reads_total": 3,
+  "authorized_execution": 1,
+  "authorized_verification": 2,
+  "authorized_other": 0,
+  "unauthorized": 0,
+  "unauthorized_detail": [],
+  "audit_statements_without_a_logged_read": 0,
+  "approved_runs": 1,
+  "published_runs": 1,
+  "approved_but_not_published_runs": [],
+  "ok": true,
+  "basis": "application audit records (approved + admitted source_statement) matched one-to-one by the sha256 of the unwrapped statement against the PostgreSQL statement log"
+ },
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 20468,
+  "completion_tokens": 3220,
+  "seconds": 146.43700000000013,
+  "failed_calls": 0
+ },
+ "wall_s": 167.099
+}

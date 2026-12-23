@@ -1,0 +1,443 @@
+[
+{
+"panel": "fig9-A",
+"series": "E-P3-C correct/min",
+"x": 1,
+"y": 0.3438081583220198,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig9-A",
+"series": "E-P3-C correct/min",
+"x": 4,
+"y": 0.9624282805848603,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig9-A",
+"series": "E-P3-C correct/min",
+"x": 8,
+"y": 1.2762854017260241,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig9-B",
+"series": "P50",
+"x": 1,
+"y": 30.987,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig9-B",
+"series": "P50",
+"x": 4,
+"y": 40.412,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig9-B",
+"series": "P50",
+"x": 8,
+"y": 46.0,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig9-B",
+"series": "P95",
+"x": 1,
+"y": 50.187599999999996,
+"ymin": null,
+"ymax": null,
+"hollow": true
+},
+{
+"panel": "fig9-B",
+"series": "P95",
+"x": 4,
+"y": 65.3195,
+"ymin": null,
+"ymax": null,
+"hollow": true
+},
+{
+"panel": "fig9-B",
+"series": "P95",
+"x": 8,
+"y": 85.7722,
+"ymin": null,
+"ymax": null,
+"hollow": true
+},
+{
+"panel": "fig9-C",
+"row": "P01",
+"col": "C1",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "P01",
+"col": "C4",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "P01",
+"col": "C8",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "P02",
+"col": "C1",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "P02",
+"col": "C4",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "P02",
+"col": "C8",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "P03",
+"col": "C1",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "P03",
+"col": "C4",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "P03",
+"col": "C8",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "P04",
+"col": "C1",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "P04",
+"col": "C4",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "P04",
+"col": "C8",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "M01",
+"col": "C1",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "M01",
+"col": "C4",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "M01",
+"col": "C8",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "M02",
+"col": "C1",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "M02",
+"col": "C4",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "M02",
+"col": "C8",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "M03",
+"col": "C1",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "M03",
+"col": "C4",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "M03",
+"col": "C8",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "M04",
+"col": "C1",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "M04",
+"col": "C4",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "M04",
+"col": "C8",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "G01",
+"col": "C1",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "G01",
+"col": "C4",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "G01",
+"col": "C8",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "G02",
+"col": "C1",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "G02",
+"col": "C4",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "G02",
+"col": "C8",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "G03",
+"col": "C1",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "G03",
+"col": "C4",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "G03",
+"col": "C8",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "G04",
+"col": "C1",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "G04",
+"col": "C4",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "G04",
+"col": "C8",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "D01",
+"col": "C1",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "D01",
+"col": "C4",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "D01",
+"col": "C8",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "D02",
+"col": "C1",
+"outcome": "incorrect"
+},
+{
+"panel": "fig9-C",
+"row": "D02",
+"col": "C4",
+"outcome": "incorrect"
+},
+{
+"panel": "fig9-C",
+"row": "D02",
+"col": "C8",
+"outcome": "incorrect"
+},
+{
+"panel": "fig9-C",
+"row": "D03",
+"col": "C1",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "D03",
+"col": "C4",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "D03",
+"col": "C8",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "D04",
+"col": "C1",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "D04",
+"col": "C4",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "D04",
+"col": "C8",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "R01",
+"col": "C1",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "R01",
+"col": "C4",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "R01",
+"col": "C8",
+"outcome": "incomplete"
+},
+{
+"panel": "fig9-C",
+"row": "R02",
+"col": "C1",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "R02",
+"col": "C4",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "R02",
+"col": "C8",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "R03",
+"col": "C1",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "R03",
+"col": "C4",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "R03",
+"col": "C8",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "R04",
+"col": "C1",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "R04",
+"col": "C4",
+"outcome": "correct"
+},
+{
+"panel": "fig9-C",
+"row": "R04",
+"col": "C8",
+"outcome": "correct"
+}
+]

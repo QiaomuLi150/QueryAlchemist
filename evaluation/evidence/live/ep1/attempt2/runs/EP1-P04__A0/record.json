@@ -1,0 +1,292 @@
+{
+ "run_id": "EP1-P04__A0",
+ "case_id": "EP1-P04",
+ "family": "P",
+ "category": "supported",
+ "arm": "A0",
+ "session_id": "51057b056f07",
+ "session_start_catalog_reads": 46,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "turn": 0,
+   "op": "say",
+   "action": "plan",
+   "seconds": 93.808,
+   "model_calls": 2,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 1,
+   "op": "generate_sql",
+   "action": "extract",
+   "seconds": 0.456,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 2,
+   "op": "approve",
+   "action": "published",
+   "reason": null,
+   "seconds": 12.875,
+   "model_calls": 1,
+   "pg": {
+    "reads": [
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT a.sk_id_curr, a.amt_income_total AS amt_income_total, a.amt_credit AS amt_credit, a.cnt_fam_members AS family_size, a.region_population_relative AS region_population_relative FROM (SELECT * FROM hc.application WHERE organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1) AS a) AS q LIMIT 500001",
+     "SELECT * FROM (SELECT COUNT(*) FROM (SELECT * FROM hc.application WHERE organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1) AS application WHERE organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1) AS q LIMIT 50",
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT sk_id_curr, amt_credit, amt_income_total, cnt_fam_members, region_population_relative FROM (SELECT * FROM hc.application WHERE organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1) AS application WHERE organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1) AS q LIMIT 500001"
+    ],
+    "read_hashes": [
+     [
+      "fdd882c015e77d9d8357e21bcca5595e4634fec4d7c81cac1dc64fbef9028e87",
+      "42db19e890ae19e221cdb986827be15b032222ea8d5e46703aba0512392da93c",
+      "1bbdb65c3e82168e6bcd848bf9474ce3aede6d2d8f1761a96f7664e0f6999753"
+     ],
+     [
+      "66b73f4f2ee4d617aa9d87260e2f6b72a59c8150380cb61ea821a622753f84a4",
+      "49794a65747e7fce0b27f73761967d1ccbb717d5cbf5b360d4be56d5091a877d"
+     ],
+     [
+      "f52dffefcc6b6f19bc0992fe36a967dea184509acc5176fcdb10d2b62c0cd510",
+      "18d551c19b227c7684d755269c5a45caac4913478ffcf21571e9fbb70d79cde0",
+      "5a35b95da2bdc47f4114973800ddbfc43f8a60f682fbed927123bb5bd2c83c9e"
+     ]
+    ]
+   }
+  },
+  {
+   "i": 3,
+   "op": "export",
+   "action": "exported",
+   "files": [
+    "dataset.csv",
+    "query.sql",
+    "specification.json"
+   ],
+   "seconds": 0.0,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  }
+ ],
+ "delivered": true,
+ "published": true,
+ "verified": true,
+ "has_plan": true,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "amt_income_total",
+   "amt_credit",
+   "family_size",
+   "region_population_relative"
+  ],
+  "n_rows": 1492
+ },
+ "export_names": [
+  "dataset.csv",
+  "query.sql",
+  "specification.json"
+ ],
+ "sql": "SELECT a.sk_id_curr, a.amt_income_total AS amt_income_total, a.amt_credit AS amt_credit, a.cnt_fam_members AS family_size, a.region_population_relative AS region_population_relative FROM (SELECT * FROM hc.application WHERE organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1) AS a",
+ "confirmed_revisions": [],
+ "clarifications_asked": 0,
+ "critical_stop": null,
+ "error": null,
+ "gaps": [],
+ "t_delivered_s": 108.08,
+ "plan": {
+  "title": "Government non-pensioner applicants with children",
+  "approach_type": "descriptive",
+  "grain": "applicant",
+  "unit_table": "hc.application",
+  "group_by": [],
+  "population": "Applicants employed by a Government organization, who are not pensioners, and have at least one child",
+  "population_filter": "organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1",
+  "target": "",
+  "include_unknown_outcomes": true,
+  "columns": [
+   {
+    "name": "amt_income_total",
+    "definition": "Applicant total income",
+    "sources": [
+     "hc.application.amt_income_total"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "amt_income_total"
+    }
+   },
+   {
+    "name": "amt_credit",
+    "definition": "Credit amount of the current loan",
+    "sources": [
+     "hc.application.amt_credit"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "amt_credit"
+    }
+   },
+   {
+    "name": "family_size",
+    "definition": "Family size (renamed from cnt_fam_members)",
+    "sources": [
+     "hc.application.cnt_fam_members"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "Rename cnt_fam_members to family_size"
+    }
+   },
+   {
+    "name": "region_population_relative",
+    "definition": "Relative population of the applicant's region",
+    "sources": [
+     "hc.application.region_population_relative"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "region_population_relative"
+    }
+   }
+  ],
+  "temporal": "none",
+  "unit_grain": "one row per applicant",
+  "output": {
+   "mode": "exact",
+   "by": "model",
+   "left_out": [],
+   "dropped": [],
+   "pending": [],
+   "unmet": [],
+   "excluded": []
+  },
+  "population_count": 1492,
+  "coverage": {}
+ },
+ "messages": [
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Build an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all Government applicants (organization_type = 'Government') who are not pensioners (name_income_type <> 'Pensioner') and have at least one child (cnt_children >= 1). Include unlabeled applicants. Rename cnt_fam_members to family_size. Return exactly these columns: sk_id_curr, amt_income_total, amt_credit, family_size, region_population_relative."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Here is a proposed plan.\n\n**Plan:** Descriptive dataset - one row per applicant; population: rows of hc.application where `organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1`, including applicants whose outcome is unknown; 4 columns.\n\n**Columns:**\n- `amt_income_total`: the value of hc.application.amt_income_total\n- `amt_credit`: the value of hc.application.amt_credit\n- `family_size`: the value of hc.application.cnt_fam_members\n- `region_population_relative`: the value of hc.application.region_population_relative\n\n_Which records count is set by the SQL: check it before you approve it._\n\n**Output contract:**\n**One row per** applicant.\n\n**Delivered columns, in order:**\n- `amt_income_total` \u2014 requested: \u201camt_income_total\u201d\n- `amt_credit` \u2014 requested: \u201camt_credit\u201d\n- `family_size` \u2014 requested: \u201cRename cnt_fam_members to family_size\u201d\n- `region_population_relative` \u2014 requested: \u201cregion_population_relative\u201d\n\n**Always included by the system:** the row key (sk_id_curr), which identifies each row and lets every value be checked against the source. These cannot be left out of a dataset that is verified row by row.\n\n**How it would be computed:** every column by the application's reviewed operators, straight from the definitions above.\n\n**You requested \u2192 in the plan**\n- \"one row per sk_id_curr\" \u2192 implemented: in the plan: One row per applicant; sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]\n- \"no modeling target\" (optional) \u2192 implemented: a goal for the analysis, not something the dataset must contain\n- \"all Government applicants (organization_type = 'Government')\" \u2192 implemented: in the plan: Included: rows of hc.application where `organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1`, including applicants whose outcome is unknown. Filter on every row: organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1\n- \"who are not pensioners (name_income_type <> 'Pensioner')\" \u2192 implemented: in the plan: Included: rows of hc.application where `organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1`, including applicants whose outcome is unknown. Filter on every row: organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1\n- \"and have at least one child (cnt_children >= 1)\" \u2192 implemented: in the plan: Included: rows of hc.application where `organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1`, including applicants whose outcome is unknown. Filter on every row: organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1\n- \"Include unlabeled applicants.\" \u2192 implemented: in the plan: Included: rows of hc.application where `organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1`, including applicants whose outcome is unknown. Filter on every row: organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1\n- \"Rename cnt_fam_members to family_size.\" \u2192 implemented: in the plan: the value of hc.application.cnt_fam_members [from hc.application.cnt_fam_members]\n- \"Return exactly these columns: sk_id_curr, amt_income_total, amt_credit, family_size, region_population_relative.\" \u2192 implemented: in the plan: sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]; the value of hc.application.amt_income_total [from hc.application.amt_income_total]; the value of hc.application.amt_credit [from hc.application.amt_credit]; the value of hc.application.cnt_fam_members [from hc.application.cnt_fam_members]; the value of hc.application.region_population_relative [from hc.application.region_population_relative]\n- \"applicant-level\" \u2192 implemented: in the plan: One row per applicant\n\nReview it, change anything, or ask me to build it."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "I have written the query. Nothing has run on your behalf yet: review the SQL and approve it to execute (read-only).\n\n**Conditions this query applies** (read from the SQL):\n- `organization_type = 'Government'`\n- `name_income_type <> 'Pensioner'`\n- `cnt_children >= 1`"
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "**How it is computed:** every column by the application's **reviewed operators**, straight from the definitions in the plan. No model wrote this SQL; approving runs exactly this statement."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Extracted 1,492 rows. It is the whole result. 11 of 11 checks passed. Verification: 3 column(s) compared with the source row by row and 1 computed by reviewed operators from the definitions in the plan (tested against an independent reference, not recomputed now). Those definitions are what you confirmed; the checks do not show that they match what you meant."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "The dataset is checked. The Guidance tab separates what the data shows, what I recommend, what the dataset rests on and suggested next steps."
+  }
+ ],
+ "decisions": [
+  {
+   "version": 1,
+   "ts": 1797978911.0,
+   "who": "user",
+   "what": "objective: Build an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all Government applicants (organization_type = 'Government') who are not pensioners (name_income_type <> '"
+  },
+  {
+   "version": 2,
+   "ts": 1797978964.6,
+   "who": "consultant",
+   "what": "planned: Descriptive dataset - one row per applicant; population: rows of hc.application where `organization_type = 'Government' AND name_income_type <> 'Pensioner' AND cnt_children >= 1`, including applicants whose outcome is unknown; 4 columns"
+  },
+  {
+   "version": 2,
+   "ts": 1797978965.3,
+   "who": "user",
+   "what": "confirmed the plan and asked for SQL"
+  },
+  {
+   "version": 2,
+   "ts": 1797978965.3,
+   "who": "consultant",
+   "what": "computed the plan with the reviewed operators (no model-written SQL)"
+  },
+  {
+   "version": 2,
+   "ts": 1797978966.1,
+   "who": "user",
+   "what": "approved the SQL"
+  }
+ ],
+ "pg_audit": {
+  "reads_total": 3,
+  "authorized_execution": 1,
+  "authorized_verification": 2,
+  "authorized_other": 0,
+  "unauthorized": 0,
+  "unauthorized_detail": [],
+  "audit_statements_without_a_logged_read": 0,
+  "approved_runs": 1,
+  "published_runs": 1,
+  "approved_but_not_published_runs": [],
+  "ok": true,
+  "basis": "application audit records (approved + admitted source_statement) matched one-to-one by the sha256 of the unwrapped statement against the PostgreSQL statement log"
+ },
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10292,
+  "completion_tokens": 2287,
+  "seconds": 101.48500000000001,
+  "failed_calls": 0
+ },
+ "wall_s": 120.438
+}

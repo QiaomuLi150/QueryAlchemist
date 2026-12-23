@@ -1,0 +1,22 @@
+{
+  "C4": {
+    "C": 4,
+    "n": 20,
+    "correct": 13,
+    "incorrect": 1,
+    "incomplete": 6,
+    "calls": 64,
+    "wall_s": 810.45,
+    "correct_datasets_per_min": 0.96
+  },
+  "C8": {
+    "C": 8,
+    "n": 20,
+    "correct": 14,
+    "incorrect": 1,
+    "incomplete": 5,
+    "calls": 65,
+    "wall_s": 658.16,
+    "correct_datasets_per_min": 1.28
+  }
+}

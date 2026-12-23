@@ -1,0 +1,59 @@
+{
+ "identity": {
+  "commit": "fdd33505765ec67db6b374878a905a2c0ecc652a",
+  "tree": "2c4ffc4ef22ca88314dc1454cf1036a87e164197",
+  "nl2sql_tree": "0a085e218747e17550e14f427d3ad5328d79f666",
+  "clean": true
+ },
+ "pg_settings": {
+  "max_connections": "100",
+  "shared_buffers": "128MB",
+  "work_mem": "4MB",
+  "max_parallel_workers_per_gather": "2"
+ },
+ "source_rows": 84464,
+ "by_table": {
+  "hc.application": 2200,
+  "hc.bureau": 6494,
+  "hc.bureau_balance": 34254,
+  "hc.previous_application": 3084,
+  "hc.installments_payments": 15088,
+  "hc.credit_card_balance": 8256,
+  "hc.pos_cash_balance": 15088
+ },
+ "affinity": [
+  11,
+  21,
+  22,
+  23,
+  30,
+  31,
+  39,
+  45,
+  46,
+  47,
+  50,
+  51,
+  54,
+  60,
+  66,
+  70,
+  89,
+  90,
+  101,
+  106,
+  107,
+  111,
+  114,
+  122,
+  123,
+  127,
+  129,
+  131,
+  134,
+  135
+ ],
+ "applicants": 2000,
+ "model": "SCRIPTED (+ optional simulated sleep)",
+ "variants": 10
+}

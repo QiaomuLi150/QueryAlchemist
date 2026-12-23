@@ -1,0 +1,256 @@
+{
+ "run_id": "EP1-D04__A0",
+ "case_id": "EP1-D04",
+ "family": "D",
+ "category": "supported",
+ "arm": "A0",
+ "session_id": "ece0759c0ccf",
+ "session_start_catalog_reads": 46,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "turn": 0,
+   "op": "say",
+   "action": "plan",
+   "seconds": 114.422,
+   "model_calls": 3,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 1,
+   "op": "generate_sql",
+   "action": "extract",
+   "seconds": 0.408,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 2,
+   "op": "approve",
+   "action": "published",
+   "reason": null,
+   "seconds": 13.798,
+   "model_calls": 1,
+   "pg": {
+    "reads": [
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT a.sk_id_curr, (CAST((a.days_employed - a.days_birth) AS DOUBLE PRECISION) / 365.25) AS age_when_hired_years, a.amt_income_total AS amt_income_total FROM (SELECT * FROM hc.application WHERE occupation_type = 'Sales staff' AND days_employed < 0) AS a) AS q LIMIT 500001",
+     "SELECT * FROM (SELECT COUNT(*) FROM (SELECT * FROM hc.application WHERE occupation_type = 'Sales staff' AND days_employed < 0) AS application WHERE occupation_type = 'Sales staff' AND days_employed < 0) AS q LIMIT 50",
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT sk_id_curr, amt_income_total FROM (SELECT * FROM hc.application WHERE occupation_type = 'Sales staff' AND days_employed < 0) AS application WHERE occupation_type = 'Sales staff' AND days_employed < 0) AS q LIMIT 500001"
+    ],
+    "read_hashes": [
+     [
+      "26358895a6f16280649d1ef4d057e224335471a88adfde9bfd6c750da3583714",
+      "8bcbe0ecce24b060ae672ab6d579dacca12cabc33f1ebf89321cafbf880f8611",
+      "be1c6ae743ed5e97e4be2b2df62f8ff1bb2baeef120a1b11c3f7616401b69658"
+     ],
+     [
+      "76898402b9118a3c108dc49e8544e143b4dba4c3af8993f5b8398cd5ecc69f2f",
+      "6c83562c0e39a682e911e34b20de131ff9d740b058a9d634a50d7df181e47259"
+     ],
+     [
+      "ec92b62047e2e6c2b99204a56845d1aba6322b3b68bde41948ae538205a6cf1f",
+      "82745edd419d96416187f81eb1394c77d72611146ced068ece84826598da0efd",
+      "9a7b580310d3ac29a0adbca7da5ee3a49fa5a5f0626a8f2c9ff7948efbbcc86d"
+     ]
+    ]
+   }
+  },
+  {
+   "i": 3,
+   "op": "export",
+   "action": "exported",
+   "files": [
+    "dataset.csv",
+    "query.sql",
+    "specification.json"
+   ],
+   "seconds": 0.0,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  }
+ ],
+ "delivered": true,
+ "published": true,
+ "verified": true,
+ "has_plan": true,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "age_when_hired_years",
+   "amt_income_total"
+  ],
+  "n_rows": 2434
+ },
+ "export_names": [
+  "dataset.csv",
+  "query.sql",
+  "specification.json"
+ ],
+ "sql": "SELECT a.sk_id_curr, (CAST((a.days_employed - a.days_birth) AS DOUBLE PRECISION) / 365.25) AS age_when_hired_years, a.amt_income_total AS amt_income_total FROM (SELECT * FROM hc.application WHERE occupation_type = 'Sales staff' AND days_employed < 0) AS a",
+ "confirmed_revisions": [],
+ "clarifications_asked": 0,
+ "critical_stop": null,
+ "error": null,
+ "gaps": [],
+ "t_delivered_s": 129.54,
+ "plan": {
+  "title": "Sales staff applicants: age at hire and income",
+  "approach_type": "descriptive",
+  "grain": "applicant",
+  "unit_table": "hc.application",
+  "group_by": [],
+  "population": "Applicants who are Sales staff and have a valid (non-sentinel) employment duration",
+  "population_filter": "occupation_type = 'Sales staff' AND days_employed < 0",
+  "target": "",
+  "include_unknown_outcomes": true,
+  "columns": [
+   {
+    "name": "age_when_hired_years",
+    "definition": "Age in years when current employment began, computed as (days_employed - days_birth) / 365.25",
+    "sources": [
+     "hc.application.days_employed",
+     "hc.application.days_birth"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "difference",
+    "divide_by": 365.25,
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "age_when_hired_years as (days_employed - days_birth) divided by 365.25"
+    }
+   },
+   {
+    "name": "amt_income_total",
+    "definition": "Applicant total income",
+    "sources": [
+     "hc.application.amt_income_total"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "amt_income_total"
+    }
+   }
+  ],
+  "temporal": "none",
+  "unit_grain": "one row per applicant",
+  "output": {
+   "mode": "exact",
+   "by": "model",
+   "left_out": [],
+   "dropped": [],
+   "pending": [],
+   "unmet": [],
+   "excluded": []
+  },
+  "population_count": 2434,
+  "coverage": {}
+ },
+ "messages": [
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Build an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all Sales staff applicants (occupation_type = 'Sales staff') with valid employment duration (days_employed < 0, excluding the 365243 sentinel), including unlabeled applicants. Compute age_when_hired_years as (days_employed - days_birth) divided by 365.25 (positive age in years when current employment began). Return exactly these columns: sk_id_curr, age_when_hired_years, amt_income_total."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Here is a proposed plan.\n\n**Plan:** Descriptive dataset - one row per applicant; population: rows of hc.application where `occupation_type = 'Sales staff' AND days_employed < 0`, including applicants whose outcome is unknown; 2 columns.\n\n**Columns:**\n- `age_when_hired_years`: the value of (hc.application.days_employed minus hc.application.days_birth) divided by 365.25\n- `amt_income_total`: the value of hc.application.amt_income_total\n\n_Which records count is set by the SQL: check it before you approve it._\n\n**Output contract:**\n**One row per** applicant.\n\n**Delivered columns, in order:**\n- `age_when_hired_years` \u2014 requested: \u201cage_when_hired_years as (days_employed - days_birth) divided by 365.25\u201d\n- `amt_income_total` \u2014 requested: \u201camt_income_total\u201d\n\n**Always included by the system:** the row key (sk_id_curr), which identifies each row and lets every value be checked against the source. These cannot be left out of a dataset that is verified row by row.\n\n**How it would be computed:** every column by the application's reviewed operators, straight from the definitions above.\n\n**You requested \u2192 in the plan**\n- \"one row per sk_id_curr\" \u2192 implemented: in the plan: One row per applicant; sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]\n- \"no modeling target\" (optional) \u2192 implemented: a goal for the analysis, not something the dataset must contain\n- \"all Sales staff applicants (occupation_type = 'Sales staff')\" \u2192 implemented: in the plan: Included: rows of hc.application where `occupation_type = 'Sales staff' AND days_employed < 0`, including applicants whose outcome is unknown. Filter on every row: occupation_type = 'Sales staff' AND days_employed < 0\n- \"valid employment duration (days_employed < 0, excluding the 365243 sentinel)\" \u2192 implemented: in the plan: Included: rows of hc.application where `occupation_type = 'Sales staff' AND days_employed < 0`, including applicants whose outcome is unknown. Filter on every row: occupation_type = 'Sales staff' AND days_employed < 0\n- \"including unlabeled applicants\" \u2192 implemented: in the plan: Included: rows of hc.application where `occupation_type = 'Sales staff' AND days_employed < 0`, including applicants whose outcome is unknown. Filter on every row: occupation_type = 'Sales staff' AND days_employed < 0\n- \"Compute age_when_hired_years as (days_employed - days_birth) divided by 365.25\" \u2192 implemented: in the plan: the value of (hc.application.days_employed minus hc.application.days_birth) divided by 365.25 [from hc.application.days_employed, hc.application.days_birth; combine: difference; divide_by: 365.25]\n- \"Return exactly these columns: sk_id_curr, age_when_hired_years, amt_income_total\" \u2192 implemented: in the plan: sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]; the value of (hc.application.days_employed minus hc.application.days_birth) divided by 365.25 [from hc.application.days_employed, hc.application.days_birth; combine: difference; divide_by: 365.25]; the value of hc.application.amt_income_total [from hc.application.amt_income_total]\n- \"applicant-level\" \u2192 implemented: in the plan: One row per applicant\n\nReview it, change anything, or ask me to build it."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "I have written the query. Nothing has run on your behalf yet: review the SQL and approve it to execute (read-only).\n\n**Conditions this query applies** (read from the SQL):\n- `occupation_type = 'Sales staff'`\n- `days_employed < 0`"
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "**How it is computed:** every column by the application's **reviewed operators**, straight from the definitions in the plan. No model wrote this SQL; approving runs exactly this statement."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Extracted 2,434 rows. It is the whole result. 11 of 11 checks passed. Verification: 1 column(s) compared with the source row by row and 1 computed by reviewed operators from the definitions in the plan (tested against an independent reference, not recomputed now). Those definitions are what you confirmed; the checks do not show that they match what you meant."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "The dataset is checked. The Guidance tab separates what the data shows, what I recommend, what the dataset rests on and suggested next steps."
+  }
+ ],
+ "decisions": [
+  {
+   "version": 1,
+   "ts": 1797980686.3,
+   "who": "user",
+   "what": "objective: Build an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all Sales staff applicants (occupation_type = 'Sales staff') with valid employment duration (days_employed"
+  },
+  {
+   "version": 2,
+   "ts": 1797980738.3,
+   "who": "consultant",
+   "what": "planned: Descriptive dataset - one row per applicant; population: rows of hc.application where `occupation_type = 'Sales staff' AND days_employed < 0`, including applicants whose outcome is unknown; 2 columns"
+  },
+  {
+   "version": 2,
+   "ts": 1797980738.9,
+   "who": "user",
+   "what": "confirmed the plan and asked for SQL"
+  },
+  {
+   "version": 2,
+   "ts": 1797980739.0,
+   "who": "consultant",
+   "what": "computed the plan with the reviewed operators (no model-written SQL)"
+  },
+  {
+   "version": 2,
+   "ts": 1797980739.7,
+   "who": "user",
+   "what": "approved the SQL"
+  }
+ ],
+ "pg_audit": {
+  "reads_total": 3,
+  "authorized_execution": 1,
+  "authorized_verification": 2,
+  "authorized_other": 0,
+  "unauthorized": 0,
+  "unauthorized_detail": [],
+  "audit_statements_without_a_logged_read": 0,
+  "approved_runs": 1,
+  "published_runs": 1,
+  "approved_but_not_published_runs": [],
+  "ok": true,
+  "basis": "application audit records (approved + admitted source_statement) matched one-to-one by the sha256 of the unwrapped statement against the PostgreSQL statement log"
+ },
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 19252,
+  "completion_tokens": 2647,
+  "seconds": 122.40900000000033,
+  "failed_calls": 0
+ },
+ "wall_s": 141.254
+}

@@ -1,0 +1,282 @@
+{
+ "run_id": "EP1-P02__A0",
+ "case_id": "EP1-P02",
+ "family": "P",
+ "category": "supported",
+ "arm": "A0",
+ "session_id": "6c258f03fc79",
+ "session_start_catalog_reads": 46,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "turn": 0,
+   "op": "say",
+   "action": "plan",
+   "seconds": 76.302,
+   "model_calls": 2,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 1,
+   "op": "generate_sql",
+   "action": "extract",
+   "seconds": 0.43,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 2,
+   "op": "approve",
+   "action": "published",
+   "reason": null,
+   "seconds": 17.165,
+   "model_calls": 1,
+   "pg": {
+    "reads": [
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT a.sk_id_curr, a.amt_income_total AS amt_income_total, a.amt_annuity AS amt_annuity, a.ext_source_2 AS ext_source_2 FROM (SELECT * FROM hc.application WHERE organization_type = 'Medicine' AND target IS NOT NULL) AS a) AS q LIMIT 500001",
+     "SELECT * FROM (SELECT COUNT(*) FROM (SELECT * FROM hc.application WHERE organization_type = 'Medicine' AND target IS NOT NULL) AS application WHERE organization_type = 'Medicine' AND target IS NOT NULL) AS q LIMIT 50",
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT sk_id_curr, amt_annuity, amt_income_total, ext_source_2 FROM (SELECT * FROM hc.application WHERE organization_type = 'Medicine' AND target IS NOT NULL) AS application WHERE organization_type = 'Medicine' AND target IS NOT NULL) AS q LIMIT 500001"
+    ],
+    "read_hashes": [
+     [
+      "c759eaf3076eabd06a165ab84f17ab83d78e193a4fe192d8ad044f75707aaf09",
+      "dafd1c7c285f2da91719b3b4044efa42e3257e5815c326db2175b67147d02301",
+      "809d8ef994bcb41ed6636ef1733edca0dfe7f42f2295d0e29b52f3f6ea052501"
+     ],
+     [
+      "d1ddf7c93353b92012fa6257f8b06ee055af2f692de3d3e69914c5ad05eebe72",
+      "6eb6275a8d1a4faccbcb9937c4c08d113958c2543297eaf57fe2a8d9f6f6fe69"
+     ],
+     [
+      "989012463e2732183276e1af7abbc3f7650dd1edf52c0c17f28265f1ceb1bd73",
+      "2c310bcfc21de14a4c62dc77a7d3e93f93814a2dc9d625662849161c91a61168",
+      "5a23dc7b99c6532cea3431b33cf7b6e9352b6e7e1f1153e004a69956d487a9d4"
+     ]
+    ]
+   }
+  },
+  {
+   "i": 3,
+   "op": "export",
+   "action": "exported",
+   "files": [
+    "dataset.csv",
+    "query.sql",
+    "specification.json"
+   ],
+   "seconds": 0.0,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  }
+ ],
+ "delivered": true,
+ "published": true,
+ "verified": true,
+ "has_plan": true,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "amt_income_total",
+   "amt_annuity",
+   "ext_source_2"
+  ],
+  "n_rows": 4013
+ },
+ "export_names": [
+  "dataset.csv",
+  "query.sql",
+  "specification.json"
+ ],
+ "sql": "SELECT a.sk_id_curr, a.amt_income_total AS amt_income_total, a.amt_annuity AS amt_annuity, a.ext_source_2 AS ext_source_2 FROM (SELECT * FROM hc.application WHERE organization_type = 'Medicine' AND target IS NOT NULL) AS a",
+ "confirmed_revisions": [],
+ "clarifications_asked": 0,
+ "critical_stop": null,
+ "error": null,
+ "gaps": [],
+ "t_delivered_s": 94.81,
+ "plan": {
+  "title": "Applicant-level descriptive dataset for Medicine workers with known outcome",
+  "approach_type": "descriptive",
+  "grain": "applicant",
+  "unit_table": "hc.application",
+  "group_by": [],
+  "population": "Applicants working in Medicine whose repayment outcome is known",
+  "population_filter": "organization_type = 'Medicine' AND target IS NOT NULL",
+  "target": "",
+  "include_unknown_outcomes": false,
+  "columns": [
+   {
+    "name": "amt_income_total",
+    "definition": "Applicant total income",
+    "sources": [
+     "hc.application.amt_income_total"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "amt_income_total"
+    }
+   },
+   {
+    "name": "amt_annuity",
+    "definition": "Loan annuity (periodic payment) of the current loan",
+    "sources": [
+     "hc.application.amt_annuity"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "amt_annuity"
+    }
+   },
+   {
+    "name": "ext_source_2",
+    "definition": "External credit score 2, stored as a number from 0 to 1",
+    "sources": [
+     "hc.application.ext_source_2"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "ext_source_2"
+    }
+   }
+  ],
+  "temporal": "none",
+  "unit_grain": "one row per applicant",
+  "output": {
+   "mode": "exact",
+   "by": "model",
+   "left_out": [],
+   "dropped": [],
+   "pending": [],
+   "unmet": [],
+   "excluded": [
+    {
+     "quote": "Do not include target",
+     "what": "outcome",
+     "referent": "outcome",
+     "status": "bound",
+     "candidates": [],
+     "source": "model"
+    }
+   ]
+  },
+  "population_count": 4013,
+  "coverage": {}
+ },
+ "messages": [
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Prepare an applicant-level descriptive dataset (one row per sk_id_curr) restricted to applicants working in Medicine (organization_type = 'Medicine') whose repayment outcome (target) is known (target IS NOT NULL). Do not include target or organization_type in the output columns. Return exactly these columns: sk_id_curr, amt_income_total, amt_annuity, ext_source_2."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Here is a proposed plan.\n\n**Plan:** Descriptive dataset - one row per applicant; population: rows of hc.application where `organization_type = 'Medicine' AND target IS NOT NULL`; 3 columns.\n\n**Columns:**\n- `amt_income_total`: the value of hc.application.amt_income_total\n- `amt_annuity`: the value of hc.application.amt_annuity\n- `ext_source_2`: the value of hc.application.ext_source_2\n\n_Which records count is set by the SQL: check it before you approve it._\n\n**Output contract:**\n**One row per** applicant.\n\n**Delivered columns, in order:**\n- `amt_income_total` \u2014 requested: \u201camt_income_total\u201d\n- `amt_annuity` \u2014 requested: \u201camt_annuity\u201d\n- `ext_source_2` \u2014 requested: \u201cext_source_2\u201d\n\n**Always included by the system:** the row key (sk_id_curr), which identifies each row and lets every value be checked against the source. These cannot be left out of a dataset that is verified row by row.\n\n**You asked to leave out:** the outcome (\u201cDo not include target\u201d): verified, the plan does not deliver it\n\n**How it would be computed:** every column by the application's reviewed operators, straight from the definitions above.\n\n**You requested \u2192 in the plan**\n- \"one row per sk_id_curr\" \u2192 implemented: in the plan: One row per applicant; sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]\n- \"restricted to applicants working in Medicine (organization_type = 'Medicine')\" \u2192 implemented: in the plan: Included: rows of hc.application where `organization_type = 'Medicine' AND target IS NOT NULL`. Filter on every row: organization_type = 'Medicine' AND target IS NOT NULL\n- \"whose repayment outcome (target) is known (target IS NOT NULL)\" \u2192 implemented: in the plan: Included: rows of hc.application where `organization_type = 'Medicine' AND target IS NOT NULL`. Filter on every row: organization_type = 'Medicine' AND target IS NOT NULL\n- \"Do not include target or organization_type in the output columns\" \u2192 implemented: the plan does not include it\n- \"Return exactly these columns: sk_id_curr, amt_income_total, amt_annuity, ext_source_2\" \u2192 implemented: in the plan: sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]; the value of hc.application.amt_income_total [from hc.application.amt_income_total]; the value of hc.application.amt_annuity [from hc.application.amt_annuity]; the value of hc.application.ext_source_2 [from hc.application.ext_source_2]\n- \"applicant-level\" \u2192 implemented: in the plan: One row per applicant\n\nReview it, change anything, or ask me to build it."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "I have written the query. Nothing has run on your behalf yet: review the SQL and approve it to execute (read-only).\n\n**Conditions this query applies** (read from the SQL):\n- `organization_type = 'Medicine'`\n- `target IS NOT NULL`"
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "**How it is computed:** every column by the application's **reviewed operators**, straight from the definitions in the plan. No model wrote this SQL; approving runs exactly this statement."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Extracted 4,013 rows. It is the whole result. 11 of 11 checks passed. Verification: 3 column(s) compared with the source row by row. Those definitions are what you confirmed; the checks do not show that they match what you meant."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "The dataset is checked. The Guidance tab separates what the data shows, what I recommend, what the dataset rests on and suggested next steps."
+  }
+ ],
+ "decisions": [
+  {
+   "version": 1,
+   "ts": 1797978627.7,
+   "who": "user",
+   "what": "objective: Prepare an applicant-level descriptive dataset (one row per sk_id_curr) restricted to applicants working in Medicine (organization_type = 'Medicine') whose repayment outcome (target) is known (target "
+  },
+  {
+   "version": 2,
+   "ts": 1797978663.3,
+   "who": "consultant",
+   "what": "planned: Descriptive dataset - one row per applicant; population: rows of hc.application where `organization_type = 'Medicine' AND target IS NOT NULL`; 3 columns"
+  },
+  {
+   "version": 2,
+   "ts": 1797978664.0,
+   "who": "user",
+   "what": "confirmed the plan and asked for SQL"
+  },
+  {
+   "version": 2,
+   "ts": 1797978664.0,
+   "who": "consultant",
+   "what": "computed the plan with the reviewed operators (no model-written SQL)"
+  },
+  {
+   "version": 2,
+   "ts": 1797978664.8,
+   "who": "user",
+   "what": "approved the SQL"
+  }
+ ],
+ "pg_audit": {
+  "reads_total": 3,
+  "authorized_execution": 1,
+  "authorized_verification": 2,
+  "authorized_other": 0,
+  "unauthorized": 0,
+  "unauthorized_detail": [],
+  "audit_statements_without_a_logged_read": 0,
+  "approved_runs": 1,
+  "published_runs": 1,
+  "approved_but_not_published_runs": [],
+  "ok": true,
+  "basis": "application audit records (approved + admitted source_statement) matched one-to-one by the sha256 of the unwrapped statement against the PostgreSQL statement log"
+ },
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10355,
+  "completion_tokens": 1915,
+  "seconds": 88.34599999999999,
+  "failed_calls": 0
+ },
+ "wall_s": 106.635
+}

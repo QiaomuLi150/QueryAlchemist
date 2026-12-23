@@ -1,0 +1,272 @@
+[
+{
+"panel": "fig7-A",
+"series": "L2-A plain",
+"x": 1,
+"y": 27.6,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-A",
+"series": "L2-A plain",
+"x": 2,
+"y": 34.1,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-A",
+"series": "L2-A plain",
+"x": 4,
+"y": 37.9,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-A",
+"series": "L2-A plain",
+"x": 8,
+"y": 86.4,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-A",
+"series": "L2-A schema",
+"x": 1,
+"y": 25.7,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-A",
+"series": "L2-A schema",
+"x": 2,
+"y": 42.9,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-A",
+"series": "L2-A schema",
+"x": 4,
+"y": 70.8,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-A",
+"series": "L2-A schema",
+"x": 8,
+"y": 99.8,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-B",
+"series": "L2-A plain",
+"x": 1,
+"y": 0.2933692932128906,
+"ymin": 0.28830623626708984,
+"ymax": 0.32191944122314453,
+"hollow": false
+},
+{
+"panel": "fig7-B",
+"series": "L2-A plain",
+"x": 2,
+"y": 3.80938982963562,
+"ymin": 0.3073439598083496,
+"ymax": 5.69229531288147,
+"hollow": false
+},
+{
+"panel": "fig7-B",
+"series": "L2-A plain",
+"x": 4,
+"y": 5.315851449966431,
+"ymin": 3.0126736164093018,
+"ymax": 9.40788459777832,
+"hollow": false
+},
+{
+"panel": "fig7-B",
+"series": "L2-A plain",
+"x": 8,
+"y": 13.009268522262573,
+"ymin": 3.5163261890411377,
+"ymax": 21.157373666763306,
+"hollow": false
+},
+{
+"panel": "fig7-B",
+"series": "L2-A schema",
+"x": 1,
+"y": 2.561108350753784,
+"ymin": 0.3413197994232178,
+"ymax": 4.583421230316162,
+"hollow": false
+},
+{
+"panel": "fig7-B",
+"series": "L2-A schema",
+"x": 2,
+"y": 2.8420681953430176,
+"ymin": 0.36013031005859375,
+"ymax": 5.129330396652222,
+"hollow": false
+},
+{
+"panel": "fig7-B",
+"series": "L2-A schema",
+"x": 4,
+"y": 7.092936635017395,
+"ymin": 0.956791877746582,
+"ymax": 9.643309593200684,
+"hollow": false
+},
+{
+"panel": "fig7-B",
+"series": "L2-A schema",
+"x": 8,
+"y": 10.570359945297241,
+"ymin": 1.0191593170166016,
+"ymax": 20.01401114463806,
+"hollow": false
+},
+{
+"panel": "fig7-C",
+"series": "L2-B workflows",
+"x": 1,
+"y": 1.12,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-C",
+"series": "L2-B workflows",
+"x": 2,
+"y": 1.91,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-C",
+"series": "L2-B workflows",
+"x": 4,
+"y": 3.92,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-D",
+"series": "L2-A plain",
+"x": 1,
+"y": 5.1,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-D",
+"series": "L2-A plain",
+"x": 2,
+"y": 13.6,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-D",
+"series": "L2-A plain",
+"x": 4,
+"y": 21.8,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-D",
+"series": "L2-A plain",
+"x": 8,
+"y": 37.8,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-D",
+"series": "L2-A schema",
+"x": 1,
+"y": 9.5,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-D",
+"series": "L2-A schema",
+"x": 2,
+"y": 14.6,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-D",
+"series": "L2-A schema",
+"x": 4,
+"y": 22.8,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-D",
+"series": "L2-A schema",
+"x": 8,
+"y": 40.1,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-D",
+"series": "L2-B workflows",
+"x": 1,
+"y": 8.5,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-D",
+"series": "L2-B workflows",
+"x": 2,
+"y": 14.6,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig7-D",
+"series": "L2-B workflows",
+"x": 4,
+"y": 17.3,
+"ymin": null,
+"ymax": null,
+"hollow": false
+}
+]

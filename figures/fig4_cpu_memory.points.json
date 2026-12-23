@@ -1,0 +1,650 @@
+[
+{
+"panel": "fig4-cpu-F",
+"series": "governed default threads",
+"x": 1000.0,
+"y": 0.96,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-F",
+"series": "governed default threads",
+"x": 10000.0,
+"y": 1.1400000000000001,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-F",
+"series": "governed default threads",
+"x": 100000.0,
+"y": 15.870000000000001,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-F",
+"series": "governed default threads",
+"x": 211318.0,
+"y": 18.94,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-F",
+"series": "governed 1 thread",
+"x": 1000.0,
+"y": 1.04,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-F",
+"series": "governed 1 thread",
+"x": 10000.0,
+"y": 1.23,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-F",
+"series": "governed 1 thread",
+"x": 100000.0,
+"y": 3.3400000000000003,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-F",
+"series": "governed 1 thread",
+"x": 211318.0,
+"y": 5.97,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-F",
+"series": "direct",
+"x": 1000.0,
+"y": 0.15000000000000002,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-F",
+"series": "direct",
+"x": 10000.0,
+"y": 0.2,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-F",
+"series": "direct",
+"x": 100000.0,
+"y": 0.6,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-F",
+"series": "direct",
+"x": 211318.0,
+"y": 1.17,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-mem-F",
+"series": "application RSS, governed",
+"x": 1000.0,
+"y": 164.8,
+"ymin": 164.6,
+"ymax": 165.1,
+"hollow": false
+},
+{
+"panel": "fig4-mem-F",
+"series": "application RSS, governed",
+"x": 10000.0,
+"y": 177.5,
+"ymin": 177.2,
+"ymax": 177.9,
+"hollow": false
+},
+{
+"panel": "fig4-mem-F",
+"series": "application RSS, governed",
+"x": 100000.0,
+"y": 267.7,
+"ymin": 264.7,
+"ymax": 282.7,
+"hollow": false
+},
+{
+"panel": "fig4-mem-F",
+"series": "application RSS, governed",
+"x": 211318.0,
+"y": 331.7,
+"ymin": 328.0,
+"ymax": 349.8,
+"hollow": false
+},
+{
+"panel": "fig4-mem-F",
+"series": "application RSS, direct",
+"x": 1000.0,
+"y": 152.2,
+"ymin": 151.9,
+"ymax": 152.5,
+"hollow": false
+},
+{
+"panel": "fig4-mem-F",
+"series": "application RSS, direct",
+"x": 10000.0,
+"y": 155.0,
+"ymin": 154.9,
+"ymax": 155.1,
+"hollow": false
+},
+{
+"panel": "fig4-mem-F",
+"series": "application RSS, direct",
+"x": 100000.0,
+"y": 196.0,
+"ymin": 195.8,
+"ymax": 196.4,
+"hollow": false
+},
+{
+"panel": "fig4-mem-F",
+"series": "application RSS, direct",
+"x": 211318.0,
+"y": 252.3,
+"ymin": 252.1,
+"ymax": 252.5,
+"hollow": false
+},
+{
+"panel": "fig4-mem-F",
+"series": "PostgreSQL PSS, governed",
+"x": 1000.0,
+"y": 125.5,
+"ymin": 13.7,
+"ymax": 138.8,
+"hollow": false
+},
+{
+"panel": "fig4-mem-F",
+"series": "PostgreSQL PSS, governed",
+"x": 10000.0,
+"y": 128.1,
+"ymin": 126.9,
+"ymax": 129.1,
+"hollow": false
+},
+{
+"panel": "fig4-mem-F",
+"series": "PostgreSQL PSS, governed",
+"x": 100000.0,
+"y": 128.2,
+"ymin": 124.9,
+"ymax": 133.7,
+"hollow": false
+},
+{
+"panel": "fig4-mem-F",
+"series": "PostgreSQL PSS, governed",
+"x": 211318.0,
+"y": 128.8,
+"ymin": 125.1,
+"ymax": 131.9,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-J",
+"series": "governed default threads",
+"x": 1000.0,
+"y": 4.52,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-J",
+"series": "governed default threads",
+"x": 10000.0,
+"y": 6.5,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-J",
+"series": "governed default threads",
+"x": 100000.0,
+"y": 28.29,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-J",
+"series": "governed default threads",
+"x": 211318.0,
+"y": 36.2,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-J",
+"series": "governed 1 thread",
+"x": 1000.0,
+"y": 4.7,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-J",
+"series": "governed 1 thread",
+"x": 10000.0,
+"y": 6.66,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-J",
+"series": "governed 1 thread",
+"x": 100000.0,
+"y": 14.09,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-J",
+"series": "governed 1 thread",
+"x": 211318.0,
+"y": 19.689999999999998,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-J",
+"series": "direct",
+"x": 1000.0,
+"y": 1.1099999999999999,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-J",
+"series": "direct",
+"x": 10000.0,
+"y": 1.34,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-J",
+"series": "direct",
+"x": 100000.0,
+"y": 2.8499999999999996,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-J",
+"series": "direct",
+"x": 211318.0,
+"y": 3.54,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-mem-J",
+"series": "application RSS, governed",
+"x": 1000.0,
+"y": 168.7,
+"ymin": 168.4,
+"ymax": 169.0,
+"hollow": false
+},
+{
+"panel": "fig4-mem-J",
+"series": "application RSS, governed",
+"x": 10000.0,
+"y": 172.5,
+"ymin": 172.3,
+"ymax": 173.1,
+"hollow": false
+},
+{
+"panel": "fig4-mem-J",
+"series": "application RSS, governed",
+"x": 100000.0,
+"y": 229.6,
+"ymin": 226.6,
+"ymax": 231.8,
+"hollow": false
+},
+{
+"panel": "fig4-mem-J",
+"series": "application RSS, governed",
+"x": 211318.0,
+"y": 318.1,
+"ymin": 317.9,
+"ymax": 322.3,
+"hollow": false
+},
+{
+"panel": "fig4-mem-J",
+"series": "application RSS, direct",
+"x": 1000.0,
+"y": 152.0,
+"ymin": 151.8,
+"ymax": 152.3,
+"hollow": false
+},
+{
+"panel": "fig4-mem-J",
+"series": "application RSS, direct",
+"x": 10000.0,
+"y": 153.7,
+"ymin": 153.6,
+"ymax": 153.9,
+"hollow": false
+},
+{
+"panel": "fig4-mem-J",
+"series": "application RSS, direct",
+"x": 100000.0,
+"y": 182.4,
+"ymin": 182.3,
+"ymax": 182.5,
+"hollow": false
+},
+{
+"panel": "fig4-mem-J",
+"series": "application RSS, direct",
+"x": 211318.0,
+"y": 223.6,
+"ymin": 223.5,
+"ymax": 223.7,
+"hollow": false
+},
+{
+"panel": "fig4-mem-J",
+"series": "PostgreSQL PSS, governed",
+"x": 1000.0,
+"y": 146.2,
+"ymin": 143.6,
+"ymax": 146.8,
+"hollow": false
+},
+{
+"panel": "fig4-mem-J",
+"series": "PostgreSQL PSS, governed",
+"x": 10000.0,
+"y": 160.3,
+"ymin": 159.7,
+"ymax": 160.4,
+"hollow": false
+},
+{
+"panel": "fig4-mem-J",
+"series": "PostgreSQL PSS, governed",
+"x": 100000.0,
+"y": 243.9,
+"ymin": 243.9,
+"ymax": 243.9,
+"hollow": false
+},
+{
+"panel": "fig4-mem-J",
+"series": "PostgreSQL PSS, governed",
+"x": 211318.0,
+"y": 164.2,
+"ymin": 164.2,
+"ymax": 164.3,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-T",
+"series": "governed default threads",
+"x": 1000.0,
+"y": 3.7299999999999995,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-T",
+"series": "governed default threads",
+"x": 10000.0,
+"y": 5.779999999999999,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-T",
+"series": "governed default threads",
+"x": 100000.0,
+"y": 22.59,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-T",
+"series": "governed default threads",
+"x": 211318.0,
+"y": 26.47,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-T",
+"series": "governed 1 thread",
+"x": 1000.0,
+"y": 3.96,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-T",
+"series": "governed 1 thread",
+"x": 10000.0,
+"y": 5.87,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-T",
+"series": "governed 1 thread",
+"x": 100000.0,
+"y": 10.91,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-T",
+"series": "governed 1 thread",
+"x": 211318.0,
+"y": 14.55,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-T",
+"series": "direct",
+"x": 1000.0,
+"y": 0.93,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-T",
+"series": "direct",
+"x": 10000.0,
+"y": 1.09,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-T",
+"series": "direct",
+"x": 100000.0,
+"y": 2.56,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-cpu-T",
+"series": "direct",
+"x": 211318.0,
+"y": 2.77,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig4-mem-T",
+"series": "application RSS, governed",
+"x": 1000.0,
+"y": 166.8,
+"ymin": 166.5,
+"ymax": 168.4,
+"hollow": false
+},
+{
+"panel": "fig4-mem-T",
+"series": "application RSS, governed",
+"x": 10000.0,
+"y": 171.0,
+"ymin": 170.7,
+"ymax": 171.6,
+"hollow": false
+},
+{
+"panel": "fig4-mem-T",
+"series": "application RSS, governed",
+"x": 100000.0,
+"y": 225.4,
+"ymin": 223.0,
+"ymax": 226.8,
+"hollow": false
+},
+{
+"panel": "fig4-mem-T",
+"series": "application RSS, governed",
+"x": 211318.0,
+"y": 304.1,
+"ymin": 300.0,
+"ymax": 341.9,
+"hollow": false
+},
+{
+"panel": "fig4-mem-T",
+"series": "application RSS, direct",
+"x": 1000.0,
+"y": 151.9,
+"ymin": 151.7,
+"ymax": 152.0,
+"hollow": false
+},
+{
+"panel": "fig4-mem-T",
+"series": "application RSS, direct",
+"x": 10000.0,
+"y": 153.5,
+"ymin": 153.4,
+"ymax": 153.6,
+"hollow": false
+},
+{
+"panel": "fig4-mem-T",
+"series": "application RSS, direct",
+"x": 100000.0,
+"y": 177.1,
+"ymin": 176.9,
+"ymax": 177.2,
+"hollow": false
+},
+{
+"panel": "fig4-mem-T",
+"series": "application RSS, direct",
+"x": 211318.0,
+"y": 212.2,
+"ymin": 211.9,
+"ymax": 212.3,
+"hollow": false
+},
+{
+"panel": "fig4-mem-T",
+"series": "PostgreSQL PSS, governed",
+"x": 1000.0,
+"y": 144.5,
+"ymin": 142.8,
+"ymax": 145.8,
+"hollow": false
+},
+{
+"panel": "fig4-mem-T",
+"series": "PostgreSQL PSS, governed",
+"x": 10000.0,
+"y": 151.9,
+"ymin": 151.8,
+"ymax": 152.3,
+"hollow": false
+},
+{
+"panel": "fig4-mem-T",
+"series": "PostgreSQL PSS, governed",
+"x": 100000.0,
+"y": 178.5,
+"ymin": 178.4,
+"ymax": 178.5,
+"hollow": false
+},
+{
+"panel": "fig4-mem-T",
+"series": "PostgreSQL PSS, governed",
+"x": 211318.0,
+"y": 194.6,
+"ymin": 194.6,
+"ymax": 194.6,
+"hollow": false
+}
+]

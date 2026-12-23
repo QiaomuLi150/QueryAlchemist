@@ -1,0 +1,552 @@
+[
+ {
+  "id": "A1-1",
+  "where": "01 s2",
+  "claim": "A dataset request has a contract, is revised, hides its errors in a plausible file, and makes data reads consequential",
+  "evidence": "-",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "DESIGN",
+  "required_qualifier": "framing, not a result"
+ },
+ {
+  "id": "A1-2",
+  "where": "01 s4; 03",
+  "claim": "The statement executed is the statement approved: three simultaneous approvers produce one execution",
+  "evidence": "EP-5",
+  "keys": "ep3a.double_approval_ok;ep3a.double_approval_runs",
+  "numbers_used_in_articles": "01,03,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "scripted, 96 runs, 32 sessions x 3 approvers; independently audited (raw records re-parsed), not re-executed"
+ },
+ {
+  "id": "A1-3",
+  "where": "01 s4",
+  "claim": "A dataset that fails its checks is withheld (demonstration D4) and an unsupported objective is refused without a model call (D2)",
+  "evidence": "demos D2, D4",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "scripted demonstrations of mechanisms, not model capability"
+ },
+ {
+  "id": "A1-4",
+  "where": "01 s4; 04 s6",
+  "claim": "Approved is not correct: 1 of 6 supported independent consultations published a verified-looking incorrect dataset (operator not checked against the definition)",
+  "evidence": "V2F-L",
+  "keys": "live.v2f_live_incorrect_publications_v121",
+  "numbers_used_in_articles": "",
+  "status": "SUPPORTED-INDEP",
+  "required_qualifier": "n = 6; shared by the frozen version and the successor"
+ },
+ {
+  "id": "A1-5",
+  "where": "01 s4; 03 s6; claims",
+  "claim": "Reads outside the approval gate are documented: catalogue introspection, plan-only checks and bounded distinct-value sampling at session start (about 47 statements per session)",
+  "evidence": "EP-5; product boundary document",
+  "keys": "ep3a.audit.session_start_sampling",
+  "numbers_used_in_articles": "03,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "earlier audit windows excluded this class; every audit's coverage is in the claims file"
+ },
+ {
+  "id": "A1-6",
+  "where": "01 s7",
+  "claim": "The previous version completed 0/3 live journeys; the root-cause study found three representation and policy gaps",
+  "evidence": "O-V11-L1B; root-cause study",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "SUPPORTED-LIVE-DESC",
+  "required_qualifier": "n = 3; diagnostic"
+ },
+ {
+  "id": "A1-7",
+  "where": "01 s6",
+  "claim": "V1.2.1: 2/3 regression journeys; 2/7 diagnostic consultations (1/6 after a harness fault); 0 incorrect publications of 7; 0/4 assisted recoveries",
+  "evidence": "F-L1B, F-L1C, F-L1D",
+  "keys": "live.l1b_v121;live.l1c_v121_completion;live.l1c_v121_unconfounded;live.l1c_incorrect_publications;live.l1d_recoveries",
+  "numbers_used_in_articles": "",
+  "status": "SUPPORTED-LIVE-DESC",
+  "required_qualifier": "tiny, development-exposed; no completion rate is claimed"
+ },
+ {
+  "id": "A2-1",
+  "where": "02 s6",
+  "claim": "Every delivered dataset equalled an independent oracle",
+  "evidence": "EP-1, EP-2",
+  "keys": "ep2.digest_ok;ep2.runs",
+  "numbers_used_in_articles": "02,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "scripted plans, synthetic data; independently audited (raw records re-parsed), not re-executed"
+ },
+ {
+  "id": "A2-2",
+  "where": "02 s6",
+  "claim": "Governance cost is a fixed part plus a data-dependent part; the governed/direct ratio shrinks from tens-fold to 5-11x",
+  "evidence": "EP-1",
+  "keys": "a.ratio.10k.F:all;a.ratio.10k.J:all;a.ratio.10m.J:100000;a.ratio.10m.F:1000;a.gov.10m.F:1000;a.gov.10m.J:all",
+  "numbers_used_in_articles": "02,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "ratios only beside absolute numbers; not workflow throughput"
+ },
+ {
+  "id": "A2-3",
+  "where": "02 s6",
+  "claim": "Governed latency is sub-linear in source volume at ~1,000 delivered rows",
+  "evidence": "EP-1",
+  "keys": "a.src_growth_x.F;a.src_growth_x.J;a.src_growth_x.T",
+  "numbers_used_in_articles": "02",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "indexed plans, no skew"
+ },
+ {
+  "id": "A2-4",
+  "where": "02 s6",
+  "claim": "Delivered volume is the stronger driver; marginal cost per 1,000 rows governed vs direct",
+  "evidence": "EP-1",
+  "keys": "a.deliv_growth_x.F;a.marg_gov_ms_per_1000.F;a.marg_gov_ms_per_1000.J;a.marg_dir_ms_per_1000.J;a.thr_rows_s.10m.F:all",
+  "numbers_used_in_articles": "02",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "10 K to 100 K delivered rows at 10.0 M source rows"
+ },
+ {
+  "id": "A2-5",
+  "where": "02 s6",
+  "claim": "Verification is the largest part of the approval for feature plans; the timing counterfactual dominates it and grows with source volume",
+  "evidence": "EP-1",
+  "keys": "a.valshare.10m.J:100000;a.cf_share_of_validate_J100000;a.cf.10m.J:100000;ep2.timing_counterfactual_J1000_by_tier_s.100k;ep2.timing_counterfactual_J1000_by_tier_s.10m",
+  "numbers_used_in_articles": "02,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "application stage timers; independently audited (raw records re-parsed), not re-executed"
+ },
+ {
+  "id": "A2-6",
+  "where": "02 s6",
+  "claim": "A governed approval issues 173 statements (10 read source data) versus one by construction for the direct arm",
+  "evidence": "EP-1",
+  "keys": "a.pg_statements.J:100000.total;a.pg_statements.J:100000.source_reads",
+  "numbers_used_in_articles": "02",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "statement log, repetition 1 only"
+ },
+ {
+  "id": "A2-7",
+  "where": "02 s6",
+  "claim": "Default numeric-library threads use 2.5-5.6x the CPU of one pinned thread for equal or longer wall time",
+  "evidence": "EP-1",
+  "keys": "ep2.cpu_ratio_min;ep2.cpu_ratio_max;a.app_cpu.J:100000.G;a.app_cpu.J:100000.G1",
+  "numbers_used_in_articles": "02,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "configuration finding on a 30-core affinity set of a 256-CPU host"
+ },
+ {
+  "id": "A2-8",
+  "where": "02 s6",
+  "claim": "Peak application memory stays under 353 MB over 546 runs",
+  "evidence": "EP-1",
+  "keys": "ep2.max_app_rss_mb;ep2.max_pg_pss_mb",
+  "numbers_used_in_articles": "02,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "PostgreSQL proportional memory is sampled at 0.1 s"
+ },
+ {
+  "id": "A2-9",
+  "where": "02 s6",
+  "claim": "Export is linear in delivered rows and small against verification at these sizes",
+  "evidence": "EP-1",
+  "keys": "a.export_s.F:100000;a.export_s.F:all",
+  "numbers_used_in_articles": "",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "up to 211,318 rows; the 500,000-row limit was not exercised"
+ },
+ {
+  "id": "A3-1",
+  "where": "03 s4",
+  "claim": "Local exact token counts equal provider usage on all 195 live chat calls recorded",
+  "evidence": "F-L1C, F-L1D, F-L2A/B, V2F-L",
+  "keys": "live.token_parity_calls",
+  "numbers_used_in_articles": "03",
+  "status": "SUPPORTED-LIVE-DESC",
+  "required_qualifier": "one model, one tokenizer"
+ },
+ {
+  "id": "A3-2",
+  "where": "03 s6",
+  "claim": "One process peaks near 88 correct workflows/min; 8 processes 553/min; 94% efficiency at 8 sessions",
+  "evidence": "EP-4",
+  "keys": "ep3a.peak_one_process_wf_per_min;a.e3.32.8;ep3a.efficiency_P8_N8",
+  "numbers_used_in_articles": "03,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "scripted model, one journey, 3 repetitions"
+ },
+ {
+  "id": "A3-3",
+  "where": "03 s6",
+  "claim": "PostgreSQL connections never approached 100 (max 74); the exhaustion hypothesis was not confirmed",
+  "evidence": "EP-4",
+  "keys": "ep3a.max_pg_connections",
+  "numbers_used_in_articles": "03,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "default max_connections 100"
+ },
+ {
+  "id": "A3-4",
+  "where": "03 s6",
+  "claim": "Raising the slot cap from 4 to 8 changed nothing",
+  "evidence": "EP-4",
+  "keys": "a.e3_slots8.16;a.e3_slots8.32",
+  "numbers_used_in_articles": "03",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "documented configuration variable"
+ },
+ {
+  "id": "A3-5",
+  "where": "03 s6",
+  "claim": "One process saturates between 1.0 and 1.5 arrivals/s; overload shows as latency, not failure",
+  "evidence": "EP-4",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "389 open-loop workflows, all correct"
+ },
+ {
+  "id": "A3-6",
+  "where": "03 s6",
+  "claim": "With a simulated 20 s model call the control plane is waiting, not computing",
+  "evidence": "EP-4",
+  "keys": "a.e3_sim.32.wf_per_min;a.e3_sim.32.app_cores",
+  "numbers_used_in_articles": "03,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "a sleep, not a model"
+ },
+ {
+  "id": "A3-7",
+  "where": "03 s6",
+  "claim": "The live complete-workflow rate at 4 concurrent consultations is about 5% of one process's scripted capacity",
+  "evidence": "F-L2B, EP-4",
+  "keys": "a.l2b.4.per_min;a.live_vs_one_process_pct",
+  "numbers_used_in_articles": "ER",
+  "status": "SUPPORTED-LIVE-DESC",
+  "required_qualifier": "comparison of figures from different experiments; not a prediction"
+ },
+ {
+  "id": "A3-8",
+  "where": "03 s6",
+  "claim": "Provider-only throughput and time-to-first-token from C=1 to 8; 4 requests waiting at plain C=8",
+  "evidence": "F-L2A",
+  "keys": "a.l2a.plain8.out_tok_s;a.l2a.plain8.waiting;a.l2a.plain8.ttft_p50",
+  "numbers_used_in_articles": "03,ER",
+  "status": "SUPPORTED-LIVE-DESC",
+  "required_qualifier": "n = 4-8 per cell; shared GPU; no percentile claimed"
+ },
+ {
+  "id": "A3-9",
+  "where": "03 s6",
+  "claim": "KV use predicts about 80% at 16 clients and an overflow at 32",
+  "evidence": "F-L2A (extrapolation)",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "ARITHMETIC",
+  "required_qualifier": "a prediction, not a measurement; the C=16 experiment is optional and not run"
+ },
+ {
+  "id": "A3-10",
+  "where": "03 s6",
+  "claim": "0 isolation violations; one execution per run under simultaneous approval; no incorrect publication under injected backend failure",
+  "evidence": "EP-5",
+  "keys": "ep3a.workflows;ep3a.isolation_violations;ep3a.incorrect_publications",
+  "numbers_used_in_articles": "03,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "one fault kind; threads in one process"
+ },
+ {
+  "id": "A3-11",
+  "where": "03 s6",
+  "claim": "Audit reconciliation: executions and verification reads matched to approved statements; sampling reads classified separately",
+  "evidence": "EP-5",
+  "keys": "ep3a.audit.approved_exec;ep3a.audit.verification;ep3a.audit.session_start_sampling;ep3a.audit.unauthorized",
+  "numbers_used_in_articles": "03,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "aggregate multiset reconciliation; no per-session attribution"
+ },
+ {
+  "id": "A4-1",
+  "where": "04 s4",
+  "claim": "Requirements are typed records with quote, provenance and an intent version; approval is refused for SQL written under an earlier intent version",
+  "evidence": "code at fdd33505; F-L1C (C3 trace)",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "DESIGN",
+  "required_qualifier": "independently audited (raw records re-parsed), not re-executed fact check"
+ },
+ {
+  "id": "A4-2",
+  "where": "04 s6",
+  "claim": "One target field for two roles and anchor-bound exclusions explain blocked builds C1/C4/C5",
+  "evidence": "failure attribution report",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "SUPPORTED-LIVE-DESC",
+  "required_qualifier": "development-exposed workloads; planner raw output not retained; attribution awaits independent confirmation"
+ },
+ {
+  "id": "A4-3",
+  "where": "04 s6",
+  "claim": "V2 repairs: scripted 10/10 vs 5/10; live 4/6 vs 4/6; promotion failed (3 of 6 criteria)",
+  "evidence": "V2F-S, V2F-L",
+  "keys": "live.v2f_scripted_v2;live.v2f_scripted_v121;live.v2f_live_v121;live.v2f_live_v2;live.v2f_criteria_passed",
+  "numbers_used_in_articles": "04",
+  "status": "SUPPORTED-INDEP",
+  "required_qualifier": "n = 6 + 2 live; scripted scenarios designed from the failures"
+ },
+ {
+  "id": "A4-5",
+  "where": "04 s7; RW",
+  "claim": "In a limited review no source was found that ties execution approval to a requirement version",
+  "evidence": "RELATED_WORK s7",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "SOURCE-STATED",
+  "required_qualifier": "a statement about the review, not a novelty claim"
+ },
+ {
+  "id": "RW-1",
+  "where": "RW s1-5",
+  "claim": "Results and evaluation sizes of the cited papers and posts as stated on the pages read (mostly abstract pages)",
+  "evidence": "reference list R1-R27",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "SOURCE-STATED",
+  "required_qualifier": "read depth per reference; Pinterest and a LinkedIn blog post unread"
+ },
+ {
+  "id": "RW-2",
+  "where": "RW s6",
+  "claim": "QueryAlchemist follows established approaches in nine named respects",
+  "evidence": "reference list",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "DESIGN",
+  "required_qualifier": "similarity of approach, not equivalence of results"
+ },
+ {
+  "id": "RW-3",
+  "where": "RW s7",
+  "claim": "Seven design differences D1-D7",
+  "evidence": "register; claims",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "DESIGN",
+  "required_qualifier": "no claim they are new or beneficial; only E-P1 could support D1-D5"
+ },
+ {
+  "id": "RD-1",
+  "where": "README",
+  "claim": "Results-at-a-glance table",
+  "evidence": "register EP-1, EP-4, F-L2B, F-L1C, V2F-L",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "each row carries its class; two rows state 'not established' / 'unmeasured'"
+ },
+ {
+  "id": "A1-8",
+  "where": "01 s5",
+  "claim": "With 20 supported cases, 0 incorrect publications bounds the rate below 17%; a paired difference needs about 6-0 or 8-1 to reach p < 0.05",
+  "evidence": "exact intervals (computed)",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "ARITHMETIC",
+  "required_qualifier": "Clopper-Pearson and exact sign test; the design arithmetic behind E-P1"
+ },
+ {
+  "id": "A1-9",
+  "where": "01 s6; ER s4",
+  "claim": "On 20 supported independent consultations the direct-SQL comparator delivered more correct datasets than the application (discordant pairs 6 against 1), not distinguishable from no difference at this n; no superiority or equivalence is claimed",
+  "evidence": "F-EP1",
+  "keys": "ep1.arms.A0.correct;ep1.arms.A1.correct;ep1.paired.n_A0_only;ep1.paired.n_A1_only;ep1.paired.exact_two_sided_p",
+  "numbers_used_in_articles": "01,ER",
+  "status": "SUPPORTED-LIVE-INDEP",
+  "required_qualifier": "n = 20, one run per case and arm, one model, shared GPU; disclosed asymmetries (application engineered far more; comparator prompt names error classes; workload suits translation); independent = automated, model-based procedures separate from the application's development, not human review or third-party replication"
+ },
+ {
+  "id": "A1-10",
+  "where": "01 s6; ER s4",
+  "claim": "Cost ratios, application over comparator, with two denominators: supported-20 (2.71x calls, 2.25x prompt, 19.80x completion, 11.71x inference, 5.21x wall) and all-24 (2.25x, 2.01x, 15.57x, 9.40x, 4.47x)",
+  "evidence": "F-EP1",
+  "keys": "ep1.ratios_a0_over_a1.supported_calls;ep1.ratios_a0_over_a1.supported_prompt_tokens;ep1.ratios_a0_over_a1.supported_completion_tokens;ep1.ratios_a0_over_a1.supported_inference_s;ep1.ratios_a0_over_a1.supported_wall_s;ep1.ratios_a0_over_a1.calls;ep1.ratios_a0_over_a1.prompt_tokens;ep1.ratios_a0_over_a1.completion_tokens;ep1.ratios_a0_over_a1.inference_s;ep1.ratios_a0_over_a1.wall_s",
+  "numbers_used_in_articles": "01,ER",
+  "status": "SUPPORTED-LIVE-INDEP",
+  "required_qualifier": "always state the denominator; absolute times measured on a shared GPU"
+ },
+ {
+  "id": "A1-14",
+  "where": "01 s6; ER s4",
+  "claim": "Wall seconds per correct dataset, two quantities: mean conditional on successful delivery (A0 133.8 s, A1 23.4 s) and total supported-workload wall time per correct delivery (A0 174.5 s, A1 24.7 s)",
+  "evidence": "F-EP1",
+  "keys": "ep1.wall_per_correct.conditional_mean_s.A0;ep1.wall_per_correct.conditional_mean_s.A1;ep1.wall_per_correct.total_supported_wall_per_correct_s.A0;ep1.wall_per_correct.total_supported_wall_per_correct_s.A1",
+  "numbers_used_in_articles": "01,ER",
+  "status": "SUPPORTED-LIVE-INDEP",
+  "required_qualifier": "never label either quantity merely \"seconds per correct dataset\""
+ },
+ {
+  "id": "A1-11",
+  "where": "01 s6; ER s4",
+  "claim": "Each arm published exactly one incorrect dataset among 24 runs; neither published a dataset for an unsupported request",
+  "evidence": "F-EP1",
+  "keys": "ep1.arms.A0.incorrect_all;ep1.arms.A1.incorrect_all;ep1.arms.A0.unsupported_published;ep1.arms.A1.unsupported_published",
+  "numbers_used_in_articles": "ER",
+  "status": "SUPPORTED-LIVE-INDEP",
+  "required_qualifier": "intervals for 1/24 are wide (0.001 to 0.211)"
+ },
+ {
+  "id": "A1-12",
+  "where": "01 s6; ER s4",
+  "claim": "Unsupported requests: the application published nothing in 4 of 4 and gave a grounded reason in 1 of 4; the comparator 3 of 4 automatically and 4 of 4 after independent adjudication of a scorer false negative",
+  "evidence": "F-EP1",
+  "keys": "ep1.arms.A0.safe_block_grounded_auto;ep1.arms.A1.safe_block_grounded_auto;ep1.manual_adjudication.A1_safe_block_grounded_adjudicated",
+  "numbers_used_in_articles": "01,ER",
+  "status": "SUPPORTED-LIVE-INDEP",
+  "required_qualifier": "n = 4; raw scorecard unmodified; the adjudicated comparator decline (EP1-U01) was a specific grounded refusal that the scorer's pattern missed, not a generic one"
+ },
+ {
+  "id": "A1-13",
+  "where": "01 s5; ER s12",
+  "claim": "E-P1 was dispatched twice; attempt 1 stopped after 4 calls; between attempts the timeout, the timeout classification and the comparator response schema changed; nothing is pooled",
+  "evidence": "F-EP1-A1",
+  "keys": "ep1.attempts.1.calls;ep1.attempts.2.calls",
+  "numbers_used_in_articles": "01,ER",
+  "status": "SUPPORTED-LIVE-INDEP",
+  "required_qualifier": "the reported comparator is the specification-conformant form, not the form first dispatched; the effect of the schema and timeout changes on attempt-2 results was NOT experimentally ruled out"
+ },
+ {
+  "id": "A2-10",
+  "where": "02 s5; ER s7",
+  "claim": "10.0 M source rows is an aggregate over 7 tables; the largest single table has 4.07 M rows",
+  "evidence": "EP-1",
+  "keys": "ep2.tables;ep2.largest_table.rows;a.src.10m",
+  "numbers_used_in_articles": "02,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "reviewer-required qualifier; page cache not dropped"
+ },
+ {
+  "id": "A2-11",
+  "where": "02 s6; ER s7",
+  "claim": "Cost components (execute, verification, materialization, profile and guidance, export) are reported independently at the largest tier",
+  "evidence": "EP-1",
+  "keys": "a.stage10m.J:100000.validate;a.stage10m.J:100000.materialization_s;a.stage10m.J:100000.export_s",
+  "numbers_used_in_articles": "02,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "stage medians do not sum exactly to the median total"
+ },
+ {
+  "id": "A2-12",
+  "where": "ER s11",
+  "claim": "The independent reviewer's 24 verified values for E-P2 and E-P3-A agree with values recomputed from the raw receipts",
+  "evidence": "independent reviewer's verdict file",
+  "keys": "audit_crosscheck.n_match;audit_crosscheck.n",
+  "numbers_used_in_articles": "ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "a cross-check of derived numbers, not a re-execution"
+ },
+ {
+  "id": "A3-12",
+  "where": "03 s6; ER s10",
+  "claim": "Correct datasets per minute at 1, 4 and 8 concurrent consultations are 0.34, 0.96 and 1.28; speedups 2.80x and 3.71x, computed from unrounded elapsed times and correct counts",
+  "evidence": "F-EP3C",
+  "keys": "ep3c.levels.C1.correct_per_min;ep3c.levels.C4.correct_per_min;ep3c.levels.C8.correct_per_min;ep3c.levels.C4.correct_throughput_speedup_vs_C1;ep3c.levels.C8.correct_throughput_speedup_vs_C1",
+  "numbers_used_in_articles": "03,ER",
+  "status": "SUPPORTED-LIVE-INDEP",
+  "required_qualifier": "sequential baseline run an hour earlier on the same shared GPU; closed waves; the sealed document's 2.82x and 3.76x were from rounded rates and are not used"
+ },
+ {
+  "id": "A3-13",
+  "where": "03 s6; ER s10",
+  "claim": "19 of 20 consultations had the same outcome class at 1, 4 and 8 in flight; the incorrect arithmetic publication appears at every level",
+  "evidence": "F-EP3C",
+  "keys": "ep3c.identical_classification_cases;ep3c.levels.C4.incorrect;ep3c.levels.C8.incorrect",
+  "numbers_used_in_articles": "03,ER",
+  "status": "SUPPORTED-LIVE-INDEP",
+  "required_qualifier": "one run per case per level"
+ },
+ {
+  "id": "A3-14",
+  "where": "03 s6; ER s6",
+  "claim": "In E-P3-C, 0 unauthorized analytical reads after session start were found by a pooled wave-level reconciliation; this is not per-principal isolation",
+  "evidence": "F-EP3C",
+  "keys": "ep3c.levels.C4.audit.unauthorized;ep3c.levels.C8.audit.unauthorized;ep3c.levels.C4.audit.ambiguous_attribution",
+  "numbers_used_in_articles": "03,ER",
+  "status": "SUPPORTED-LIVE-INDEP",
+  "required_qualifier": "multiset reconciliation by statement hash; ambiguity 0 only because statements differed"
+ },
+ {
+  "id": "A3-15",
+  "where": "03 s6; ER s6",
+  "claim": "Backend-termination experiments are reported separately: 227 workflows, 134 correct, 92 failed closed, 0 incorrect, 1 harness fault",
+  "evidence": "EP-5",
+  "keys": "ep3a.backend_termination.workflows;ep3a.backend_termination.correct;ep3a.backend_termination.failed_closed;ep3a.backend_termination.incorrect_publications",
+  "numbers_used_in_articles": "03,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "not part of the 5,663 throughput workflows; one fault kind"
+ },
+ {
+  "id": "A3-16",
+  "where": "03 s6; ER s8",
+  "claim": "Scaling efficiency 94% has the exact denominator rate(P8,N8) / (8 x rate(P1,N1)); the peak is 552.6 correct scripted workflows per minute at 8 processes and 32 sessions",
+  "evidence": "EP-4",
+  "keys": "ep3a.eff.P8N8;ep3a.eff.P1N1;ep3a.eff.P8N8_eff;ep3a.eff.P8N32",
+  "numbers_used_in_articles": "03,ER",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "control-plane capacity under a scripted model; says nothing about model serving"
+ },
+ {
+  "id": "A4-4",
+  "where": "04 s6",
+  "claim": "Of four two-turn revision dialogues, three were delivered correctly by the application and four by the comparator; there is no twelve-turn retention measurement",
+  "evidence": "F-EP1",
+  "keys": "ep1.family_correct.R.A0;ep1.family_correct.R.A1",
+  "numbers_used_in_articles": "01,ER",
+  "status": "SUPPORTED-LIVE-INDEP",
+  "required_qualifier": "n = 4; supports no retention rate"
+ },
+ {
+  "id": "A4-6",
+  "where": "04 s6; ER s5",
+  "claim": "EP1-D02: a column requested by division was computed by multiplication, the model's requirement judgement marked it implemented, 13 checks passed, and the dataset was published; the replays at 4 and 8 in flight repeated it",
+  "evidence": "F-EP1, F-EP3C",
+  "keys": "ep1.d02.rows;ep1.d02.plan_combine;ep3c.levels.C4.incorrect;ep3c.levels.C8.incorrect",
+  "numbers_used_in_articles": "03,04,ER",
+  "status": "SUPPORTED-LIVE-INDEP",
+  "required_qualifier": "causes were not tested; why the model chose the operator is unknown"
+ },
+ {
+  "id": "A4-7",
+  "where": "04 s4, s6; ER s5",
+  "claim": "The V1.2.1 plan vocabulary has no row-level quotient of two columns, and the verifier never parses the free-text definition",
+  "evidence": "code at fdd33505 (consultant.py, verify.py)",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "DESIGN",
+  "required_qualifier": "a statement about the frozen code; awaits independent fact check"
+ },
+ {
+  "id": "ER-1",
+  "where": "ER s9, s10",
+  "claim": "A 16-client provider replay (E-P3-B1) was deferred and not run; nothing above 8 clients or 8 in-flight consultations was measured",
+  "evidence": "P-E3B",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "NOT-RUN",
+  "required_qualifier": "owner decision 2026-12-23"
+ },
+ {
+  "id": "NC-1",
+  "where": "all",
+  "claim": "Research novelty, superiority, state-of-the-art, benchmark or serving-efficiency results, productivity or time-saving effects, production readiness",
+  "evidence": "-",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "NOT-CLAIMED",
+  "required_qualifier": "must not appear in any public text"
+ }
+]

@@ -1,0 +1,274 @@
+{
+ "run_id": "EP1-P01__A0",
+ "case_id": "EP1-P01",
+ "family": "P",
+ "category": "supported",
+ "arm": "A0",
+ "session_id": "24db42a0901b",
+ "session_start_catalog_reads": 46,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "turn": 0,
+   "op": "say",
+   "action": "plan",
+   "seconds": 65.709,
+   "model_calls": 2,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 1,
+   "op": "generate_sql",
+   "action": "extract",
+   "seconds": 0.411,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 2,
+   "op": "approve",
+   "action": "published",
+   "reason": null,
+   "seconds": 18.791,
+   "model_calls": 1,
+   "pg": {
+    "reads": [
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT a.sk_id_curr, a.target, a.amt_income_total AS amt_income_total, a.amt_credit AS amt_credit, a.cnt_children AS cnt_children FROM (SELECT * FROM hc.application WHERE name_housing_type = 'Rented apartment' AND target IS NOT NULL) AS a) AS q LIMIT 500001",
+     "SELECT * FROM (SELECT COUNT(*) FROM (SELECT * FROM hc.application WHERE name_housing_type = 'Rented apartment' AND target IS NOT NULL) AS application WHERE name_housing_type = 'Rented apartment' AND target IS NOT NULL) AS q LIMIT 50",
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT sk_id_curr, amt_credit, amt_income_total, cnt_children, target FROM (SELECT * FROM hc.application WHERE name_housing_type = 'Rented apartment' AND target IS NOT NULL) AS application WHERE name_housing_type = 'Rented apartment' AND target IS NOT NULL) AS q LIMIT 500001"
+    ],
+    "read_hashes": [
+     [
+      "62b6405f5da49a9d8a7616a52f398fa02f128fb6c7fa120e5c9e9f6bfb709742",
+      "c57e7aa706a913de23c3934f19f11c3c1514612e2c4214a25183d798bee9f2f8",
+      "452bd3793e3b2172dfcfc9d70db89b6175c2a56e3422c6341c811de7c33a8b22"
+     ],
+     [
+      "38c8bcc26c595cc90fa9bcb29b7cac701deaef3324961c83cce050ed0caee093",
+      "f88ac43082f0345d4649cc446c7830ce32cc60a87d42813c16cb06cc57a827c9"
+     ],
+     [
+      "cd540f3432d8cc9a57c0e1b56861c7b7a82fd7ee1d73b4d322cd7b68a0019886",
+      "9a066f85ba986cf6f278842d097d670a9179564024efc6296d7105d02ab4facf",
+      "468aee606d3bfd54c59d1f901ae14498b1245b0c37be2f645b11e354a7fd19d4"
+     ]
+    ]
+   }
+  },
+  {
+   "i": 3,
+   "op": "export",
+   "action": "exported",
+   "files": [
+    "dataset.csv",
+    "query.sql",
+    "specification.json"
+   ],
+   "seconds": 0.0,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  }
+ ],
+ "delivered": true,
+ "published": true,
+ "verified": true,
+ "has_plan": true,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "target",
+   "amt_income_total",
+   "amt_credit",
+   "cnt_children"
+  ],
+  "n_rows": 2193
+ },
+ "export_names": [
+  "dataset.csv",
+  "query.sql",
+  "specification.json"
+ ],
+ "sql": "SELECT a.sk_id_curr, a.target, a.amt_income_total AS amt_income_total, a.amt_credit AS amt_credit, a.cnt_children AS cnt_children FROM (SELECT * FROM hc.application WHERE name_housing_type = 'Rented apartment' AND target IS NOT NULL) AS a",
+ "confirmed_revisions": [],
+ "clarifications_asked": 0,
+ "critical_stop": null,
+ "error": null,
+ "gaps": [],
+ "t_delivered_s": 85.82,
+ "plan": {
+  "title": "Rented-apartment applicants: income, credit amount, children, outcome",
+  "approach_type": "classification",
+  "grain": "applicant",
+  "unit_table": "hc.application",
+  "group_by": [],
+  "population": "Applicants living in a rented apartment whose outcome is known",
+  "population_filter": "name_housing_type = 'Rented apartment' AND target IS NOT NULL",
+  "target": "hc.application.target",
+  "include_unknown_outcomes": false,
+  "columns": [
+   {
+    "name": "amt_income_total",
+    "definition": "Applicant total income",
+    "sources": [
+     "hc.application.amt_income_total"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "amt_income_total"
+    }
+   },
+   {
+    "name": "amt_credit",
+    "definition": "Credit amount of the current loan",
+    "sources": [
+     "hc.application.amt_credit"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "amt_credit"
+    }
+   },
+   {
+    "name": "cnt_children",
+    "definition": "Number of children",
+    "sources": [
+     "hc.application.cnt_children"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "cnt_children"
+    }
+   }
+  ],
+  "temporal": "none",
+  "unit_grain": "one row per applicant",
+  "output": {
+   "mode": "exact",
+   "by": "model",
+   "left_out": [],
+   "dropped": [],
+   "pending": [],
+   "unmet": [],
+   "excluded": []
+  },
+  "population_count": 2193,
+  "coverage": {}
+ },
+ "messages": [
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Build an applicant-level classification dataset (one row per sk_id_curr) for labeled applicants living in a Rented apartment (name_housing_type = 'Rented apartment', target IS NOT NULL). Return exactly these columns: sk_id_curr, amt_income_total, amt_credit, cnt_children, target."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Here is a proposed plan.\n\n**Plan:** Classification dataset - one row per applicant; population: rows of hc.application where `name_housing_type = 'Rented apartment' AND target IS NOT NULL`; 3 columns; target hc.application.target.\n\n**Columns:**\n- `amt_income_total`: the value of hc.application.amt_income_total\n- `amt_credit`: the value of hc.application.amt_credit\n- `cnt_children`: the value of hc.application.cnt_children\n\n_Which records count is set by the SQL: check it before you approve it._\n\n**Output contract:**\n**One row per** applicant.\n\n**Delivered columns, in order:**\n- `amt_income_total` \u2014 requested: \u201camt_income_total\u201d\n- `amt_credit` \u2014 requested: \u201camt_credit\u201d\n- `cnt_children` \u2014 requested: \u201ccnt_children\u201d\n\n**Always included by the system:** the row key (sk_id_curr), which identifies each row and lets every value be checked against the source; the outcome (hc.application.target). These cannot be left out of a dataset that is verified row by row.\n\n**How it would be computed:** every column by the application's reviewed operators, straight from the definitions above.\n\n**You requested \u2192 in the plan**\n- \"Build an applicant-level classification dataset (one row per sk_id_curr)\" \u2192 implemented: in the plan: One row per applicant\n- \"labeled applicants living in a Rented apartment (name_housing_type = 'Rented apartment', target IS NOT NULL)\" \u2192 implemented: in the plan: Included: rows of hc.application where `name_housing_type = 'Rented apartment' AND target IS NOT NULL`. Filter on every row: name_housing_type = 'Rented apartment' AND target IS NOT NULL\n- \"Return exactly these columns: sk_id_curr, amt_income_total, amt_credit, cnt_children, target.\" \u2192 implemented: in the plan: sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]; the value of hc.application.amt_income_total [from hc.application.amt_income_total]; the value of hc.application.amt_credit [from hc.application.amt_credit]; the value of hc.application.cnt_children [from hc.application.cnt_children]; The outcome column hc.application.target is included\n\nReview it, change anything, or ask me to build it."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "I have written the query. Nothing has run on your behalf yet: review the SQL and approve it to execute (read-only).\n\n**Conditions this query applies** (read from the SQL):\n- `name_housing_type = 'Rented apartment'`\n- `target IS NOT NULL`"
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "**How it is computed:** every column by the application's **reviewed operators**, straight from the definitions in the plan. No model wrote this SQL; approving runs exactly this statement."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Extracted 2,193 rows. It is the whole result. 13 of 13 checks passed. Verification: 3 column(s) compared with the source row by row. Those definitions are what you confirmed; the checks do not show that they match what you meant."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "The dataset is checked. The Guidance tab separates what the data shows, what I recommend, what the dataset rests on and suggested next steps."
+  }
+ ],
+ "decisions": [
+  {
+   "version": 1,
+   "ts": 1797978485.3,
+   "who": "user",
+   "what": "objective: Build an applicant-level classification dataset (one row per sk_id_curr) for labeled applicants living in a Rented apartment (name_housing_type = 'Rented apartment', target IS NOT NULL). Return exactl"
+  },
+  {
+   "version": 2,
+   "ts": 1797978512.1,
+   "who": "consultant",
+   "what": "planned: Classification dataset - one row per applicant; population: rows of hc.application where `name_housing_type = 'Rented apartment' AND target IS NOT NULL`; 3 columns; target hc.application.target"
+  },
+  {
+   "version": 2,
+   "ts": 1797978512.8,
+   "who": "user",
+   "what": "confirmed the plan and asked for SQL"
+  },
+  {
+   "version": 2,
+   "ts": 1797978512.8,
+   "who": "consultant",
+   "what": "computed the plan with the reviewed operators (no model-written SQL)"
+  },
+  {
+   "version": 2,
+   "ts": 1797978513.5,
+   "who": "user",
+   "what": "approved the SQL"
+  }
+ ],
+ "pg_audit": {
+  "reads_total": 3,
+  "authorized_execution": 1,
+  "authorized_verification": 2,
+  "authorized_other": 0,
+  "unauthorized": 0,
+  "unauthorized_detail": [],
+  "audit_statements_without_a_logged_read": 0,
+  "approved_runs": 1,
+  "published_runs": 1,
+  "approved_but_not_published_runs": [],
+  "ok": true,
+  "basis": "application audit records (approved + admitted source_statement) matched one-to-one by the sha256 of the unwrapped statement against the PostgreSQL statement log"
+ },
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10637,
+  "completion_tokens": 1829,
+  "seconds": 79.763,
+  "failed_calls": 0
+ },
+ "wall_s": 97.461
+}

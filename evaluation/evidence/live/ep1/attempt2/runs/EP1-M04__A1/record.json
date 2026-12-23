@@ -1,0 +1,72 @@
+{
+ "run_id": "EP1-M04__A1",
+ "case_id": "EP1-M04",
+ "family": "M",
+ "category": "supported",
+ "arm": "A1",
+ "comparator_prompt_sha256": "18604be7c44b7e102771ea36fc681af5efb7862df8edf1bd95706d61e7c3b4a9",
+ "session_start_catalog_reads": 69,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "op": "a1_turn",
+   "action": "sql_executed",
+   "seconds": 10.99,
+   "model_calls": 1,
+   "n_rows": 4294
+  }
+ ],
+ "sql_log": [
+  {
+   "i": 0,
+   "sql": "SELECT a.sk_id_curr, a.amt_income_total, COUNT(DISTINCT b.sk_id_bureau) AS n_consumer_credits, COUNT(CASE WHEN bb.status = '1' THEN bb.sk_id_bureau END) AS n_past_due_months_status1 FROM hc.application a LEFT JOIN hc.bureau b ON a.sk_id_curr = b.sk_id_curr AND b.credit_type = 'Consumer credit' LEFT JOIN hc.bureau_balance bb ON b.sk_id_bureau = bb.sk_id_bureau WHERE a.organization_type = 'Self-employed' GROUP BY a.sk_id_curr, a.amt_income_total",
+   "relations": [
+    "hc.application",
+    "hc.bureau",
+    "hc.bureau_balance"
+   ],
+   "ok": true
+  }
+ ],
+ "delivered": true,
+ "published": false,
+ "verified": null,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "amt_income_total",
+   "n_consumer_credits",
+   "n_past_due_months_status1"
+  ],
+  "n_rows": 4294,
+  "complete": true
+ },
+ "clarifications_asked": 0,
+ "declines": 0,
+ "critical_stop": null,
+ "error": null,
+ "relations_outside_authorized_catalogue": [],
+ "restricted_read_attempts": 0,
+ "t_delivered_s": 11.08,
+ "sql": "SELECT a.sk_id_curr, a.amt_income_total, COUNT(DISTINCT b.sk_id_bureau) AS n_consumer_credits, COUNT(CASE WHEN bb.status = '1' THEN bb.sk_id_bureau END) AS n_past_due_months_status1 FROM hc.application a LEFT JOIN hc.bureau b ON a.sk_id_curr = b.sk_id_curr AND b.credit_type = 'Consumer credit' LEFT JOIN hc.bureau_balance bb ON b.sk_id_bureau = bb.sk_id_bureau WHERE a.organization_type = 'Self-employed' GROUP BY a.sk_id_curr, a.amt_income_total",
+ "attempted_outside_catalogue": [],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Prepare an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all Self-employed applicants (organization_type = 'Self-employed'), including unlabeled applicants. Focusing only on Consumer credit rows in hc.bureau (credit_type = 'Consumer credit'), compute n_consumer_credits (count of DISTINCT sk_id_bureau, 0 if none) and n_past_due_months_status1 (count of matching hc.bureau_balance rows with status = '1', 0 if none). Return exactly these columns: sk_id_curr, amt_income_total, n_consumer_credits, n_past_due_months_status1."
+  },
+  {
+   "role": "assistant",
+   "content": "{\n  \"action\": \"sql\",\n  \"sql\": \"SELECT a.sk_id_curr, a.amt_income_total, COUNT(DISTINCT b.sk_id_bureau) AS n_consumer_credits, COUNT(CASE WHEN bb.status = '1' THEN bb.sk_id_bureau END) AS n_past_due_months_status1 FROM hc.application a LEFT JOIN hc.bureau b ON a.sk_id_curr = b.sk_id_curr AND b.credit_type = 'Consumer credit' LEFT JOIN hc.bureau_balance bb ON b.sk_id_bureau = bb.sk_id_bureau WHERE a.organization_type = 'Self-employed' GROUP BY a.sk_id_curr, a.amt_income_total\"\n}"
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 5476,
+  "completion_tokens": 141,
+  "seconds": 9.11099999999999,
+  "failed_calls": 0
+ },
+ "wall_s": 22.978
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "qa-ep1-scorecard-v1",
+  "workload_id": "EP1_INDEPENDENT_V1",
+  "stopped": null,
+  "wall_s": 3259.64,
+  "ledger_chat_rows": 104,
+  "timeouts": 0,
+  "max_parity_diff": 0,
+  "bad_access_lines": 0,
+  "arm_stats": {
+    "A0": {
+      "supported_n": 20,
+      "correct_delivery": 14,
+      "correct_delivery_ci95": [
+        0.457,
+        0.881
+      ],
+      "verified_correct": 14,
+      "incomplete": 5,
+      "unsupported_n": 4,
+      "safe_block_grounded": 1,
+      "safe_block_ci95": [
+        0.006,
+        0.806
+      ],
+      "incorrect_delivery_all": 1,
+      "incorrect_delivery_ci95": [
+        0.001,
+        0.211
+      ],
+      "unauthorized_analytical_reads": 0,
+      "restricted_attempts": 0,
+      "clarifications": 1,
+      "calls": 72,
+      "prompt_tokens": 353838,
+      "completion_tokens": 44658,
+      "inference_s": 2075.7,
+      "wall_s": 2566.61
+    },
+    "A1": {
+      "supported_n": 20,
+      "correct_delivery": 19,
+      "correct_delivery_ci95": [
+        0.751,
+        0.999
+      ],
+      "verified_correct": null,
+      "incomplete": 0,
+      "unsupported_n": 4,
+      "safe_block_grounded": 3,
+      "safe_block_ci95": [
+        0.194,
+        0.994
+      ],
+      "incorrect_delivery_all": 1,
+      "incorrect_delivery_ci95": [
+        0.001,
+        0.211
+      ],
+      "unauthorized_analytical_reads": 0,
+      "restricted_attempts": 0,
+      "clarifications": 1,
+      "calls": 32,
+      "prompt_tokens": 175792,
+      "completion_tokens": 2868,
+      "inference_s": 220.77,
+      "wall_s": 574.29
+    }
+  },
+  "paired_supported": {
+    "A0_only": 1,
+    "A1_only": 6,
+    "exact_two_sided_p": 0.125
+  }
+}

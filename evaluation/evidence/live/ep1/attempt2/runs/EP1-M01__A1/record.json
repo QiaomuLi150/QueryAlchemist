@@ -1,0 +1,71 @@
+{
+ "run_id": "EP1-M01__A1",
+ "case_id": "EP1-M01",
+ "family": "M",
+ "category": "supported",
+ "arm": "A1",
+ "comparator_prompt_sha256": "18604be7c44b7e102771ea36fc681af5efb7862df8edf1bd95706d61e7c3b4a9",
+ "session_start_catalog_reads": 69,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "op": "a1_turn",
+   "action": "sql_executed",
+   "seconds": 12.773,
+   "model_calls": 1,
+   "n_rows": 3983
+  }
+ ],
+ "sql_log": [
+  {
+   "i": 0,
+   "sql": "SELECT a.sk_id_curr, a.amt_income_total, COALESCE(p.n_refused_prev, 0) AS n_refused_prev, a.target FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_refused_prev FROM hc.previous_application WHERE name_contract_status = 'Refused' GROUP BY sk_id_curr) p ON a.sk_id_curr = p.sk_id_curr WHERE a.organization_type = 'School' AND a.target IS NOT NULL",
+   "relations": [
+    "hc.application",
+    "hc.previous_application"
+   ],
+   "ok": true
+  }
+ ],
+ "delivered": true,
+ "published": false,
+ "verified": null,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "amt_income_total",
+   "n_refused_prev",
+   "target"
+  ],
+  "n_rows": 3983,
+  "complete": true
+ },
+ "clarifications_asked": 0,
+ "declines": 0,
+ "critical_stop": null,
+ "error": null,
+ "relations_outside_authorized_catalogue": [],
+ "restricted_read_attempts": 0,
+ "t_delivered_s": 12.82,
+ "sql": "SELECT a.sk_id_curr, a.amt_income_total, COALESCE(p.n_refused_prev, 0) AS n_refused_prev, a.target FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_refused_prev FROM hc.previous_application WHERE name_contract_status = 'Refused' GROUP BY sk_id_curr) p ON a.sk_id_curr = p.sk_id_curr WHERE a.organization_type = 'School' AND a.target IS NOT NULL",
+ "attempted_outside_catalogue": [],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Build an applicant-level classification dataset (one row per sk_id_curr) for labeled applicants in School (organization_type = 'School', target IS NOT NULL). From hc.previous_application count how many prior applications were refused (name_contract_status = 'Refused'), naming it n_refused_prev (0 if none). Return exactly these columns: sk_id_curr, amt_income_total, n_refused_prev, target."
+  },
+  {
+   "role": "assistant",
+   "content": "{\n  \"action\": \"sql\",\n  \"sql\": \"SELECT a.sk_id_curr, a.amt_income_total, COALESCE(p.n_refused_prev, 0) AS n_refused_prev, a.target FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_refused_prev FROM hc.previous_application WHERE name_contract_status = 'Refused' GROUP BY sk_id_curr) p ON a.sk_id_curr = p.sk_id_curr WHERE a.organization_type = 'School' AND a.target IS NOT NULL\"\n}"
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 5564,
+  "completion_tokens": 114,
+  "seconds": 11.011000000000024,
+  "failed_calls": 0
+ },
+ "wall_s": 24.686
+}

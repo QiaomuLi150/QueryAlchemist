@@ -1,0 +1,21 @@
+== 2026-12-22T19:48:59Z tier 10k build
+   disk 272 MB; load 27.37 27.28 26.96
+== 2026-12-22T19:49:02Z tier 10k run arms=D,G
+   disk 272 MB; load 28.24 27.63 27.13
+== 2026-12-22T19:51:01Z tier 10k dropped
+== 2026-12-22T19:51:01Z tier 100k build
+   disk 299 MB; load 28.30 27.65 27.14
+== 2026-12-22T19:51:05Z tier 100k run arms=D,G
+   disk 298 MB; load 33.41 31.17 28.70
+== 2026-12-22T19:54:50Z tier 100k dropped
+== 2026-12-22T19:54:50Z tier 1m build
+   disk 226 MB; load 32.75 31.15 28.73
+== 2026-12-22T19:55:04Z tier 1m run arms=D,G,G1
+   disk 281 MB; load 29.16 30.85 30.10
+== 2026-12-22T20:07:11Z tier 1m dropped
+== 2026-12-22T20:07:11Z tier 10m build
+   disk 1846 MB; load 28.86 30.27 29.98
+== 2026-12-22T20:09:01Z tier 10m run arms=D,G,G1
+   disk 1831 MB; load 32.13 32.73 33.87
+== 2026-12-22T20:51:43Z tier 10m dropped
+== 2026-12-22T20:51:43Z DONE

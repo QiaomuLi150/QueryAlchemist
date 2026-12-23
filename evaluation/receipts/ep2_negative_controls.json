@@ -1,0 +1,36 @@
+{
+ "ok": true,
+ "controls": {
+  "F": {
+   "row_order_invariant": true,
+   "column_order_invariant": true,
+   "one_value_changed_detected": true,
+   "row_dropped_detected": true,
+   "column_renamed_detected": true,
+   "different_population_detected": true
+  },
+  "J": {
+   "row_order_invariant": true,
+   "column_order_invariant": true,
+   "one_value_changed_detected": true,
+   "row_dropped_detected": true,
+   "column_renamed_detected": true,
+   "different_population_detected": true
+  },
+  "T": {
+   "row_order_invariant": true,
+   "column_order_invariant": true,
+   "one_value_changed_detected": true,
+   "row_dropped_detected": true,
+   "column_renamed_detected": true,
+   "different_population_detected": true
+  },
+  "G": {
+   "row_order_invariant": true,
+   "column_order_invariant": true,
+   "one_value_changed_detected": true,
+   "row_dropped_detected": true,
+   "column_renamed_detected": true
+  }
+ }
+}

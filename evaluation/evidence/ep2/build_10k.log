@@ -1,0 +1,2 @@
+{"tier": "10k", "labelled_applicants": 235, "gen_s": 0.4, "load_s": 1.5, "source_rows": 9761, "by_table": {"hc.application": 258, "hc.bureau": 751, "hc.bureau_balance": 3915, "hc.previous_application": 383, "hc.installments_payments": 1810, "hc.credit_card_balance": 834, "hc.pos_cash_balance": 1810}, "pgdata": "/tmp/qa_ep/pg_10k", "pg_bytes": 48722454}
+cells: {'F:all': 211, 'J:all': 211, 'T:all': 211, 'G:fixed': 2}

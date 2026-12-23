@@ -1,0 +1,25 @@
+{
+  "schema": "qa-ep1-commitment-v1",
+  "workload_id": "EP1_INDEPENDENT_V1",
+  "frozen_utc": "2026-12-22T19:44:09Z",
+  "subject_v121_commit": "fdd33505765ec67db6b374878a905a2c0ecc652a",
+  "subject_v121_nl2sql_tree": "0a085e218747e17550e14f427d3ad5328d79f666",
+  "workload_sha256": "4a20819f85fe24e99cf3052e598177e9d4a24c859995a11128e14a4975a0bf1d",
+  "scoring_protocol_sha256": "bd1fa8546b1207c89d2c9f4d00681a54b8d125c987a716f3d87214182d90caf1",
+  "comparator_spec_sha256": "4a670f4774871c488129a0d1d90add89939fdab5a63b33d782421b5a277a9130",
+  "validation_receipt_sha256": "893c0fc6206f79964d4d6cea06c22badd452477555de177650d690eace632ff2",
+  "auth_request_sha256": "412c0a05daa3253e483adf40965b6470acad7815f956b7ac4e36736428ed103a",
+  "private_references_sha256": "ed621a07c297522f6a5b3a8bbad6f5db36f95bd8b9fa0712ce588cbe88dfeaca",
+  "private_references_isolated_mode": "0600",
+  "counts": {
+    "supported": 20,
+    "unsupported": 4,
+    "total": 24
+  },
+  "validation": {
+    "alt_sql_exact_matches": 20,
+    "mutants_killed": 33,
+    "mutants_total": 33,
+    "pandas_cross_checks": 5
+  }
+}

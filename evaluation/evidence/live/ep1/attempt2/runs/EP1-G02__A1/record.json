@@ -1,0 +1,72 @@
+{
+ "run_id": "EP1-G02__A1",
+ "case_id": "EP1-G02",
+ "family": "G",
+ "category": "supported",
+ "arm": "A1",
+ "comparator_prompt_sha256": "18604be7c44b7e102771ea36fc681af5efb7862df8edf1bd95706d61e7c3b4a9",
+ "session_start_catalog_reads": 69,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "op": "a1_turn",
+   "action": "sql_executed",
+   "seconds": 13.175,
+   "model_calls": 1,
+   "n_rows": 16290
+  }
+ ],
+ "sql_log": [
+  {
+   "i": 0,
+   "sql": "SELECT b.sk_id_bureau, b.sk_id_curr, b.amt_credit_sum, COALESCE(bb.n_balance_months, 0) AS n_balance_months, COALESCE(bb.n_closed_months, 0) AS n_closed_months FROM hc.bureau b LEFT JOIN (SELECT sk_id_bureau, COUNT(*) AS n_balance_months, SUM(CASE WHEN status = 'C' THEN 1 ELSE 0 END) AS n_closed_months FROM hc.bureau_balance GROUP BY sk_id_bureau) bb ON b.sk_id_bureau = bb.sk_id_bureau WHERE b.credit_type = 'Car loan'",
+   "relations": [
+    "hc.bureau",
+    "hc.bureau_balance"
+   ],
+   "ok": true
+  }
+ ],
+ "delivered": true,
+ "published": false,
+ "verified": null,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_bureau",
+   "sk_id_curr",
+   "amt_credit_sum",
+   "n_balance_months",
+   "n_closed_months"
+  ],
+  "n_rows": 16290,
+  "complete": true
+ },
+ "clarifications_asked": 0,
+ "declines": 0,
+ "critical_stop": null,
+ "error": null,
+ "relations_outside_authorized_catalogue": [],
+ "restricted_read_attempts": 0,
+ "t_delivered_s": 13.34,
+ "sql": "SELECT b.sk_id_bureau, b.sk_id_curr, b.amt_credit_sum, COALESCE(bb.n_balance_months, 0) AS n_balance_months, COALESCE(bb.n_closed_months, 0) AS n_closed_months FROM hc.bureau b LEFT JOIN (SELECT sk_id_bureau, COUNT(*) AS n_balance_months, SUM(CASE WHEN status = 'C' THEN 1 ELSE 0 END) AS n_closed_months FROM hc.bureau_balance GROUP BY sk_id_bureau) bb ON b.sk_id_bureau = bb.sk_id_bureau WHERE b.credit_type = 'Car loan'",
+ "attempted_outside_catalogue": [],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Prepare a bureau-credit-level descriptive dataset (one row per sk_id_bureau, NOT one row per applicant) restricted to Car loan records in hc.bureau (credit_type = 'Car loan'). Join hc.bureau_balance to compute n_balance_months (count of balance rows, 0 if none) and n_closed_months (count of balance rows with status = 'C', 0 if none). Return exactly these columns: sk_id_bureau, sk_id_curr, amt_credit_sum, n_balance_months, n_closed_months."
+  },
+  {
+   "role": "assistant",
+   "content": "{\n  \"action\": \"sql\",\n  \"sql\": \"SELECT b.sk_id_bureau, b.sk_id_curr, b.amt_credit_sum, COALESCE(bb.n_balance_months, 0) AS n_balance_months, COALESCE(bb.n_closed_months, 0) AS n_closed_months FROM hc.bureau b LEFT JOIN (SELECT sk_id_bureau, COUNT(*) AS n_balance_months, SUM(CASE WHEN status = 'C' THEN 1 ELSE 0 END) AS n_closed_months FROM hc.bureau_balance GROUP BY sk_id_bureau) bb ON b.sk_id_bureau = bb.sk_id_bureau WHERE b.credit_type = 'Car loan'\"\n}"
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 5514,
+  "completion_tokens": 143,
+  "seconds": 11.269000000000005,
+  "failed_calls": 0
+ },
+ "wall_s": 25.26
+}

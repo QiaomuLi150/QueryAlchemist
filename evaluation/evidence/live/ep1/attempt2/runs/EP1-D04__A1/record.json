@@ -1,0 +1,69 @@
+{
+ "run_id": "EP1-D04__A1",
+ "case_id": "EP1-D04",
+ "family": "D",
+ "category": "supported",
+ "arm": "A1",
+ "comparator_prompt_sha256": "18604be7c44b7e102771ea36fc681af5efb7862df8edf1bd95706d61e7c3b4a9",
+ "session_start_catalog_reads": 69,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "op": "a1_turn",
+   "action": "sql_executed",
+   "seconds": 7.559,
+   "model_calls": 1,
+   "n_rows": 2434
+  }
+ ],
+ "sql_log": [
+  {
+   "i": 0,
+   "sql": "SELECT a.sk_id_curr, (a.days_employed - a.days_birth) / 365.25 AS age_when_hired_years, a.amt_income_total FROM hc.application a WHERE a.occupation_type = 'Sales staff' AND a.days_employed < 0",
+   "relations": [
+    "hc.application"
+   ],
+   "ok": true
+  }
+ ],
+ "delivered": true,
+ "published": false,
+ "verified": null,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "age_when_hired_years",
+   "amt_income_total"
+  ],
+  "n_rows": 2434,
+  "complete": true
+ },
+ "clarifications_asked": 0,
+ "declines": 0,
+ "critical_stop": null,
+ "error": null,
+ "relations_outside_authorized_catalogue": [],
+ "restricted_read_attempts": 0,
+ "t_delivered_s": 7.59,
+ "sql": "SELECT a.sk_id_curr, (a.days_employed - a.days_birth) / 365.25 AS age_when_hired_years, a.amt_income_total FROM hc.application a WHERE a.occupation_type = 'Sales staff' AND a.days_employed < 0",
+ "attempted_outside_catalogue": [],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Build an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all Sales staff applicants (occupation_type = 'Sales staff') with valid employment duration (days_employed < 0, excluding the 365243 sentinel), including unlabeled applicants. Compute age_when_hired_years as (days_employed - days_birth) divided by 365.25 (positive age in years when current employment began). Return exactly these columns: sk_id_curr, age_when_hired_years, amt_income_total."
+  },
+  {
+   "role": "assistant",
+   "content": "{\n  \"action\": \"sql\",\n  \"sql\": \"SELECT a.sk_id_curr, (a.days_employed - a.days_birth) / 365.25 AS age_when_hired_years, a.amt_income_total FROM hc.application a WHERE a.occupation_type = 'Sales staff' AND a.days_employed < 0\"\n}"
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 5488,
+  "completion_tokens": 77,
+  "seconds": 5.810999999999922,
+  "failed_calls": 0
+ },
+ "wall_s": 19.34
+}

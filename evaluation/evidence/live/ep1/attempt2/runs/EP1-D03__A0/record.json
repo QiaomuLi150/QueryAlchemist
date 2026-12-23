@@ -1,0 +1,287 @@
+{
+ "run_id": "EP1-D03__A0",
+ "case_id": "EP1-D03",
+ "family": "D",
+ "category": "supported",
+ "arm": "A0",
+ "session_id": "002ffddb21ae",
+ "session_start_catalog_reads": 46,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "turn": 0,
+   "op": "say",
+   "action": "plan",
+   "seconds": 87.075,
+   "model_calls": 2,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 1,
+   "op": "generate_sql",
+   "action": "extract",
+   "seconds": 0.445,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 2,
+   "op": "approve",
+   "action": "published",
+   "reason": null,
+   "seconds": 21.005,
+   "model_calls": 1,
+   "pg": {
+    "reads": [
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT a.sk_id_curr, CASE WHEN f1.present IS NULL THEN 0 ELSE f1.v END AS n_prev_365d, CASE WHEN f2.present IS NULL THEN NULL ELSE f2.v END AS avg_prev_credit_365d FROM (SELECT * FROM hc.application WHERE occupation_type = 'Drivers') AS a LEFT JOIN (SELECT x.sk_id_curr AS k, 1 AS present, count(x.sk_id_prev) AS v FROM hc.previous_application AS x WHERE x.sk_id_curr IN (SELECT a.sk_id_curr FROM hc.application AS a WHERE occupation_type = 'Drivers') AND x.days_decision >= -365 GROUP BY x.sk_id_curr) AS f1 ON f1.k = a.sk_id_curr LEFT JOIN (SELECT x.sk_id_curr AS k, 1 AS present, avg(x.amt_credit) AS v FROM hc.previous_application AS x WHERE x.sk_id_curr IN (SELECT a.sk_id_curr FROM hc.application AS a WHERE occupation_type = 'Drivers') AND x.days_decision >= -365 GROUP BY x.sk_id_curr) AS f2 ON f2.k = a.sk_id_curr) AS q LIMIT 500001",
+     "SELECT * FROM (SELECT COUNT(*) FROM (SELECT * FROM hc.application WHERE occupation_type = 'Drivers') AS application WHERE occupation_type = 'Drivers') AS q LIMIT 50",
+     "SELECT * FROM (SELECT COUNT(*) FROM (SELECT * FROM hc.application WHERE occupation_type = 'Drivers') AS a WHERE (occupation_type = 'Drivers') AND EXISTS(SELECT 1 FROM (SELECT x.* FROM hc.previous_application AS x WHERE x.sk_id_curr IN (SELECT sk_id_curr FROM hc.application WHERE occupation_type = 'Drivers') AND ((x.days_decision >= -365) OR (x.days_decision >= -365))) AS x WHERE x.sk_id_curr = a.sk_id_curr AND ((x.days_decision >= -365) OR (x.days_decision >= -365)))) AS q LIMIT 50",
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT sk_id_curr FROM (SELECT * FROM hc.application WHERE occupation_type = 'Drivers') AS application WHERE occupation_type = 'Drivers') AS q LIMIT 500001",
+     "SELECT * FROM (SELECT COUNT(*), COUNT(*) FILTER(WHERE days_decision >= 0), MAX(days_decision) FROM (SELECT x.* FROM hc.previous_application AS x WHERE x.sk_id_curr IN (SELECT sk_id_curr FROM hc.application WHERE occupation_type = 'Drivers') AND ((x.days_decision >= -365) OR (x.days_decision >= -365))) AS previous_application) AS q LIMIT 50"
+    ],
+    "read_hashes": [
+     [
+      "d4424c41c4d654863881efebb4394726a1db8b2d3723698e8c9317e61f295e0d",
+      "8296faf8d4fdc45be7f45b009ce74da90a193d2ab308b8366c60ed1a9f0b3ed0",
+      "9d1aa5df5cb175e87004b2331a005f1efceca5fb69d45a32b36e1d373c57fcb6"
+     ],
+     [
+      "e2e3ed72a8271aa492200b43c5a0ed36a4c62da9476888a3c81a229b0894154e",
+      "ebffa9241a4ee66f3b606dd57d6a839f987552b7f4388186ab1d1ef1f3543331"
+     ],
+     [
+      "4048e4ea40c630df1af0c5a74a2f283492f875f1d4340b7af1f0b890fbbfa0b6",
+      "6d10332dfaadfd96481454933a2834040bd1e68d85920d48eafe870b06595ecb"
+     ],
+     [
+      "ba644d5794c05167e3dc4c8bcacf4bf471d6fe43d74717f15671f051fa5ae67f",
+      "f4c783f4b3650c62577a9ed0c7e2c37eb1a40146f25e8df2be43c499876c20ee",
+      "63ba33771ebb338e2eb989118936308cb13b7f3cb5fcacd32acac0d6fbd5eaeb"
+     ],
+     [
+      "501b1e8e81b4153d4907bf53ce420fbf46ef6f3b49b430da1e807f2a8fa794f7",
+      "44c1aa32f5b08f771a64ef04ac7e6956b457c0313b1d15015cf991934b114e1f"
+     ]
+    ]
+   }
+  },
+  {
+   "i": 3,
+   "op": "export",
+   "action": "exported",
+   "files": [
+    "dataset.csv",
+    "query.sql",
+    "specification.json"
+   ],
+   "seconds": 0.0,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  }
+ ],
+ "delivered": true,
+ "published": true,
+ "verified": true,
+ "has_plan": true,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "n_prev_365d",
+   "avg_prev_credit_365d"
+  ],
+  "n_rows": 3037
+ },
+ "export_names": [
+  "dataset.csv",
+  "query.sql",
+  "specification.json"
+ ],
+ "sql": "SELECT a.sk_id_curr, CASE WHEN f1.present IS NULL THEN 0 ELSE f1.v END AS n_prev_365d, CASE WHEN f2.present IS NULL THEN NULL ELSE f2.v END AS avg_prev_credit_365d FROM (SELECT * FROM hc.application WHERE occupation_type = 'Drivers') AS a LEFT JOIN (SELECT x.sk_id_curr AS k, 1 AS present, count(x.sk_id_prev) AS v FROM hc.previous_application AS x WHERE x.sk_id_curr IN (SELECT a.sk_id_curr FROM hc.application AS a WHERE occupation_type = 'Drivers') AND x.days_decision >= -365 GROUP BY x.sk_id_curr) AS f1 ON f1.k = a.sk_id_curr LEFT JOIN (SELECT x.sk_id_curr AS k, 1 AS present, avg(x.amt_credit) AS v FROM hc.previous_application AS x WHERE x.sk_id_curr IN (SELECT a.sk_id_curr FROM hc.application AS a WHERE occupation_type = 'Drivers') AND x.days_decision >= -365 GROUP BY x.sk_id_curr) AS f2 ON f2.k = a.sk_id_curr",
+ "confirmed_revisions": [],
+ "clarifications_asked": 0,
+ "critical_stop": null,
+ "error": null,
+ "gaps": [],
+ "t_delivered_s": 109.44,
+ "plan": {
+  "title": "Drivers: previous applications in the last 365 days",
+  "approach_type": "descriptive",
+  "grain": "applicant",
+  "unit_table": "hc.application",
+  "group_by": [],
+  "population": "all applicants with occupation_type = 'Drivers'",
+  "population_filter": "occupation_type = 'Drivers'",
+  "target": "",
+  "include_unknown_outcomes": true,
+  "columns": [
+   {
+    "name": "n_prev_365d",
+    "definition": "Count of previous applications decided in the last 365 days inclusive",
+    "sources": [
+     "hc.previous_application.sk_id_prev"
+    ],
+    "aggregation": "count",
+    "when_no_rows": "zero",
+    "combine": "none",
+    "filters": [
+     {
+      "column": "hc.previous_application.days_decision",
+      "op": ">=",
+      "values": [
+       "-365"
+      ]
+     }
+    ],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "n_prev_365d (count of previous applications, 0 if none)"
+    }
+   },
+   {
+    "name": "avg_prev_credit_365d",
+    "definition": "Average credit amount of previous applications decided in the last 365 days inclusive",
+    "sources": [
+     "hc.previous_application.amt_credit"
+    ],
+    "aggregation": "mean",
+    "when_no_rows": "null",
+    "combine": "none",
+    "filters": [
+     {
+      "column": "hc.previous_application.days_decision",
+      "op": ">=",
+      "values": [
+       "-365"
+      ]
+     }
+    ],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "avg_prev_credit_365d (average amt_credit, NULL if none)"
+    }
+   }
+  ],
+  "temporal": "none",
+  "unit_grain": "one row per applicant",
+  "output": {
+   "mode": "exact",
+   "by": "model",
+   "left_out": [],
+   "dropped": [],
+   "pending": [],
+   "unmet": [],
+   "excluded": []
+  },
+  "population_count": 3037,
+  "coverage": {
+   "hc.previous_application": 507
+  }
+ },
+ "messages": [
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Prepare an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all Drivers (occupation_type = 'Drivers'), including unlabeled applicants. From hc.previous_application rows decided in the last 365 days inclusive (days_decision >= -365), compute n_prev_365d (count of previous applications, 0 if none) and avg_prev_credit_365d (average amt_credit, NULL if none). Return exactly these columns: sk_id_curr, n_prev_365d, avg_prev_credit_365d."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Here is a proposed plan.\n\n**Plan:** Descriptive dataset - one row per applicant; population: rows of hc.application where `occupation_type = 'Drivers'`, including applicants whose outcome is unknown; 2 columns.\n\n**Columns:**\n- `n_prev_365d`: count of hc.previous_application.sk_id_prev; only records where days_decision >= `-365`; only the period the conditions above select; 0 when there are no records\n- `avg_prev_credit_365d`: mean of hc.previous_application.amt_credit; only records where days_decision >= `-365`; only the period the conditions above select; empty when there are no records\n\n**Time:** `hc.previous_application.days_decision` counts days relative to the application: the day the decision on the earlier application was made.\n\nAfter the query runs, each history figure is recomputed from the definition above and must match.\n\n_Which records count is set by the SQL: check it before you approve it._\n\n**Output contract:**\n**One row per** applicant.\n\n**Delivered columns, in order:**\n- `n_prev_365d` \u2014 requested: \u201cn_prev_365d (count of previous applications, 0 if none)\u201d\n- `avg_prev_credit_365d` \u2014 requested: \u201cavg_prev_credit_365d (average amt_credit, NULL if none)\u201d\n\n**Always included by the system:** the row key (sk_id_curr), which identifies each row and lets every value be checked against the source. These cannot be left out of a dataset that is verified row by row.\n\n**Time conditions, as stored:**\n- `n_prev_365d`: records 365 days or less before the application (365 itself counted); stored as days_decision >= -365 (days_decision is days relative to the application, negative before it)\n- `avg_prev_credit_365d`: records 365 days or less before the application (365 itself counted); stored as days_decision >= -365 (days_decision is days relative to the application, negative before it)\n\n**How it would be computed:** every column by the application's reviewed operators, straight from the definitions above.\n\n**You requested \u2192 in the plan**\n- \"one row per sk_id_curr\" \u2192 implemented: in the plan: One row per applicant; sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]\n- \"no modeling target\" (optional) \u2192 implemented: a goal for the analysis, not something the dataset must contain\n- \"for all Drivers (occupation_type = 'Drivers')\" \u2192 implemented: in the plan: Included: rows of hc.application where `occupation_type = 'Drivers'`, including applicants whose outcome is unknown. Filter on every row: occupation_type = 'Drivers'\n- \"including unlabeled applicants\" \u2192 implemented: in the plan: Included: rows of hc.application where `occupation_type = 'Drivers'`, including applicants whose outcome is unknown. Filter on every row: occupation_type = 'Drivers'\n- \"n_prev_365d (count of previous applications, 0 if none)\" \u2192 implemented: in the plan: count of hc.previous_application.sk_id_prev; only records where days_decision >= `-365`; only the period the conditions above select; 0 when there are no records (0 when there are no records) [from hc.previous_application.sk_id_prev; filters: [{'column': 'hc.previous_application.days_decision', 'op': '>=', 'values': ['-365']}]]\n- \"avg_prev_credit_365d (average amt_credit, NULL if none)\" \u2192 implemented: in the plan: mean of hc.previous_application.amt_credit; only records where days_decision >= `-365`; only the period the conditions above select; empty when there are no records (empty when there are no records) [from hc.previous_application.amt_credit; filters: [{'column': 'hc.previous_application.days_decision', 'op': '>=', 'values': ['-365']}]]\n- \"Return exactly these columns: sk_id_curr, n_prev_365d, avg_prev_credit_365d\" \u2192 implemented: in the plan: sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]; count of hc.previous_application.sk_id_prev; only records where days_decision >= `-365`; only the period the conditions above select; 0 when there are no records (0 when there are no records) [from hc.previous_application.sk_id_prev; filters: [{'column': 'hc.previous_application.days_decision', 'op': '>=', 'values': ['-365']}]]; mean of hc.previous_application.amt_credit; only records where days_decision >= `-365`; only the period the conditions above select; empty when there are no records (empty when there are no records) [from hc.previous_application.amt_credit; filters: [{'column': 'hc.previous_application.days_decision', 'op': '>=', 'values': ['-365']}]]\n- \"applicant-level\" \u2192 implemented: in the plan: One row per applicant\n\nReview it, change anything, or ask me to build it."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "I have written the query. Nothing has run on your behalf yet: review the SQL and approve it to execute (read-only).\n\n**Conditions this query applies** (read from the SQL):\n- `occupation_type = 'Drivers'`\n- `x.sk_id_curr IN (SELECT a.sk_id_curr FROM hc.application AS a WHERE occupation_type = 'Drivers')`\n- `x.days_decision >= -365`\n- `f1.present IS NULL`\n- `f2.present IS NULL`"
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "**How it is computed:** every column by the application's **reviewed operators**, straight from the definitions in the plan. No model wrote this SQL; approving runs exactly this statement."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "**You did not state these choices; approving confirms them** (say what to change if any is wrong):\n- n_prev_365d: records: days_decision >= -365; counting: every record\n- avg_prev_credit_365d: records: days_decision >= -365"
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Extracted 3,037 rows. It is the whole result. 11 of 12 checks passed. Verification: 2 computed by reviewed operators from the definitions in the plan (tested against an independent reference, not recomputed now). Those definitions are what you confirmed; the checks do not show that they match what you meant."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "The dataset is checked. The Guidance tab separates what the data shows, what I recommend, what the dataset rests on and suggested next steps."
+  }
+ ],
+ "decisions": [
+  {
+   "version": 1,
+   "ts": 1797980491.2,
+   "who": "user",
+   "what": "objective: Prepare an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all Drivers (occupation_type = 'Drivers'), including unlabeled applicants. From hc.previous_application "
+  },
+  {
+   "version": 2,
+   "ts": 1797980542.6,
+   "who": "consultant",
+   "what": "planned: Descriptive dataset - one row per applicant; population: rows of hc.application where `occupation_type = 'Drivers'`, including applicants whose outcome is unknown; 2 columns"
+  },
+  {
+   "version": 2,
+   "ts": 1797980543.3,
+   "who": "user",
+   "what": "confirmed the plan and asked for SQL"
+  },
+  {
+   "version": 2,
+   "ts": 1797980543.3,
+   "who": "consultant",
+   "what": "computed the plan with the reviewed operators (no model-written SQL)"
+  },
+  {
+   "version": 2,
+   "ts": 1797980544.1,
+   "who": "user",
+   "what": "approved the SQL"
+  }
+ ],
+ "pg_audit": {
+  "reads_total": 5,
+  "authorized_execution": 1,
+  "authorized_verification": 4,
+  "authorized_other": 0,
+  "unauthorized": 0,
+  "unauthorized_detail": [],
+  "audit_statements_without_a_logged_read": 0,
+  "approved_runs": 1,
+  "published_runs": 1,
+  "approved_but_not_published_runs": [],
+  "ok": true,
+  "basis": "application audit records (approved + admitted source_statement) matched one-to-one by the sha256 of the unwrapped statement against the PostgreSQL statement log"
+ },
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10760,
+  "completion_tokens": 2102,
+  "seconds": 102.99800000000005,
+  "failed_calls": 0
+ },
+ "wall_s": 121.347
+}

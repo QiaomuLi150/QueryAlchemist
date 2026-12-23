@@ -1,0 +1,542 @@
+[
+{
+"panel": "fig1-0-F",
+"series": "governed F",
+"x": 98616,
+"y": 0.3443,
+"ymin": 0.3415,
+"ymax": 0.3649,
+"hollow": false
+},
+{
+"panel": "fig1-0-F",
+"series": "governed F",
+"x": 1002315,
+"y": 0.3707,
+"ymin": 0.3512,
+"ymax": 0.387,
+"hollow": false
+},
+{
+"panel": "fig1-0-F",
+"series": "governed F",
+"x": 10027398,
+"y": 0.5796,
+"ymin": 0.5603,
+"ymax": 0.612,
+"hollow": false
+},
+{
+"panel": "fig1-0-F",
+"series": "governed F (all 211 rows)",
+"x": 9761,
+"y": 0.3162,
+"ymin": 0.3049,
+"ymax": 0.3352,
+"hollow": true
+},
+{
+"panel": "fig1-0-F",
+"series": "direct F",
+"x": 98616,
+"y": 0.0099,
+"ymin": 0.0091,
+"ymax": 0.0113,
+"hollow": false
+},
+{
+"panel": "fig1-0-F",
+"series": "direct F",
+"x": 1002315,
+"y": 0.0217,
+"ymin": 0.0177,
+"ymax": 0.0266,
+"hollow": false
+},
+{
+"panel": "fig1-0-F",
+"series": "direct F",
+"x": 10027398,
+"y": 0.0538,
+"ymin": 0.0508,
+"ymax": 0.0593,
+"hollow": false
+},
+{
+"panel": "fig1-0-F",
+"series": "direct F (all 211 rows)",
+"x": 9761,
+"y": 0.0059,
+"ymin": 0.0048,
+"ymax": 0.0063,
+"hollow": true
+},
+{
+"panel": "fig1-0-J",
+"series": "governed J",
+"x": 98616,
+"y": 0.9604,
+"ymin": 0.9445,
+"ymax": 0.9795,
+"hollow": false
+},
+{
+"panel": "fig1-0-J",
+"series": "governed J",
+"x": 1002315,
+"y": 1.2292,
+"ymin": 1.201,
+"ymax": 1.2424,
+"hollow": false
+},
+{
+"panel": "fig1-0-J",
+"series": "governed J",
+"x": 10027398,
+"y": 2.6349,
+"ymin": 2.5749,
+"ymax": 2.7698,
+"hollow": false
+},
+{
+"panel": "fig1-0-J",
+"series": "governed J (all 211 rows)",
+"x": 9761,
+"y": 0.8587,
+"ymin": 0.845,
+"ymax": 0.8916,
+"hollow": true
+},
+{
+"panel": "fig1-0-J",
+"series": "direct J",
+"x": 98616,
+"y": 0.0247,
+"ymin": 0.0234,
+"ymax": 0.0362,
+"hollow": false
+},
+{
+"panel": "fig1-0-J",
+"series": "direct J",
+"x": 1002315,
+"y": 0.1102,
+"ymin": 0.1016,
+"ymax": 0.1229,
+"hollow": false
+},
+{
+"panel": "fig1-0-J",
+"series": "direct J",
+"x": 10027398,
+"y": 0.2702,
+"ymin": 0.2295,
+"ymax": 0.2889,
+"hollow": false
+},
+{
+"panel": "fig1-0-J",
+"series": "direct J (all 211 rows)",
+"x": 9761,
+"y": 0.0108,
+"ymin": 0.0097,
+"ymax": 0.0123,
+"hollow": true
+},
+{
+"panel": "fig1-0-T",
+"series": "governed T",
+"x": 98616,
+"y": 0.9093,
+"ymin": 0.8831,
+"ymax": 0.9196,
+"hollow": false
+},
+{
+"panel": "fig1-0-T",
+"series": "governed T",
+"x": 1002315,
+"y": 1.1604,
+"ymin": 1.1325,
+"ymax": 1.1804,
+"hollow": false
+},
+{
+"panel": "fig1-0-T",
+"series": "governed T",
+"x": 10027398,
+"y": 2.2185,
+"ymin": 2.1586,
+"ymax": 2.2842,
+"hollow": false
+},
+{
+"panel": "fig1-0-T",
+"series": "governed T (all 211 rows)",
+"x": 9761,
+"y": 0.8136,
+"ymin": 0.7637,
+"ymax": 0.8594,
+"hollow": true
+},
+{
+"panel": "fig1-0-T",
+"series": "direct T",
+"x": 98616,
+"y": 0.0205,
+"ymin": 0.0202,
+"ymax": 0.0216,
+"hollow": false
+},
+{
+"panel": "fig1-0-T",
+"series": "direct T",
+"x": 1002315,
+"y": 0.09,
+"ymin": 0.0879,
+"ymax": 0.108,
+"hollow": false
+},
+{
+"panel": "fig1-0-T",
+"series": "direct T",
+"x": 10027398,
+"y": 0.2175,
+"ymin": 0.1994,
+"ymax": 0.234,
+"hollow": false
+},
+{
+"panel": "fig1-0-T",
+"series": "direct T (all 211 rows)",
+"x": 9761,
+"y": 0.0098,
+"ymin": 0.009,
+"ymax": 0.0107,
+"hollow": true
+},
+{
+"panel": "fig1-0-G",
+"series": "governed G",
+"x": 9761,
+"y": 0.2985,
+"ymin": 0.2857,
+"ymax": 0.3095,
+"hollow": false
+},
+{
+"panel": "fig1-0-G",
+"series": "governed G",
+"x": 98616,
+"y": 0.3276,
+"ymin": 0.3204,
+"ymax": 0.347,
+"hollow": false
+},
+{
+"panel": "fig1-0-G",
+"series": "governed G",
+"x": 1002315,
+"y": 0.4008,
+"ymin": 0.3915,
+"ymax": 0.4086,
+"hollow": false
+},
+{
+"panel": "fig1-0-G",
+"series": "governed G",
+"x": 10027398,
+"y": 1.1684,
+"ymin": 1.1344,
+"ymax": 1.1761,
+"hollow": false
+},
+{
+"panel": "fig1-0-G",
+"series": "direct G",
+"x": 9761,
+"y": 0.0059,
+"ymin": 0.0059,
+"ymax": 0.0064,
+"hollow": false
+},
+{
+"panel": "fig1-0-G",
+"series": "direct G",
+"x": 98616,
+"y": 0.0102,
+"ymin": 0.0094,
+"ymax": 0.0111,
+"hollow": false
+},
+{
+"panel": "fig1-0-G",
+"series": "direct G",
+"x": 1002315,
+"y": 0.0513,
+"ymin": 0.0475,
+"ymax": 0.0551,
+"hollow": false
+},
+{
+"panel": "fig1-0-G",
+"series": "direct G",
+"x": 10027398,
+"y": 0.2261,
+"ymin": 0.2091,
+"ymax": 0.2325,
+"hollow": false
+},
+{
+"panel": "fig1-1-F",
+"series": "governed F",
+"x": 1002315,
+"y": 0.5209,
+"ymin": 0.5055,
+"ymax": 0.5408,
+"hollow": false
+},
+{
+"panel": "fig1-1-F",
+"series": "governed F",
+"x": 10027398,
+"y": 0.7341,
+"ymin": 0.7197,
+"ymax": 0.7431,
+"hollow": false
+},
+{
+"panel": "fig1-1-F",
+"series": "direct F",
+"x": 1002315,
+"y": 0.0497,
+"ymin": 0.049,
+"ymax": 0.056,
+"hollow": false
+},
+{
+"panel": "fig1-1-F",
+"series": "direct F",
+"x": 10027398,
+"y": 0.087,
+"ymin": 0.085,
+"ymax": 0.0944,
+"hollow": false
+},
+{
+"panel": "fig1-1-J",
+"series": "governed J",
+"x": 1002315,
+"y": 1.7372,
+"ymin": 1.6967,
+"ymax": 1.7653,
+"hollow": false
+},
+{
+"panel": "fig1-1-J",
+"series": "governed J",
+"x": 10027398,
+"y": 3.7512,
+"ymin": 3.6956,
+"ymax": 3.9374,
+"hollow": false
+},
+{
+"panel": "fig1-1-J",
+"series": "direct J",
+"x": 1002315,
+"y": 0.2138,
+"ymin": 0.1926,
+"ymax": 0.2319,
+"hollow": false
+},
+{
+"panel": "fig1-1-J",
+"series": "direct J",
+"x": 10027398,
+"y": 0.4498,
+"ymin": 0.4434,
+"ymax": 0.4681,
+"hollow": false
+},
+{
+"panel": "fig1-1-T",
+"series": "governed T",
+"x": 1002315,
+"y": 1.4879,
+"ymin": 1.4495,
+"ymax": 1.567,
+"hollow": false
+},
+{
+"panel": "fig1-1-T",
+"series": "governed T",
+"x": 10027398,
+"y": 3.433,
+"ymin": 3.3003,
+"ymax": 3.5706,
+"hollow": false
+},
+{
+"panel": "fig1-1-T",
+"series": "direct T",
+"x": 1002315,
+"y": 0.1563,
+"ymin": 0.1476,
+"ymax": 0.1902,
+"hollow": false
+},
+{
+"panel": "fig1-1-T",
+"series": "direct T",
+"x": 10027398,
+"y": 0.3917,
+"ymin": 0.3494,
+"ymax": 0.3985,
+"hollow": false
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio F",
+"x": 98616,
+"y": 34.77777777777777,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio F",
+"x": 1002315,
+"y": 17.082949308755758,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio F",
+"x": 10027398,
+"y": 10.773234200743495,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio F (all 211 rows)",
+"x": 9761,
+"y": 53.59322033898305,
+"ymin": null,
+"ymax": null,
+"hollow": true
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio J",
+"x": 98616,
+"y": 38.88259109311741,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio J",
+"x": 1002315,
+"y": 11.154264972776769,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio J",
+"x": 10027398,
+"y": 9.751665433012583,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio J (all 211 rows)",
+"x": 9761,
+"y": 79.50925925925925,
+"ymin": null,
+"ymax": null,
+"hollow": true
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio T",
+"x": 98616,
+"y": 44.356097560975606,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio T",
+"x": 1002315,
+"y": 12.893333333333334,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio T",
+"x": 10027398,
+"y": 10.200000000000001,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio T (all 211 rows)",
+"x": 9761,
+"y": 83.0204081632653,
+"ymin": null,
+"ymax": null,
+"hollow": true
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio G",
+"x": 9761,
+"y": 50.59322033898305,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio G",
+"x": 98616,
+"y": 32.11764705882353,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio G",
+"x": 1002315,
+"y": 7.812865497076023,
+"ymin": null,
+"ymax": null,
+"hollow": false
+},
+{
+"panel": "fig1-1-G",
+"series": "ratio G",
+"x": 10027398,
+"y": 5.167624944714729,
+"ymin": null,
+"ymax": null,
+"hollow": false
+}
+]

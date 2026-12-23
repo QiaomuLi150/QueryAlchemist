@@ -1,0 +1,506 @@
+[
+{
+"panel": "fig2-F",
+"series": "execute approved statement",
+"group": "F:1000 direct",
+"value": 0.0514
+},
+{
+"panel": "fig2-F",
+"series": "export",
+"group": "F:1000 direct",
+"value": 0.0027
+},
+{
+"panel": "fig2-F",
+"series": "compile (generate SQL)",
+"group": "F:1000 governed",
+"value": 0.09
+},
+{
+"panel": "fig2-F",
+"series": "execute approved statement",
+"group": "F:1000 governed",
+"value": 0.14
+},
+{
+"panel": "fig2-F",
+"series": "verification",
+"group": "F:1000 governed",
+"value": 0.24
+},
+{
+"panel": "fig2-F",
+"series": "profile, guidance, save, gateway",
+"group": "F:1000 governed",
+"value": 0.0862
+},
+{
+"panel": "fig2-F",
+"series": "export",
+"group": "F:1000 governed",
+"value": 0.0222
+},
+{
+"panel": "fig2-F",
+"series": "execute approved statement",
+"group": "F:10000 direct",
+"value": 0.0665
+},
+{
+"panel": "fig2-F",
+"series": "export",
+"group": "F:10000 direct",
+"value": 0.0214
+},
+{
+"panel": "fig2-F",
+"series": "compile (generate SQL)",
+"group": "F:10000 governed",
+"value": 0.0927
+},
+{
+"panel": "fig2-F",
+"series": "execute approved statement",
+"group": "F:10000 governed",
+"value": 0.16
+},
+{
+"panel": "fig2-F",
+"series": "verification",
+"group": "F:10000 governed",
+"value": 0.28
+},
+{
+"panel": "fig2-F",
+"series": "profile, guidance, save, gateway",
+"group": "F:10000 governed",
+"value": 0.1360999999999999
+},
+{
+"panel": "fig2-F",
+"series": "export",
+"group": "F:10000 governed",
+"value": 0.0642
+},
+{
+"panel": "fig2-F",
+"series": "execute approved statement",
+"group": "F:100000 direct",
+"value": 0.2639
+},
+{
+"panel": "fig2-F",
+"series": "export",
+"group": "F:100000 direct",
+"value": 0.2142
+},
+{
+"panel": "fig2-F",
+"series": "compile (generate SQL)",
+"group": "F:100000 governed",
+"value": 0.0925
+},
+{
+"panel": "fig2-F",
+"series": "execute approved statement",
+"group": "F:100000 governed",
+"value": 0.42
+},
+{
+"panel": "fig2-F",
+"series": "verification",
+"group": "F:100000 governed",
+"value": 0.93
+},
+{
+"panel": "fig2-F",
+"series": "profile, guidance, save, gateway",
+"group": "F:100000 governed",
+"value": 1.0907
+},
+{
+"panel": "fig2-F",
+"series": "export",
+"group": "F:100000 governed",
+"value": 0.4883
+},
+{
+"panel": "fig2-F",
+"series": "execute approved statement",
+"group": "F:all direct",
+"value": 0.4497
+},
+{
+"panel": "fig2-F",
+"series": "export",
+"group": "F:all direct",
+"value": 0.4747
+},
+{
+"panel": "fig2-F",
+"series": "compile (generate SQL)",
+"group": "F:all governed",
+"value": 0.0875
+},
+{
+"panel": "fig2-F",
+"series": "execute approved statement",
+"group": "F:all governed",
+"value": 0.7
+},
+{
+"panel": "fig2-F",
+"series": "verification",
+"group": "F:all governed",
+"value": 1.4
+},
+{
+"panel": "fig2-F",
+"series": "profile, guidance, save, gateway",
+"group": "F:all governed",
+"value": 1.8652000000000002
+},
+{
+"panel": "fig2-F",
+"series": "export",
+"group": "F:all governed",
+"value": 1.0199
+},
+{
+"panel": "fig2-J",
+"series": "execute approved statement",
+"group": "J:1000 direct",
+"value": 0.2685
+},
+{
+"panel": "fig2-J",
+"series": "export",
+"group": "J:1000 direct",
+"value": 0.0017
+},
+{
+"panel": "fig2-J",
+"series": "compile (generate SQL)",
+"group": "J:1000 governed",
+"value": 0.2279
+},
+{
+"panel": "fig2-J",
+"series": "execute approved statement",
+"group": "J:1000 governed",
+"value": 0.63
+},
+{
+"panel": "fig2-J",
+"series": "verification",
+"group": "J:1000 governed",
+"value": 1.66
+},
+{
+"panel": "fig2-J",
+"series": "profile, guidance, save, gateway",
+"group": "J:1000 governed",
+"value": 0.0959000000000001
+},
+{
+"panel": "fig2-J",
+"series": "export",
+"group": "J:1000 governed",
+"value": 0.0226
+},
+{
+"panel": "fig2-J",
+"series": "execute approved statement",
+"group": "J:10000 direct",
+"value": 0.4349
+},
+{
+"panel": "fig2-J",
+"series": "export",
+"group": "J:10000 direct",
+"value": 0.015
+},
+{
+"panel": "fig2-J",
+"series": "compile (generate SQL)",
+"group": "J:10000 governed",
+"value": 0.2342
+},
+{
+"panel": "fig2-J",
+"series": "execute approved statement",
+"group": "J:10000 governed",
+"value": 1.12
+},
+{
+"panel": "fig2-J",
+"series": "verification",
+"group": "J:10000 governed",
+"value": 2.18
+},
+{
+"panel": "fig2-J",
+"series": "profile, guidance, save, gateway",
+"group": "J:10000 governed",
+"value": 0.15579999999999972
+},
+{
+"panel": "fig2-J",
+"series": "export",
+"group": "J:10000 governed",
+"value": 0.0524
+},
+{
+"panel": "fig2-J",
+"series": "execute approved statement",
+"group": "J:100000 direct",
+"value": 1.5482
+},
+{
+"panel": "fig2-J",
+"series": "export",
+"group": "J:100000 direct",
+"value": 0.1399
+},
+{
+"panel": "fig2-J",
+"series": "compile (generate SQL)",
+"group": "J:100000 governed",
+"value": 0.23
+},
+{
+"panel": "fig2-J",
+"series": "execute approved statement",
+"group": "J:100000 governed",
+"value": 1.81
+},
+{
+"panel": "fig2-J",
+"series": "verification",
+"group": "J:100000 governed",
+"value": 5.22
+},
+{
+"panel": "fig2-J",
+"series": "profile, guidance, save, gateway",
+"group": "J:100000 governed",
+"value": 1.0467000000000004
+},
+{
+"panel": "fig2-J",
+"series": "export",
+"group": "J:100000 governed",
+"value": 0.3376
+},
+{
+"panel": "fig2-J",
+"series": "execute approved statement",
+"group": "J:all direct",
+"value": 2.015
+},
+{
+"panel": "fig2-J",
+"series": "export",
+"group": "J:all direct",
+"value": 0.3077
+},
+{
+"panel": "fig2-J",
+"series": "compile (generate SQL)",
+"group": "J:all governed",
+"value": 0.2288
+},
+{
+"panel": "fig2-J",
+"series": "execute approved statement",
+"group": "J:all governed",
+"value": 2.4
+},
+{
+"panel": "fig2-J",
+"series": "verification",
+"group": "J:all governed",
+"value": 6.82
+},
+{
+"panel": "fig2-J",
+"series": "profile, guidance, save, gateway",
+"group": "J:all governed",
+"value": 1.9212999999999987
+},
+{
+"panel": "fig2-J",
+"series": "export",
+"group": "J:all governed",
+"value": 0.6849
+},
+{
+"panel": "fig2-T",
+"series": "execute approved statement",
+"group": "T:1000 direct",
+"value": 0.2158
+},
+{
+"panel": "fig2-T",
+"series": "export",
+"group": "T:1000 direct",
+"value": 0.0017
+},
+{
+"panel": "fig2-T",
+"series": "compile (generate SQL)",
+"group": "T:1000 governed",
+"value": 0.2063
+},
+{
+"panel": "fig2-T",
+"series": "execute approved statement",
+"group": "T:1000 governed",
+"value": 0.55
+},
+{
+"panel": "fig2-T",
+"series": "verification",
+"group": "T:1000 governed",
+"value": 1.35
+},
+{
+"panel": "fig2-T",
+"series": "profile, guidance, save, gateway",
+"group": "T:1000 governed",
+"value": 0.08479999999999976
+},
+{
+"panel": "fig2-T",
+"series": "export",
+"group": "T:1000 governed",
+"value": 0.0212
+},
+{
+"panel": "fig2-T",
+"series": "execute approved statement",
+"group": "T:10000 direct",
+"value": 0.3671
+},
+{
+"panel": "fig2-T",
+"series": "export",
+"group": "T:10000 direct",
+"value": 0.0244
+},
+{
+"panel": "fig2-T",
+"series": "compile (generate SQL)",
+"group": "T:10000 governed",
+"value": 0.1992
+},
+{
+"panel": "fig2-T",
+"series": "execute approved statement",
+"group": "T:10000 governed",
+"value": 0.9
+},
+{
+"panel": "fig2-T",
+"series": "verification",
+"group": "T:10000 governed",
+"value": 2.04
+},
+{
+"panel": "fig2-T",
+"series": "profile, guidance, save, gateway",
+"group": "T:10000 governed",
+"value": 0.23960000000000026
+},
+{
+"panel": "fig2-T",
+"series": "export",
+"group": "T:10000 governed",
+"value": 0.0447
+},
+{
+"panel": "fig2-T",
+"series": "execute approved statement",
+"group": "T:100000 direct",
+"value": 1.1627
+},
+{
+"panel": "fig2-T",
+"series": "export",
+"group": "T:100000 direct",
+"value": 0.1188
+},
+{
+"panel": "fig2-T",
+"series": "compile (generate SQL)",
+"group": "T:100000 governed",
+"value": 0.2084
+},
+{
+"panel": "fig2-T",
+"series": "execute approved statement",
+"group": "T:100000 governed",
+"value": 1.6
+},
+{
+"panel": "fig2-T",
+"series": "verification",
+"group": "T:100000 governed",
+"value": 3.9
+},
+{
+"panel": "fig2-T",
+"series": "profile, guidance, save, gateway",
+"group": "T:100000 governed",
+"value": 0.9265999999999992
+},
+{
+"panel": "fig2-T",
+"series": "export",
+"group": "T:100000 governed",
+"value": 0.2717
+},
+{
+"panel": "fig2-T",
+"series": "execute approved statement",
+"group": "T:all direct",
+"value": 1.2736
+},
+{
+"panel": "fig2-T",
+"series": "export",
+"group": "T:all direct",
+"value": 0.2364
+},
+{
+"panel": "fig2-T",
+"series": "compile (generate SQL)",
+"group": "T:all governed",
+"value": 0.1985
+},
+{
+"panel": "fig2-T",
+"series": "execute approved statement",
+"group": "T:all governed",
+"value": 1.91
+},
+{
+"panel": "fig2-T",
+"series": "verification",
+"group": "T:all governed",
+"value": 5.14
+},
+{
+"panel": "fig2-T",
+"series": "profile, guidance, save, gateway",
+"group": "T:all governed",
+"value": 1.7153
+},
+{
+"panel": "fig2-T",
+"series": "export",
+"group": "T:all governed",
+"value": 0.537
+}
+]

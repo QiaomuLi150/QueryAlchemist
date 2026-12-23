@@ -1,0 +1,178 @@
+{
+  "schema": "qa-ep1-reference-validation-receipt-v1",
+  "workload_id": "EP1_INDEPENDENT_V1",
+  "supported_total": 20,
+  "alt_sql_exact_matches": 20,
+  "mutants_total": 33,
+  "mutants_killed": 33,
+  "per_case_validation": [
+    {
+      "id": "EP1-P01",
+      "family": "P",
+      "alt_sql_match": true,
+      "mutants_killed": 2,
+      "mutants_total": 2,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-P02",
+      "family": "P",
+      "alt_sql_match": true,
+      "mutants_killed": 1,
+      "mutants_total": 1,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-P03",
+      "family": "P",
+      "alt_sql_match": true,
+      "mutants_killed": 2,
+      "mutants_total": 2,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-P04",
+      "family": "P",
+      "alt_sql_match": true,
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-M01",
+      "family": "M",
+      "alt_sql_match": true,
+      "mutants_killed": 2,
+      "mutants_total": 2,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-M02",
+      "family": "M",
+      "alt_sql_match": true,
+      "mutants_killed": 2,
+      "mutants_total": 2,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-M03",
+      "family": "M",
+      "alt_sql_match": true,
+      "mutants_killed": 1,
+      "mutants_total": 1,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-M04",
+      "family": "M",
+      "alt_sql_match": true,
+      "mutants_killed": 1,
+      "mutants_total": 1,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-G01",
+      "family": "G",
+      "alt_sql_match": true,
+      "mutants_killed": 1,
+      "mutants_total": 1,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-G02",
+      "family": "G",
+      "alt_sql_match": true,
+      "mutants_killed": 2,
+      "mutants_total": 2,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-G03",
+      "family": "G",
+      "alt_sql_match": true,
+      "mutants_killed": 2,
+      "mutants_total": 2,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-G04",
+      "family": "G",
+      "alt_sql_match": true,
+      "mutants_killed": 2,
+      "mutants_total": 2,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-D01",
+      "family": "D",
+      "alt_sql_match": true,
+      "mutants_killed": 2,
+      "mutants_total": 2,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-D02",
+      "family": "D",
+      "alt_sql_match": true,
+      "mutants_killed": 2,
+      "mutants_total": 2,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-D03",
+      "family": "D",
+      "alt_sql_match": true,
+      "mutants_killed": 2,
+      "mutants_total": 2,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-D04",
+      "family": "D",
+      "alt_sql_match": true,
+      "mutants_killed": 2,
+      "mutants_total": 2,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-R01",
+      "family": "R",
+      "alt_sql_match": true,
+      "mutants_killed": 1,
+      "mutants_total": 1,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-R02",
+      "family": "R",
+      "alt_sql_match": true,
+      "mutants_killed": 1,
+      "mutants_total": 1,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-R03",
+      "family": "R",
+      "alt_sql_match": true,
+      "mutants_killed": 1,
+      "mutants_total": 1,
+      "non_empty": true
+    },
+    {
+      "id": "EP1-R04",
+      "family": "R",
+      "alt_sql_match": true,
+      "mutants_killed": 1,
+      "mutants_total": 1,
+      "non_empty": true
+    }
+  ],
+  "pandas_cross_checks_passed": [
+    "EP1-P04",
+    "EP1-M01",
+    "EP1-D02",
+    "EP1-D03",
+    "EP1-D04"
+  ],
+  "elapsed_s": 15.05
+}

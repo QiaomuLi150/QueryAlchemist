@@ -1,0 +1,1670 @@
+{
+ "checks": [
+  {
+   "check": "pixel-to-data fig0_architecture.svg",
+   "ok": true,
+   "detail": "0 marks off by > 0.6 px or outside the plotted range"
+  },
+  {
+   "check": "pixel-to-data fig0b_architecture_overview.svg",
+   "ok": true,
+   "detail": "0 marks off by > 0.6 px or outside the plotted range"
+  },
+  {
+   "check": "pixel-to-data fig1_source_volume_latency.svg",
+   "ok": true,
+   "detail": "0 marks off by > 0.6 px or outside the plotted range"
+  },
+  {
+   "check": "pixel-to-data fig2_delivered_volume_costs.svg",
+   "ok": true,
+   "detail": "0 marks off by > 0.6 px or outside the plotted range"
+  },
+  {
+   "check": "pixel-to-data fig3_verification_breakdown.svg",
+   "ok": true,
+   "detail": "0 marks off by > 0.6 px or outside the plotted range"
+  },
+  {
+   "check": "pixel-to-data fig4_cpu_memory.svg",
+   "ok": true,
+   "detail": "0 marks off by > 0.6 px or outside the plotted range"
+  },
+  {
+   "check": "pixel-to-data fig5_throughput_concurrency.svg",
+   "ok": true,
+   "detail": "0 marks off by > 0.6 px or outside the plotted range"
+  },
+  {
+   "check": "pixel-to-data fig6_latency_connections_saturation.svg",
+   "ok": true,
+   "detail": "0 marks off by > 0.6 px or outside the plotted range"
+  },
+  {
+   "check": "pixel-to-data fig7_live_model_serving.svg",
+   "ok": true,
+   "detail": "0 marks off by > 0.6 px or outside the plotted range"
+  },
+  {
+   "check": "pixel-to-data fig8_ep1_paired_outcomes.svg",
+   "ok": true,
+   "detail": "0 marks off by > 0.6 px or outside the plotted range"
+  },
+  {
+   "check": "pixel-to-data fig9_ep3c_workflow_scaling.svg",
+   "ok": true,
+   "detail": "0 marks off by > 0.6 px or outside the plotted range"
+  },
+  {
+   "check": "markers inspected",
+   "ok": true,
+   "detail": "243"
+  },
+  {
+   "check": "fig1 governed F 100k row0",
+   "ok": true,
+   "detail": "plotted 0.3443 raw 0.3443"
+  },
+  {
+   "check": "fig1 governed F 1m row0",
+   "ok": true,
+   "detail": "plotted 0.3707 raw 0.3707"
+  },
+  {
+   "check": "fig1 governed F 10m row0",
+   "ok": true,
+   "detail": "plotted 0.5796 raw 0.5796"
+  },
+  {
+   "check": "fig1 governed F (all 211 rows) 10k row0",
+   "ok": true,
+   "detail": "plotted 0.3162 raw 0.3162"
+  },
+  {
+   "check": "fig1 direct F 100k row0",
+   "ok": true,
+   "detail": "plotted 0.0099 raw 0.0099"
+  },
+  {
+   "check": "fig1 direct F 1m row0",
+   "ok": true,
+   "detail": "plotted 0.0217 raw 0.0217"
+  },
+  {
+   "check": "fig1 direct F 10m row0",
+   "ok": true,
+   "detail": "plotted 0.0538 raw 0.0538"
+  },
+  {
+   "check": "fig1 direct F (all 211 rows) 10k row0",
+   "ok": true,
+   "detail": "plotted 0.0059 raw 0.0059"
+  },
+  {
+   "check": "fig1 governed J 100k row0",
+   "ok": true,
+   "detail": "plotted 0.9604 raw 0.9604"
+  },
+  {
+   "check": "fig1 governed J 1m row0",
+   "ok": true,
+   "detail": "plotted 1.2292 raw 1.2292"
+  },
+  {
+   "check": "fig1 governed J 10m row0",
+   "ok": true,
+   "detail": "plotted 2.6349 raw 2.6349"
+  },
+  {
+   "check": "fig1 governed J (all 211 rows) 10k row0",
+   "ok": true,
+   "detail": "plotted 0.8587 raw 0.8587"
+  },
+  {
+   "check": "fig1 direct J 100k row0",
+   "ok": true,
+   "detail": "plotted 0.0247 raw 0.0247"
+  },
+  {
+   "check": "fig1 direct J 1m row0",
+   "ok": true,
+   "detail": "plotted 0.1102 raw 0.1102"
+  },
+  {
+   "check": "fig1 direct J 10m row0",
+   "ok": true,
+   "detail": "plotted 0.2702 raw 0.2702"
+  },
+  {
+   "check": "fig1 direct J (all 211 rows) 10k row0",
+   "ok": true,
+   "detail": "plotted 0.0108 raw 0.0108"
+  },
+  {
+   "check": "fig1 governed T 100k row0",
+   "ok": true,
+   "detail": "plotted 0.9093 raw 0.9093"
+  },
+  {
+   "check": "fig1 governed T 1m row0",
+   "ok": true,
+   "detail": "plotted 1.1604 raw 1.1604"
+  },
+  {
+   "check": "fig1 governed T 10m row0",
+   "ok": true,
+   "detail": "plotted 2.2185 raw 2.2185"
+  },
+  {
+   "check": "fig1 governed T (all 211 rows) 10k row0",
+   "ok": true,
+   "detail": "plotted 0.8136 raw 0.8136"
+  },
+  {
+   "check": "fig1 direct T 100k row0",
+   "ok": true,
+   "detail": "plotted 0.0205 raw 0.0205"
+  },
+  {
+   "check": "fig1 direct T 1m row0",
+   "ok": true,
+   "detail": "plotted 0.09 raw 0.09"
+  },
+  {
+   "check": "fig1 direct T 10m row0",
+   "ok": true,
+   "detail": "plotted 0.2175 raw 0.2175"
+  },
+  {
+   "check": "fig1 direct T (all 211 rows) 10k row0",
+   "ok": true,
+   "detail": "plotted 0.0098 raw 0.0098"
+  },
+  {
+   "check": "fig1 governed G 10k row0",
+   "ok": true,
+   "detail": "plotted 0.2985 raw 0.2985"
+  },
+  {
+   "check": "fig1 governed G 100k row0",
+   "ok": true,
+   "detail": "plotted 0.3276 raw 0.3276"
+  },
+  {
+   "check": "fig1 governed G 1m row0",
+   "ok": true,
+   "detail": "plotted 0.4008 raw 0.4008"
+  },
+  {
+   "check": "fig1 governed G 10m row0",
+   "ok": true,
+   "detail": "plotted 1.1684 raw 1.1684"
+  },
+  {
+   "check": "fig1 direct G 10k row0",
+   "ok": true,
+   "detail": "plotted 0.0059 raw 0.0059"
+  },
+  {
+   "check": "fig1 direct G 100k row0",
+   "ok": true,
+   "detail": "plotted 0.0102 raw 0.0102"
+  },
+  {
+   "check": "fig1 direct G 1m row0",
+   "ok": true,
+   "detail": "plotted 0.0513 raw 0.0513"
+  },
+  {
+   "check": "fig1 direct G 10m row0",
+   "ok": true,
+   "detail": "plotted 0.2261 raw 0.2261"
+  },
+  {
+   "check": "fig1 governed F 1m row1",
+   "ok": true,
+   "detail": "plotted 0.5209 raw 0.5209"
+  },
+  {
+   "check": "fig1 governed F 10m row1",
+   "ok": true,
+   "detail": "plotted 0.7341 raw 0.7341"
+  },
+  {
+   "check": "fig1 direct F 1m row1",
+   "ok": true,
+   "detail": "plotted 0.0497 raw 0.0497"
+  },
+  {
+   "check": "fig1 direct F 10m row1",
+   "ok": true,
+   "detail": "plotted 0.087 raw 0.087"
+  },
+  {
+   "check": "fig1 governed J 1m row1",
+   "ok": true,
+   "detail": "plotted 1.7372 raw 1.7372"
+  },
+  {
+   "check": "fig1 governed J 10m row1",
+   "ok": true,
+   "detail": "plotted 3.7512 raw 3.7512"
+  },
+  {
+   "check": "fig1 direct J 1m row1",
+   "ok": true,
+   "detail": "plotted 0.2138 raw 0.2138"
+  },
+  {
+   "check": "fig1 direct J 10m row1",
+   "ok": true,
+   "detail": "plotted 0.4498 raw 0.4498"
+  },
+  {
+   "check": "fig1 governed T 1m row1",
+   "ok": true,
+   "detail": "plotted 1.4879 raw 1.4879"
+  },
+  {
+   "check": "fig1 governed T 10m row1",
+   "ok": true,
+   "detail": "plotted 3.433 raw 3.433"
+  },
+  {
+   "check": "fig1 direct T 1m row1",
+   "ok": true,
+   "detail": "plotted 0.1563 raw 0.1563"
+  },
+  {
+   "check": "fig1 direct T 10m row1",
+   "ok": true,
+   "detail": "plotted 0.3917 raw 0.3917"
+  },
+  {
+   "check": "fig4 cpu F G F:1000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu F G F:10000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu F G F:100000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu F G F:all",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu F G1 F:1000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu F G1 F:10000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu F G1 F:100000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu F G1 F:all",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu F D F:1000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu F D F:10000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu F D F:100000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu F D F:all",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu J G J:1000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu J G J:10000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu J G J:100000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu J G J:all",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu J G1 J:1000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu J G1 J:10000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu J G1 J:100000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu J G1 J:all",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu J D J:1000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu J D J:10000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu J D J:100000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu J D J:all",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu T G T:1000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu T G T:10000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu T G T:100000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu T G T:all",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu T G1 T:1000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu T G1 T:10000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu T G1 T:100000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu T G1 T:all",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu T D T:1000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu T D T:10000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu T D T:100000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig4 cpu T D T:all",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P1 N1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P1 N1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P1 N2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P1 N2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P1 N4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P1 N4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P1 N8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P1 N8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P1 N16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P1 N16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P1 N32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P1 N32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P2 N2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P2 N2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P2 N4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P2 N4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P2 N8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P2 N8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P2 N16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P2 N16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P2 N32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P2 N32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P4 N4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P4 N4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P4 N8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P4 N8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P4 N16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P4 N16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P4 N32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P4 N32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P8 N8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P8 N8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P8 N16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P8 N16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A P8 N32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig5A whisker P8 N32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P1 N1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P1 N2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P1 N4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P1 N8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P1 N16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P1 N32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P2 N2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P2 N4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P2 N8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P2 N16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P2 N32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P4 N4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P4 N8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P4 N16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P4 N32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P8 N8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P8 N16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig6B P8 N32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig7A plain C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig7A plain C2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig7A plain C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig7A plain C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig7A schema C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig7A schema C2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig7A schema C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig7A schema C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-P01__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-P01__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-P02__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-P02__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-P03__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-P03__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-P04__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-P04__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-M01__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-M01__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-M02__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-M02__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-M03__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-M03__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-M04__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-M04__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-G01__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-G01__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-G02__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-G02__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-G03__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-G03__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-G04__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-G04__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-D01__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-D01__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-D02__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-D02__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-D03__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-D03__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-D04__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-D04__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-R01__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-R01__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-R02__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-R02__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-R03__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-R03__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-R04__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-R04__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-U01__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-U01__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-U02__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-U02__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-U03__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-U03__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-U04__A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8A EP1-U04__A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig8 fig8-B1 A0",
+   "ok": true,
+   "detail": "3.25 vs 3.25"
+  },
+  {
+   "check": "fig8 fig8-B2 A0",
+   "ok": true,
+   "detail": "14829.9 vs 14829.9"
+  },
+  {
+   "check": "fig8 fig8-B3 A0",
+   "ok": true,
+   "detail": "2208.55 vs 2208.55"
+  },
+  {
+   "check": "fig8 fig8-B4 A0",
+   "ok": true,
+   "detail": "100.9317 vs 100.9317"
+  },
+  {
+   "check": "fig8 fig8-B1 A1",
+   "ok": true,
+   "detail": "1.2 vs 1.2"
+  },
+  {
+   "check": "fig8 fig8-B2 A1",
+   "ok": true,
+   "detail": "6598.35 vs 6598.35"
+  },
+  {
+   "check": "fig8 fig8-B3 A1",
+   "ok": true,
+   "detail": "111.55 vs 111.55"
+  },
+  {
+   "check": "fig8 fig8-B4 A1",
+   "ok": true,
+   "detail": "8.617499999999982 vs 8.617499999999982"
+  },
+  {
+   "check": "ledger = scorecard calls A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "ledger = scorecard completion tokens A0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "ledger = scorecard calls A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "ledger = scorecard completion tokens A1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9 E-P3-C correct/min C1",
+   "ok": true,
+   "detail": "0.3438081583220198 vs 0.3438081583220198"
+  },
+  {
+   "check": "fig9 E-P3-C correct/min C4",
+   "ok": true,
+   "detail": "0.9624282805848603 vs 0.9624282805848603"
+  },
+  {
+   "check": "fig9 E-P3-C correct/min C8",
+   "ok": true,
+   "detail": "1.2762854017260241 vs 1.2762854017260241"
+  },
+  {
+   "check": "fig9 P50 C1",
+   "ok": true,
+   "detail": "30.987 vs 30.987"
+  },
+  {
+   "check": "fig9 P50 C4",
+   "ok": true,
+   "detail": "40.412 vs 40.412"
+  },
+  {
+   "check": "fig9 P50 C8",
+   "ok": true,
+   "detail": "46.0 vs 46.0"
+  },
+  {
+   "check": "fig9 P95 C1",
+   "ok": true,
+   "detail": "50.187599999999996 vs 50.1876"
+  },
+  {
+   "check": "fig9 P95 C4",
+   "ok": true,
+   "detail": "65.3195 vs 65.3195"
+  },
+  {
+   "check": "fig9 P95 C8",
+   "ok": true,
+   "detail": "85.7722 vs 85.7722"
+  },
+  {
+   "check": "fig9C P01 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C P01 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C P01 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C P02 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C P02 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C P02 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C P03 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C P03 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C P03 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C P04 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C P04 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C P04 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C M01 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C M01 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C M01 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C M02 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C M02 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C M02 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C M03 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C M03 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C M03 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C M04 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C M04 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C M04 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C G01 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C G01 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C G01 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C G02 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C G02 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C G02 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C G03 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C G03 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C G03 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C G04 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C G04 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C G04 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C D01 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C D01 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C D01 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C D02 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C D02 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C D02 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C D03 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C D03 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C D03 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C D04 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C D04 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C D04 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C R01 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C R01 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C R01 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C R02 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C R02 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C R02 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C R03 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C R03 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C R03 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C R04 C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C R04 C4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig9C R04 C8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0 has every architecture box",
+   "ok": true,
+   "detail": "['Analyst', 'Consultation', 'Versioned workspace', 'Model endpoint', 'Governed SQL engine', 'Approval gate', 'Read-only execution', 'Verification, then publish or withhold', 'Catalogue discovery', 'Audit log', 'Export']"
+  },
+  {
+   "check": "fig0b has every overview component and no other",
+   "ok": true,
+   "detail": "['Data scientist', 'Conversational consultation', 'Plan version', 'Confirmed intent', 'Versioned intent contract', 'Authorized catalog discovery', 'Model endpoint', 'Governed SQL compilation', 'Human approval', 'Read-only execution', 'Dataset verification', 'Dataset delivery', 'Audit records', 'Revision loop']"
+  },
+  {
+   "check": "fig0b component 'Data scientist' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Conversational consultation' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Plan version' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Confirmed intent' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Versioned intent contract' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Authorized catalog discovery' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Model endpoint' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Governed SQL compilation' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Human approval' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Read-only execution' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Dataset verification' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Dataset delivery' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Audit records' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Revision loop' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b: every component exists in the frozen runtime (code anchors resolve)",
+   "ok": true,
+   "detail": "23 anchors checked, missing []"
+  },
+  {
+   "check": "spot checks against raw receipts",
+   "ok": true,
+   "detail": "271 values recomputed"
+  },
+  {
+   "check": "fig2 stack sums within 3% of the labelled median totals",
+   "ok": true,
+   "detail": "worst 0.0103"
+  },
+  {
+   "check": "badge fig0_architecture.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scope statement fig0_architecture.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "badge fig0b_architecture_overview.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scope statement fig0b_architecture_overview.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "badge fig1_source_volume_latency.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scope statement fig1_source_volume_latency.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "tested-range statement fig1_source_volume_latency.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "badge fig2_delivered_volume_costs.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scope statement fig2_delivered_volume_costs.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "tested-range statement fig2_delivered_volume_costs.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "badge fig3_verification_breakdown.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scope statement fig3_verification_breakdown.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "tested-range statement fig3_verification_breakdown.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "badge fig4_cpu_memory.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scope statement fig4_cpu_memory.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "tested-range statement fig4_cpu_memory.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "badge fig5_throughput_concurrency.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scope statement fig5_throughput_concurrency.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "tested-range statement fig5_throughput_concurrency.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "badge fig6_latency_connections_saturation.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scope statement fig6_latency_connections_saturation.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "tested-range statement fig6_latency_connections_saturation.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "badge fig7_live_model_serving.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scope statement fig7_live_model_serving.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "tested-range statement fig7_live_model_serving.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "badge fig8_ep1_paired_outcomes.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scope statement fig8_ep1_paired_outcomes.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "tested-range statement fig8_ep1_paired_outcomes.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "badge fig9_ep3c_workflow_scaling.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scope statement fig9_ep3c_workflow_scaling.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "tested-range statement fig9_ep3c_workflow_scaling.svg",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "failures": []
+}

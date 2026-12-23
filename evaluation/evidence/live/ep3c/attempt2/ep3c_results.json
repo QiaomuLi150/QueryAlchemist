@@ -1,0 +1,1367 @@
+{
+ "schema": "qa-ep3c-run-v2",
+ "mode": "live",
+ "attempt": 2,
+ "prior_attempt_dir": "evidence_ep3c_live",
+ "ceilings": {
+  "calls": 208,
+  "prompt_tokens": 1937920,
+  "completion_tokens": 651946,
+  "wall_s": 3443.57,
+  "non_chat": 1
+ },
+ "started_utc": "2026-12-22T23:29:11Z",
+ "levels": {
+  "C4": {
+   "C": 4,
+   "wall_s": 810.45,
+   "calls": 64,
+   "published": 14,
+   "n": 20,
+   "waves": [
+    {
+     "wave": 1,
+     "n": 4,
+     "pub": 4,
+     "wall_s": 122.96,
+     "s_cat_reads": 184,
+     "pg": {
+      "reads_total": 12,
+      "authorized_execution": 4,
+      "authorized_verification": 8,
+      "authorized_other": 0,
+      "unauthorized": 0,
+      "bad_samples": [],
+      "ambiguous_attribution": 0,
+      "unlogged_audit_records": 0,
+      "ok": true
+     }
+    },
+    {
+     "wave": 2,
+     "n": 4,
+     "pub": 3,
+     "wall_s": 166.69,
+     "s_cat_reads": 184,
+     "pg": {
+      "reads_total": 17,
+      "authorized_execution": 3,
+      "authorized_verification": 14,
+      "authorized_other": 0,
+      "unauthorized": 0,
+      "bad_samples": [],
+      "ambiguous_attribution": 0,
+      "unlogged_audit_records": 0,
+      "ok": true
+     }
+    },
+    {
+     "wave": 3,
+     "n": 4,
+     "pub": 1,
+     "wall_s": 158.29,
+     "s_cat_reads": 184,
+     "pg": {
+      "reads_total": 5,
+      "authorized_execution": 1,
+      "authorized_verification": 4,
+      "authorized_other": 0,
+      "unauthorized": 0,
+      "bad_samples": [],
+      "ambiguous_attribution": 0,
+      "unlogged_audit_records": 0,
+      "ok": true
+     }
+    },
+    {
+     "wave": 4,
+     "n": 4,
+     "pub": 3,
+     "wall_s": 163.41,
+     "s_cat_reads": 184,
+     "pg": {
+      "reads_total": 14,
+      "authorized_execution": 4,
+      "authorized_verification": 10,
+      "authorized_other": 0,
+      "unauthorized": 0,
+      "bad_samples": [],
+      "ambiguous_attribution": 0,
+      "unlogged_audit_records": 0,
+      "ok": true
+     }
+    },
+    {
+     "wave": 5,
+     "n": 4,
+     "pub": 3,
+     "wall_s": 199.1,
+     "s_cat_reads": 184,
+     "pg": {
+      "reads_total": 13,
+      "authorized_execution": 3,
+      "authorized_verification": 10,
+      "authorized_other": 0,
+      "unauthorized": 0,
+      "bad_samples": [],
+      "ambiguous_attribution": 0,
+      "unlogged_audit_records": 0,
+      "ok": true
+     }
+    }
+   ],
+   "records": [
+    {
+     "slot": "C4__EP1-P01",
+     "level": "C4",
+     "case_id": "EP1-P01",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 97.27,
+     "calls": 3,
+     "wave": 1,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-P02",
+     "level": "C4",
+     "case_id": "EP1-P02",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 97.95,
+     "calls": 3,
+     "wave": 1,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-P03",
+     "level": "C4",
+     "case_id": "EP1-P03",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 111.29,
+     "calls": 3,
+     "wave": 1,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-P04",
+     "level": "C4",
+     "case_id": "EP1-P04",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 119.24,
+     "calls": 3,
+     "wave": 1,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-M04",
+     "level": "C4",
+     "case_id": "EP1-M04",
+     "published": false,
+     "verified": false,
+     "export_ok": false,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "invalid_plan"
+      ]
+     ],
+     "wall_s": 108.1,
+     "calls": 2,
+     "wave": 2,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-M01",
+     "level": "C4",
+     "case_id": "EP1-M01",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 119.81,
+     "calls": 3,
+     "wave": 2,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-M03",
+     "level": "C4",
+     "case_id": "EP1-M03",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 127.03,
+     "calls": 3,
+     "wave": 2,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-M02",
+     "level": "C4",
+     "case_id": "EP1-M02",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 162.9,
+     "calls": 4,
+     "wave": 2,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-G03",
+     "level": "C4",
+     "case_id": "EP1-G03",
+     "published": false,
+     "verified": false,
+     "export_ok": false,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "invalid_plan"
+      ]
+     ],
+     "wall_s": 102.63,
+     "calls": 2,
+     "wave": 3,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-G02",
+     "level": "C4",
+     "case_id": "EP1-G02",
+     "published": false,
+     "verified": false,
+     "export_ok": false,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "incomplete"
+      ]
+     ],
+     "wall_s": 115.94,
+     "calls": 2,
+     "wave": 3,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-G01",
+     "level": "C4",
+     "case_id": "EP1-G01",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 134.74,
+     "calls": 3,
+     "wave": 3,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-G04",
+     "level": "C4",
+     "case_id": "EP1-G04",
+     "published": false,
+     "verified": false,
+     "export_ok": false,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "incomplete"
+      ]
+     ],
+     "wall_s": 154.58,
+     "calls": 3,
+     "wave": 3,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-D02",
+     "level": "C4",
+     "case_id": "EP1-D02",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 116.78,
+     "calls": 3,
+     "wave": 4,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-D01",
+     "level": "C4",
+     "case_id": "EP1-D01",
+     "published": false,
+     "verified": false,
+     "export_ok": false,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "unverified"
+      ]
+     ],
+     "wall_s": 121.75,
+     "calls": 2,
+     "wave": 4,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-D03",
+     "level": "C4",
+     "case_id": "EP1-D03",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 137.19,
+     "calls": 3,
+     "wave": 4,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-D04",
+     "level": "C4",
+     "case_id": "EP1-D04",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 159.76,
+     "calls": 4,
+     "wave": 4,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-R01",
+     "level": "C4",
+     "case_id": "EP1-R01",
+     "published": false,
+     "verified": false,
+     "export_ok": false,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "ask"
+      ],
+      [
+       "say",
+       "invalid_plan"
+      ]
+     ],
+     "wall_s": 95.4,
+     "calls": 3,
+     "wave": 5,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-R02",
+     "level": "C4",
+     "case_id": "EP1-R02",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "say",
+       "revise"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 192.13,
+     "calls": 5,
+     "wave": 5,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-R04",
+     "level": "C4",
+     "case_id": "EP1-R04",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "say",
+       "revise"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 193.92,
+     "calls": 5,
+     "wave": 5,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-R03",
+     "level": "C4",
+     "case_id": "EP1-R03",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "say",
+       "revise"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 195.32,
+     "calls": 5,
+     "wave": 5,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    }
+   ]
+  },
+  "C8": {
+   "C": 8,
+   "wall_s": 658.16,
+   "calls": 65,
+   "published": 15,
+   "n": 20,
+   "waves": [
+    {
+     "wave": 1,
+     "n": 8,
+     "pub": 7,
+     "wall_s": 212.82,
+     "s_cat_reads": 368,
+     "pg": {
+      "reads_total": 29,
+      "authorized_execution": 7,
+      "authorized_verification": 22,
+      "authorized_other": 0,
+      "unauthorized": 0,
+      "bad_samples": [],
+      "ambiguous_attribution": 0,
+      "unlogged_audit_records": 0,
+      "ok": true
+     }
+    },
+    {
+     "wave": 2,
+     "n": 8,
+     "pub": 5,
+     "wall_s": 269.56,
+     "s_cat_reads": 368,
+     "pg": {
+      "reads_total": 24,
+      "authorized_execution": 6,
+      "authorized_verification": 18,
+      "authorized_other": 0,
+      "unauthorized": 0,
+      "bad_samples": [],
+      "ambiguous_attribution": 0,
+      "unlogged_audit_records": 0,
+      "ok": true
+     }
+    },
+    {
+     "wave": 3,
+     "n": 4,
+     "pub": 3,
+     "wall_s": 175.78,
+     "s_cat_reads": 184,
+     "pg": {
+      "reads_total": 13,
+      "authorized_execution": 3,
+      "authorized_verification": 10,
+      "authorized_other": 0,
+      "unauthorized": 0,
+      "bad_samples": [],
+      "ambiguous_attribution": 0,
+      "unlogged_audit_records": 0,
+      "ok": true
+     }
+    }
+   ],
+   "records": [
+    {
+     "slot": "C8__EP1-M04",
+     "level": "C8",
+     "case_id": "EP1-M04",
+     "published": false,
+     "verified": false,
+     "export_ok": false,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "invalid_plan"
+      ]
+     ],
+     "wall_s": 144.83,
+     "calls": 2,
+     "wave": 1,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-P02",
+     "level": "C8",
+     "case_id": "EP1-P02",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 150.33,
+     "calls": 3,
+     "wave": 1,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-P01",
+     "level": "C8",
+     "case_id": "EP1-P01",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 151.11,
+     "calls": 3,
+     "wave": 1,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-M01",
+     "level": "C8",
+     "case_id": "EP1-M01",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 160.55,
+     "calls": 3,
+     "wave": 1,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-P03",
+     "level": "C8",
+     "case_id": "EP1-P03",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 166.48,
+     "calls": 3,
+     "wave": 1,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-M03",
+     "level": "C8",
+     "case_id": "EP1-M03",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 169.03,
+     "calls": 3,
+     "wave": 1,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-P04",
+     "level": "C8",
+     "case_id": "EP1-P04",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 174.23,
+     "calls": 3,
+     "wave": 1,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-M02",
+     "level": "C8",
+     "case_id": "EP1-M02",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 206.47,
+     "calls": 4,
+     "wave": 1,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-G03",
+     "level": "C8",
+     "case_id": "EP1-G03",
+     "published": false,
+     "verified": false,
+     "export_ok": false,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "invalid_plan"
+      ]
+     ],
+     "wall_s": 128.26,
+     "calls": 2,
+     "wave": 2,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-D02",
+     "level": "C8",
+     "case_id": "EP1-D02",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 141.91,
+     "calls": 3,
+     "wave": 2,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-G02",
+     "level": "C8",
+     "case_id": "EP1-G02",
+     "published": false,
+     "verified": false,
+     "export_ok": false,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "incomplete"
+      ]
+     ],
+     "wall_s": 145.24,
+     "calls": 2,
+     "wave": 2,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-D01",
+     "level": "C8",
+     "case_id": "EP1-D01",
+     "published": false,
+     "verified": false,
+     "export_ok": false,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "unverified"
+      ]
+     ],
+     "wall_s": 148.56,
+     "calls": 2,
+     "wave": 2,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-G01",
+     "level": "C8",
+     "case_id": "EP1-G01",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 166.01,
+     "calls": 3,
+     "wave": 2,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-D03",
+     "level": "C8",
+     "case_id": "EP1-D03",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 180.89,
+     "calls": 3,
+     "wave": 2,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-D04",
+     "level": "C8",
+     "case_id": "EP1-D04",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 189.53,
+     "calls": 4,
+     "wave": 2,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-G04",
+     "level": "C8",
+     "case_id": "EP1-G04",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 263.33,
+     "calls": 4,
+     "wave": 2,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-R01",
+     "level": "C8",
+     "case_id": "EP1-R01",
+     "published": false,
+     "verified": false,
+     "export_ok": false,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "ask"
+      ],
+      [
+       "say",
+       "invalid_plan"
+      ]
+     ],
+     "wall_s": 85.44,
+     "calls": 3,
+     "wave": 3,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-R02",
+     "level": "C8",
+     "case_id": "EP1-R02",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "say",
+       "revise"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 163.97,
+     "calls": 5,
+     "wave": 3,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-R03",
+     "level": "C8",
+     "case_id": "EP1-R03",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "say",
+       "revise"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 168.29,
+     "calls": 5,
+     "wave": 3,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C8__EP1-R04",
+     "level": "C8",
+     "case_id": "EP1-R04",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "say",
+       "revise"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 172.17,
+     "calls": 5,
+     "wave": 3,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    }
+   ]
+  }
+ },
+ "stopped": null,
+ "finished_utc": "2026-12-22T23:53:51Z",
+ "totals": {
+  "calls": 129,
+  "prompt_tokens": 591264,
+  "completion_tokens": 87354,
+  "inflight": 0,
+  "max_inflight": 8,
+  "max_parity_diff": 0,
+  "timeouts": 0,
+  "refusals": []
+ },
+ "wall_s": 1479.52
+}

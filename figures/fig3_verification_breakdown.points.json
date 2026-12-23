@@ -1,0 +1,170 @@
+[
+{
+"panel": "fig3-A",
+"series": "lineage trace",
+"group": "100k J:1000",
+"value": 0.19
+},
+{
+"panel": "fig3-A",
+"series": "timing counterfactual",
+"group": "100k J:1000",
+"value": 0.18
+},
+{
+"panel": "fig3-A",
+"series": "all other checks",
+"group": "100k J:1000",
+"value": 0.17000000000000004
+},
+{
+"panel": "fig3-A",
+"series": "lineage trace",
+"group": "1m J:1000",
+"value": 0.19
+},
+{
+"panel": "fig3-A",
+"series": "timing counterfactual",
+"group": "1m J:1000",
+"value": 0.29
+},
+{
+"panel": "fig3-A",
+"series": "all other checks",
+"group": "1m J:1000",
+"value": 0.20000000000000007
+},
+{
+"panel": "fig3-A",
+"series": "lineage trace",
+"group": "10m J:1000",
+"value": 0.18
+},
+{
+"panel": "fig3-A",
+"series": "timing counterfactual",
+"group": "10m J:1000",
+"value": 1.01
+},
+{
+"panel": "fig3-A",
+"series": "all other checks",
+"group": "10m J:1000",
+"value": 0.47
+},
+{
+"panel": "fig3-B",
+"series": "lineage trace",
+"group": "10m J:1000",
+"value": 0.18
+},
+{
+"panel": "fig3-B",
+"series": "timing counterfactual",
+"group": "10m J:1000",
+"value": 1.01
+},
+{
+"panel": "fig3-B",
+"series": "all other checks",
+"group": "10m J:1000",
+"value": 0.47
+},
+{
+"panel": "fig3-B",
+"series": "lineage trace",
+"group": "10m J:10000",
+"value": 0.13
+},
+{
+"panel": "fig3-B",
+"series": "timing counterfactual",
+"group": "10m J:10000",
+"value": 1.48
+},
+{
+"panel": "fig3-B",
+"series": "all other checks",
+"group": "10m J:10000",
+"value": 0.5700000000000003
+},
+{
+"panel": "fig3-B",
+"series": "lineage trace",
+"group": "10m J:100000",
+"value": 0.14
+},
+{
+"panel": "fig3-B",
+"series": "timing counterfactual",
+"group": "10m J:100000",
+"value": 3.82
+},
+{
+"panel": "fig3-B",
+"series": "all other checks",
+"group": "10m J:100000",
+"value": 1.2600000000000002
+},
+{
+"panel": "fig3-B",
+"series": "lineage trace",
+"group": "10m J:all",
+"value": 0.14
+},
+{
+"panel": "fig3-B",
+"series": "timing counterfactual",
+"group": "10m J:all",
+"value": 4.85
+},
+{
+"panel": "fig3-B",
+"series": "all other checks",
+"group": "10m J:all",
+"value": 1.830000000000001
+},
+{
+"panel": "fig3-C",
+"series": "verification share of approve",
+"group": "F:1000",
+"value": 51.48005148005148
+},
+{
+"panel": "fig3-C",
+"series": "verification share of approve",
+"group": "F:100000",
+"value": 38.10382267382308
+},
+{
+"panel": "fig3-C",
+"series": "verification share of approve",
+"group": "J:1000",
+"value": 69.57542227251771
+},
+{
+"panel": "fig3-C",
+"series": "verification share of approve",
+"group": "J:100000",
+"value": 64.63035645746406
+},
+{
+"panel": "fig3-C",
+"series": "verification share of approve",
+"group": "T:1000",
+"value": 68.01692865779928
+},
+{
+"panel": "fig3-C",
+"series": "verification share of approve",
+"group": "T:100000",
+"value": 60.68527681822426
+},
+{
+"panel": "fig3-C",
+"series": "verification share of approve",
+"group": "G:fixed",
+"value": 34.96503496503497
+}
+]

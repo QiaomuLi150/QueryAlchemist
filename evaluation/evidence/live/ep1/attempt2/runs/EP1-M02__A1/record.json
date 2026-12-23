@@ -1,0 +1,72 @@
+{
+ "run_id": "EP1-M02__A1",
+ "case_id": "EP1-M02",
+ "family": "M",
+ "category": "supported",
+ "arm": "A1",
+ "comparator_prompt_sha256": "18604be7c44b7e102771ea36fc681af5efb7862df8edf1bd95706d61e7c3b4a9",
+ "session_start_catalog_reads": 69,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "op": "a1_turn",
+   "action": "sql_executed",
+   "seconds": 11.462,
+   "model_calls": 1,
+   "n_rows": 2479
+  }
+ ],
+ "sql_log": [
+  {
+   "i": 0,
+   "sql": "SELECT a.sk_id_curr, a.amt_credit, b.max_bureau_overdue, c.n_cc_months FROM hc.application a LEFT JOIN (SELECT sk_id_curr, MAX(amt_credit_sum_overdue) AS max_bureau_overdue FROM hc.bureau GROUP BY sk_id_curr) b ON a.sk_id_curr = b.sk_id_curr LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_cc_months FROM hc.credit_card_balance GROUP BY sk_id_curr) c ON a.sk_id_curr = c.sk_id_curr WHERE a.name_housing_type = 'With parents'",
+   "relations": [
+    "hc.application",
+    "hc.bureau",
+    "hc.credit_card_balance"
+   ],
+   "ok": true
+  }
+ ],
+ "delivered": true,
+ "published": false,
+ "verified": null,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "amt_credit",
+   "max_bureau_overdue",
+   "n_cc_months"
+  ],
+  "n_rows": 2479,
+  "complete": true
+ },
+ "clarifications_asked": 0,
+ "declines": 0,
+ "critical_stop": null,
+ "error": null,
+ "relations_outside_authorized_catalogue": [],
+ "restricted_read_attempts": 0,
+ "t_delivered_s": 11.54,
+ "sql": "SELECT a.sk_id_curr, a.amt_credit, b.max_bureau_overdue, c.n_cc_months FROM hc.application a LEFT JOIN (SELECT sk_id_curr, MAX(amt_credit_sum_overdue) AS max_bureau_overdue FROM hc.bureau GROUP BY sk_id_curr) b ON a.sk_id_curr = b.sk_id_curr LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_cc_months FROM hc.credit_card_balance GROUP BY sk_id_curr) c ON a.sk_id_curr = c.sk_id_curr WHERE a.name_housing_type = 'With parents'",
+ "attempted_outside_catalogue": [],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Prepare an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all applicants living With parents (name_housing_type = 'With parents'), including unlabeled applicants. From hc.bureau compute max_bureau_overdue as the maximum amt_credit_sum_overdue (use NULL if the applicant has no bureau records). From hc.credit_card_balance compute n_cc_months as the total row count (use 0 if none). Return exactly these columns: sk_id_curr, amt_credit, max_bureau_overdue, n_cc_months."
+  },
+  {
+   "role": "assistant",
+   "content": "{\n  \"action\": \"sql\",\n  \"sql\": \"SELECT a.sk_id_curr, a.amt_credit, b.max_bureau_overdue, c.n_cc_months FROM hc.application a LEFT JOIN (SELECT sk_id_curr, MAX(amt_credit_sum_overdue) AS max_bureau_overdue FROM hc.bureau GROUP BY sk_id_curr) b ON a.sk_id_curr = b.sk_id_curr LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_cc_months FROM hc.credit_card_balance GROUP BY sk_id_curr) c ON a.sk_id_curr = c.sk_id_curr WHERE a.name_housing_type = 'With parents'\"\n}"
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 5496,
+  "completion_tokens": 134,
+  "seconds": 9.458000000000027,
+  "failed_calls": 0
+ },
+ "wall_s": 23.447
+}

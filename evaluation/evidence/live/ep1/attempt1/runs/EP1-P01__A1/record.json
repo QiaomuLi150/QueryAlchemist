@@ -1,0 +1,16 @@
+{
+ "run_id": "EP1-P01__A1",
+ "case_id": "EP1-P01",
+ "arm": "A1",
+ "category": "supported",
+ "critical_stop": "CriticalStop: provider prompt tokens 0 differ from the exact local count 5520 by more than 2%",
+ "error": null,
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "seconds": 181.586,
+  "failed_calls": 1
+ },
+ "wall_s": 194.997
+}

@@ -1,0 +1,2 @@
+# The Streamlit demo needs exactly the runtime set.
+-r requirements.txt

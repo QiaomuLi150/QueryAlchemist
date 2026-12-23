@@ -1,0 +1,70 @@
+{
+ "run_id": "EP1-D02__A1",
+ "case_id": "EP1-D02",
+ "family": "D",
+ "category": "supported",
+ "arm": "A1",
+ "comparator_prompt_sha256": "18604be7c44b7e102771ea36fc681af5efb7862df8edf1bd95706d61e7c3b4a9",
+ "session_start_catalog_reads": 69,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "op": "a1_turn",
+   "action": "sql_executed",
+   "seconds": 7.755,
+   "model_calls": 1,
+   "n_rows": 3994
+  }
+ ],
+ "sql_log": [
+  {
+   "i": 0,
+   "sql": "SELECT a.sk_id_curr, a.amt_annuity / a.amt_income_total AS annuity_to_income_ratio, a.amt_credit - a.amt_goods_price AS credit_goods_gap, a.target FROM hc.application a WHERE a.name_family_status = 'Civil marriage' AND a.target IS NOT NULL",
+   "relations": [
+    "hc.application"
+   ],
+   "ok": true
+  }
+ ],
+ "delivered": true,
+ "published": false,
+ "verified": null,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "annuity_to_income_ratio",
+   "credit_goods_gap",
+   "target"
+  ],
+  "n_rows": 3994,
+  "complete": true
+ },
+ "clarifications_asked": 0,
+ "declines": 0,
+ "critical_stop": null,
+ "error": null,
+ "relations_outside_authorized_catalogue": [],
+ "restricted_read_attempts": 0,
+ "t_delivered_s": 7.79,
+ "sql": "SELECT a.sk_id_curr, a.amt_annuity / a.amt_income_total AS annuity_to_income_ratio, a.amt_credit - a.amt_goods_price AS credit_goods_gap, a.target FROM hc.application a WHERE a.name_family_status = 'Civil marriage' AND a.target IS NOT NULL",
+ "attempted_outside_catalogue": [],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Create an applicant-level classification dataset (one row per sk_id_curr) for labeled Civil marriage applicants (name_family_status = 'Civil marriage', target IS NOT NULL). Compute annuity_to_income_ratio as amt_annuity divided by amt_income_total (ratio, using division), and credit_goods_gap as amt_credit minus amt_goods_price (difference, using subtraction). Return exactly these columns: sk_id_curr, annuity_to_income_ratio, credit_goods_gap, target."
+  },
+  {
+   "role": "assistant",
+   "content": "{\n  \"action\": \"sql\",\n  \"sql\": \"SELECT a.sk_id_curr, a.amt_annuity / a.amt_income_total AS annuity_to_income_ratio, a.amt_credit - a.amt_goods_price AS credit_goods_gap, a.target FROM hc.application a WHERE a.name_family_status = 'Civil marriage' AND a.target IS NOT NULL\"\n}"
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 5604,
+  "completion_tokens": 80,
+  "seconds": 5.876999999999953,
+  "failed_calls": 0
+ },
+ "wall_s": 20.166
+}

@@ -1,0 +1,46 @@
+[
+{
+"panel": "fig0",
+"box": "Analyst"
+},
+{
+"panel": "fig0",
+"box": "Consultation"
+},
+{
+"panel": "fig0",
+"box": "Versioned workspace"
+},
+{
+"panel": "fig0",
+"box": "Model endpoint"
+},
+{
+"panel": "fig0",
+"box": "Governed SQL engine"
+},
+{
+"panel": "fig0",
+"box": "Approval gate"
+},
+{
+"panel": "fig0",
+"box": "Read-only execution"
+},
+{
+"panel": "fig0",
+"box": "Verification, then publish or withhold"
+},
+{
+"panel": "fig0",
+"box": "Catalogue discovery"
+},
+{
+"panel": "fig0",
+"box": "Audit log"
+},
+{
+"panel": "fig0",
+"box": "Export"
+}
+]

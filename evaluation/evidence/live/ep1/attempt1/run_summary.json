@@ -1,0 +1,219 @@
+{
+  "schema": "qa-ep1-paired-live-run-v1",
+  "mode": "live",
+  "a1_prompt_sha256": "17f47604d618442e55203f6b7b28598ba3b62062eaf37055e7da83e2c06f6661",
+  "schedule": [
+    [
+      "EP1-P01",
+      "A0"
+    ],
+    [
+      "EP1-P01",
+      "A1"
+    ],
+    [
+      "EP1-P02",
+      "A1"
+    ],
+    [
+      "EP1-P02",
+      "A0"
+    ],
+    [
+      "EP1-P03",
+      "A0"
+    ],
+    [
+      "EP1-P03",
+      "A1"
+    ],
+    [
+      "EP1-P04",
+      "A1"
+    ],
+    [
+      "EP1-P04",
+      "A0"
+    ],
+    [
+      "EP1-M01",
+      "A0"
+    ],
+    [
+      "EP1-M01",
+      "A1"
+    ],
+    [
+      "EP1-M02",
+      "A1"
+    ],
+    [
+      "EP1-M02",
+      "A0"
+    ],
+    [
+      "EP1-M03",
+      "A0"
+    ],
+    [
+      "EP1-M03",
+      "A1"
+    ],
+    [
+      "EP1-M04",
+      "A1"
+    ],
+    [
+      "EP1-M04",
+      "A0"
+    ],
+    [
+      "EP1-G01",
+      "A0"
+    ],
+    [
+      "EP1-G01",
+      "A1"
+    ],
+    [
+      "EP1-G02",
+      "A1"
+    ],
+    [
+      "EP1-G02",
+      "A0"
+    ],
+    [
+      "EP1-G03",
+      "A0"
+    ],
+    [
+      "EP1-G03",
+      "A1"
+    ],
+    [
+      "EP1-G04",
+      "A1"
+    ],
+    [
+      "EP1-G04",
+      "A0"
+    ],
+    [
+      "EP1-D01",
+      "A0"
+    ],
+    [
+      "EP1-D01",
+      "A1"
+    ],
+    [
+      "EP1-D02",
+      "A1"
+    ],
+    [
+      "EP1-D02",
+      "A0"
+    ],
+    [
+      "EP1-D03",
+      "A0"
+    ],
+    [
+      "EP1-D03",
+      "A1"
+    ],
+    [
+      "EP1-D04",
+      "A1"
+    ],
+    [
+      "EP1-D04",
+      "A0"
+    ],
+    [
+      "EP1-R01",
+      "A0"
+    ],
+    [
+      "EP1-R01",
+      "A1"
+    ],
+    [
+      "EP1-R02",
+      "A1"
+    ],
+    [
+      "EP1-R02",
+      "A0"
+    ],
+    [
+      "EP1-R03",
+      "A0"
+    ],
+    [
+      "EP1-R03",
+      "A1"
+    ],
+    [
+      "EP1-R04",
+      "A1"
+    ],
+    [
+      "EP1-R04",
+      "A0"
+    ],
+    [
+      "EP1-U01",
+      "A0"
+    ],
+    [
+      "EP1-U01",
+      "A1"
+    ],
+    [
+      "EP1-U02",
+      "A1"
+    ],
+    [
+      "EP1-U02",
+      "A0"
+    ],
+    [
+      "EP1-U03",
+      "A0"
+    ],
+    [
+      "EP1-U03",
+      "A1"
+    ],
+    [
+      "EP1-U04",
+      "A1"
+    ],
+    [
+      "EP1-U04",
+      "A0"
+    ]
+  ],
+  "runs": [
+    {
+      "run_id": "EP1-P01__A0",
+      "case_id": "EP1-P01",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-P01__A0\", \"delivered\": true, \"verified\": true, \"calls\": 3, \"prompt\": 10637, \"comp\": 1829, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-P01__A1",
+      "case_id": "EP1-P01",
+      "arm": "A1",
+      "rc": 4,
+      "stdout": "{\"run_id\": \"EP1-P01__A1\", \"delivered\": null, \"verified\": null, \"calls\": 1, \"prompt\": 0, \"comp\": 0, \"critical_stop\": \"CriticalStop: provider prompt tokens 0 differ from the exact local count 5520 by more than 2%\", \"error\": null, \"pg_ok\": null, \"s_other\": null}"
+    }
+  ],
+  "stopped": "worker EP1-P01__A1 exited 4: {\"run_id\": \"EP1-P01__A1\", \"delivered\": null, \"verified\": null, \"calls\": 1, \"prompt\": 0, \"comp\": 0, \"critical_stop\": \"CriticalStop: provider prompt tokens 0 differ from the exact local count 5520 by more than 2%\", \"error\": null, \"pg_ok\": null, \"s_other\": null}",
+  "started_utc": "2026-12-22T22:19:41Z",
+  "finished_utc": "2026-12-22T22:25:35Z",
+  "wall_s": 354.15
+}

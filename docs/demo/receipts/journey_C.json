@@ -1,0 +1,56 @@
+{
+ "journey": "C",
+ "scripted_model": true,
+ "live_model_calls": 0,
+ "steps": {
+  "C00_startup": {
+   "source_reads": 0,
+   "model_requests_so_far": 0,
+   "note": "",
+   "checks": {
+    "chat box": true
+   }
+  },
+  "C01_unsupported_objective_is_refused": {
+   "source_reads": 0,
+   "model_requests_so_far": 1,
+   "note": "The scripted model called the forecast feasible. Code checks the approach against the data and withholds it: the data has only times relative to each application.",
+   "checks": {
+    "nothing can be chosen": true,
+    "the limitation is stated": true,
+    "no dataset": true
+   }
+  },
+  "C02_wrong_field_is_not_held": {
+   "source_reads": 0,
+   "model_requests_so_far": 3,
+   "note": "LIMITATION. The quotation is genuine and the checker agrees, so the definition is not held. An analyst reading the source of the column named 'income' can see it is amt_credit.",
+   "checks": {
+    "the plan is not held": true,
+    "the user's real words are shown on the column": true,
+    "the wrong source is visible to a reader": true
+   }
+  },
+  "C03_verified_and_published_but_wrong_for_the_request": {
+   "source_reads": 6,
+   "model_requests_so_far": 4,
+   "note": "Computational and confirmed-definition correctness hold; original-intent correctness fails (3299 of 3300 rows differ from the independent oracle for the request).",
+   "checks": {
+    "a dataset was published": true,
+    "native verification did not object": true,
+    "the delivered values differ from the original request": true
+   }
+  },
+  "C04_the_analyst_asks_for_a_revision": {
+   "source_reads": 4,
+   "model_requests_so_far": 7,
+   "note": "A source-column fix is not a typed decision; it needs the model (revision) and a new approval.",
+   "checks": {
+    "the corrected values equal the oracle": true,
+    "the revision used model requests (not a typed edit)": true
+   }
+  }
+ },
+ "failed": [],
+ "model_requests": 7
+}

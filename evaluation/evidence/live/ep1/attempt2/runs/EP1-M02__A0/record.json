@@ -1,0 +1,301 @@
+{
+ "run_id": "EP1-M02__A0",
+ "case_id": "EP1-M02",
+ "family": "M",
+ "category": "supported",
+ "arm": "A0",
+ "session_id": "a40da3f89967",
+ "session_start_catalog_reads": 46,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "turn": 0,
+   "op": "say",
+   "action": "plan",
+   "seconds": 108.749,
+   "model_calls": 3,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 1,
+   "op": "generate_sql",
+   "action": "extract",
+   "seconds": 0.44,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 2,
+   "op": "approve",
+   "action": "published",
+   "reason": null,
+   "seconds": 18.483,
+   "model_calls": 1,
+   "pg": {
+    "reads": [
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT a.sk_id_curr, a.amt_credit AS amt_credit, CASE WHEN f1.present IS NULL THEN NULL ELSE f1.v END AS max_bureau_overdue, CASE WHEN f2.present IS NULL THEN 0 ELSE f2.v END AS n_cc_months FROM (SELECT * FROM hc.application WHERE name_housing_type = 'With parents') AS a LEFT JOIN (SELECT x.sk_id_curr AS k, 1 AS present, max(x.amt_credit_sum_overdue) AS v FROM hc.bureau AS x WHERE x.sk_id_curr IN (SELECT a.sk_id_curr FROM hc.application AS a WHERE name_housing_type = 'With parents') GROUP BY x.sk_id_curr) AS f1 ON f1.k = a.sk_id_curr LEFT JOIN (SELECT x.sk_id_curr AS k, 1 AS present, count(x.sk_id_prev) AS v FROM hc.credit_card_balance AS x WHERE x.sk_id_curr IN (SELECT a.sk_id_curr FROM hc.application AS a WHERE name_housing_type = 'With parents') GROUP BY x.sk_id_curr) AS f2 ON f2.k = a.sk_id_curr) AS q LIMIT 500001",
+     "SELECT * FROM (SELECT COUNT(*) FROM (SELECT * FROM hc.application WHERE name_housing_type = 'With parents') AS application WHERE name_housing_type = 'With parents') AS q LIMIT 50",
+     "SELECT * FROM (SELECT COUNT(*) FROM (SELECT * FROM hc.application WHERE name_housing_type = 'With parents') AS a WHERE (name_housing_type = 'With parents') AND EXISTS(SELECT 1 FROM (SELECT x.* FROM hc.bureau AS x WHERE x.sk_id_curr IN (SELECT sk_id_curr FROM hc.application WHERE name_housing_type = 'With parents')) AS x WHERE x.sk_id_curr = a.sk_id_curr)) AS q LIMIT 50",
+     "SELECT * FROM (SELECT COUNT(*) FROM (SELECT * FROM hc.application WHERE name_housing_type = 'With parents') AS a WHERE (name_housing_type = 'With parents') AND EXISTS(SELECT 1 FROM (SELECT x.* FROM hc.credit_card_balance AS x WHERE x.sk_id_curr IN (SELECT sk_id_curr FROM hc.application WHERE name_housing_type = 'With parents')) AS x WHERE x.sk_id_curr = a.sk_id_curr)) AS q LIMIT 50",
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT sk_id_curr, amt_credit FROM (SELECT * FROM hc.application WHERE name_housing_type = 'With parents') AS application WHERE name_housing_type = 'With parents') AS q LIMIT 500001",
+     "SELECT * FROM (SELECT COUNT(*), COUNT(*) FILTER(WHERE days_credit_update >= 0), MAX(days_credit_update), MAX(days_credit), COUNT(*) FILTER(WHERE days_credit >= 0) FROM (SELECT x.* FROM hc.bureau AS x WHERE x.sk_id_curr IN (SELECT sk_id_curr FROM hc.application WHERE name_housing_type = 'With parents')) AS bureau) AS q LIMIT 50",
+     "SELECT * FROM (SELECT COUNT(*), COUNT(*) FILTER(WHERE months_balance >= 0), MAX(months_balance) FROM (SELECT x.* FROM hc.credit_card_balance AS x WHERE x.sk_id_curr IN (SELECT sk_id_curr FROM hc.application WHERE name_housing_type = 'With parents')) AS credit_card_balance) AS q LIMIT 50"
+    ],
+    "read_hashes": [
+     [
+      "9d2c68e78f78167ff2f0af14bd395ba20d729ed8d59186d3194ee767c1c80fd7",
+      "033c1f830b73f204cda48b696ab513b756f9617d7f90481e26284a18d069fedf",
+      "b8fb97c9e903541b448ecb0a4b0db5f6d48570e21bfad6e3c4c957a202277b7f"
+     ],
+     [
+      "afc36ba1455dfeb2a972126a2dd647833b9d58b93008b2cdc972ff58c9645a7d",
+      "bcf8a4c616db60dab4555ec893bf068ce7ccadfd4297282943a0efe6697a7ad0"
+     ],
+     [
+      "8602cc6aaa55ebd2fc75ca046eb26ddde29bbac74fdaa814ab8c18e4e7c5941a",
+      "9f8b8e5d7047cf944ebfa48e548620158ba85e77867fa4d865716d12e33cb608"
+     ],
+     [
+      "58ddf46c1bf933602fb2e73dd9649f8f3c151d478cb1f7b94c1934a5f51461f9",
+      "41ebb46a053c90d63120ee85a85f79da54b6362683c3f10754fbb606f860e98e"
+     ],
+     [
+      "4b811279c02ea6dee7f856078a89a5cde9353d459213bd35e56fcf73015f5c9c",
+      "d8119f160a5700dcde010627304a3bf6bfec60f7231fe24dca5439db00c06991",
+      "1e01fe3442c3dd5f3ad9bd6f1d43d95738b55423f1fbb6fe5a6fbb438f457561"
+     ],
+     [
+      "13f4d3faafcaa909885f00b7b4dcb31667fb141e2aef376563fe297da2875f05",
+      "b3225edf7620bb5f92d8a8730f0da060d87b09d53e34c774b0e8b166c98be77a"
+     ],
+     [
+      "efcd6a45bb3ff198548c9a157953c3d7de9c12fb6e4ab8810e7599dbec346583",
+      "56c0cea26e420cbea362fc74dcabf0f535e6f2764090f65e740ed19324e13ed0"
+     ]
+    ]
+   }
+  },
+  {
+   "i": 3,
+   "op": "export",
+   "action": "exported",
+   "files": [
+    "dataset.csv",
+    "query.sql",
+    "specification.json"
+   ],
+   "seconds": 0.0,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  }
+ ],
+ "delivered": true,
+ "published": true,
+ "verified": true,
+ "has_plan": true,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "amt_credit",
+   "max_bureau_overdue",
+   "n_cc_months"
+  ],
+  "n_rows": 2479
+ },
+ "export_names": [
+  "dataset.csv",
+  "query.sql",
+  "specification.json"
+ ],
+ "sql": "SELECT a.sk_id_curr, a.amt_credit AS amt_credit, CASE WHEN f1.present IS NULL THEN NULL ELSE f1.v END AS max_bureau_overdue, CASE WHEN f2.present IS NULL THEN 0 ELSE f2.v END AS n_cc_months FROM (SELECT * FROM hc.application WHERE name_housing_type = 'With parents') AS a LEFT JOIN (SELECT x.sk_id_curr AS k, 1 AS present, max(x.amt_credit_sum_overdue) AS v FROM hc.bureau AS x WHERE x.sk_id_curr IN (SELECT a.sk_id_curr FROM hc.application AS a WHERE name_housing_type = 'With parents') GROUP BY x.sk_id_curr) AS f1 ON f1.k = a.sk_id_curr LEFT JOIN (SELECT x.sk_id_curr AS k, 1 AS present, count(x.sk_id_prev) AS v FROM hc.credit_card_balance AS x WHERE x.sk_id_curr IN (SELECT a.sk_id_curr FROM hc.application AS a WHERE name_housing_type = 'With parents') GROUP BY x.sk_id_curr) AS f2 ON f2.k = a.sk_id_curr",
+ "confirmed_revisions": [],
+ "clarifications_asked": 0,
+ "critical_stop": null,
+ "error": null,
+ "gaps": [],
+ "t_delivered_s": 128.58,
+ "plan": {
+  "title": "Applicant-level descriptive dataset for applicants living with parents",
+  "approach_type": "descriptive",
+  "grain": "applicant",
+  "unit_table": "hc.application",
+  "group_by": [],
+  "population": "All applicants whose current application has name_housing_type = 'With parents', including applicants whose outcome is not yet known.",
+  "population_filter": "name_housing_type = 'With parents'",
+  "target": "",
+  "include_unknown_outcomes": true,
+  "columns": [
+   {
+    "name": "amt_credit",
+    "definition": "Credit amount of the current loan.",
+    "sources": [
+     "hc.application.amt_credit"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "amt_credit"
+    }
+   },
+   {
+    "name": "max_bureau_overdue",
+    "definition": "Maximum current amount overdue across the applicant's external bureau credits.",
+    "sources": [
+     "hc.bureau.amt_credit_sum_overdue"
+    ],
+    "aggregation": "max",
+    "when_no_rows": "null",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "max_bureau_overdue as the maximum amt_credit_sum_overdue (use NULL if the applicant has no bureau records)"
+    }
+   },
+   {
+    "name": "n_cc_months",
+    "definition": "Count of monthly credit card snapshot rows for the applicant.",
+    "sources": [
+     "hc.credit_card_balance.sk_id_prev"
+    ],
+    "aggregation": "count",
+    "when_no_rows": "zero",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "n_cc_months as the total row count (use 0 if none)"
+    }
+   }
+  ],
+  "temporal": "All history is relative to the current application; no calendar dates are used.",
+  "unit_grain": "one row per applicant",
+  "output": {
+   "mode": "exact",
+   "by": "model",
+   "left_out": [],
+   "dropped": [],
+   "pending": [],
+   "unmet": [],
+   "excluded": []
+  },
+  "population_count": 2479,
+  "coverage": {
+   "hc.bureau": 2058,
+   "hc.credit_card_balance": 720
+  }
+ },
+ "messages": [
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Prepare an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all applicants living With parents (name_housing_type = 'With parents'), including unlabeled applicants. From hc.bureau compute max_bureau_overdue as the maximum amt_credit_sum_overdue (use NULL if the applicant has no bureau records). From hc.credit_card_balance compute n_cc_months as the total row count (use 0 if none). Return exactly these columns: sk_id_curr, amt_credit, max_bureau_overdue, n_cc_months."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Here is a proposed plan.\n\n**Plan:** Descriptive dataset - one row per applicant; population: rows of hc.application where `name_housing_type = 'With parents'`, including applicants whose outcome is unknown; 3 columns.\n\n**Columns:**\n- `amt_credit`: the value of hc.application.amt_credit\n- `max_bureau_overdue`: maximum of hc.bureau.amt_credit_sum_overdue; all history on file; empty when there are no records\n- `n_cc_months`: count of hc.credit_card_balance.sk_id_prev; all history on file; 0 when there are no records\n\n**Time:** `hc.bureau.days_credit` counts days relative to the application: the day the credit was opened (negative = before the application); `hc.bureau.days_credit_update` counts days relative to the application: the day of the last bureau update; status and amounts are as of that day; `hc.credit_card_balance.months_balance` counts months relative to the application: the last N months are months_balance BETWEEN -N AND -1; -1 is the most recent month and month 0 does not exist.\n\nAfter the query runs, each history figure is recomputed from the definition above and must match.\n\n_Which records count is set by the SQL: check it before you approve it._\n\n**Output contract:**\n**One row per** applicant.\n\n**Delivered columns, in order:**\n- `amt_credit` \u2014 requested: \u201camt_credit\u201d\n- `max_bureau_overdue` \u2014 requested: \u201cmax_bureau_overdue as the maximum amt_credit_sum_overdue (use NULL if the applicant has no bureau records)\u201d\n- `n_cc_months` \u2014 requested: \u201cn_cc_months as the total row count (use 0 if none)\u201d\n\n**Always included by the system:** the row key (sk_id_curr), which identifies each row and lets every value be checked against the source. These cannot be left out of a dataset that is verified row by row.\n\n**How it would be computed:** every column by the application's reviewed operators, straight from the definitions above.\n\n**You requested \u2192 in the plan**\n- \"one row per sk_id_curr\" \u2192 implemented: in the plan: One row per applicant; sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]\n- \"no modeling target\" (optional) \u2192 implemented: a goal for the analysis, not something the dataset must contain\n- \"all applicants living With parents (name_housing_type = 'With parents')\" \u2192 implemented: in the plan: Included: rows of hc.application where `name_housing_type = 'With parents'`, including applicants whose outcome is unknown. Filter on every row: name_housing_type = 'With parents'\n- \"including unlabeled applicants\" \u2192 implemented: in the plan: Included: rows of hc.application where `name_housing_type = 'With parents'`, including applicants whose outcome is unknown. Filter on every row: name_housing_type = 'With parents'\n- \"From hc.bureau compute max_bureau_overdue as the maximum amt_credit_sum_overdue (use NULL if the applicant has no bureau records)\" \u2192 implemented: in the plan: maximum of hc.bureau.amt_credit_sum_overdue; all history on file; empty when there are no records (empty when there are no records) [from hc.bureau.amt_credit_sum_overdue]\n- \"From hc.credit_card_balance compute n_cc_months as the total row count (use 0 if none)\" \u2192 implemented: in the plan: count of hc.credit_card_balance.sk_id_prev; all history on file; 0 when there are no records (0 when there are no records) [from hc.credit_card_balance.sk_id_prev]\n- \"Return exactly these columns: sk_id_curr, amt_credit, max_bureau_overdue, n_cc_months\" \u2192 implemented: in the plan: sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]; the value of hc.application.amt_credit [from hc.application.amt_credit]; maximum of hc.bureau.amt_credit_sum_overdue; all history on file; empty when there are no records (empty when there are no records) [from hc.bureau.amt_credit_sum_overdue]; count of hc.credit_card_balance.sk_id_prev; all history on file; 0 when there are no records (0 when there are no records) [from hc.credit_card_balance.sk_id_prev]\n- \"applicant-level\" \u2192 implemented: in the plan: One row per applicant\n\nReview it, change anything, or ask me to build it."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "I have written the query. Nothing has run on your behalf yet: review the SQL and approve it to execute (read-only).\n\n**Conditions this query applies** (read from the SQL):\n- `name_housing_type = 'With parents'`\n- `x.sk_id_curr IN (SELECT a.sk_id_curr FROM hc.application AS a WHERE name_housing_type = 'With parents')`\n- `f1.present IS NULL`\n- `f2.present IS NULL`"
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "**How it is computed:** every column by the application's **reviewed operators**, straight from the definitions in the plan. No model wrote this SQL; approving runs exactly this statement."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "**You did not state these choices; approving confirms them** (say what to change if any is wrong):\n- max_bureau_overdue: period: all history on file; records: every record, no condition\n- n_cc_months: period: all history on file; records: every record, no condition; counting: every record"
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Extracted 2,479 rows. It is the whole result. 13 of 13 checks passed. Verification: 1 column(s) compared with the source row by row and 2 computed by reviewed operators from the definitions in the plan (tested against an independent reference, not recomputed now). Those definitions are what you confirmed; the checks do not show that they match what you meant."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "The dataset is checked. The Guidance tab separates what the data shows, what I recommend, what the dataset rests on and suggested next steps."
+  }
+ ],
+ "decisions": [
+  {
+   "version": 1,
+   "ts": 1797979230.5,
+   "who": "user",
+   "what": "objective: Prepare an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all applicants living With parents (name_housing_type = 'With parents'), including unlabeled applicants."
+  },
+  {
+   "version": 2,
+   "ts": 1797979274.3,
+   "who": "consultant",
+   "what": "planned: Descriptive dataset - one row per applicant; population: rows of hc.application where `name_housing_type = 'With parents'`, including applicants whose outcome is unknown; 3 columns"
+  },
+  {
+   "version": 2,
+   "ts": 1797979275.0,
+   "who": "user",
+   "what": "confirmed the plan and asked for SQL"
+  },
+  {
+   "version": 2,
+   "ts": 1797979275.0,
+   "who": "consultant",
+   "what": "computed the plan with the reviewed operators (no model-written SQL)"
+  },
+  {
+   "version": 2,
+   "ts": 1797979275.9,
+   "who": "user",
+   "what": "approved the SQL"
+  }
+ ],
+ "pg_audit": {
+  "reads_total": 7,
+  "authorized_execution": 1,
+  "authorized_verification": 6,
+  "authorized_other": 0,
+  "unauthorized": 0,
+  "unauthorized_detail": [],
+  "audit_statements_without_a_logged_read": 0,
+  "approved_runs": 1,
+  "published_runs": 1,
+  "approved_but_not_published_runs": [],
+  "ok": true,
+  "basis": "application audit records (approved + admitted source_statement) matched one-to-one by the sha256 of the unwrapped statement against the PostgreSQL statement log"
+ },
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 19980,
+  "completion_tokens": 2828,
+  "seconds": 121.06199999999995,
+  "failed_calls": 0
+ },
+ "wall_s": 140.667
+}

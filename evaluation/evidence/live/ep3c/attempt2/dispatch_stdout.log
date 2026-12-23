@@ -1,0 +1,9 @@
+[23:31:25] C4 wave 1: pub=4/4 wall=122.96s s_cat=184 pg_ok=True amb=0 calls_tot=12 max_inf=4
+[23:34:12] C4 wave 2: pub=3/4 wall=166.69s s_cat=184 pg_ok=True amb=0 calls_tot=24 max_inf=4
+[23:36:50] C4 wave 3: pub=1/4 wall=158.29s s_cat=184 pg_ok=True amb=0 calls_tot=34 max_inf=4
+[23:39:33] C4 wave 4: pub=3/4 wall=163.41s s_cat=184 pg_ok=True amb=0 calls_tot=46 max_inf=4
+[23:42:53] C4 wave 5: pub=3/4 wall=199.1s s_cat=184 pg_ok=True amb=0 calls_tot=64 max_inf=4
+[23:46:25] C8 wave 1: pub=7/8 wall=212.82s s_cat=368 pg_ok=True amb=0 calls_tot=88 max_inf=8
+[23:50:55] C8 wave 2: pub=5/8 wall=269.56s s_cat=368 pg_ok=True amb=0 calls_tot=111 max_inf=8
+[23:53:51] C8 wave 3: pub=3/4 wall=175.78s s_cat=184 pg_ok=True amb=0 calls_tot=129 max_inf=8
+{"stopped": null, "totals": {"calls": 129, "prompt_tokens": 591264, "completion_tokens": 87354, "inflight": 0, "max_inflight": 8, "max_parity_diff": 0, "timeouts": 0, "refusals": []}, "wall_s": 1479.52, "levels": {"C4": {"n": 20, "pub": 14, "calls": 64, "wall_s": 810.45}, "C8": {"n": 20, "pub": 15, "calls": 65, "wall_s": 658.16}}}

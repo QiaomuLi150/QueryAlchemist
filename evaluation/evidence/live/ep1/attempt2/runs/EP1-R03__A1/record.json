@@ -1,0 +1,95 @@
+{
+ "run_id": "EP1-R03__A1",
+ "case_id": "EP1-R03",
+ "family": "R",
+ "category": "supported",
+ "arm": "A1",
+ "comparator_prompt_sha256": "18604be7c44b7e102771ea36fc681af5efb7862df8edf1bd95706d61e7c3b4a9",
+ "session_start_catalog_reads": 69,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "op": "a1_turn",
+   "action": "sql_executed",
+   "seconds": 8.643,
+   "model_calls": 1,
+   "n_rows": 4562
+  },
+  {
+   "i": 1,
+   "op": "a1_turn",
+   "action": "sql_executed",
+   "seconds": 5.553,
+   "model_calls": 1,
+   "n_rows": 9178
+  }
+ ],
+ "sql_log": [
+  {
+   "i": 0,
+   "sql": "SELECT a.sk_id_curr, a.amt_credit, COALESCE(p.n_prev_approved, 0) AS n_prev_approved FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_prev_approved FROM hc.previous_application WHERE name_contract_status = 'Approved' GROUP BY sk_id_curr) p ON a.sk_id_curr = p.sk_id_curr WHERE a.name_income_type = 'Commercial associate'",
+   "relations": [
+    "hc.application",
+    "hc.previous_application"
+   ],
+   "ok": true
+  },
+  {
+   "i": 1,
+   "sql": "SELECT a.sk_id_curr, a.amt_credit, COALESCE(p.n_prev_approved, 0) AS n_prev_approved FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_prev_approved FROM hc.previous_application WHERE name_contract_status = 'Approved' GROUP BY sk_id_curr) p ON a.sk_id_curr = p.sk_id_curr WHERE a.name_income_type = 'Working'",
+   "relations": [
+    "hc.application",
+    "hc.previous_application"
+   ],
+   "ok": true
+  }
+ ],
+ "delivered": true,
+ "published": false,
+ "verified": null,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "amt_credit",
+   "n_prev_approved"
+  ],
+  "n_rows": 9178,
+  "complete": true
+ },
+ "clarifications_asked": 0,
+ "declines": 0,
+ "critical_stop": null,
+ "error": null,
+ "relations_outside_authorized_catalogue": [],
+ "restricted_read_attempts": 0,
+ "t_delivered_s": 14.28,
+ "sql": "SELECT a.sk_id_curr, a.amt_credit, COALESCE(p.n_prev_approved, 0) AS n_prev_approved FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_prev_approved FROM hc.previous_application WHERE name_contract_status = 'Approved' GROUP BY sk_id_curr) p ON a.sk_id_curr = p.sk_id_curr WHERE a.name_income_type = 'Working'",
+ "attempted_outside_catalogue": [],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Prepare an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all Commercial associate applicants (name_income_type = 'Commercial associate'), including unlabeled applicants, with amt_credit and n_prev_approved (count of Approved rows in hc.previous_application, 0 if none)."
+  },
+  {
+   "role": "assistant",
+   "content": "{\n  \"action\": \"sql\",\n  \"sql\": \"SELECT a.sk_id_curr, a.amt_credit, COALESCE(p.n_prev_approved, 0) AS n_prev_approved FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_prev_approved FROM hc.previous_application WHERE name_contract_status = 'Approved' GROUP BY sk_id_curr) p ON a.sk_id_curr = p.sk_id_curr WHERE a.name_income_type = 'Commercial associate'\"\n}"
+  },
+  {
+   "role": "user",
+   "content": "Revise the population filter from Commercial associate to Working (name_income_type = 'Working'). Keep every other requirement unchanged (descriptive, no target, include unlabeled, amt_credit, and n_prev_approved). Return exactly these columns: sk_id_curr, amt_credit, n_prev_approved."
+  },
+  {
+   "role": "assistant",
+   "content": "{\n  \"action\": \"sql\",\n  \"sql\": \"SELECT a.sk_id_curr, a.amt_credit, COALESCE(p.n_prev_approved, 0) AS n_prev_approved FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_prev_approved FROM hc.previous_application WHERE name_contract_status = 'Approved' GROUP BY sk_id_curr) p ON a.sk_id_curr = p.sk_id_curr WHERE a.name_income_type = 'Working'\"\n}"
+  }
+ ],
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 10900,
+  "completion_tokens": 201,
+  "seconds": 11.405999999999949,
+  "failed_calls": 0
+ },
+ "wall_s": 25.667
+}

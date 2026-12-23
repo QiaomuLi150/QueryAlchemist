@@ -1,0 +1,2 @@
+[23:27:59] C4 wave 1: pub=4/4 pg_ok=True calls_tot=12
+{"stopped": "unexpected session-start read in C4 wave 4: DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT a.sk_id_curr, a.target, a.amt_income_total AS amt_income_total, a.", "totals": {"calls": 12, "prompt_tokens": 42080, "completion_tokens": 8054, "inflight": 0, "max_inflight": 4, "refusals": []}, "wall_s": 156.43, "levels": {"C4": {"n": 4, "pub": 4, "calls": 12, "wall_s": 146.14}}}

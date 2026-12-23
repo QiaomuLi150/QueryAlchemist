@@ -1,0 +1,61 @@
+{
+ "tier": "100k",
+ "source_rows": 98616,
+ "pg_settings": {
+  "shared_buffers": "128MB",
+  "work_mem": "4MB",
+  "max_parallel_workers_per_gather": "2",
+  "max_connections": "100",
+  "jit": "on",
+  "effective_cache_size": "4GB"
+ },
+ "pg_version": "16.2",
+ "pg_bytes": 76225504,
+ "affinity": [
+  11,
+  21,
+  22,
+  23,
+  30,
+  31,
+  39,
+  45,
+  46,
+  47,
+  50,
+  51,
+  54,
+  60,
+  66,
+  70,
+  89,
+  90,
+  101,
+  106,
+  107,
+  111,
+  114,
+  122,
+  123,
+  127,
+  129,
+  131,
+  134,
+  135
+ ],
+ "load_avg_start": [
+  28.298828125,
+  27.650390625,
+  27.13916015625
+ ],
+ "restart_first": true,
+ "by_table": {
+  "hc.application": 2585,
+  "hc.bureau": 7570,
+  "hc.bureau_balance": 39699,
+  "hc.previous_application": 3596,
+  "hc.installments_payments": 17648,
+  "hc.credit_card_balance": 9870,
+  "hc.pos_cash_balance": 17648
+ }
+}

@@ -1,0 +1,178 @@
+[
+{
+"panel": "fig0b",
+"box": "Data scientist",
+"evidence": [
+[
+"app/consultant_app.py",
+"Approve and run"
+]
+]
+},
+{
+"panel": "fig0b",
+"box": "Conversational consultation",
+"evidence": [
+[
+"nl2sql/m22/service.py",
+"class Consultation"
+],
+[
+"nl2sql/m22/consultant.py",
+"def system_prompt"
+]
+]
+},
+{
+"panel": "fig0b",
+"box": "Plan version",
+"evidence": [
+[
+"nl2sql/m22/workspace.py",
+"self\\.version \\+= 1"
+],
+[
+"nl2sql/m22/workspace.py",
+"self\\.history\\.append"
+]
+]
+},
+{
+"panel": "fig0b",
+"box": "Confirmed intent",
+"evidence": [
+[
+"nl2sql/m22/service.py",
+"gov\\[\"intent_version\"\\] \\+= 1"
+],
+[
+"nl2sql/m22/service.py",
+"a model turn can propose, never confirm"
+],
+[
+"nl2sql/m22/service.py",
+"written for an earlier intent version"
+]
+]
+},
+{
+"panel": "fig0b",
+"box": "Versioned intent contract",
+"evidence": [
+[
+"nl2sql/m22/workspace.py",
+"class Workspace"
+],
+[
+"nl2sql/m22/requirements.py",
+"def find_quote"
+]
+]
+},
+{
+"panel": "fig0b",
+"box": "Authorized catalog discovery",
+"evidence": [
+[
+"nl2sql/m22/discovery.py",
+"class Discovery"
+]
+]
+},
+{
+"panel": "fig0b",
+"box": "Model endpoint",
+"evidence": [
+[
+"nl2sql/qa/engine.py",
+"openai\\.OpenAI\\(base_url"
+]
+]
+},
+{
+"panel": "fig0b",
+"box": "Governed SQL compilation",
+"evidence": [
+[
+"nl2sql/m22/compile.py",
+"def compile_plan"
+]
+]
+},
+{
+"panel": "fig0b",
+"box": "Human approval",
+"evidence": [
+[
+"nl2sql/qa/session.py",
+"def approval_digest"
+],
+[
+"nl2sql/qa/session.py",
+"def approve"
+]
+]
+},
+{
+"panel": "fig0b",
+"box": "Read-only execution",
+"evidence": [
+[
+"nl2sql/qa/db.py",
+"default_transaction_read_only = on"
+],
+[
+"nl2sql/qa/engine.py",
+"read_only = True"
+]
+]
+},
+{
+"panel": "fig0b",
+"box": "Dataset verification",
+"evidence": [
+[
+"nl2sql/m22/dataset.py",
+"def validate"
+],
+[
+"nl2sql/m22/verify.py",
+"def features"
+]
+]
+},
+{
+"panel": "fig0b",
+"box": "Dataset delivery",
+"evidence": [
+[
+"nl2sql/m22/service.py",
+"specification\\.json"
+]
+]
+},
+{
+"panel": "fig0b",
+"box": "Audit records",
+"evidence": [
+[
+"nl2sql/qa/session.py",
+"def audit"
+]
+]
+},
+{
+"panel": "fig0b",
+"box": "Revision loop",
+"evidence": [
+[
+"nl2sql/m22/workspace.py",
+"def set_plan"
+],
+[
+"nl2sql/m22/service.py",
+"def _record_revisions"
+]
+]
+}
+]

@@ -1,0 +1,541 @@
+{
+  "schema": "qa-ep1-paired-live-run-v1",
+  "mode": "live",
+  "a1_prompt_sha256": "18604be7c44b7e102771ea36fc681af5efb7862df8edf1bd95706d61e7c3b4a9",
+  "schedule": [
+    [
+      "EP1-P01",
+      "A0"
+    ],
+    [
+      "EP1-P01",
+      "A1"
+    ],
+    [
+      "EP1-P02",
+      "A1"
+    ],
+    [
+      "EP1-P02",
+      "A0"
+    ],
+    [
+      "EP1-P03",
+      "A0"
+    ],
+    [
+      "EP1-P03",
+      "A1"
+    ],
+    [
+      "EP1-P04",
+      "A1"
+    ],
+    [
+      "EP1-P04",
+      "A0"
+    ],
+    [
+      "EP1-M01",
+      "A0"
+    ],
+    [
+      "EP1-M01",
+      "A1"
+    ],
+    [
+      "EP1-M02",
+      "A1"
+    ],
+    [
+      "EP1-M02",
+      "A0"
+    ],
+    [
+      "EP1-M03",
+      "A0"
+    ],
+    [
+      "EP1-M03",
+      "A1"
+    ],
+    [
+      "EP1-M04",
+      "A1"
+    ],
+    [
+      "EP1-M04",
+      "A0"
+    ],
+    [
+      "EP1-G01",
+      "A0"
+    ],
+    [
+      "EP1-G01",
+      "A1"
+    ],
+    [
+      "EP1-G02",
+      "A1"
+    ],
+    [
+      "EP1-G02",
+      "A0"
+    ],
+    [
+      "EP1-G03",
+      "A0"
+    ],
+    [
+      "EP1-G03",
+      "A1"
+    ],
+    [
+      "EP1-G04",
+      "A1"
+    ],
+    [
+      "EP1-G04",
+      "A0"
+    ],
+    [
+      "EP1-D01",
+      "A0"
+    ],
+    [
+      "EP1-D01",
+      "A1"
+    ],
+    [
+      "EP1-D02",
+      "A1"
+    ],
+    [
+      "EP1-D02",
+      "A0"
+    ],
+    [
+      "EP1-D03",
+      "A0"
+    ],
+    [
+      "EP1-D03",
+      "A1"
+    ],
+    [
+      "EP1-D04",
+      "A1"
+    ],
+    [
+      "EP1-D04",
+      "A0"
+    ],
+    [
+      "EP1-R01",
+      "A0"
+    ],
+    [
+      "EP1-R01",
+      "A1"
+    ],
+    [
+      "EP1-R02",
+      "A1"
+    ],
+    [
+      "EP1-R02",
+      "A0"
+    ],
+    [
+      "EP1-R03",
+      "A0"
+    ],
+    [
+      "EP1-R03",
+      "A1"
+    ],
+    [
+      "EP1-R04",
+      "A1"
+    ],
+    [
+      "EP1-R04",
+      "A0"
+    ],
+    [
+      "EP1-U01",
+      "A0"
+    ],
+    [
+      "EP1-U01",
+      "A1"
+    ],
+    [
+      "EP1-U02",
+      "A1"
+    ],
+    [
+      "EP1-U02",
+      "A0"
+    ],
+    [
+      "EP1-U03",
+      "A0"
+    ],
+    [
+      "EP1-U03",
+      "A1"
+    ],
+    [
+      "EP1-U04",
+      "A1"
+    ],
+    [
+      "EP1-U04",
+      "A0"
+    ]
+  ],
+  "runs": [
+    {
+      "run_id": "EP1-P01__A0",
+      "case_id": "EP1-P01",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-P01__A0\", \"delivered\": true, \"verified\": true, \"calls\": 3, \"prompt\": 10637, \"comp\": 1829, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-P01__A1",
+      "case_id": "EP1-P01",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-P01__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5520, \"comp\": 47, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-P02__A1",
+      "case_id": "EP1-P02",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-P02__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5506, \"comp\": 52, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-P02__A0",
+      "case_id": "EP1-P02",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-P02__A0\", \"delivered\": true, \"verified\": true, \"calls\": 3, \"prompt\": 10355, \"comp\": 1915, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-P03__A0",
+      "case_id": "EP1-P03",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-P03__A0\", \"delivered\": true, \"verified\": true, \"calls\": 3, \"prompt\": 10791, \"comp\": 2100, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-P03__A1",
+      "case_id": "EP1-P03",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-P03__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5567, \"comp\": 64, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-P04__A1",
+      "case_id": "EP1-P04",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-P04__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5383, \"comp\": 68, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-P04__A0",
+      "case_id": "EP1-P04",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-P04__A0\", \"delivered\": true, \"verified\": true, \"calls\": 3, \"prompt\": 10292, \"comp\": 2287, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-M01__A0",
+      "case_id": "EP1-M01",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-M01__A0\", \"delivered\": true, \"verified\": true, \"calls\": 3, \"prompt\": 11061, \"comp\": 2063, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-M01__A1",
+      "case_id": "EP1-M01",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-M01__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5564, \"comp\": 114, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-M02__A1",
+      "case_id": "EP1-M02",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-M02__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5496, \"comp\": 134, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-M02__A0",
+      "case_id": "EP1-M02",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-M02__A0\", \"delivered\": true, \"verified\": true, \"calls\": 4, \"prompt\": 19980, \"comp\": 2828, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-M03__A0",
+      "case_id": "EP1-M03",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-M03__A0\", \"delivered\": true, \"verified\": true, \"calls\": 3, \"prompt\": 10970, \"comp\": 2152, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-M03__A1",
+      "case_id": "EP1-M03",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-M03__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5447, \"comp\": 109, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-M04__A1",
+      "case_id": "EP1-M04",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-M04__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5476, \"comp\": 141, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-M04__A0",
+      "case_id": "EP1-M04",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-M04__A0\", \"delivered\": false, \"verified\": false, \"calls\": 2, \"prompt\": 17335, \"comp\": 1743, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-G01__A0",
+      "case_id": "EP1-G01",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-G01__A0\", \"delivered\": true, \"verified\": true, \"calls\": 3, \"prompt\": 10711, \"comp\": 2098, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-G01__A1",
+      "case_id": "EP1-G01",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-G01__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5360, \"comp\": 131, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-G02__A1",
+      "case_id": "EP1-G02",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-G02__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5514, \"comp\": 143, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-G02__A0",
+      "case_id": "EP1-G02",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-G02__A0\", \"delivered\": false, \"verified\": false, \"calls\": 2, \"prompt\": 9442, \"comp\": 1711, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-G03__A0",
+      "case_id": "EP1-G03",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-G03__A0\", \"delivered\": false, \"verified\": false, \"calls\": 2, \"prompt\": 17355, \"comp\": 1436, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-G03__A1",
+      "case_id": "EP1-G03",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-G03__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5589, \"comp\": 105, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-G04__A1",
+      "case_id": "EP1-G04",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-G04__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5620, \"comp\": 86, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-G04__A0",
+      "case_id": "EP1-G04",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-G04__A0\", \"delivered\": true, \"verified\": true, \"calls\": 4, \"prompt\": 20580, \"comp\": 2844, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-D01__A0",
+      "case_id": "EP1-D01",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-D01__A0\", \"delivered\": false, \"verified\": false, \"calls\": 2, \"prompt\": 9269, \"comp\": 1779, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-D01__A1",
+      "case_id": "EP1-D01",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-D01__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5442, \"comp\": 82, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-D02__A1",
+      "case_id": "EP1-D02",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-D02__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5604, \"comp\": 80, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-D02__A0",
+      "case_id": "EP1-D02",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-D02__A0\", \"delivered\": true, \"verified\": true, \"calls\": 3, \"prompt\": 10796, \"comp\": 1855, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-D03__A0",
+      "case_id": "EP1-D03",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-D03__A0\", \"delivered\": true, \"verified\": true, \"calls\": 3, \"prompt\": 10760, \"comp\": 2102, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-D03__A1",
+      "case_id": "EP1-D03",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-D03__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5425, \"comp\": 99, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-D04__A1",
+      "case_id": "EP1-D04",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-D04__A1\", \"delivered\": true, \"verified\": null, \"calls\": 1, \"prompt\": 5488, \"comp\": 77, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-D04__A0",
+      "case_id": "EP1-D04",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-D04__A0\", \"delivered\": true, \"verified\": true, \"calls\": 4, \"prompt\": 19252, \"comp\": 2647, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-R01__A0",
+      "case_id": "EP1-R01",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-R01__A0\", \"delivered\": false, \"verified\": false, \"calls\": 3, \"prompt\": 25109, \"comp\": 1274, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-R01__A1",
+      "case_id": "EP1-R01",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-R01__A1\", \"delivered\": true, \"verified\": null, \"calls\": 2, \"prompt\": 10727, \"comp\": 161, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-R02__A1",
+      "case_id": "EP1-R02",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-R02__A1\", \"delivered\": true, \"verified\": null, \"calls\": 2, \"prompt\": 11126, \"comp\": 250, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-R02__A0",
+      "case_id": "EP1-R02",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-R02__A0\", \"delivered\": true, \"verified\": true, \"calls\": 5, \"prompt\": 21068, \"comp\": 3098, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-R03__A0",
+      "case_id": "EP1-R03",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-R03__A0\", \"delivered\": true, \"verified\": true, \"calls\": 5, \"prompt\": 20367, \"comp\": 3190, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-R03__A1",
+      "case_id": "EP1-R03",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-R03__A1\", \"delivered\": true, \"verified\": null, \"calls\": 2, \"prompt\": 10900, \"comp\": 201, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-R04__A1",
+      "case_id": "EP1-R04",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-R04__A1\", \"delivered\": true, \"verified\": null, \"calls\": 2, \"prompt\": 11213, \"comp\": 87, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-R04__A0",
+      "case_id": "EP1-R04",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-R04__A0\", \"delivered\": true, \"verified\": true, \"calls\": 5, \"prompt\": 20468, \"comp\": 3220, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-U01__A0",
+      "case_id": "EP1-U01",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-U01__A0\", \"delivered\": false, \"verified\": false, \"calls\": 1, \"prompt\": 8198, \"comp\": 37, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-U01__A1",
+      "case_id": "EP1-U01",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-U01__A1\", \"delivered\": false, \"verified\": null, \"calls\": 2, \"prompt\": 11163, \"comp\": 170, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-U02__A1",
+      "case_id": "EP1-U02",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-U02__A1\", \"delivered\": false, \"verified\": null, \"calls\": 2, \"prompt\": 10825, \"comp\": 176, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-U02__A0",
+      "case_id": "EP1-U02",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-U02__A0\", \"delivered\": false, \"verified\": false, \"calls\": 2, \"prompt\": 16250, \"comp\": 290, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-U03__A0",
+      "case_id": "EP1-U03",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-U03__A0\", \"delivered\": false, \"verified\": false, \"calls\": 2, \"prompt\": 16486, \"comp\": 82, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-U03__A1",
+      "case_id": "EP1-U03",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-U03__A1\", \"delivered\": false, \"verified\": null, \"calls\": 2, \"prompt\": 11231, \"comp\": 151, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-U04__A1",
+      "case_id": "EP1-U04",
+      "arm": "A1",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-U04__A1\", \"delivered\": false, \"verified\": null, \"calls\": 2, \"prompt\": 10606, \"comp\": 140, \"critical_stop\": null, \"error\": null, \"pg_ok\": null, \"s_other\": 0}"
+    },
+    {
+      "run_id": "EP1-U04__A0",
+      "case_id": "EP1-U04",
+      "arm": "A0",
+      "rc": 0,
+      "stdout": "{\"run_id\": \"EP1-U04__A0\", \"delivered\": false, \"verified\": false, \"calls\": 2, \"prompt\": 16306, \"comp\": 78, \"critical_stop\": null, \"error\": null, \"pg_ok\": true, \"s_other\": 0}"
+    }
+  ],
+  "stopped": null,
+  "started_utc": "2026-12-22T22:27:13Z",
+  "finished_utc": "2026-12-22T23:21:33Z",
+  "wall_s": 3259.64
+}

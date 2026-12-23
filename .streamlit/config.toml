@@ -1,0 +1,6 @@
+[server]
+# The app has no authentication: listen on this machine only. Override deliberately with --server.address.
+address = "127.0.0.1"
+
+[browser]
+gatherUsageStats = false

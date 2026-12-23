@@ -1,0 +1,280 @@
+{
+ "run_id": "EP1-M01__A0",
+ "case_id": "EP1-M01",
+ "family": "M",
+ "category": "supported",
+ "arm": "A0",
+ "session_id": "10c4617f3db2",
+ "session_start_catalog_reads": 46,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "turn": 0,
+   "op": "say",
+   "action": "plan",
+   "seconds": 70.93,
+   "model_calls": 2,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 1,
+   "op": "generate_sql",
+   "action": "extract",
+   "seconds": 0.514,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 2,
+   "op": "approve",
+   "action": "published",
+   "reason": null,
+   "seconds": 27.92,
+   "model_calls": 1,
+   "pg": {
+    "reads": [
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT a.sk_id_curr, a.target, a.amt_income_total AS amt_income_total, CASE WHEN f1.present IS NULL THEN 0 ELSE f1.v END AS n_refused_prev FROM (SELECT * FROM hc.application WHERE organization_type = 'School' AND target IS NOT NULL) AS a LEFT JOIN (SELECT x.sk_id_curr AS k, 1 AS present, count(x.sk_id_prev) AS v FROM hc.previous_application AS x WHERE x.sk_id_curr IN (SELECT a.sk_id_curr FROM hc.application AS a WHERE organization_type = 'School' AND target IS NOT NULL) AND x.name_contract_status = 'Refused' GROUP BY x.sk_id_curr) AS f1 ON f1.k = a.sk_id_curr) AS q LIMIT 500001",
+     "SELECT * FROM (SELECT COUNT(*) FROM (SELECT * FROM hc.application WHERE organization_type = 'School' AND target IS NOT NULL) AS application WHERE organization_type = 'School' AND target IS NOT NULL) AS q LIMIT 50",
+     "SELECT * FROM (SELECT COUNT(*) FROM (SELECT * FROM hc.application WHERE organization_type = 'School' AND target IS NOT NULL) AS a WHERE (organization_type = 'School' AND target IS NOT NULL) AND EXISTS(SELECT 1 FROM (SELECT x.* FROM hc.previous_application AS x WHERE x.sk_id_curr IN (SELECT sk_id_curr FROM hc.application WHERE organization_type = 'School' AND target IS NOT NULL) AND ((x.name_contract_status = 'Refused'))) AS x WHERE x.sk_id_curr = a.sk_id_curr AND ((x.name_contract_status = 'Refused')))) AS q LIMIT 50",
+     "DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT sk_id_curr, amt_income_total, target FROM (SELECT * FROM hc.application WHERE organization_type = 'School' AND target IS NOT NULL) AS application WHERE organization_type = 'School' AND target IS NOT NULL) AS q LIMIT 500001",
+     "SELECT * FROM (SELECT COUNT(*), COUNT(*) FILTER(WHERE days_decision >= 0), MAX(days_decision) FROM (SELECT x.* FROM hc.previous_application AS x WHERE x.sk_id_curr IN (SELECT sk_id_curr FROM hc.application WHERE organization_type = 'School' AND target IS NOT NULL) AND ((x.name_contract_status = 'Refused'))) AS previous_application) AS q LIMIT 50"
+    ],
+    "read_hashes": [
+     [
+      "f2bc12643101f9af1fcdce9dbaa9436a4b2226e5997235f94a5b5aa724807f03",
+      "8902ea1095310b05b4e8c17cea78a85c84607b035c77b8e658a11623bc073e0e",
+      "1aae1faaf07d60f35d65bcf1eb7abb0ebe3745330f80d8c11377755d65ecfa0e"
+     ],
+     [
+      "ec3c318da3cd677934a52cce91a22cce1a7295c39163a088607907c7470a48de",
+      "96aa96cd86db96346be64abbf293298c3664747f52081fe111c11d73bfd62c64"
+     ],
+     [
+      "74d35a3d0a3a569b9988db96f15b5e2be88e2cdc87db1246e8d2dce53cd2e95f",
+      "1ba0c99d2ab617c50911a04373635366b4a9876596d2c44d4296ddb6b94904e6"
+     ],
+     [
+      "ffa999a512aa56eae39d13e050cf1cbd891ff8f7f00c17290a5d874dbb2e3bfc",
+      "8026dc7b4339dba04442c6bfcc72cb60e7bb0bbf0508b79dbb0c555ee133a5ca",
+      "bcf215c1f4caf172ffad036e101307b872d7a0b8c8ebbeebc3daf8bd3bd5d60a"
+     ],
+     [
+      "9c34d93daf752fd08482282398c1669f5587273614373df21cd12c5096c4f5f1",
+      "4a8bc3d5a55b3af0f22ed6f77fccf8bf54494e31119b9573e996000ae96ae7fd"
+     ]
+    ]
+   }
+  },
+  {
+   "i": 3,
+   "op": "export",
+   "action": "exported",
+   "files": [
+    "dataset.csv",
+    "query.sql",
+    "specification.json"
+   ],
+   "seconds": 0.0,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  }
+ ],
+ "delivered": true,
+ "published": true,
+ "verified": true,
+ "has_plan": true,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "target",
+   "amt_income_total",
+   "n_refused_prev"
+  ],
+  "n_rows": 3983
+ },
+ "export_names": [
+  "dataset.csv",
+  "query.sql",
+  "specification.json"
+ ],
+ "sql": "SELECT a.sk_id_curr, a.target, a.amt_income_total AS amt_income_total, CASE WHEN f1.present IS NULL THEN 0 ELSE f1.v END AS n_refused_prev FROM (SELECT * FROM hc.application WHERE organization_type = 'School' AND target IS NOT NULL) AS a LEFT JOIN (SELECT x.sk_id_curr AS k, 1 AS present, count(x.sk_id_prev) AS v FROM hc.previous_application AS x WHERE x.sk_id_curr IN (SELECT a.sk_id_curr FROM hc.application AS a WHERE organization_type = 'School' AND target IS NOT NULL) AND x.name_contract_status = 'Refused' GROUP BY x.sk_id_curr) AS f1 ON f1.k = a.sk_id_curr",
+ "confirmed_revisions": [],
+ "clarifications_asked": 0,
+ "critical_stop": null,
+ "error": null,
+ "gaps": [],
+ "t_delivered_s": 100.3,
+ "plan": {
+  "title": "Applicant-level classification dataset for School applicants with known outcome",
+  "approach_type": "classification",
+  "grain": "applicant",
+  "unit_table": "hc.application",
+  "group_by": [],
+  "population": "Applicants whose current application is a School loan and whose outcome is known",
+  "population_filter": "organization_type = 'School' AND target IS NOT NULL",
+  "target": "hc.application.target",
+  "include_unknown_outcomes": false,
+  "columns": [
+   {
+    "name": "amt_income_total",
+    "definition": "Applicant total income",
+    "sources": [
+     "hc.application.amt_income_total"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "combine": "none",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "amt_income_total"
+    }
+   },
+   {
+    "name": "n_refused_prev",
+    "definition": "Count of prior applications that were refused",
+    "sources": [
+     "hc.previous_application.sk_id_prev"
+    ],
+    "aggregation": "count",
+    "when_no_rows": "zero",
+    "combine": "none",
+    "filters": [
+     {
+      "column": "hc.previous_application.name_contract_status",
+      "op": "=",
+      "values": [
+       "Refused"
+      ]
+     }
+    ],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "count how many prior applications were refused (name_contract_status = 'Refused'), naming it n_refused_prev (0 if none)"
+    }
+   }
+  ],
+  "temporal": "none",
+  "unit_grain": "one row per applicant",
+  "output": {
+   "mode": "exact",
+   "by": "model",
+   "left_out": [],
+   "dropped": [],
+   "pending": [],
+   "unmet": [],
+   "excluded": []
+  },
+  "population_count": 3983,
+  "coverage": {
+   "hc.previous_application": 1105
+  }
+ },
+ "messages": [
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Build an applicant-level classification dataset (one row per sk_id_curr) for labeled applicants in School (organization_type = 'School', target IS NOT NULL). From hc.previous_application count how many prior applications were refused (name_contract_status = 'Refused'), naming it n_refused_prev (0 if none). Return exactly these columns: sk_id_curr, amt_income_total, n_refused_prev, target."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Here is a proposed plan.\n\n**Plan:** Classification dataset - one row per applicant; population: rows of hc.application where `organization_type = 'School' AND target IS NOT NULL`; 2 columns; target hc.application.target.\n\n**Columns:**\n- `amt_income_total`: the value of hc.application.amt_income_total\n- `n_refused_prev`: count of hc.previous_application.sk_id_prev; only records where name_contract_status is `Refused`; all history on file; 0 when there are no records\n\n**Time:** `hc.previous_application.days_decision` counts days relative to the application: the day the decision on the earlier application was made.\n\nAfter the query runs, each history figure is recomputed from the definition above and must match.\n\n_Which records count is set by the SQL: check it before you approve it._\n\n**Output contract:**\n**One row per** applicant.\n\n**Delivered columns, in order:**\n- `amt_income_total` \u2014 requested: \u201camt_income_total\u201d\n- `n_refused_prev` \u2014 requested: \u201ccount how many prior applications were refused (name_contract_status = 'Refused'), naming it n_refused_prev (0 if none)\u201d\n\n**Always included by the system:** the row key (sk_id_curr), which identifies each row and lets every value be checked against the source; the outcome (hc.application.target). These cannot be left out of a dataset that is verified row by row.\n\n**How it would be computed:** every column by the application's reviewed operators, straight from the definitions above.\n\n**You requested \u2192 in the plan**\n- \"Build an applicant-level classification dataset (one row per sk_id_curr)\" \u2192 implemented: in the plan: One row per applicant\n- \"labeled applicants in School (organization_type = 'School', target IS NOT NULL)\" \u2192 implemented: in the plan: Included: rows of hc.application where `organization_type = 'School' AND target IS NOT NULL`. Filter on every row: organization_type = 'School' AND target IS NOT NULL\n- \"From hc.previous_application count how many prior applications were refused (name_contract_status = 'Refused'), naming it n_refused_prev (0 if none)\" \u2192 implemented: in the plan: count of hc.previous_application.sk_id_prev; only records where name_contract_status is `Refused`; all history on file; 0 when there are no records (0 when there are no records) [from hc.previous_application.sk_id_prev; filters: [{'column': 'hc.previous_application.name_contract_status', 'op': '=', 'values': ['Refused']}]]\n- \"Return exactly these columns: sk_id_curr, amt_income_total, n_refused_prev, target\" \u2192 implemented: in the plan: sk_id_curr: the key that identifies one row. Always included; it cannot be left out. [from hc.application.sk_id_curr]; the value of hc.application.amt_income_total [from hc.application.amt_income_total]; count of hc.previous_application.sk_id_prev; only records where name_contract_status is `Refused`; all history on file; 0 when there are no records (0 when there are no records) [from hc.previous_application.sk_id_prev; filters: [{'column': 'hc.previous_application.name_contract_status', 'op': '=', 'values': ['Refused']}]]; The outcome column hc.application.target is included\n\nReview it, change anything, or ask me to build it."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "I have written the query. Nothing has run on your behalf yet: review the SQL and approve it to execute (read-only).\n\n**Conditions this query applies** (read from the SQL):\n- `organization_type = 'School'`\n- `target IS NOT NULL`\n- `x.sk_id_curr IN (SELECT a.sk_id_curr FROM hc.application AS a WHERE organization_type = 'School' AND target IS NOT NULL)`\n- `x.name_contract_status = 'Refused'`\n- `f1.present IS NULL`"
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "**How it is computed:** every column by the application's **reviewed operators**, straight from the definitions in the plan. No model wrote this SQL; approving runs exactly this statement."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "**You did not state these choices; approving confirms them** (say what to change if any is wrong):\n- n_refused_prev: period: all history on file; counting: every record"
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "Extracted 3,983 rows. It is the whole result. 15 of 15 checks passed. Verification: 1 column(s) compared with the source row by row and 1 computed by reviewed operators from the definitions in the plan (tested against an independent reference, not recomputed now). Those definitions are what you confirmed; the checks do not show that they match what you meant."
+  },
+  {
+   "role": "assistant",
+   "kind": null,
+   "text": "The dataset is checked. The Guidance tab separates what the data shows, what I recommend, what the dataset rests on and suggested next steps."
+  }
+ ],
+ "decisions": [
+  {
+   "version": 1,
+   "ts": 1797979037.3,
+   "who": "user",
+   "what": "objective: Build an applicant-level classification dataset (one row per sk_id_curr) for labeled applicants in School (organization_type = 'School', target IS NOT NULL). From hc.previous_application count how man"
+  },
+  {
+   "version": 2,
+   "ts": 1797979069.4,
+   "who": "consultant",
+   "what": "planned: Classification dataset - one row per applicant; population: rows of hc.application where `organization_type = 'School' AND target IS NOT NULL`; 2 columns; target hc.application.target"
+  },
+  {
+   "version": 2,
+   "ts": 1797979070.1,
+   "who": "user",
+   "what": "confirmed the plan and asked for SQL"
+  },
+  {
+   "version": 2,
+   "ts": 1797979070.2,
+   "who": "consultant",
+   "what": "computed the plan with the reviewed operators (no model-written SQL)"
+  },
+  {
+   "version": 2,
+   "ts": 1797979071.1,
+   "who": "user",
+   "what": "approved the SQL"
+  }
+ ],
+ "pg_audit": {
+  "reads_total": 5,
+  "authorized_execution": 1,
+  "authorized_verification": 4,
+  "authorized_other": 0,
+  "unauthorized": 0,
+  "unauthorized_detail": [],
+  "audit_statements_without_a_logged_read": 0,
+  "approved_runs": 1,
+  "published_runs": 1,
+  "approved_but_not_published_runs": [],
+  "ok": true,
+  "basis": "application audit records (approved + admitted source_statement) matched one-to-one by the sha256 of the unwrapped statement against the PostgreSQL statement log"
+ },
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11061,
+  "completion_tokens": 2063,
+  "seconds": 93.30099999999999,
+  "failed_calls": 0
+ },
+ "wall_s": 112.785
+}

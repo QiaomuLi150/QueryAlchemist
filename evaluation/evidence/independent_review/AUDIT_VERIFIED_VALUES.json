@@ -1,0 +1,41 @@
+{
+ "schema": "qa-audit-verified-values-extract-v1",
+ "note": "Extract of the values that the independent reviewer verified for E-P2 and E-P3-A. The reviewer's findings, process notes and full verdict file are not distributed.",
+ "source_sha256_of_full_verdict_file": "120d39d53f6a6589a74af0c7ce33fb5c85487b670673a3f9d0f0ee1ef219976b",
+ "date_utc": "2026-12-22",
+ "frozen_subject_v121": "fdd33505765ec67db6b374878a905a2c0ecc652a",
+ "ep2_verified": {
+  "runs": 546,
+  "digest_ok": 546,
+  "source_rows_aggregate_7_tables": 10027398,
+  "largest_single_table": {
+   "hc.bureau_balance": 4071666
+  },
+  "max_app_rss_mb": 352.7,
+  "max_pg_pss_mb": 243.9,
+  "g_over_g1_cpu_ratio_f100k": 5.64,
+  "j100k_validate_s": 5.22,
+  "j100k_timing_counterfactual_s": 3.82,
+  "rep0_over_med_10m_g": 1.023,
+  "os_page_cache_dropped": false
+ },
+ "ep3a_verified": {
+  "throughput_cells": 69,
+  "workflows_correct": "5663/5663",
+  "isolation_violations": 0,
+  "incorrect_publications": 0,
+  "peak_wf_per_min_p8_n32": 552.6,
+  "scaling_efficiency_p8n8_vs_8xp1n1": 0.9406,
+  "scaling_efficiency_p8n32_vs_8xp1n32": 0.9397,
+  "max_pg_connections": 74,
+  "double_approval_single_exec": "96/96",
+  "backend_kill_incorrect_pubs": 0,
+  "audit_reads_total": 7713,
+  "audit_breakdown": {
+   "approved_exec": 144,
+   "verification": 807,
+   "session_start_value_sampling": 6762,
+   "unreconciled": 0
+  }
+ }
+}

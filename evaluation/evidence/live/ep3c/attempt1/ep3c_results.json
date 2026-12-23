@@ -1,0 +1,148 @@
+{
+ "schema": "qa-ep3c-run-v1",
+ "mode": "live",
+ "ceilings": {
+  "calls": 220,
+  "prompt_tokens": 1980000,
+  "completion_tokens": 660000,
+  "wall_s": 3600.0,
+  "non_chat": 2
+ },
+ "levels": {
+  "C4": {
+   "C": 4,
+   "wall_s": 146.14,
+   "calls": 12,
+   "published": 4,
+   "n": 4,
+   "records": [
+    {
+     "slot": "C4__EP1-P02",
+     "level": "C4",
+     "case_id": "EP1-P02",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 118.76,
+     "calls": 3,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-P01",
+     "level": "C4",
+     "case_id": "EP1-P01",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 119.43,
+     "calls": 3,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-P03",
+     "level": "C4",
+     "case_id": "EP1-P03",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 132.45,
+     "calls": 3,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    },
+    {
+     "slot": "C4__EP1-P04",
+     "level": "C4",
+     "case_id": "EP1-P04",
+     "published": true,
+     "verified": true,
+     "export_ok": true,
+     "stop": null,
+     "error": null,
+     "steps": [
+      [
+       "say",
+       "plan"
+      ],
+      [
+       "generate_sql",
+       "extract"
+      ],
+      [
+       "approve",
+       "published"
+      ]
+     ],
+     "wall_s": 139.49,
+     "calls": 3,
+     "wave_pg_ok": true,
+     "wave_pg_unauth": 0,
+     "wave_pg_amb": 0
+    }
+   ]
+  }
+ },
+ "stopped": "unexpected session-start read in C4 wave 4: DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT a.sk_id_curr, a.target, a.amt_income_total AS amt_income_total, a.",
+ "totals": {
+  "calls": 12,
+  "prompt_tokens": 42080,
+  "completion_tokens": 8054,
+  "inflight": 0,
+  "max_inflight": 4,
+  "refusals": []
+ },
+ "wall_s": 156.43
+}

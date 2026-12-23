@@ -1,0 +1,430 @@
+{
+ "dataset": "Consumer lending (Home Credit schema)",
+ "base_entity": {
+  "name": "applicant",
+  "table": "hc.application",
+  "key": "sk_id_curr"
+ },
+ "global_notes": [
+  "Three verified views handle this data's traps; use them where they fit: hc.instalment (one row per instalment, part payments already combined - hc.installments_payments has one row per payment and repeats amounts), hc.bureau_credit_history (one row per external credit with its monthly history summarised) and hc.applicant_history (one row per applicant saying which histories exist, so no history is not read as never).",
+  "Each applicant has exactly one current loan application. The other tables hold that applicant's history with this lender and the credit bureau, dated relative to the current application. Most of it is dated before the application, but not all of it: the timing of each table is checked against the data.",
+  "There are no calendar dates anywhere. Time is relative to the current application: DAYS_* columns are days relative to it (negative = before), MONTHS_BALANCE is months relative to it (-1 = the month before). Calendar trends, seasonality, vintage analysis and forecasting are therefore not possible.",
+  "Because past times are NEGATIVE numbers, the most recent event has the LARGEST value (closest to zero). An age, a duration or 'days before the application' expressed as a positive number is the NEGATION of the stored value.",
+  "The only outcome label is hc.application.target, observed after the current application. It is NULL for applicants whose outcome is not yet known.",
+  "There is no churn, fraud, profit, marketing-response, interest-revenue or loss-amount outcome in this data."
+ ],
+ "tables": {
+  "hc.application": {
+   "title": "Current loan applications (one per applicant)",
+   "grain": "one row per applicant",
+   "key": [
+    "sk_id_curr"
+   ],
+   "history": false,
+   "columns": {
+    "sk_id_curr": "applicant id",
+    "target": "outcome label: 1 = applicant had payment difficulties on the current loan, 0 = repaid without difficulties, NULL = outcome not yet known",
+    "name_contract_type": "type of the current loan (cash or revolving)",
+    "code_gender": "gender (protected attribute: do not use as a model feature without fairness review)",
+    "flag_own_car": "owns a car (Y/N)",
+    "flag_own_realty": "owns a house or flat (Y/N)",
+    "cnt_children": "number of children",
+    "amt_income_total": "applicant total income",
+    "amt_credit": "credit amount of the current loan",
+    "amt_annuity": "loan annuity (periodic payment) of the current loan",
+    "amt_goods_price": "price of the goods the loan finances",
+    "name_income_type": "income type (working, pensioner, ...)",
+    "name_education_type": "highest education",
+    "name_family_status": "family status",
+    "name_housing_type": "housing situation",
+    "region_population_relative": "relative population of the applicant's region",
+    "days_birth": "the applicant's age at application in days, stored as a negative number",
+    "days_employed": "days since current employment started, negative; the value 365243 is a sentinel meaning not employed",
+    "days_registration": "days since registration change (negative)",
+    "own_car_age": "age of the applicant's car in years (NULL if no car)",
+    "occupation_type": "occupation (often missing)",
+    "cnt_fam_members": "family size",
+    "region_rating_client": "region risk rating 1 (best) to 3",
+    "organization_type": "employer organization type",
+    "ext_source_1": "external credit score 1, stored as a number from 0 to 1, often missing",
+    "ext_source_2": "external credit score 2, stored as a number from 0 to 1",
+    "ext_source_3": "external credit score 3, stored as a number from 0 to 1, sometimes missing",
+    "def_30_cnt_social_circle": "people in the applicant's social circle with 30+ days past due",
+    "days_last_phone_change": "days since the phone was last changed (negative)",
+    "amt_req_credit_bureau_year": "credit bureau enquiries in the year before application"
+   },
+   "time": {
+    "static": true
+   }
+  },
+  "hc.bureau": {
+   "title": "Credits the applicant held at other institutions (credit bureau records)",
+   "grain": "one row per bureau credit (many per applicant; some applicants have none)",
+   "key": [
+    "sk_id_bureau"
+   ],
+   "history": true,
+   "columns": {
+    "sk_id_curr": "applicant id",
+    "sk_id_bureau": "bureau credit id",
+    "credit_active": "status of the bureau credit (Active, Closed, Sold, Bad debt)",
+    "credit_currency": "currency code",
+    "days_credit": "days before application when this credit was applied for (negative)",
+    "credit_day_overdue": "days overdue at the time of the bureau report",
+    "days_credit_enddate": "remaining/scheduled end relative to application (can be positive)",
+    "days_enddate_fact": "actual end for closed credits (negative)",
+    "amt_credit_max_overdue": "maximum amount ever overdue",
+    "cnt_credit_prolong": "number of prolongations",
+    "amt_credit_sum": "credit amount",
+    "amt_credit_sum_debt": "current debt on the credit",
+    "amt_credit_sum_limit": "current card limit",
+    "amt_credit_sum_overdue": "current amount overdue",
+    "credit_type": "type of credit (consumer, credit card, car, mortgage, ...)",
+    "days_credit_update": "days before application of the last bureau update",
+    "amt_annuity": "annuity of the bureau credit"
+   },
+   "time": {
+    "unit": "days",
+    "event": [
+     "days_credit"
+    ],
+    "as_of": [
+     "days_credit_update"
+    ],
+    "as_of_applies_to": [
+     "credit_active",
+     "credit_day_overdue",
+     "days_credit_enddate",
+     "days_enddate_fact",
+     "amt_credit_max_overdue",
+     "cnt_credit_prolong",
+     "amt_credit_sum",
+     "amt_credit_sum_debt",
+     "amt_credit_sum_limit",
+     "amt_credit_sum_overdue",
+     "amt_annuity",
+     "days_credit_update"
+    ],
+    "note": "status, amounts and end dates are as of the credit's last bureau update; the opening day and the credit type are fixed when it was opened"
+   },
+   "anchors": {"days_credit": {"unit": "days", "latest": -1, "application_period": false, "belongs": "the day the credit was opened (negative = before the application)"}, "days_credit_update": {"unit": "days", "latest": -1, "application_period": false, "belongs": "the day of the last bureau update; status and amounts are as of that day"}},
+   "notes": [
+    "days_credit_enddate is the scheduled end and can lie after the application; it is a contract term, not later information."
+   ]
+  },
+  "hc.bureau_balance": {
+   "title": "Monthly status history of bureau credits",
+   "grain": "one row per bureau credit per month",
+   "key": [
+    "sk_id_bureau",
+    "months_balance"
+   ],
+   "history": true,
+   "columns": {
+    "sk_id_bureau": "bureau credit id (join to hc.bureau)",
+    "months_balance": "month relative to application (0, -1, -2, ...)",
+    "status": "monthly status: C = closed, X = unknown, 0 = no days past due, 1 = 1-30 days past due, 2 = 31-60, 3 = 61-90, 4 = 91-120, 5 = 120+ or written off"
+   },
+   "time": {
+    "unit": "months",
+    "as_of": [
+     "months_balance"
+    ],
+    "note": "month 0 is the month of the application and can include days after it"
+   },
+   "delinquent": {"columns": ["status"], "when": "status IN ('1','2','3','4','5')", "note": "a month is observed when a row exists for it (status C closed and X unknown are observed but not delinquent); it is delinquent only when the status is 1-5"},
+   "snapshot": {"entity": ["sk_id_bureau"], "period": "months_balance", "stocks": [], "flows": [], "state": ["status"]},
+   "anchors": {"months_balance": {"unit": "months", "latest": 0, "earliest": -96, "application_period": true, "belongs": "month 0 is the application month and can include days after the application: strictly before the application is months_balance <= -1"}}
+  },
+  "hc.previous_application": {
+   "title": "The applicant's earlier loan applications with this lender",
+   "grain": "one row per previous application (many per applicant; some applicants have none)",
+   "key": [
+    "sk_id_prev"
+   ],
+   "history": true,
+   "columns": {
+    "sk_id_prev": "previous application id",
+    "sk_id_curr": "applicant id",
+    "name_contract_type": "loan type of the previous application",
+    "amt_annuity": "annuity",
+    "amt_application": "amount asked for",
+    "amt_credit": "amount actually granted",
+    "amt_down_payment": "down payment",
+    "name_cash_loan_purpose": "purpose of a cash loan",
+    "name_contract_status": "decision (Approved, Refused, Canceled, Unused offer)",
+    "days_decision": "days before application when the decision was made (negative)",
+    "code_reject_reason": "reason for refusal",
+    "name_client_type": "new or repeat client at that time",
+    "cnt_payment": "term in number of payments"
+   },
+   "time": {
+    "unit": "days",
+    "as_of": [
+     "days_decision"
+    ]
+   },
+   "anchors": {"days_decision": {"unit": "days", "latest": -1, "application_period": false, "belongs": "the day the decision on the earlier application was made"}}
+  },
+  "hc.installments_payments": {
+   "title": "Instalment schedule and actual repayments on previous loans",
+   "grain": "one row per payment made against a scheduled instalment (many per applicant)",
+   "key": [],
+   "history": true,
+   "columns": {
+    "sk_id_prev": "previous loan id (not every id exists in hc.previous_application)",
+    "sk_id_curr": "applicant id",
+    "num_instalment_version": "version of the instalment calendar",
+    "num_instalment_number": "instalment sequence number",
+    "days_instalment": "day the instalment was due, relative to application (negative)",
+    "days_entry_payment": "day it was actually paid; late payment when days_entry_payment > days_instalment; NULL if not paid",
+    "amt_instalment": "amount due",
+    "amt_payment": "amount actually paid (underpaid when amt_payment < amt_instalment)"
+   },
+   "time": {
+    "unit": "days",
+    "as_of": [
+     "days_instalment",
+     "days_entry_payment"
+    ]
+   },
+   "delinquent": {"columns": ["days_entry_payment", "days_instalment"], "when": "days_entry_payment > days_instalment", "note": "late is a property of the instalment (its last payment after its due day), not of a payment row"},
+   "anchors": {"days_instalment": {"unit": "days", "latest": -1, "application_period": false, "belongs": "an instalment belongs to a period by its DUE day"}, "days_entry_payment": {"unit": "days", "latest": -1, "application_period": false, "belongs": "a payment belongs to a period by the day it was MADE; NULL means none recorded"}},
+   "repeated_per_unit": {"amt_instalment": "instalment"},
+      "units": {
+    "instalment": [
+     "sk_id_prev",
+     "num_instalment_version",
+     "num_instalment_number"
+    ]
+   },
+   "notes": [
+    "PREFER the verified view hc.instalment for anything counted or summed per instalment: it combines part payments and counts each payment once. Summing amt_payment here also double-counts payments that are recorded on two calendar versions.",
+    "One row per PAYMENT: an instalment paid in several parts has several rows. Counting rows counts payment records; to count instalments, count distinct (sk_id_prev, num_instalment_version, num_instalment_number). Use whichever the user asked for.",
+    "days_entry_payment is NULL when no payment was recorded; a rule such as 'paid after the due day' does not count those instalments.",
+    "Counts of late payments grow with the amount of history an applicant has; a share (late / all) is comparable across applicants."
+   ]
+  },
+  "hc.credit_card_balance": {
+   "title": "Monthly credit card snapshots of the applicant's previous cards",
+   "grain": "one row per card per month (only applicants who had a card with this lender, a minority)",
+   "key": [
+    "sk_id_prev",
+    "months_balance"
+   ],
+   "history": true,
+   "columns": {
+    "sk_id_prev": "card contract id",
+    "sk_id_curr": "applicant id",
+    "months_balance": "month relative to application (-1 = latest)",
+    "amt_balance": "balance that month",
+    "amt_credit_limit_actual": "credit limit that month (utilization = amt_balance / amt_credit_limit_actual, only where limit > 0)",
+    "amt_drawings_current": "amount drawn that month",
+    "amt_drawings_atm_current": "cash drawn at ATMs that month",
+    "amt_inst_min_regularity": "minimum instalment due that month",
+    "amt_payment_total_current": "total paid that month",
+    "cnt_drawings_current": "number of drawings that month",
+    "name_contract_status": "contract status that month",
+    "sk_dpd": "days past due that month",
+    "sk_dpd_def": "days past due ignoring small amounts"
+   },
+   "time": {
+    "unit": "months",
+    "as_of": [
+     "months_balance"
+    ]
+   },
+   "delinquent": {"columns": ["sk_dpd", "sk_dpd_def"], "when": "sk_dpd > 0", "note": "a month is observed when a row exists for it; it is delinquent only when days past due > 0"},
+   "snapshot": {"entity": ["sk_id_prev"], "period": "months_balance", "stocks": ["amt_balance", "amt_credit_limit_actual"], "flows": ["amt_drawings_current", "amt_drawings_atm_current", "amt_payment_total_current", "cnt_drawings_current"], "state": ["name_contract_status", "sk_dpd", "sk_dpd_def"]},
+   "anchors": {"months_balance": {"unit": "months", "latest": -1, "earliest": -96, "application_period": false, "belongs": "the last N months are months_balance BETWEEN -N AND -1; -1 is the most recent month and month 0 does not exist"}},
+   "units": {
+    "card": [
+     "sk_id_prev"
+    ]
+   },
+   "notes": [
+    "One row per card per month: summing amounts over rows adds up monthly snapshots; average them or take the latest month instead."
+   ]
+  },
+  "hc.pos_cash_balance": {
+   "title": "Monthly snapshots of previous point-of-sale and cash loans",
+   "grain": "one row per previous loan per month",
+   "key": [
+    "sk_id_prev",
+    "months_balance"
+   ],
+   "history": true,
+   "columns": {
+    "sk_id_prev": "previous loan id",
+    "sk_id_curr": "applicant id",
+    "months_balance": "month relative to application",
+    "cnt_instalment": "term of the loan",
+    "cnt_instalment_future": "instalments left",
+    "name_contract_status": "contract status that month",
+    "sk_dpd": "days past due that month",
+    "sk_dpd_def": "days past due ignoring small amounts"
+   },
+   "time": {
+    "unit": "months",
+    "as_of": [
+     "months_balance"
+    ]
+   },
+   "delinquent": {"columns": ["sk_dpd", "sk_dpd_def"], "when": "sk_dpd > 0", "note": "a month is observed when a row exists for it; it is delinquent only when days past due > 0"},
+   "snapshot": {"entity": ["sk_id_prev"], "period": "months_balance", "stocks": ["cnt_instalment_future"], "flows": [], "state": ["name_contract_status", "sk_dpd", "sk_dpd_def"]},
+   "anchors": {"months_balance": {"unit": "months", "latest": -1, "earliest": -96, "application_period": false, "belongs": "the last N months are months_balance BETWEEN -N AND -1; -1 is the most recent month and month 0 does not exist"}},
+   "units": {
+    "previous loan": [
+     "sk_id_prev"
+    ]
+   },
+   "notes": [
+    "One row per previous loan per month: monthly snapshots, not events."
+   ]
+  }
+ },
+ "views": {
+  "hc.instalment": {
+   "delinquent": {"columns": ["is_late", "days_late"], "when": "is_late = 1", "note": "an instalment is late when its last payment came after its due day; one without a recorded payment is unknown, not on time"},
+   "anchors": {"days_instalment": {"unit": "days", "latest": -1, "application_period": false, "belongs": "an instalment belongs to a period by its DUE day"}, "last_payment_day": {"unit": "days", "latest": -1, "application_period": false, "belongs": "the day of its last payment; a payment belongs to a period by the day it was MADE"}},
+   "title": "Instalments of previous loans, one row each (verified view; prefer it to hc.installments_payments)",
+   "grain": "one row per instalment obligation: previous loan, calendar version and instalment number (many per applicant)",
+   "key": [
+    "sk_id_prev",
+    "num_instalment_version",
+    "num_instalment_number"
+   ],
+   "logical_key": true,
+   "history": true,
+   "columns": {
+    "sk_id_curr": "applicant id",
+    "sk_id_prev": "previous loan id",
+    "num_instalment_version": "version of the instalment calendar",
+    "num_instalment_number": "instalment sequence number",
+    "days_instalment": "day it was due, relative to application (negative)",
+    "due_days_before_application": "days before the application that it was due, as a positive number",
+    "amt_due": "amount due",
+    "amt_paid": "amount recorded as paid against it, all part payments together, each payment counted once (0 if none recorded)",
+    "amt_outstanding": "amount due not covered by recorded payments (never negative)",
+    "n_payments": "number of payment records",
+    "has_payment_record": "1 if any payment is recorded, else 0",
+    "first_payment_day": "day of the first payment (negative; empty if none recorded)",
+    "last_payment_day": "day of the last payment (negative; empty if none recorded)",
+    "days_late": "last payment day minus due day (positive = late; empty if none recorded)",
+    "is_late": "1 if any payment for it arrived after the due day, 0 if all arrived by then, empty if no payment is recorded"
+   },
+   "notes": [
+    "One row per instalment: count rows to count instalments, and sum amt_due or amt_paid directly.",
+   "Only what was known before the application counts: an instalment due on or after the application day is not in the view, and a payment made on or after it is treated as not yet made (an instalment whose payments all came later has no payment recorded).",
+    "An instalment with no recorded payment has is_late empty, not 0: it is not counted as paid on time."
+   ],
+   "joins": [
+    "sk_id_curr -> hc.application.sk_id_curr (many-to-one)"
+   ]
+  },
+  "hc.bureau_credit_history": {
+   "delinquent": {"columns": ["n_months_past_due", "ever_past_due", "worst_status"], "when": "n_months_past_due > 0", "note": "n_months is the number of months observed; n_months_past_due is the delinquent ones"},
+   "title": "External credits with their monthly status history summarised (verified view)",
+   "grain": "one row per bureau credit (many per applicant)",
+   "key": [
+    "sk_id_bureau"
+   ],
+   "logical_key": true,
+   "unknown_when_empty": ["ever_past_due", "worst_status"],
+   "history": true,
+   "columns": {
+    "sk_id_bureau": "bureau credit id",
+    "sk_id_curr": "applicant id",
+    "credit_type": "type of credit",
+    "credit_active": "status of the credit at the last bureau update",
+    "days_credit": "day the credit was applied for (negative)",
+    "days_credit_update": "day of the last bureau update",
+    "updated_on_or_after_application": "1 if the bureau updated the record on or after the application day, so its status may include later information",
+    "has_monthly_history": "1 if monthly status records exist for this credit",
+    "n_months": "number of monthly records (0 if none)",
+    "earliest_month": "earliest month on record (negative; empty if none)",
+    "latest_month": "latest month on record (0 = the application month; empty if none)",
+    "includes_application_month": "1 if the history includes the application month, which can contain days after the application",
+    "n_months_past_due": "months with status 1-5 (past due); empty if no monthly history",
+    "n_months_no_dpd": "months with status 0 (no days past due); empty if no history",
+    "n_months_closed": "months with status C (closed); empty if no history",
+    "n_months_unknown": "months with status X (unknown); empty if no history",
+    "ever_past_due": "1 if any month was past due, 0 if repayment was observed and never past due, empty if no month shows a repayment status",
+    "worst_status": "highest status 0-5 in the history; empty if there is none (only C or X months, or no history)"
+   },
+   "notes": [
+    "Empty is not zero: a credit with no monthly history, or only closed or unknown months, has ever_past_due and worst_status empty."
+   ],
+   "joins": [
+    "sk_id_curr -> hc.application.sk_id_curr (many-to-one)",
+    "sk_id_bureau -> hc.bureau.sk_id_bureau (one-to-one)"
+   ]
+  },
+  "hc.applicant_history": {
+   "title": "Which histories each applicant has (verified view)",
+   "grain": "one row per applicant, including applicants with no history at all",
+   "key": [
+    "sk_id_curr"
+   ],
+   "logical_key": true,
+   "unknown_when_empty": ["n_instalments", "n_instalments_late", "latest_instalment_day"],
+   "history": false,
+   "columns": {
+    "sk_id_curr": "applicant id",
+    "has_bureau_credits": "1 if the applicant has any external credit on record",
+    "n_bureau_credits": "number of external credits (0 if none)",
+    "latest_days_credit_update": "day of the latest bureau update of any of their credits (empty if none)",
+    "has_bureau_monthly_history": "1 if any of their external credits has monthly status records",
+    "has_previous_applications": "1 if they applied before",
+    "n_previous_applications": "number of earlier applications (0 if none)",
+    "has_instalment_history": "1 if they have any instalment records",
+    "n_instalments": "number of instalments on record (empty if no instalment history)",
+    "n_instalments_late": "instalments paid late (0 = has history and never late; empty = no instalment history)",
+    "latest_instalment_day": "due day of their latest instalment (negative; empty if no history)",
+    "has_card_history": "1 if they have monthly credit card records",
+    "has_pos_cash_history": "1 if they have monthly point-of-sale / cash loan records"
+   },
+   "notes": [
+    "n_instalments_late is empty without instalment history: never read it as zero late instalments."
+   ],
+   "joins": [
+    "sk_id_curr -> hc.application.sk_id_curr (one-to-one)"
+   ]
+  }
+ },
+ "methodology": {
+  "calendar_time": false,
+  "assumptions": {
+   "application_form": {
+    "text": "Application attributes (income, family, housing, contract type, ages) come from the application and are assumed to be known when it was made.",
+    "applies_to": [
+     "hc.application"
+    ],
+    "risk": false
+   },
+   "external_scores": {
+    "text": "When the external scores ext_source_1/2/3 were computed is not documented. Using them assumes they were available at the application; if they were computed later they leak information.",
+    "applies_to": [
+     "hc.application.ext_source_1",
+     "hc.application.ext_source_2",
+     "hc.application.ext_source_3"
+    ],
+    "risk": true
+   },
+   "granted_loans": {
+    "text": "The outcome is known only for loans that were granted, so anything learnt about it describes granted loans, not every applicant who might apply (no reject inference).",
+    "applies_to": [
+     "hc.application.target"
+    ],
+    "risk": true
+   },
+   "recording": {
+    "text": "History rows dated before the application are assumed to have been recorded by then (no later corrections or reporting delays).",
+    "applies_to": [
+     "history"
+    ],
+    "risk": false
+   }
+  }
+ }
+}

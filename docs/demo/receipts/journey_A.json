@@ -1,0 +1,78 @@
+{
+ "journey": "A",
+ "scripted_model": true,
+ "live_model_calls": 0,
+ "steps": {
+  "A00_startup": {
+   "source_reads": 0,
+   "model_requests_so_far": 0,
+   "note": "",
+   "checks": {
+    "chat box": true
+   }
+  },
+  "A01_options_with_feasibility": {
+   "source_reads": 0,
+   "model_requests_so_far": 1,
+   "note": "The model listed the forecast as feasible; code overrode it because the data has no calendar dates.",
+   "checks": {
+    "option 1 can be chosen": true,
+    "the forecast is not offered as choosable": true,
+    "the system marks it unsupported": true
+   }
+  },
+  "A02_grounded_definition_for_review": {
+   "source_reads": 0,
+   "model_requests_so_far": 3,
+   "note": "",
+   "checks": {
+    "the contract is shown": true,
+    "a request is tied to the user's own words": true,
+    "the period is in words with the stored convention": true,
+    "the build is offered": true
+   }
+  },
+  "A03_exact_statement_awaits_approval": {
+   "source_reads": 0,
+   "model_requests_so_far": 3,
+   "note": "Nothing has read the source tables; the reviewed operators compiled the statement from the confirmed definition.",
+   "checks": {
+    "no model wrote the SQL": true,
+    "the statement is shown": true,
+    "no dataset yet": true
+   }
+  },
+  "A04_verified_dataset_and_checks": {
+   "source_reads": 5,
+   "model_requests_so_far": 4,
+   "note": "",
+   "checks": {
+    "three columns": true,
+    "the approved statement was read": true
+   }
+  },
+  "A05_sql_and_provenance_tab": {
+   "source_reads": 0,
+   "model_requests_so_far": 4,
+   "note": "",
+   "checks": {
+    "the approved SQL is shown": true
+   }
+  },
+  "A06_export_matches_the_independent_oracle": {
+   "source_reads": 1,
+   "model_requests_so_far": 4,
+   "note": "Model requests: option proposal, plan, requirement check, and (once, after publication) the dataset guidance. The approval and the computation asked no model.",
+   "checks": {
+    "header": true,
+    "values equal the oracle (plain SQL, all rows)": true,
+    "rows": true,
+    "contract exact": true,
+    "the export lists the SQL": true,
+    "model requests after approval": true
+   }
+  }
+ },
+ "failed": [],
+ "model_requests": 4
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "qa-ep3c-scorecard-v1",
+  "stopped": "unexpected session-start read in C4 wave 4: DECLARE \"m22_export\" CURSOR FOR SELECT * FROM (SELECT a.sk_id_curr, a.target, a.amt_income_total AS amt_income_total, a.",
+  "totals": {
+    "calls": 12,
+    "prompt_tokens": 42080,
+    "completion_tokens": 8054,
+    "inflight": 0,
+    "max_inflight": 4,
+    "refusals": []
+  },
+  "levels": {
+    "C4": {
+      "C": 4,
+      "n": 4,
+      "correct": 4,
+      "incorrect": 0,
+      "incomplete": 0,
+      "calls": 12,
+      "wall_s": 146.14,
+      "correct_datasets_per_min": 1.64,
+      "records": [
+        {
+          "slot": "C4__EP1-P02",
+          "case_id": "EP1-P02",
+          "status": "correct",
+          "calls": 3,
+          "wall_s": 118.76,
+          "wave_pg_ok": true,
+          "wave_pg_amb": 0
+        },
+        {
+          "slot": "C4__EP1-P01",
+          "case_id": "EP1-P01",
+          "status": "correct",
+          "calls": 3,
+          "wall_s": 119.43,
+          "wave_pg_ok": true,
+          "wave_pg_amb": 0
+        },
+        {
+          "slot": "C4__EP1-P03",
+          "case_id": "EP1-P03",
+          "status": "correct",
+          "calls": 3,
+          "wall_s": 132.45,
+          "wave_pg_ok": true,
+          "wave_pg_amb": 0
+        },
+        {
+          "slot": "C4__EP1-P04",
+          "case_id": "EP1-P04",
+          "status": "correct",
+          "calls": 3,
+          "wall_s": 139.49,
+          "wave_pg_ok": true,
+          "wave_pg_amb": 0
+        }
+      ]
+    }
+  }
+}

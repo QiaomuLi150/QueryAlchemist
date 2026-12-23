@@ -1,0 +1,3 @@
+[22:22:17] EP1-P01__A0 rc=0 {"run_id": "EP1-P01__A0", "delivered": true, "verified": true, "calls": 3, "prompt": 10637, "comp": 1829, "critical_stop": null, "error": null, "pg_ok": true, "s_other": 0}
+[22:25:35] EP1-P01__A1 rc=4 {"run_id": "EP1-P01__A1", "delivered": null, "verified": null, "calls": 1, "prompt": 0, "comp": 0, "critical_stop": "CriticalStop: provider prompt tokens 0 differ from the exact local count 5520 by more than 2%", "error": null, "pg_ok": null, "s_other": null}
+EXIT_CODE=3 FINISHED_UTC=2026-12-22T22:25:35Z

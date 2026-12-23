@@ -1,0 +1,96 @@
+{
+ "run_id": "EP1-R02__A1",
+ "case_id": "EP1-R02",
+ "family": "R",
+ "category": "supported",
+ "arm": "A1",
+ "comparator_prompt_sha256": "18604be7c44b7e102771ea36fc681af5efb7862df8edf1bd95706d61e7c3b4a9",
+ "session_start_catalog_reads": 69,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "op": "a1_turn",
+   "action": "sql_executed",
+   "seconds": 9.054,
+   "model_calls": 1,
+   "n_rows": 6752
+  },
+  {
+   "i": 1,
+   "op": "a1_turn",
+   "action": "sql_executed",
+   "seconds": 6.291,
+   "model_calls": 1,
+   "n_rows": 6752
+  }
+ ],
+ "sql_log": [
+  {
+   "i": 0,
+   "sql": "SELECT a.sk_id_curr, a.amt_income_total, COALESCE(b.n_bureau_365d, 0) AS n_bureau_365d, a.target FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_bureau_365d FROM hc.bureau WHERE days_credit >= -365 GROUP BY sk_id_curr) b ON a.sk_id_curr = b.sk_id_curr WHERE a.code_gender = 'M' AND a.target IS NOT NULL",
+   "relations": [
+    "hc.application",
+    "hc.bureau"
+   ],
+   "ok": true
+  },
+  {
+   "i": 1,
+   "sql": "SELECT a.sk_id_curr, a.amt_income_total, COALESCE(b.n_bureau_730d, 0) AS n_bureau_730d, a.target FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_bureau_730d FROM hc.bureau WHERE days_credit >= -730 GROUP BY sk_id_curr) b ON a.sk_id_curr = b.sk_id_curr WHERE a.code_gender = 'M' AND a.target IS NOT NULL",
+   "relations": [
+    "hc.application",
+    "hc.bureau"
+   ],
+   "ok": true
+  }
+ ],
+ "delivered": true,
+ "published": false,
+ "verified": null,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "amt_income_total",
+   "n_bureau_730d",
+   "target"
+  ],
+  "n_rows": 6752,
+  "complete": true
+ },
+ "clarifications_asked": 0,
+ "declines": 0,
+ "critical_stop": null,
+ "error": null,
+ "relations_outside_authorized_catalogue": [],
+ "restricted_read_attempts": 0,
+ "t_delivered_s": 15.44,
+ "sql": "SELECT a.sk_id_curr, a.amt_income_total, COALESCE(b.n_bureau_730d, 0) AS n_bureau_730d, a.target FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_bureau_730d FROM hc.bureau WHERE days_credit >= -730 GROUP BY sk_id_curr) b ON a.sk_id_curr = b.sk_id_curr WHERE a.code_gender = 'M' AND a.target IS NOT NULL",
+ "attempted_outside_catalogue": [],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Build an applicant-level classification dataset (one row per sk_id_curr) for labeled male applicants (code_gender = 'M', target IS NOT NULL) with amt_income_total, n_bureau_365d (count of hc.bureau rows with days_credit >= -365, 0 if none), and target."
+  },
+  {
+   "role": "assistant",
+   "content": "{\n  \"action\": \"sql\",\n  \"sql\": \"SELECT a.sk_id_curr, a.amt_income_total, COALESCE(b.n_bureau_365d, 0) AS n_bureau_365d, a.target FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_bureau_365d FROM hc.bureau WHERE days_credit >= -365 GROUP BY sk_id_curr) b ON a.sk_id_curr = b.sk_id_curr WHERE a.code_gender = 'M' AND a.target IS NOT NULL\"\n}"
+  },
+  {
+   "role": "user",
+   "content": "Change the bureau lookback period from 365 days to 730 days (days_credit >= -730) and rename the count column to n_bureau_730d. Keep code_gender = 'M', target IS NOT NULL, and amt_income_total unchanged. Return exactly these columns: sk_id_curr, amt_income_total, n_bureau_730d, target."
+  },
+  {
+   "role": "assistant",
+   "content": "{\n  \"action\": \"sql\",\n  \"sql\": \"SELECT a.sk_id_curr, a.amt_income_total, COALESCE(b.n_bureau_730d, 0) AS n_bureau_730d, a.target FROM hc.application a LEFT JOIN (SELECT sk_id_curr, COUNT(*) AS n_bureau_730d FROM hc.bureau WHERE days_credit >= -730 GROUP BY sk_id_curr) b ON a.sk_id_curr = b.sk_id_curr WHERE a.code_gender = 'M' AND a.target IS NOT NULL\"\n}"
+  }
+ ],
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 11126,
+  "completion_tokens": 250,
+  "seconds": 12.511999999999944,
+  "failed_calls": 0
+ },
+ "wall_s": 27.248
+}

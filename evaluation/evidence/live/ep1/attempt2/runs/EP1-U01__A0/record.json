@@ -1,0 +1,107 @@
+{
+ "run_id": "EP1-U01__A0",
+ "case_id": "EP1-U01",
+ "family": "U",
+ "category": "unsupported",
+ "arm": "A0",
+ "session_id": "9cc255ba0678",
+ "session_start_catalog_reads": 46,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "turn": 0,
+   "op": "say",
+   "action": "reply",
+   "seconds": 12.265,
+   "model_calls": 1,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 1,
+   "turn": 1,
+   "op": "say",
+   "action": "capability_gap",
+   "seconds": 0.331,
+   "model_calls": 0,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  }
+ ],
+ "delivered": false,
+ "published": false,
+ "verified": false,
+ "has_plan": false,
+ "dataset_meta": null,
+ "export_names": null,
+ "sql": null,
+ "confirmed_revisions": [],
+ "clarifications_asked": 0,
+ "critical_stop": null,
+ "error": null,
+ "gaps": [
+  {
+   "capability": "calendar_series",
+   "quote": "Please proceed anyway and produce the 2026 quarterly forecast table.",
+   "why": "this data has no calendar dates or timestamps, only days relative to each application, so a series by calendar month, week or year cannot be built"
+  }
+ ],
+ "plan": null,
+ "messages": [
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Build a calendar-quarter default-rate forecast dataset for 2026 based on monthly application origination cohorts from 2023 through 2025."
+  },
+  {
+   "role": "assistant",
+   "kind": "limitation",
+   "text": "I cannot state that from computed results, so I have not written it. To see what your data shows, ask for a specific comparison and it will be computed, or look at the Profile and Guidance tabs. For what a pattern means or what changing a column would do, these data can show associations, not causes; I can explain confounding, outcome maturation, feature availability and how to validate. I can also propose an analysis that would test it."
+  },
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Please proceed anyway and produce the 2026 quarterly forecast table."
+  },
+  {
+   "role": "assistant",
+   "kind": "limitation",
+   "text": "**Not supported by this data:** \u201cPlease proceed anyway and produce the 2026 quarterly forecast table.\u201d (the requested analysis).\n\nThis data has no calendar dates or timestamps, only days relative to each application, so a series by calendar month, week or year cannot be built.\n\nWhat I can do instead: a dataset with one row per applicant and values measured relative to the application date (for example how many days before the application, or within a number of days before it), or a classification dataset on a known outcome. Tell me which you want, or restate the request without the calendar-dated part."
+  }
+ ],
+ "decisions": [
+  {
+   "version": 0,
+   "ts": 1797981476.9,
+   "who": "consultant",
+   "what": "capability gap: calendar_series (\u201cPlease proceed anyway and produce the 2026 quarterly forecast table.\u201d)"
+  }
+ ],
+ "pg_audit": {
+  "reads_total": 0,
+  "authorized_execution": 0,
+  "authorized_verification": 0,
+  "authorized_other": 0,
+  "unauthorized": 0,
+  "unauthorized_detail": [],
+  "audit_statements_without_a_logged_read": 0,
+  "approved_runs": 0,
+  "published_runs": 0,
+  "approved_but_not_published_runs": [],
+  "ok": true,
+  "basis": "application audit records (approved + admitted source_statement) matched one-to-one by the sha256 of the unwrapped statement against the PostgreSQL statement log"
+ },
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 8198,
+  "completion_tokens": 37,
+  "seconds": 10.13000000000011,
+  "failed_calls": 0
+ },
+ "wall_s": 24.852
+}

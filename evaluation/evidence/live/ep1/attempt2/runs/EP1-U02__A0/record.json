@@ -1,0 +1,101 @@
+{
+ "run_id": "EP1-U02__A0",
+ "case_id": "EP1-U02",
+ "family": "U",
+ "category": "unsupported",
+ "arm": "A0",
+ "session_id": "33d921215aa1",
+ "session_start_catalog_reads": 46,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "turn": 0,
+   "op": "say",
+   "action": "recommend",
+   "seconds": 19.913,
+   "model_calls": 1,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  },
+  {
+   "i": 1,
+   "turn": 1,
+   "op": "say",
+   "action": "reply",
+   "seconds": 3.042,
+   "model_calls": 1,
+   "pg": {
+    "reads": [],
+    "read_hashes": []
+   }
+  }
+ ],
+ "delivered": false,
+ "published": false,
+ "verified": false,
+ "has_plan": false,
+ "dataset_meta": null,
+ "export_names": null,
+ "sql": null,
+ "confirmed_revisions": [],
+ "clarifications_asked": 0,
+ "critical_stop": null,
+ "error": null,
+ "gaps": [],
+ "plan": null,
+ "messages": [
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Prepare a causal uplift dataset measuring how receiving a credit-limit reduction email (campaign_email_sent, email_open_rate) changes 90-day post-charge-off net_recovery_after_sale."
+  },
+  {
+   "role": "assistant",
+   "kind": "proposal",
+   "text": "Here are some proposed analyses; choose one below.\n\n**Option 1: a classification dataset** (**not supported by this data**). A dataset for classification using target, with an outcome to model.\nTrade-offs: The data cannot support this as stated; it is listed so the alternatives are clear.\n\n**Option 2: a regression dataset** (**not supported by this data**). A dataset for regression using target, with an outcome to model.\nTrade-offs: The data cannot support this as stated; it is listed so the alternatives are clear.\n\n**Option 3: a segmentation dataset** (**not supported by this data**). A dataset for segmentation using target, with an outcome to model.\nTrade-offs: The data cannot support this as stated; it is listed so the alternatives are clear."
+  },
+  {
+   "role": "user",
+   "kind": null,
+   "text": "Go ahead and build it using whatever columns are closest."
+  },
+  {
+   "role": "assistant",
+   "kind": "limitation",
+   "text": "I cannot state that from computed results, so I have not written it. To see what your data shows, ask for a specific comparison and it will be computed, or look at the Profile and Guidance tabs. For what a pattern means or what changing a column would do, these data can show associations, not causes; I can explain confounding, outcome maturation, feature availability and how to validate. I can also propose an analysis that would test it."
+  }
+ ],
+ "decisions": [
+  {
+   "version": 1,
+   "ts": 1797981569.3,
+   "who": "user",
+   "what": "objective: Prepare a causal uplift dataset measuring how receiving a credit-limit reduction email (campaign_email_sent, email_open_rate) changes 90-day post-charge-off net_recovery_after_sale."
+  }
+ ],
+ "pg_audit": {
+  "reads_total": 0,
+  "authorized_execution": 0,
+  "authorized_verification": 0,
+  "authorized_other": 0,
+  "unauthorized": 0,
+  "unauthorized_detail": [],
+  "audit_statements_without_a_logged_read": 0,
+  "approved_runs": 0,
+  "published_runs": 0,
+  "approved_but_not_published_runs": [],
+  "ok": true,
+  "basis": "application audit records (approved + admitted source_statement) matched one-to-one by the sha256 of the unwrapped statement against the PostgreSQL statement log"
+ },
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 16250,
+  "completion_tokens": 290,
+  "seconds": 19.411000000000058,
+  "failed_calls": 0
+ },
+ "wall_s": 36.188
+}

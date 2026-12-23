@@ -1,0 +1,17 @@
+[project]
+name = "queryalchemist"
+version = "0.1.0"
+description = "Governed natural-language-to-SQL question answering demo"
+requires-python = ">=3.10"
+# license: intentionally unset. The licence is an open owner decision (release/LICENSE_STATUS.md); LICENSE.draft is a development placeholder, not a grant.
+dependencies = ["streamlit>=1.40", "psycopg[binary]>=3.1", "pgserver", "openai", "pydantic>=2", "pandas", "sqlglot==30.33.0", "numpy", "requests"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["nl2sql*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

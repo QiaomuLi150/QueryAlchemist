@@ -1,0 +1,12 @@
+{"t": "2026-12-22 23:26:44", "slot": "C4__EP1-P03", "status": "ok", "error": null, "seconds": 62.016, "prompt_tokens": 8273, "completion_tokens": 764, "local_prompt_tokens": 8273, "has_schema": true}
+{"t": "2026-12-22 23:26:44", "slot": "C4__EP1-P02", "status": "ok", "error": null, "seconds": 62.16, "prompt_tokens": 8210, "completion_tokens": 769, "local_prompt_tokens": 8210, "has_schema": true}
+{"t": "2026-12-22 23:26:47", "slot": "C4__EP1-P01", "status": "ok", "error": null, "seconds": 65.098, "prompt_tokens": 8217, "completion_tokens": 804, "local_prompt_tokens": 8217, "has_schema": true}
+{"t": "2026-12-22 23:26:48", "slot": "C4__EP1-P04", "status": "ok", "error": null, "seconds": 65.865, "prompt_tokens": 8088, "completion_tokens": 823, "local_prompt_tokens": 8088, "has_schema": true}
+{"t": "2026-12-22 23:27:16", "slot": "C4__EP1-P01", "status": "ok", "error": null, "seconds": 28.77, "prompt_tokens": 1057, "completion_tokens": 592, "local_prompt_tokens": 1057, "has_schema": true}
+{"t": "2026-12-22 23:27:22", "slot": "C4__EP1-P02", "status": "ok", "error": null, "seconds": 37.822, "prompt_tokens": 1085, "completion_tokens": 771, "local_prompt_tokens": 1085, "has_schema": true}
+{"t": "2026-12-22 23:27:29", "slot": "C4__EP1-P03", "status": "ok", "error": null, "seconds": 45.164, "prompt_tokens": 1132, "completion_tokens": 915, "local_prompt_tokens": 1132, "has_schema": true}
+{"t": "2026-12-22 23:27:38", "slot": "C4__EP1-P02", "status": "ok", "error": null, "seconds": 14.94, "prompt_tokens": 1060, "completion_tokens": 285, "local_prompt_tokens": 1060, "has_schema": true}
+{"t": "2026-12-22 23:27:38", "slot": "C4__EP1-P01", "status": "ok", "error": null, "seconds": 21.819, "prompt_tokens": 1363, "completion_tokens": 441, "local_prompt_tokens": 1363, "has_schema": true}
+{"t": "2026-12-22 23:27:46", "slot": "C4__EP1-P04", "status": "ok", "error": null, "seconds": 57.715, "prompt_tokens": 1131, "completion_tokens": 1194, "local_prompt_tokens": 1131, "has_schema": true}
+{"t": "2026-12-22 23:27:51", "slot": "C4__EP1-P03", "status": "ok", "error": null, "seconds": 21.398, "prompt_tokens": 1391, "completion_tokens": 425, "local_prompt_tokens": 1391, "has_schema": true}
+{"t": "2026-12-22 23:27:58", "slot": "C4__EP1-P04", "status": "ok", "error": null, "seconds": 12.157, "prompt_tokens": 1073, "completion_tokens": 271, "local_prompt_tokens": 1073, "has_schema": true}

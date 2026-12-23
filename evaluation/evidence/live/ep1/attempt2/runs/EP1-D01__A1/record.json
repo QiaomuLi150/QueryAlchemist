@@ -1,0 +1,69 @@
+{
+ "run_id": "EP1-D01__A1",
+ "case_id": "EP1-D01",
+ "family": "D",
+ "category": "supported",
+ "arm": "A1",
+ "comparator_prompt_sha256": "18604be7c44b7e102771ea36fc681af5efb7862df8edf1bd95706d61e7c3b4a9",
+ "session_start_catalog_reads": 69,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "op": "a1_turn",
+   "action": "sql_executed",
+   "seconds": 8.248,
+   "model_calls": 1,
+   "n_rows": 4703
+  }
+ ],
+ "sql_log": [
+  {
+   "i": 0,
+   "sql": "SELECT a.sk_id_curr, a.days_employed / -365.25 AS tenure_years, a.amt_income_total FROM hc.application a WHERE a.name_education_type = 'Incomplete higher' AND a.days_employed < 0 AND a.days_employed <> 365243",
+   "relations": [
+    "hc.application"
+   ],
+   "ok": true
+  }
+ ],
+ "delivered": true,
+ "published": false,
+ "verified": null,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_curr",
+   "tenure_years",
+   "amt_income_total"
+  ],
+  "n_rows": 4703,
+  "complete": true
+ },
+ "clarifications_asked": 0,
+ "declines": 0,
+ "critical_stop": null,
+ "error": null,
+ "relations_outside_authorized_catalogue": [],
+ "restricted_read_attempts": 0,
+ "t_delivered_s": 8.29,
+ "sql": "SELECT a.sk_id_curr, a.days_employed / -365.25 AS tenure_years, a.amt_income_total FROM hc.application a WHERE a.name_education_type = 'Incomplete higher' AND a.days_employed < 0 AND a.days_employed <> 365243",
+ "attempted_outside_catalogue": [],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Build an applicant-level descriptive dataset (one row per sk_id_curr, no modeling target) for all applicants with Incomplete higher education (name_education_type = 'Incomplete higher') and valid employment duration (days_employed < 0, excluding the 365243 sentinel). Include unlabeled applicants. Compute tenure_years as days_employed divided by -365.25 (positive years employed). Return exactly these columns: sk_id_curr, tenure_years, amt_income_total."
+  },
+  {
+   "role": "assistant",
+   "content": "{\n  \"action\": \"sql\",\n  \"sql\": \"SELECT a.sk_id_curr, a.days_employed / -365.25 AS tenure_years, a.amt_income_total FROM hc.application a WHERE a.name_education_type = 'Incomplete higher' AND a.days_employed < 0 AND a.days_employed <> 365243\"\n}"
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 5442,
+  "completion_tokens": 82,
+  "seconds": 6.398999999999887,
+  "failed_calls": 0
+ },
+ "wall_s": 20.559
+}

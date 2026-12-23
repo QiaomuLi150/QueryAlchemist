@@ -1,0 +1,2709 @@
+{
+ "protocol": "L2-A provider-only",
+ "live": true,
+ "base": "http://127.0.0.1:8006/v1",
+ "corpus_sha256": "5a6e284748ddc0e18a49c557f0742325709b39017287fb10c64cc22286c3eb21",
+ "ceilings": {
+  "calls": 42,
+  "prompt_tokens": 420000,
+  "completion_tokens": 126000,
+  "wall_s": 2700,
+  "non_chat": 4
+ },
+ "started": 1797952038.9900613,
+ "warmup": [
+  {
+   "shape": "plain",
+   "role": "warmup",
+   "offered_concurrency": 1,
+   "n": 1,
+   "n_ok": 1,
+   "error_rate": 0.0,
+   "classes": {
+    "ok": 1
+   },
+   "wall_s": 18.57,
+   "admitted_concurrency_max": 1,
+   "achieved_concurrency_mean": 1.0,
+   "ttft": {
+    "label": "ttft_s",
+    "n": 1,
+    "min": 0.29105520248413086,
+    "p50": 0.29105520248413086,
+    "p95": 0.29105520248413086,
+    "max": 0.29105520248413086,
+    "mean": 0.29105520248413086,
+    "reliability": "n < 2: no distribution",
+    "raw": [
+     0.2911
+    ]
+   },
+   "total": {
+    "label": "end_to_end_s",
+    "n": 1,
+    "min": 18.56827998161316,
+    "p50": 18.56827998161316,
+    "p95": 18.56827998161316,
+    "max": 18.56827998161316,
+    "mean": 18.56827998161316,
+    "reliability": "n < 2: no distribution",
+    "raw": [
+     18.5683
+    ]
+   },
+   "decode": {
+    "label": "decode_s",
+    "n": 1,
+    "min": 18.27722477912903,
+    "p50": 18.27722477912903,
+    "p95": 18.27722477912903,
+    "max": 18.27722477912903,
+    "mean": 18.27722477912903,
+    "reliability": "n < 2: no distribution",
+    "raw": [
+     18.2772
+    ]
+   },
+   "per_request_decode_tok_s": {
+    "label": "completion_tokens_per_decode_s",
+    "n": 1,
+    "min": 31.076928082025105,
+    "p50": 31.076928082025105,
+    "p95": 31.076928082025105,
+    "max": 31.076928082025105,
+    "mean": 31.076928082025105,
+    "reliability": "n < 2: no distribution",
+    "raw": [
+     31.0769
+    ]
+   },
+   "requests_per_min": 3.23,
+   "correct_requests_per_min": 3.23,
+   "input_tok_s": 479.1,
+   "output_tok_s": 30.6,
+   "access_lines": 1,
+   "server_load": {
+    "samples": 2,
+    "running_max": 1,
+    "waiting_max": 0,
+    "kv_cache_pct_max": 5.1,
+    "prefix_cache_hit_pct_last": 65.3,
+    "gen_tps_max": 30.7
+   },
+   "resources": {
+    "samples": 12,
+    "rss_mb_max": 2369,
+    "gpu_mem_mb_max": 55630.0,
+    "gpu_util_pct_mean": 100.0,
+    "gpu_util_pct_max": 100.0,
+    "gpu_power_w_max": 285.06,
+    "foreign_gpu_process_count_min": 3,
+    "foreign_gpu_process_count_max": 3,
+    "foreign_gpu_mem_mb_max": 21536,
+    "ours_gpu_mem_mb_max": 34066,
+    "host_load1_max": 36.49,
+    "note": "ambient = aggregates of other work on the shared host/GPU; descriptive context for the latencies, never subtracted or corrected for"
+   },
+   "prefix_sharing": {
+    "shared_catalog": 1,
+    "reordered_catalog": 0
+   },
+   "by_regime": {
+    "shared_catalog": {
+     "n": 1,
+     "n_ok": 1,
+     "ttft": {
+      "label": "ttft_s[shared_catalog]",
+      "n": 1,
+      "min": 0.29105520248413086,
+      "p50": 0.29105520248413086,
+      "p95": 0.29105520248413086,
+      "max": 0.29105520248413086,
+      "mean": 0.29105520248413086,
+      "reliability": "n < 2: no distribution",
+      "raw": [
+       0.2911
+      ]
+     }
+    },
+    "reordered_catalog": {
+     "n": 0,
+     "n_ok": 0,
+     "ttft": {
+      "label": "ttft_s[reordered_catalog]",
+      "n": 0,
+      "min": null,
+      "p50": null,
+      "p95": null,
+      "max": null,
+      "mean": null,
+      "reliability": "n < 2: no distribution",
+      "raw": []
+     }
+    }
+   },
+   "completion_tokens_total": 568,
+   "total_over_180s": 0,
+   "max_tokens_sent": 3000
+  },
+  {
+   "shape": "schema",
+   "role": "warmup",
+   "offered_concurrency": 1,
+   "n": 1,
+   "n_ok": 1,
+   "error_rate": 0.0,
+   "classes": {
+    "ok": 1
+   },
+   "wall_s": 26.76,
+   "admitted_concurrency_max": 1,
+   "achieved_concurrency_mean": 1.0,
+   "ttft": {
+    "label": "ttft_s",
+    "n": 1,
+    "min": 5.862874746322632,
+    "p50": 5.862874746322632,
+    "p95": 5.862874746322632,
+    "max": 5.862874746322632,
+    "mean": 5.862874746322632,
+    "reliability": "n < 2: no distribution",
+    "raw": [
+     5.8629
+    ]
+   },
+   "total": {
+    "label": "end_to_end_s",
+    "n": 1,
+    "min": 26.758423328399658,
+    "p50": 26.758423328399658,
+    "p95": 26.758423328399658,
+    "max": 26.758423328399658,
+    "mean": 26.758423328399658,
+    "reliability": "n < 2: no distribution",
+    "raw": [
+     26.7584
+    ]
+   },
+   "decode": {
+    "label": "decode_s",
+    "n": 1,
+    "min": 20.895548582077026,
+    "p50": 20.895548582077026,
+    "p95": 20.895548582077026,
+    "max": 20.895548582077026,
+    "mean": 20.895548582077026,
+    "reliability": "n < 2: no distribution",
+    "raw": [
+     20.8955
+    ]
+   },
+   "per_request_decode_tok_s": {
+    "label": "completion_tokens_per_decode_s",
+    "n": 1,
+    "min": 29.001392216129286,
+    "p50": 29.001392216129286,
+    "p95": 29.001392216129286,
+    "max": 29.001392216129286,
+    "mean": 29.001392216129286,
+    "reliability": "n < 2: no distribution",
+    "raw": [
+     29.0014
+    ]
+   },
+   "requests_per_min": 2.24,
+   "correct_requests_per_min": 2.24,
+   "input_tok_s": 333.6,
+   "output_tok_s": 22.6,
+   "access_lines": 1,
+   "server_load": {
+    "samples": 3,
+    "running_max": 1,
+    "waiting_max": 0,
+    "kv_cache_pct_max": 8.2,
+    "prefix_cache_hit_pct_last": 65.5,
+    "gen_tps_max": 97.7
+   },
+   "resources": {
+    "samples": 18,
+    "rss_mb_max": 2369,
+    "gpu_mem_mb_max": 58442.0,
+    "gpu_util_pct_mean": 99.3,
+    "gpu_util_pct_max": 100.0,
+    "gpu_power_w_max": 345.07,
+    "foreign_gpu_process_count_min": 3,
+    "foreign_gpu_process_count_max": 4,
+    "foreign_gpu_mem_mb_max": 24216,
+    "ours_gpu_mem_mb_max": 34194,
+    "host_load1_max": 38.47,
+    "note": "ambient = aggregates of other work on the shared host/GPU; descriptive context for the latencies, never subtracted or corrected for"
+   },
+   "prefix_sharing": {
+    "shared_catalog": 0,
+    "reordered_catalog": 1
+   },
+   "by_regime": {
+    "shared_catalog": {
+     "n": 0,
+     "n_ok": 0,
+     "ttft": {
+      "label": "ttft_s[shared_catalog]",
+      "n": 0,
+      "min": null,
+      "p50": null,
+      "p95": null,
+      "max": null,
+      "mean": null,
+      "reliability": "n < 2: no distribution",
+      "raw": []
+     }
+    },
+    "reordered_catalog": {
+     "n": 1,
+     "n_ok": 1,
+     "ttft": {
+      "label": "ttft_s[reordered_catalog]",
+      "n": 1,
+      "min": 5.862874746322632,
+      "p50": 5.862874746322632,
+      "p95": 5.862874746322632,
+      "max": 5.862874746322632,
+      "mean": 5.862874746322632,
+      "reliability": "n < 2: no distribution",
+      "raw": [
+       5.8629
+      ]
+     }
+    }
+   },
+   "completion_tokens_total": 606,
+   "total_over_180s": 0,
+   "max_tokens_sent": 3000
+  }
+ ],
+ "cells": [
+  {
+   "shape": "plain",
+   "role": "measured",
+   "offered_concurrency": 1,
+   "n": 4,
+   "n_ok": 4,
+   "error_rate": 0.0,
+   "classes": {
+    "ok": 4
+   },
+   "wall_s": 22.92,
+   "admitted_concurrency_max": 1,
+   "achieved_concurrency_mean": 0.999,
+   "ttft": {
+    "label": "ttft_s",
+    "n": 4,
+    "min": 0.28830623626708984,
+    "p50": 0.2933692932128906,
+    "p95": 0.31797165870666505,
+    "max": 0.32191944122314453,
+    "mean": 0.2992410659790039,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     0.2911,
+     0.3219,
+     0.2956,
+     0.2883
+    ]
+   },
+   "total": {
+    "label": "end_to_end_s",
+    "n": 4,
+    "min": 0.9907622337341309,
+    "p50": 1.8441120386123657,
+    "p95": 15.88586111068725,
+    "max": 18.223462343215942,
+    "mean": 5.725612163543701,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     0.9908,
+     2.6395,
+     1.0488,
+     18.2235
+    ]
+   },
+   "decode": {
+    "label": "decode_s",
+    "n": 4,
+    "min": 0.6996245384216309,
+    "p50": 1.5353518724441528,
+    "p95": 15.592512893676751,
+    "max": 17.935156106948853,
+    "mean": 5.426371097564697,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     0.6996,
+     2.3175,
+     0.7532,
+     17.9352
+    ]
+   },
+   "per_request_decode_tok_s": {
+    "label": "completion_tokens_per_decode_s",
+    "n": 4,
+    "min": 27.933963719774425,
+    "p50": 34.75248969053609,
+    "p95": 38.18058789378218,
+    "max": 38.5921283734739,
+    "mean": 34.007767868580125,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     38.5921,
+     33.6565,
+     35.8485,
+     27.934
+    ]
+   },
+   "requests_per_min": 10.47,
+   "correct_requests_per_min": 10.47,
+   "input_tok_s": 1557.5,
+   "output_tok_s": 27.6,
+   "access_lines": 4,
+   "server_load": {
+    "samples": 2,
+    "running_max": 1,
+    "waiting_max": 0,
+    "kv_cache_pct_max": 5.1,
+    "prefix_cache_hit_pct_last": 66.4,
+    "gen_tps_max": 29.8
+   },
+   "resources": {
+    "samples": 15,
+    "rss_mb_max": 2369,
+    "gpu_mem_mb_max": 59197.0,
+    "gpu_util_pct_mean": 100.0,
+    "gpu_util_pct_max": 100.0,
+    "gpu_power_w_max": 285.02,
+    "foreign_gpu_process_count_min": 3,
+    "foreign_gpu_process_count_max": 5,
+    "foreign_gpu_mem_mb_max": 25178,
+    "ours_gpu_mem_mb_max": 34066,
+    "host_load1_max": 36.54,
+    "note": "ambient = aggregates of other work on the shared host/GPU; descriptive context for the latencies, never subtracted or corrected for"
+   },
+   "prefix_sharing": {
+    "shared_catalog": 2,
+    "reordered_catalog": 2
+   },
+   "by_regime": {
+    "shared_catalog": {
+     "n": 2,
+     "n_ok": 2,
+     "ttft": {
+      "label": "ttft_s[shared_catalog]",
+      "n": 2,
+      "min": 0.28830623626708984,
+      "p50": 0.3051128387451172,
+      "p95": 0.3202387809753418,
+      "max": 0.32191944122314453,
+      "mean": 0.3051128387451172,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       0.3219,
+       0.2883
+      ]
+     }
+    },
+    "reordered_catalog": {
+     "n": 2,
+     "n_ok": 2,
+     "ttft": {
+      "label": "ttft_s[reordered_catalog]",
+      "n": 2,
+      "min": 0.2911376953125,
+      "p50": 0.2933692932128906,
+      "p95": 0.2953777313232422,
+      "max": 0.29560089111328125,
+      "mean": 0.2933692932128906,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       0.2911,
+       0.2956
+      ]
+     }
+    }
+   },
+   "completion_tokens_total": 633,
+   "total_over_180s": 0,
+   "max_tokens_sent": 3000
+  },
+  {
+   "shape": "plain",
+   "role": "measured",
+   "offered_concurrency": 2,
+   "n": 4,
+   "n_ok": 4,
+   "error_rate": 0.0,
+   "classes": {
+    "ok": 4
+   },
+   "wall_s": 49.61,
+   "admitted_concurrency_max": 2,
+   "achieved_concurrency_mean": 1.651,
+   "ttft": {
+    "label": "ttft_s",
+    "n": 4,
+    "min": 0.3073439598083496,
+    "p50": 3.80938982963562,
+    "p95": 5.530453145503998,
+    "max": 5.69229531288147,
+    "mean": 3.404604732990265,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     5.6923,
+     3.0054,
+     4.6133,
+     0.3073
+    ]
+   },
+   "total": {
+    "label": "end_to_end_s",
+    "n": 4,
+    "min": 6.643090009689331,
+    "p50": 21.869471192359924,
+    "p95": 30.626710057258606,
+    "max": 31.505717515945435,
+    "mean": 20.471937477588654,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     25.6457,
+     31.5057,
+     6.6431,
+     18.0933
+    ]
+   },
+   "decode": {
+    "label": "decode_s",
+    "n": 4,
+    "min": 2.029742479324341,
+    "p50": 18.869651556015015,
+    "p95": 27.21824845075607,
+    "max": 28.500285387039185,
+    "mean": 17.06733274459839,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     19.9534,
+     28.5003,
+     2.0297,
+     17.7859
+    ]
+   },
+   "per_request_decode_tok_s": {
+    "label": "completion_tokens_per_decode_s",
+    "n": 4,
+    "min": 20.526110249619997,
+    "p50": 27.66520107143721,
+    "p95": 30.675376049245106,
+    "max": 31.038420214258604,
+    "mean": 26.723733151688258,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     26.7123,
+     20.5261,
+     31.0384,
+     28.6181
+    ]
+   },
+   "requests_per_min": 4.84,
+   "correct_requests_per_min": 4.84,
+   "input_tok_s": 719.5,
+   "output_tok_s": 34.1,
+   "access_lines": 4,
+   "server_load": {
+    "samples": 6,
+    "running_max": 2,
+    "waiting_max": 0,
+    "kv_cache_pct_max": 13.6,
+    "prefix_cache_hit_pct_last": 66.2,
+    "gen_tps_max": 53.0
+   },
+   "resources": {
+    "samples": 34,
+    "rss_mb_max": 2369,
+    "gpu_mem_mb_max": 58268.0,
+    "gpu_util_pct_mean": 100.0,
+    "gpu_util_pct_max": 100.0,
+    "gpu_power_w_max": 337.85,
+    "foreign_gpu_process_count_min": 3,
+    "foreign_gpu_process_count_max": 4,
+    "foreign_gpu_mem_mb_max": 24044,
+    "ours_gpu_mem_mb_max": 34194,
+    "host_load1_max": 36.86,
+    "note": "ambient = aggregates of other work on the shared host/GPU; descriptive context for the latencies, never subtracted or corrected for"
+   },
+   "prefix_sharing": {
+    "shared_catalog": 2,
+    "reordered_catalog": 2
+   },
+   "by_regime": {
+    "shared_catalog": {
+     "n": 2,
+     "n_ok": 2,
+     "ttft": {
+      "label": "ttft_s[shared_catalog]",
+      "n": 2,
+      "min": 0.3073439598083496,
+      "p50": 1.6563880443572998,
+      "p95": 2.870527720451355,
+      "max": 3.00543212890625,
+      "mean": 1.6563880443572998,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       3.0054,
+       0.3073
+      ]
+     }
+    },
+    "reordered_catalog": {
+     "n": 2,
+     "n_ok": 2,
+     "ttft": {
+      "label": "ttft_s[reordered_catalog]",
+      "n": 2,
+      "min": 4.61334753036499,
+      "p50": 5.15282142162323,
+      "p95": 5.638347923755646,
+      "max": 5.69229531288147,
+      "mean": 5.15282142162323,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       5.6923,
+       4.6133
+      ]
+     }
+    }
+   },
+   "completion_tokens_total": 1690,
+   "total_over_180s": 0,
+   "max_tokens_sent": 3000
+  },
+  {
+   "shape": "plain",
+   "role": "measured",
+   "offered_concurrency": 4,
+   "n": 4,
+   "n_ok": 4,
+   "error_rate": 0.0,
+   "classes": {
+    "ok": 4
+   },
+   "wall_s": 29.58,
+   "admitted_concurrency_max": 4,
+   "achieved_concurrency_mean": 2.679,
+   "ttft": {
+    "label": "ttft_s",
+    "n": 4,
+    "min": 3.0126736164093018,
+    "p50": 5.315851449966431,
+    "p95": 8.967223370075224,
+    "max": 9.40788459777832,
+    "mean": 5.763065278530121,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     9.4079,
+     4.1616,
+     6.4701,
+     3.0127
+    ]
+   },
+   "total": {
+    "label": "end_to_end_s",
+    "n": 4,
+    "min": 10.322301149368286,
+    "p50": 19.669493198394775,
+    "p95": 29.45626664161682,
+    "max": 29.576622009277344,
+    "mean": 19.809477388858795,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     10.3223,
+     10.5647,
+     28.7743,
+     29.5766
+    ]
+   },
+   "decode": {
+    "label": "decode_s",
+    "n": 4,
+    "min": 0.9144165515899658,
+    "p50": 14.353641748428345,
+    "p95": 25.92497260570526,
+    "max": 26.563948392868042,
+    "mean": 14.046412110328674,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     0.9144,
+     6.4032,
+     22.3041,
+     26.5639
+    ]
+   },
+   "per_request_decode_tok_s": {
+    "label": "completion_tokens_per_decode_s",
+    "n": 4,
+    "min": 6.246902234315803,
+    "p50": 21.701919380533003,
+    "p95": 28.548007713558686,
+    "max": 29.52702458529763,
+    "mean": 19.79444139516986,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     29.527,
+     6.2469,
+     23.0002,
+     20.4036
+    ]
+   },
+   "requests_per_min": 8.11,
+   "correct_requests_per_min": 8.11,
+   "input_tok_s": 1207.5,
+   "output_tok_s": 37.9,
+   "access_lines": 4,
+   "server_load": {
+    "samples": 3,
+    "running_max": 4,
+    "waiting_max": 0,
+    "kv_cache_pct_max": 21.8,
+    "prefix_cache_hit_pct_last": 66.0,
+    "gen_tps_max": 61.1
+   },
+   "resources": {
+    "samples": 20,
+    "rss_mb_max": 2369,
+    "gpu_mem_mb_max": 58418.0,
+    "gpu_util_pct_mean": 100.0,
+    "gpu_util_pct_max": 100.0,
+    "gpu_power_w_max": 339.95,
+    "foreign_gpu_process_count_min": 3,
+    "foreign_gpu_process_count_max": 4,
+    "foreign_gpu_mem_mb_max": 24190,
+    "ours_gpu_mem_mb_max": 34194,
+    "host_load1_max": 36.99,
+    "note": "ambient = aggregates of other work on the shared host/GPU; descriptive context for the latencies, never subtracted or corrected for"
+   },
+   "prefix_sharing": {
+    "shared_catalog": 2,
+    "reordered_catalog": 2
+   },
+   "by_regime": {
+    "shared_catalog": {
+     "n": 2,
+     "n_ok": 2,
+     "ttft": {
+      "label": "ttft_s[shared_catalog]",
+      "n": 2,
+      "min": 3.0126736164093018,
+      "p50": 3.5871167182922363,
+      "p95": 4.104115509986878,
+      "max": 4.161559820175171,
+      "mean": 3.5871167182922363,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       4.1616,
+       3.0127
+      ]
+     }
+    },
+    "reordered_catalog": {
+     "n": 2,
+     "n_ok": 2,
+     "ttft": {
+      "label": "ttft_s[reordered_catalog]",
+      "n": 2,
+      "min": 6.47014307975769,
+      "p50": 7.939013838768005,
+      "p95": 9.26099752187729,
+      "max": 9.40788459777832,
+      "mean": 7.939013838768005,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       9.4079,
+       6.4701
+      ]
+     }
+    }
+   },
+   "completion_tokens_total": 1122,
+   "total_over_180s": 0,
+   "max_tokens_sent": 3000
+  },
+  {
+   "shape": "plain",
+   "role": "measured",
+   "offered_concurrency": 8,
+   "n": 8,
+   "n_ok": 8,
+   "error_rate": 0.0,
+   "classes": {
+    "ok": 8
+   },
+   "wall_s": 46.13,
+   "admitted_concurrency_max": 8,
+   "achieved_concurrency_mean": 7.189,
+   "ttft": {
+    "label": "ttft_s",
+    "n": 8,
+    "min": 3.5163261890411377,
+    "p50": 13.009268522262573,
+    "p95": 20.162176156044005,
+    "max": 21.157373666763306,
+    "mean": 12.658717215061188,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     17.1255,
+     18.314,
+     8.1491,
+     3.5163,
+     21.1574,
+     12.3937,
+     13.6248,
+     6.9889
+    ]
+   },
+   "total": {
+    "label": "end_to_end_s",
+    "n": 8,
+    "min": 21.984769105911255,
+    "p50": 44.09035348892212,
+    "p95": 45.75970542430878,
+    "max": 46.12613654136658,
+    "mean": 41.45264995098114,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     21.9848,
+     41.9707,
+     43.3031,
+     43.6431,
+     44.5376,
+     44.9767,
+     45.0792,
+     46.1261
+    ]
+   },
+   "decode": {
+    "label": "decode_s",
+    "n": 8,
+    "min": 4.859251499176025,
+    "p50": 32.01865243911743,
+    "p95": 39.78043016195297,
+    "max": 40.12677979469299,
+    "mean": 28.793932735919952,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     4.8593,
+     23.6567,
+     35.154,
+     40.1268,
+     23.3802,
+     32.5829,
+     31.4544,
+     39.1372
+    ]
+   },
+   "per_request_decode_tok_s": {
+    "label": "completion_tokens_per_decode_s",
+    "n": 8,
+    "min": 5.556411312437387,
+    "p50": 16.946472587585866,
+    "p95": 23.166157905964916,
+    "max": 24.12294765587307,
+    "mean": 16.59487200011942,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     5.5564,
+     21.3893,
+     15.361,
+     13.8062,
+     24.1229,
+     17.9235,
+     18.6302,
+     15.9695
+    ]
+   },
+   "requests_per_min": 10.41,
+   "correct_requests_per_min": 10.41,
+   "input_tok_s": 1548.3,
+   "output_tok_s": 86.4,
+   "access_lines": 8,
+   "server_load": {
+    "samples": 4,
+    "running_max": 8,
+    "waiting_max": 4,
+    "kv_cache_pct_max": 37.8,
+    "prefix_cache_hit_pct_last": 65.8,
+    "gen_tps_max": 165.9
+   },
+   "resources": {
+    "samples": 32,
+    "rss_mb_max": 2369,
+    "gpu_mem_mb_max": 58120.0,
+    "gpu_util_pct_mean": 100.0,
+    "gpu_util_pct_max": 100.0,
+    "gpu_power_w_max": 381.05,
+    "foreign_gpu_process_count_min": 3,
+    "foreign_gpu_process_count_max": 4,
+    "foreign_gpu_mem_mb_max": 23886,
+    "ours_gpu_mem_mb_max": 34194,
+    "host_load1_max": 38.47,
+    "note": "ambient = aggregates of other work on the shared host/GPU; descriptive context for the latencies, never subtracted or corrected for"
+   },
+   "prefix_sharing": {
+    "shared_catalog": 4,
+    "reordered_catalog": 4
+   },
+   "by_regime": {
+    "shared_catalog": {
+     "n": 4,
+     "n_ok": 4,
+     "ttft": {
+      "label": "ttft_s[shared_catalog]",
+      "n": 4,
+      "min": 3.5163261890411377,
+      "p50": 10.886966824531555,
+      "p95": 17.61058384180069,
+      "max": 18.313952207565308,
+      "mean": 10.901053011417389,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       18.314,
+       8.1491,
+       3.5163,
+       13.6248
+      ]
+     }
+    },
+    "reordered_catalog": {
+     "n": 4,
+     "n_ok": 4,
+     "ttft": {
+      "label": "ttft_s[reordered_catalog]",
+      "n": 4,
+      "min": 6.988927125930786,
+      "p50": 14.759612441062927,
+      "p95": 20.552595257759094,
+      "max": 21.157373666763306,
+      "mean": 14.416381418704987,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       17.1255,
+       21.1574,
+       12.3937,
+       6.9889
+      ]
+     }
+    }
+   },
+   "completion_tokens_total": 3986,
+   "total_over_180s": 0,
+   "max_tokens_sent": 3000
+  },
+  {
+   "shape": "schema",
+   "role": "measured",
+   "offered_concurrency": 1,
+   "n": 4,
+   "n_ok": 4,
+   "error_rate": 0.0,
+   "classes": {
+    "ok": 4
+   },
+   "wall_s": 103.48,
+   "admitted_concurrency_max": 1,
+   "achieved_concurrency_mean": 1.0,
+   "ttft": {
+    "label": "ttft_s",
+    "n": 4,
+    "min": 0.3413197994232178,
+    "p50": 2.561108350753784,
+    "p95": 4.574576592445373,
+    "max": 4.583421230316162,
+    "mean": 2.511739432811737,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     0.5978,
+     4.5245,
+     0.3413,
+     4.5834
+    ]
+   },
+   "total": {
+    "label": "end_to_end_s",
+    "n": 4,
+    "min": 21.57957887649536,
+    "p50": 26.08757746219635,
+    "p95": 29.304941284656522,
+    "max": 29.701453924179077,
+    "mean": 25.864046931266785,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     21.5796,
+     29.7015,
+     25.1171,
+     27.058
+    ]
+   },
+   "decode": {
+    "label": "decode_s",
+    "n": 4,
+    "min": 20.98181915283203,
+    "p50": 23.62520694732666,
+    "p95": 25.116817224025727,
+    "max": 25.17699694633484,
+    "mean": 23.352307498455048,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     20.9818,
+     25.177,
+     24.7758,
+     22.4746
+    ]
+   },
+   "per_request_decode_tok_s": {
+    "label": "completion_tokens_per_decode_s",
+    "n": 4,
+    "min": 27.728672064706267,
+    "p50": 28.680844225018454,
+    "p95": 29.03128964759055,
+    "max": 29.07278894917293,
+    "mean": 28.54078736597903,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     29.0728,
+     28.7961,
+     27.7287,
+     28.5656
+    ]
+   },
+   "requests_per_min": 2.32,
+   "correct_requests_per_min": 2.32,
+   "input_tok_s": 345.2,
+   "output_tok_s": 25.7,
+   "access_lines": 4,
+   "server_load": {
+    "samples": 11,
+    "running_max": 1,
+    "waiting_max": 0,
+    "kv_cache_pct_max": 9.5,
+    "prefix_cache_hit_pct_last": 65.3,
+    "gen_tps_max": 31.2
+   },
+   "resources": {
+    "samples": 72,
+    "rss_mb_max": 2369,
+    "gpu_mem_mb_max": 58254.0,
+    "gpu_util_pct_mean": 100.0,
+    "gpu_util_pct_max": 100.0,
+    "gpu_power_w_max": 335.7,
+    "foreign_gpu_process_count_min": 3,
+    "foreign_gpu_process_count_max": 4,
+    "foreign_gpu_mem_mb_max": 24054,
+    "ours_gpu_mem_mb_max": 34194,
+    "host_load1_max": 38.34,
+    "note": "ambient = aggregates of other work on the shared host/GPU; descriptive context for the latencies, never subtracted or corrected for"
+   },
+   "prefix_sharing": {
+    "shared_catalog": 2,
+    "reordered_catalog": 2
+   },
+   "by_regime": {
+    "shared_catalog": {
+     "n": 2,
+     "n_ok": 2,
+     "ttft": {
+      "label": "ttft_s[shared_catalog]",
+      "n": 2,
+      "min": 0.3413197994232178,
+      "p50": 0.4695397615432739,
+      "p95": 0.5849377274513244,
+      "max": 0.5977597236633301,
+      "mean": 0.4695397615432739,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       0.5978,
+       0.3413
+      ]
+     }
+    },
+    "reordered_catalog": {
+     "n": 2,
+     "n_ok": 2,
+     "ttft": {
+      "label": "ttft_s[reordered_catalog]",
+      "n": 2,
+      "min": 4.524456977844238,
+      "p50": 4.5539391040802,
+      "p95": 4.580473017692566,
+      "max": 4.583421230316162,
+      "mean": 4.5539391040802,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       4.5245,
+       4.5834
+      ]
+     }
+    }
+   },
+   "completion_tokens_total": 2664,
+   "total_over_180s": 0,
+   "max_tokens_sent": 3000
+  },
+  {
+   "shape": "schema",
+   "role": "measured",
+   "offered_concurrency": 2,
+   "n": 4,
+   "n_ok": 4,
+   "error_rate": 0.0,
+   "classes": {
+    "ok": 4
+   },
+   "wall_s": 56.55,
+   "admitted_concurrency_max": 2,
+   "achieved_concurrency_mean": 1.955,
+   "ttft": {
+    "label": "ttft_s",
+    "n": 4,
+    "min": 0.36013031005859375,
+    "p50": 2.8420681953430176,
+    "p95": 5.031397867202759,
+    "max": 5.129330396652222,
+    "mean": 2.7933992743492126,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     1.2077,
+     5.1293,
+     0.3601,
+     4.4764
+    ]
+   },
+   "total": {
+    "label": "end_to_end_s",
+    "n": 4,
+    "min": 26.70995545387268,
+    "p50": 27.732691407203674,
+    "p95": 28.326205086708068,
+    "max": 28.351378440856934,
+    "mean": 27.63167917728424,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     27.2818,
+     28.1836,
+     26.71,
+     28.3514
+    ]
+   },
+   "decode": {
+    "label": "decode_s",
+    "n": 4,
+    "min": 23.05422568321228,
+    "p50": 24.974534392356873,
+    "p95": 26.308471953868867,
+    "max": 26.349825143814087,
+    "mean": 24.838279902935028,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     26.0741,
+     23.0542,
+     26.3498,
+     23.8749
+    ]
+   },
+   "per_request_decode_tok_s": {
+    "label": "completion_tokens_per_decode_s",
+    "n": 4,
+    "min": 22.428991341475516,
+    "p50": 24.2716754836568,
+    "p95": 26.944967026833325,
+    "max": 27.09955410754647,
+    "mean": 24.517974104083898,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     22.4744,
+     26.069,
+     22.429,
+     27.0996
+    ]
+   },
+   "requests_per_min": 4.24,
+   "correct_requests_per_min": 4.24,
+   "input_tok_s": 631.2,
+   "output_tok_s": 42.9,
+   "access_lines": 4,
+   "server_load": {
+    "samples": 6,
+    "running_max": 2,
+    "waiting_max": 0,
+    "kv_cache_pct_max": 14.6,
+    "prefix_cache_hit_pct_last": 65.2,
+    "gen_tps_max": 52.2
+   },
+   "resources": {
+    "samples": 38,
+    "rss_mb_max": 2369,
+    "gpu_mem_mb_max": 58086.0,
+    "gpu_util_pct_mean": 99.9,
+    "gpu_util_pct_max": 100.0,
+    "gpu_power_w_max": 353.57,
+    "foreign_gpu_process_count_min": 3,
+    "foreign_gpu_process_count_max": 4,
+    "foreign_gpu_mem_mb_max": 23858,
+    "ours_gpu_mem_mb_max": 34194,
+    "host_load1_max": 37.82,
+    "note": "ambient = aggregates of other work on the shared host/GPU; descriptive context for the latencies, never subtracted or corrected for"
+   },
+   "prefix_sharing": {
+    "shared_catalog": 2,
+    "reordered_catalog": 2
+   },
+   "by_regime": {
+    "shared_catalog": {
+     "n": 2,
+     "n_ok": 2,
+     "ttft": {
+      "label": "ttft_s[shared_catalog]",
+      "n": 2,
+      "min": 0.36013031005859375,
+      "p50": 0.7839099168777466,
+      "p95": 1.165311563014984,
+      "max": 1.2076895236968994,
+      "mean": 0.7839099168777466,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       1.2077,
+       0.3601
+      ]
+     }
+    },
+    "reordered_catalog": {
+     "n": 2,
+     "n_ok": 2,
+     "ttft": {
+      "label": "ttft_s[reordered_catalog]",
+      "n": 2,
+      "min": 4.476446866989136,
+      "p50": 4.802888631820679,
+      "p95": 5.096686220169067,
+      "max": 5.129330396652222,
+      "mean": 4.802888631820679,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       5.1293,
+       4.4764
+      ]
+     }
+    }
+   },
+   "completion_tokens_total": 2425,
+   "total_over_180s": 0,
+   "max_tokens_sent": 3000
+  },
+  {
+   "shape": "schema",
+   "role": "measured",
+   "offered_concurrency": 4,
+   "n": 4,
+   "n_ok": 4,
+   "error_rate": 0.0,
+   "classes": {
+    "ok": 4
+   },
+   "wall_s": 36.99,
+   "admitted_concurrency_max": 4,
+   "achieved_concurrency_mean": 3.855,
+   "ttft": {
+    "label": "ttft_s",
+    "n": 4,
+    "min": 0.956791877746582,
+    "p50": 7.092936635017395,
+    "p95": 9.349064433574675,
+    "max": 9.643309593200684,
+    "mean": 6.196493685245514,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     6.5042,
+     9.6433,
+     7.6817,
+     0.9568
+    ]
+   },
+   "total": {
+    "label": "end_to_end_s",
+    "n": 4,
+    "min": 34.026257276535034,
+    "p50": 35.794599771499634,
+    "p95": 36.90039002895355,
+    "max": 36.989253759384155,
+    "mean": 35.651177644729614,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     34.0263,
+     35.1924,
+     36.3968,
+     36.9893
+    ]
+   },
+   "decode": {
+    "label": "decode_s",
+    "n": 4,
+    "min": 25.549061059951782,
+    "p50": 28.118606448173523,
+    "p95": 34.93486565351486,
+    "max": 36.03246188163757,
+    "mean": 29.4546839594841,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     27.5221,
+     25.5491,
+     28.7152,
+     36.0325
+    ]
+   },
+   "per_request_decode_tok_s": {
+    "label": "completion_tokens_per_decode_s",
+    "n": 4,
+    "min": 19.37142131150651,
+    "p50": 22.891407086598353,
+    "p95": 24.641586353839635,
+    "max": 24.854142330708353,
+    "mean": 22.50209445385289,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     22.3457,
+     24.8541,
+     23.4371,
+     19.3714
+    ]
+   },
+   "requests_per_min": 6.49,
+   "correct_requests_per_min": 6.49,
+   "input_tok_s": 964.6,
+   "output_tok_s": 70.8,
+   "access_lines": 4,
+   "server_load": {
+    "samples": 3,
+    "running_max": 4,
+    "waiting_max": 0,
+    "kv_cache_pct_max": 22.8,
+    "prefix_cache_hit_pct_last": 65.1,
+    "gen_tps_max": 102.0
+   },
+   "resources": {
+    "samples": 26,
+    "rss_mb_max": 2369,
+    "gpu_mem_mb_max": 58156.0,
+    "gpu_util_pct_mean": 100.0,
+    "gpu_util_pct_max": 100.0,
+    "gpu_power_w_max": 347.52,
+    "foreign_gpu_process_count_min": 3,
+    "foreign_gpu_process_count_max": 4,
+    "foreign_gpu_mem_mb_max": 23986,
+    "ours_gpu_mem_mb_max": 34194,
+    "host_load1_max": 36.55,
+    "note": "ambient = aggregates of other work on the shared host/GPU; descriptive context for the latencies, never subtracted or corrected for"
+   },
+   "prefix_sharing": {
+    "shared_catalog": 2,
+    "reordered_catalog": 2
+   },
+   "by_regime": {
+    "shared_catalog": {
+     "n": 2,
+     "n_ok": 2,
+     "ttft": {
+      "label": "ttft_s[shared_catalog]",
+      "n": 2,
+      "min": 0.956791877746582,
+      "p50": 4.319233536720276,
+      "p95": 7.3454310297966,
+      "max": 7.68167519569397,
+      "mean": 4.319233536720276,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       7.6817,
+       0.9568
+      ]
+     }
+    },
+    "reordered_catalog": {
+     "n": 2,
+     "n_ok": 2,
+     "ttft": {
+      "label": "ttft_s[reordered_catalog]",
+      "n": 2,
+      "min": 6.50419807434082,
+      "p50": 8.073753833770752,
+      "p95": 9.48635401725769,
+      "max": 9.643309593200684,
+      "mean": 8.073753833770752,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       6.5042,
+       9.6433
+      ]
+     }
+    }
+   },
+   "completion_tokens_total": 2621,
+   "total_over_180s": 0,
+   "max_tokens_sent": 3000
+  },
+  {
+   "shape": "schema",
+   "role": "measured",
+   "offered_concurrency": 8,
+   "n": 8,
+   "n_ok": 8,
+   "error_rate": 0.0,
+   "classes": {
+    "ok": 8
+   },
+   "wall_s": 51.37,
+   "admitted_concurrency_max": 8,
+   "achieved_concurrency_mean": 7.5,
+   "ttft": {
+    "label": "ttft_s",
+    "n": 8,
+    "min": 1.0191593170166016,
+    "p50": 10.570359945297241,
+    "p95": 18.978644490242004,
+    "max": 20.01401114463806,
+    "mean": 9.834633737802505,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     1.0192,
+     3.4326,
+     12.5794,
+     2.2552,
+     8.5613,
+     13.7595,
+     20.014,
+     17.0558
+    ]
+   },
+   "total": {
+    "label": "end_to_end_s",
+    "n": 8,
+    "min": 45.01554727554321,
+    "p50": 47.61808907985687,
+    "p95": 50.830601108074184,
+    "max": 51.36242628097534,
+    "mean": 48.15778452157974,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     45.0155,
+     47.0967,
+     47.3776,
+     47.564,
+     47.6722,
+     49.3309,
+     49.8429,
+     51.3624
+    ]
+   },
+   "decode": {
+    "label": "decode_s",
+    "n": 8,
+    "min": 29.828914642333984,
+    "p50": 37.34109079837799,
+    "p95": 44.84946491718292,
+    "max": 45.30881404876709,
+    "mean": 38.32315078377724,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     43.9964,
+     43.6641,
+     34.7982,
+     45.3088,
+     39.1108,
+     35.5714,
+     29.8289,
+     34.3066
+    ]
+   },
+   "per_request_decode_tok_s": {
+    "label": "completion_tokens_per_decode_s",
+    "n": 8,
+    "min": 12.955609004478118,
+    "p50": 16.839556593953738,
+    "p95": 22.17960544635197,
+    "max": 22.696099007209057,
+    "mean": 17.166480528889927,
+    "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+    "raw": [
+     12.9556,
+     14.0848,
+     17.6733,
+     13.8604,
+     16.0058,
+     18.8354,
+     22.6961,
+     21.2204
+    ]
+   },
+   "requests_per_min": 9.34,
+   "correct_requests_per_min": 9.34,
+   "input_tok_s": 1390.8,
+   "output_tok_s": 99.8,
+   "access_lines": 8,
+   "server_load": {
+    "samples": 4,
+    "running_max": 8,
+    "waiting_max": 0,
+    "kv_cache_pct_max": 40.1,
+    "prefix_cache_hit_pct_last": 64.9,
+    "gen_tps_max": 190.4
+   },
+   "resources": {
+    "samples": 35,
+    "rss_mb_max": 2369,
+    "gpu_mem_mb_max": 58324.0,
+    "gpu_util_pct_mean": 100.0,
+    "gpu_util_pct_max": 100.0,
+    "gpu_power_w_max": 344.14,
+    "foreign_gpu_process_count_min": 3,
+    "foreign_gpu_process_count_max": 4,
+    "foreign_gpu_mem_mb_max": 24142,
+    "ours_gpu_mem_mb_max": 34194,
+    "host_load1_max": 36.23,
+    "note": "ambient = aggregates of other work on the shared host/GPU; descriptive context for the latencies, never subtracted or corrected for"
+   },
+   "prefix_sharing": {
+    "shared_catalog": 4,
+    "reordered_catalog": 4
+   },
+   "by_regime": {
+    "shared_catalog": {
+     "n": 4,
+     "n_ok": 4,
+     "ttft": {
+      "label": "ttft_s[shared_catalog]",
+      "n": 4,
+      "min": 1.0191593170166016,
+      "p50": 2.8439083099365234,
+      "p95": 12.21050164699554,
+      "max": 13.759542226791382,
+      "mean": 5.116629540920258,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       1.0192,
+       3.4326,
+       2.2552,
+       13.7595
+      ]
+     }
+    },
+    "reordered_catalog": {
+     "n": 4,
+     "n_ok": 4,
+     "ttft": {
+      "label": "ttft_s[reordered_catalog]",
+      "n": 4,
+      "min": 8.561337232589722,
+      "p50": 14.817601680755615,
+      "p95": 19.570282578468323,
+      "max": 20.01401114463806,
+      "mean": 14.552637934684753,
+      "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+      "raw": [
+       12.5794,
+       8.5613,
+       20.014,
+       17.0558
+      ]
+     }
+    }
+   },
+   "completion_tokens_total": 5129,
+   "total_over_180s": 0,
+   "max_tokens_sent": 3000
+  }
+ ],
+ "stopped": null,
+ "records": [
+  {
+   "id": "P00",
+   "shape": "plain",
+   "concurrency": 1,
+   "submit": 1797952040.1629107,
+   "first_token": 1797952040.453966,
+   "end": 1797952058.7311907,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8899,
+   "completion_tokens": 568,
+   "content": "```json\n{\n  \"action\": \"plan\",\n  \"grain\": \"applicant\",\n  \"unit_table\": \"hc.application\",\n  \"population_filter\": \"name_contract_type = 'Cash loans'\",\n  \"columns\": [\n    {\n      \"name\": \"age_years\",\n      \"definition\": \"The applicant's age in years at application, computed from days_birth (stored as a negative number of days) by taking its absolute value and dividing by 365.25.\",\n      \"sources\": [\"hc.application.days_birth\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": 365.25,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their age in years\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"income\",\n      \"definition\": \"The applicant's total income.\",\n      \"sources\": [\"hc.application.amt_income_total\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their income\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"most_recent_bureau_update\",\n      \"definition\": \"The day of the applicant's most recent bureau credit update, relative to the current application (negative = before).\",\n      \"sources\": [\"hc.applicant_history.latest_days_credit_update\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"null\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their most recent bureau update\"\n      },\n      \"output_scope\": \"listed\"\n    }\n  ],\n  \"excluded\": [\n    {\n      \"what\": \"gender\",\n      \"words\": \"Leave out gender\",\n      \"column\": \"hc.application.code_gender\"\n    }\n  ],\n  \"unmet\": [],\n  \"target\": \"\",\n  \"include_unknown_outcomes\": true\n}\n```",
+   "local_prompt_tokens": 8899,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "warmup",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "P01",
+   "shape": "plain",
+   "concurrency": 1,
+   "submit": 1797952060.2435224,
+   "first_token": 1797952060.53466,
+   "end": 1797952061.2342846,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8922,
+   "completion_tokens": 27,
+   "content": "{\n  \"action\": \"ask\",\n  \"about\": \"rounding\",\n  \"choices\": []\n}",
+   "local_prompt_tokens": 8922,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "P02",
+   "shape": "plain",
+   "concurrency": 1,
+   "submit": 1797952061.2379985,
+   "first_token": 1797952061.559918,
+   "end": 1797952063.8774526,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8964,
+   "completion_tokens": 78,
+   "content": "{\n  \"action\": \"ask\",\n  \"about\": \"definition\",\n  \"choices\": [\n    \"hc.application.sk_id_curr\",\n    \"hc.application.days_birth\",\n    \"hc.application.amt_income_total\",\n    \"hc.instalment.sk_id_curr\",\n    \"hc.instalment.is_late\"\n  ]\n}",
+   "local_prompt_tokens": 8964,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "P03",
+   "shape": "plain",
+   "concurrency": 1,
+   "submit": 1797952063.881072,
+   "first_token": 1797952064.176673,
+   "end": 1797952064.929842,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8916,
+   "completion_tokens": 27,
+   "content": "{\n  \"action\": \"ask\",\n  \"about\": \"rounding\",\n  \"choices\": []\n}",
+   "local_prompt_tokens": 8916,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "P04",
+   "shape": "plain",
+   "concurrency": 1,
+   "submit": 1797952064.9334147,
+   "first_token": 1797952065.221721,
+   "end": 1797952083.156877,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8894,
+   "completion_tokens": 501,
+   "content": "```json\n{\n  \"action\": \"plan\",\n  \"grain\": \"applicant\",\n  \"unit_table\": \"hc.application\",\n  \"population_filter\": \"name_contract_type = 'Cash loans'\",\n  \"columns\": [\n    {\n      \"name\": \"age_years\",\n      \"definition\": \"The applicant's age in years at application, computed from days_birth (stored as a negative number of days) divided by 365.25.\",\n      \"sources\": [\"hc.application.days_birth\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": 365.25,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their age in years\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"income\",\n      \"definition\": \"The applicant's total income.\",\n      \"sources\": [\"hc.application.amt_income_total\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their income\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"total_credit_amount\",\n      \"definition\": \"The credit amount of the applicant's current loan.\",\n      \"sources\": [\"hc.application.amt_credit\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their total credit amount\"\n      },\n      \"output_scope\": \"listed\"\n    }\n  ],\n  \"target\": \"\",\n  \"include_unknown_outcomes\": true,\n  \"excluded\": []\n}\n```",
+   "local_prompt_tokens": 8894,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "P05",
+   "shape": "plain",
+   "concurrency": 2,
+   "submit": 1797952084.6678596,
+   "first_token": 1797952090.3601549,
+   "end": 1797952110.3135273,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8924,
+   "completion_tokens": 533,
+   "content": "```json\n{\n  \"action\": \"plan\",\n  \"grain\": \"applicant\",\n  \"unit_table\": \"hc.application\",\n  \"population_filter\": \"name_contract_type = 'Revolving loans'\",\n  \"columns\": [\n    {\n      \"name\": \"age_years\",\n      \"definition\": \"The applicant's age in whole years at application, computed from days_birth (stored as a negative number of days), divided by 365.25 and rounded down to whole years.\",\n      \"sources\": [\"hc.application.days_birth\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": 365.25,\n      \"rounding\": \"down\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their age in years\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"income\",\n      \"definition\": \"The applicant's total income from the current application.\",\n      \"sources\": [\"hc.application.amt_income_total\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their income\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"most_recent_bureau_update\",\n      \"definition\": \"The day of the applicant's most recent bureau credit update, relative to the current application (negative = before the application).\",\n      \"sources\": [\"hc.applicant_history.latest_days_credit_update\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"null\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their most recent bureau update\"\n      },\n      \"output_scope\": \"listed\"\n    }\n  ],\n  \"target\": \"\",\n  \"include_unknown_outcomes\": true,\n  \"excluded\": []\n}\n```",
+   "local_prompt_tokens": 8924,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "P06",
+   "shape": "plain",
+   "concurrency": 2,
+   "submit": 1797952084.668996,
+   "first_token": 1797952087.6744282,
+   "end": 1797952116.1747136,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8945,
+   "completion_tokens": 585,
+   "content": "{\n  \"action\": \"plan\",\n  \"grain\": \"applicant\",\n  \"unit_table\": \"hc.application\",\n  \"population_filter\": \"name_contract_type = 'Revolving loans'\",\n  \"columns\": [\n    {\n      \"name\": \"age_years\",\n      \"definition\": \"The applicant's age in whole years at application, computed from days_birth (stored as a negative number of days) by dividing by 365.25 and rounding down to whole years.\",\n      \"sources\": [\n        \"hc.application.days_birth\"\n      ],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": 365.25,\n      \"rounding\": \"down\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their age in years\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"income\",\n      \"definition\": \"The applicant's total income.\",\n      \"sources\": [\n        \"hc.application.amt_income_total\"\n      ],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their income\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"most_recent_bureau_update\",\n      \"definition\": \"The day of the applicant's most recent bureau credit update, relative to the current application (negative = before).\",\n      \"sources\": [\n        \"hc.applicant_history.latest_days_credit_update\"\n      ],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"null\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their most recent bureau update\"\n      },\n      \"output_scope\": \"listed\"\n    }\n  ],\n  \"excluded\": [\n    {\n      \"what\": \"gender\",\n      \"words\": \"Leave out gender\",\n      \"column\": \"hc.application.code_gender\"\n    }\n  ],\n  \"unmet\": [],\n  \"target\": \"\",\n  \"include_unknown_outcomes\": true\n}",
+   "local_prompt_tokens": 8945,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "P07",
+   "shape": "plain",
+   "concurrency": 2,
+   "submit": 1797952110.3188915,
+   "first_token": 1797952114.932239,
+   "end": 1797952116.9619815,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8929,
+   "completion_tokens": 63,
+   "content": "{\n  \"action\": \"ask\",\n  \"about\": \"definition\",\n  \"choices\": [\n    \"hc.bureau.days_credit_update\",\n    \"hc.bureau_credit_history.days_credit_update\",\n    \"hc.applicant_history.latest_days_credit_update\"\n  ]\n}",
+   "local_prompt_tokens": 8929,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "P08",
+   "shape": "plain",
+   "concurrency": 2,
+   "submit": 1797952116.1792154,
+   "first_token": 1797952116.4865594,
+   "end": 1797952134.27249,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8898,
+   "completion_tokens": 509,
+   "content": "```json\n{\n  \"action\": \"plan\",\n  \"grain\": \"applicant\",\n  \"unit_table\": \"hc.application\",\n  \"population_filter\": \"name_contract_type = 'Revolving loans'\",\n  \"columns\": [\n    {\n      \"name\": \"age_years\",\n      \"definition\": \"The applicant's age in years at application, computed from days_birth (stored as a negative number of days) by taking its absolute value and dividing by 365.25.\",\n      \"sources\": [\"hc.application.days_birth\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": 365.25,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their age in years\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"income\",\n      \"definition\": \"The applicant's total income.\",\n      \"sources\": [\"hc.application.amt_income_total\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their income\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"total_credit_amount\",\n      \"definition\": \"The credit amount of the applicant's current loan.\",\n      \"sources\": [\"hc.application.amt_credit\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their total credit amount\"\n      },\n      \"output_scope\": \"listed\"\n    }\n  ],\n  \"target\": \"\",\n  \"include_unknown_outcomes\": true,\n  \"excluded\": []\n}\n```",
+   "local_prompt_tokens": 8898,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "P11",
+   "shape": "plain",
+   "concurrency": 4,
+   "submit": 1797952135.7851996,
+   "first_token": 1797952145.1930842,
+   "end": 1797952146.1075008,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8915,
+   "completion_tokens": 27,
+   "content": "{\n  \"action\": \"ask\",\n  \"about\": \"rounding\",\n  \"choices\": []\n}",
+   "local_prompt_tokens": 8915,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "P12",
+   "shape": "plain",
+   "concurrency": 4,
+   "submit": 1797952135.785819,
+   "first_token": 1797952139.9473789,
+   "end": 1797952146.3505526,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8913,
+   "completion_tokens": 40,
+   "content": "{\n  \"action\": \"ask\",\n  \"about\": \"definition\",\n  \"choices\": [],\n  \"question\": \"What should the column n_records count?\"\n}",
+   "local_prompt_tokens": 8913,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "P09",
+   "shape": "plain",
+   "concurrency": 4,
+   "submit": 1797952135.7837267,
+   "first_token": 1797952142.2538698,
+   "end": 1797952164.5579796,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8939,
+   "completion_tokens": 513,
+   "content": "```json\n{\n  \"action\": \"plan\",\n  \"grain\": \"applicant\",\n  \"unit_table\": \"hc.application\",\n  \"population_filter\": \"name_contract_type = 'Revolving loans' AND (-days_birth / 365.25) > 30\",\n  \"columns\": [\n    {\n      \"name\": \"age_years\",\n      \"definition\": \"The applicant's age in years at application, computed from the stored days of age.\",\n      \"sources\": [\"hc.application.days_birth\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": 365.25,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their age in years\"\n      }\n    },\n    {\n      \"name\": \"income\",\n      \"definition\": \"The applicant's total income.\",\n      \"sources\": [\"hc.application.amt_income_total\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their income\"\n      }\n    },\n    {\n      \"name\": \"n_earlier_applications\",\n      \"definition\": \"The number of earlier loan applications the applicant made with this lender; 0 if they have none.\",\n      \"sources\": [\"hc.previous_application.sk_id_prev\"],\n      \"aggregation\": \"count\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"zero\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"how many earlier applications each has (0 if none)\"\n      }\n    }\n  ],\n  \"target\": \"\",\n  \"include_unknown_outcomes\": true,\n  \"output_scope\": \"listed\",\n  \"unmet\": [],\n  \"excluded\": []\n}\n```",
+   "local_prompt_tokens": 8939,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "P10",
+   "shape": "plain",
+   "concurrency": 4,
+   "submit": 1797952135.7843568,
+   "first_token": 1797952138.7970304,
+   "end": 1797952165.3609788,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8954,
+   "completion_tokens": 542,
+   "content": "```json\n{\n  \"action\": \"plan\",\n  \"grain\": \"applicant\",\n  \"unit_table\": \"hc.application\",\n  \"population_filter\": \"name_contract_type = 'Revolving loans' AND target IS NOT NULL\",\n  \"columns\": [\n    {\n      \"name\": \"age_years\",\n      \"definition\": \"The applicant's age in whole years at application, computed from days_birth (stored as a negative number of days) by dividing by 365.25 and rounding down to whole years.\",\n      \"sources\": [\"hc.application.days_birth\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": 365.25,\n      \"rounding\": \"down\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their age in years\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"income\",\n      \"definition\": \"The applicant's total income.\",\n      \"sources\": [\"hc.application.amt_income_total\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their income\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"n_earlier_applications\",\n      \"definition\": \"The number of earlier loan applications the applicant made with this lender; 0 if they have none.\",\n      \"sources\": [\"hc.previous_application.sk_id_prev\"],\n      \"aggregation\": \"count\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"zero\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"how many earlier applications each has (0 if none)\"\n      },\n      \"output_scope\": \"listed\"\n    }\n  ],\n  \"target\": \"hc.application.target\",\n  \"include_unknown_outcomes\": false,\n  \"approach_type\": \"classification\"\n}\n```",
+   "local_prompt_tokens": 8954,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "P17",
+   "shape": "plain",
+   "concurrency": 8,
+   "submit": 1797952166.8737092,
+   "first_token": 1797952183.9992268,
+   "end": 1797952188.8584783,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8922,
+   "completion_tokens": 27,
+   "content": "{\n  \"action\": \"ask\",\n  \"about\": \"rounding\",\n  \"choices\": []\n}",
+   "local_prompt_tokens": 8922,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "P20",
+   "shape": "plain",
+   "concurrency": 8,
+   "submit": 1797952166.8759696,
+   "first_token": 1797952185.1899219,
+   "end": 1797952208.8466513,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8903,
+   "completion_tokens": 506,
+   "content": "```json\n{\n  \"action\": \"plan\",\n  \"grain\": \"applicant\",\n  \"unit_table\": \"hc.application\",\n  \"population_filter\": \"name_contract_type = 'Cash loans' AND (-days_birth / 365.25) > 30\",\n  \"columns\": [\n    {\n      \"name\": \"age_years\",\n      \"definition\": \"The applicant's age in years at application\",\n      \"sources\": [\"hc.application.days_birth\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": 365.25,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their age in years\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"income\",\n      \"definition\": \"The applicant's total income\",\n      \"sources\": [\"hc.application.amt_income_total\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their income\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"annuity\",\n      \"definition\": \"The loan annuity (periodic payment) of the current loan\",\n      \"sources\": [\"hc.application.amt_annuity\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their annuity\"\n      },\n      \"output_scope\": \"listed\"\n    }\n  ],\n  \"target\": \"\",\n  \"include_unknown_outcomes\": true,\n  \"excluded\": [],\n  \"unmet\": []\n}\n```",
+   "local_prompt_tokens": 8903,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "P16",
+   "shape": "plain",
+   "concurrency": 8,
+   "submit": 1797952166.8731132,
+   "first_token": 1797952175.022217,
+   "end": 1797952210.1761765,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8909,
+   "completion_tokens": 540,
+   "content": "```json\n{\n  \"action\": \"plan\",\n  \"grain\": \"applicant\",\n  \"unit_table\": \"hc.application\",\n  \"population_filter\": \"name_contract_type = 'Cash loans' AND target IS NOT NULL\",\n  \"columns\": [\n    {\n      \"name\": \"age_years\",\n      \"definition\": \"The applicant's age in years at application, computed from days_birth (stored as a negative number of days) by dividing by 365.25.\",\n      \"sources\": [\"hc.application.days_birth\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": 365.25,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their age in years\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"income\",\n      \"definition\": \"The applicant's total income.\",\n      \"sources\": [\"hc.application.amt_income_total\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their income\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"n_bureau_records\",\n      \"definition\": \"The number of credit bureau records the applicant has, counting rows in hc.bureau; 0 if the applicant has no bureau records.\",\n      \"sources\": [\"hc.bureau.sk_id_bureau\"],\n      \"aggregation\": \"count\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"zero\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"how many credit bureau records each has (0 if none)\"\n      },\n      \"output_scope\": \"listed\"\n    }\n  ],\n  \"target\": \"\",\n  \"include_unknown_outcomes\": false,\n  \"excluded\": [],\n  \"unmet\": []\n}\n```",
+   "local_prompt_tokens": 8909,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "P14",
+   "shape": "plain",
+   "concurrency": 8,
+   "submit": 1797952166.8716662,
+   "first_token": 1797952170.3879924,
+   "end": 1797952210.5147722,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8949,
+   "completion_tokens": 554,
+   "content": "```json\n{\n  \"action\": \"plan\",\n  \"grain\": \"applicant\",\n  \"unit_table\": \"hc.application\",\n  \"population_filter\": \"name_contract_type = 'Revolving loans'\",\n  \"columns\": [\n    {\n      \"name\": \"age_years\",\n      \"definition\": \"The applicant's age in years, computed from days_birth (stored as a negative number of days at application) by taking the absolute value and dividing by 365.25.\",\n      \"sources\": [\"hc.application.days_birth\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": 365.25,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their age in years\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"income\",\n      \"definition\": \"The applicant's total income.\",\n      \"sources\": [\"hc.application.amt_income_total\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their income\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"n_earlier_applications\",\n      \"definition\": \"The number of earlier applications the applicant made with this lender; 0 if they have none.\",\n      \"sources\": [\"hc.previous_application.sk_id_prev\"],\n      \"aggregation\": \"count\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"zero\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"how many earlier applications each has (0 if none)\"\n      },\n      \"output_scope\": \"listed\"\n    }\n  ],\n  \"target\": \"\",\n  \"include_unknown_outcomes\": true,\n  \"excluded\": [\n    {\n      \"what\": \"all other columns\",\n      \"words\": \"Nothing else.\"\n    }\n  ]\n}\n```",
+   "local_prompt_tokens": 8949,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "P19",
+   "shape": "plain",
+   "concurrency": 8,
+   "submit": 1797952166.8752842,
+   "first_token": 1797952188.0326579,
+   "end": 1797952211.4128852,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8922,
+   "completion_tokens": 564,
+   "content": "```json\n{\n  \"action\": \"plan\",\n  \"grain\": \"applicant\",\n  \"unit_table\": \"hc.application\",\n  \"population_filter\": \"name_contract_type = 'Revolving loans'\",\n  \"columns\": [\n    {\n      \"name\": \"age_years\",\n      \"definition\": \"The applicant's age in years at application, computed from days_birth (stored as a negative number of days) by taking its absolute value and dividing by 365.25.\",\n      \"sources\": [\"hc.application.days_birth\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": 365.25,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their age in years\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"income\",\n      \"definition\": \"The applicant's total income.\",\n      \"sources\": [\"hc.application.amt_income_total\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their income\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"n_earlier_applications\",\n      \"definition\": \"The number of earlier loan applications the applicant made with this lender; 0 if they have none.\",\n      \"sources\": [\"hc.previous_application.sk_id_prev\"],\n      \"aggregation\": \"count\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"zero\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"how many earlier applications each has (0 if none)\"\n      },\n      \"output_scope\": \"listed\"\n    }\n  ],\n  \"excluded\": [\n    {\n      \"what\": \"gender\",\n      \"words\": \"Leave out gender\",\n      \"column\": \"hc.application.code_gender\"\n    }\n  ],\n  \"target\": \"\",\n  \"include_unknown_outcomes\": true\n}\n```",
+   "local_prompt_tokens": 8922,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "P15",
+   "shape": "plain",
+   "concurrency": 8,
+   "submit": 1797952166.8724012,
+   "first_token": 1797952179.2661085,
+   "end": 1797952211.8490527,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8928,
+   "completion_tokens": 584,
+   "content": "```json\n{\n  \"action\": \"plan\",\n  \"grain\": \"applicant\",\n  \"unit_table\": \"hc.application\",\n  \"population_filter\": \"name_contract_type = 'Revolving loans' AND target IS NOT NULL\",\n  \"columns\": [\n    {\n      \"name\": \"age_years\",\n      \"definition\": \"The applicant's age in whole years at application, computed from days_birth (stored as a negative number of days), divided by 365.25 and rounded down to whole years.\",\n      \"sources\": [\"hc.application.days_birth\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": 365.25,\n      \"rounding\": \"down\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their age in years\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"income\",\n      \"definition\": \"The applicant's total income from the current application.\",\n      \"sources\": [\"hc.application.amt_income_total\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their income\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"n_late_instalments\",\n      \"definition\": \"The number of the applicant's previous-loan instalments that were paid late (is_late = 1); 0 if they have no late instalments or no instalment history.\",\n      \"sources\": [\"hc.instalment.sk_id_prev\"],\n      \"aggregation\": \"count\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [\n        [\"hc.instalment.is_late\", \"=\", [1]]\n      ],\n      \"when_no_rows\": \"zero\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"how many instalments they have paid late (0 if none)\"\n      },\n      \"output_scope\": \"listed\"\n    }\n  ],\n  \"target\": \"hc.application.target\",\n  \"include_unknown_outcomes\": false,\n  \"approach_type\": \"classification\"\n}\n```",
+   "local_prompt_tokens": 8928,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "P18",
+   "shape": "plain",
+   "concurrency": 8,
+   "submit": 1797952166.8746195,
+   "first_token": 1797952180.4994493,
+   "end": 1797952211.95381,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8947,
+   "completion_tokens": 586,
+   "content": "```json\n{\n  \"action\": \"plan\",\n  \"grain\": \"applicant\",\n  \"unit_table\": \"hc.application\",\n  \"population_filter\": \"name_contract_type = 'Cash loans'\",\n  \"columns\": [\n    {\n      \"name\": \"age_years\",\n      \"definition\": \"The applicant's age in years, computed from days_birth (stored as a negative number of days at application) by taking the absolute value and dividing by 365.25.\",\n      \"sources\": [\"hc.application.days_birth\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": 365.25,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their age in years\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"income\",\n      \"definition\": \"The applicant's total income.\",\n      \"sources\": [\"hc.application.amt_income_total\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their income\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"n_late_instalments\",\n      \"definition\": \"The number of instalments the applicant paid late (is_late = 1); 0 if they have no late instalments or no instalment history.\",\n      \"sources\": [\"hc.instalment.sk_id_prev\"],\n      \"aggregation\": \"count\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [\n        [\"hc.instalment.is_late\", \"=\", [1]]\n      ],\n      \"when_no_rows\": \"zero\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"how many instalments they have paid late (0 if none)\"\n      },\n      \"output_scope\": \"listed\"\n    }\n  ],\n  \"target\": \"\",\n  \"include_unknown_outcomes\": true,\n  \"excluded\": [\n    {\n      \"what\": \"all other columns\",\n      \"words\": \"Nothing else.\"\n    }\n  ]\n}\n```",
+   "local_prompt_tokens": 8947,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "P13",
+   "shape": "plain",
+   "concurrency": 8,
+   "submit": 1797952166.8708735,
+   "first_token": 1797952173.8598006,
+   "end": 1797952212.99701,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8946,
+   "completion_tokens": 625,
+   "content": "```json\n{\n  \"action\": \"plan\",\n  \"grain\": \"applicant\",\n  \"unit_table\": \"hc.application\",\n  \"population_filter\": \"name_contract_type = 'Revolving loans'\",\n  \"include_unknown_outcomes\": true,\n  \"target\": \"\",\n  \"columns\": [\n    {\n      \"name\": \"sk_id_curr\",\n      \"definition\": \"Applicant identifier\",\n      \"sources\": [\"hc.application.sk_id_curr\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"Name the columns exactly sk_id_curr\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"age_years\",\n      \"definition\": \"Applicant's age in years, computed from days_birth\",\n      \"sources\": [\"hc.application.days_birth\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": 365.25,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their age in years\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"income\",\n      \"definition\": \"Applicant's total income\",\n      \"sources\": [\"hc.application.amt_income_total\"],\n      \"aggregation\": \"none\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"not_applicable\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"their income\"\n      },\n      \"output_scope\": \"listed\"\n    },\n    {\n      \"name\": \"n_records\",\n      \"definition\": \"Number of credit bureau records for the applicant\",\n      \"sources\": [\"hc.bureau.sk_id_bureau\"],\n      \"aggregation\": \"count\",\n      \"combine\": \"none\",\n      \"divide_by\": null,\n      \"rounding\": \"none\",\n      \"filters\": [],\n      \"when_no_rows\": \"zero\",\n      \"basis\": {\n        \"kind\": \"requested\",\n        \"quote\": \"how many credit bureau records each has (0 if none)\"\n      },\n      \"output_scope\": \"listed\"\n    }\n  ],\n  \"excluded\": [],\n  \"unmet\": []\n}\n```",
+   "local_prompt_tokens": 8946,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "S21",
+   "shape": "schema",
+   "concurrency": 1,
+   "submit": 1797952214.5076,
+   "first_token": 1797952220.3704748,
+   "end": 1797952241.2660234,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8928,
+   "completion_tokens": 606,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's age in whole years at application, computed from the stored days of age (a negative number) divided by 365.25 and rounded down to the nearest whole year.\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's total income as recorded on the current application.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"count\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"how many earlier applications each has (0 if none)\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The number of the applicant's earlier loan applications with this lender; 0 when they have none.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"n_earlier_applications\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.previous_application.sk_id_prev\"\n        ],\n        \"when_no_rows\": \"zero\"\n      }\n    ],\n    \"excluded\": [],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"Applicants whose current loan is a cash loan\",\n    \"population_filter\": \"name_contract_type = 'Cash loans'\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Cash loan applicants: age, income, earlier applications\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8928,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "warmup",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "S22",
+   "shape": "schema",
+   "concurrency": 1,
+   "submit": 1797952242.777079,
+   "first_token": 1797952243.3748388,
+   "end": 1797952264.356658,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8946,
+   "completion_tokens": 610,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's age at application in whole years, computed from the stored days\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's total income\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"count\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"how many earlier applications each has (0 if none)\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the number of the applicant's earlier applications with this lender\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"n_earlier_applications\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.previous_application.sk_id_prev\"\n        ],\n        \"when_no_rows\": \"zero\"\n      }\n    ],\n    \"excluded\": [\n      {\n        \"column\": \"hc.application.code_gender\",\n        \"quote\": \"Leave out gender\"\n      ,\n        \"what\": \"column\"\n      }\n    ],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"applicants whose current loan is a cash loan\",\n    \"population_filter\": \"name_contract_type = 'Cash loans'\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Cash-loan applicants: age, income, earlier applications\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8946,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "S23",
+   "shape": "schema",
+   "concurrency": 1,
+   "submit": 1797952264.3610046,
+   "first_token": 1797952268.8854616,
+   "end": 1797952294.0624585,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8923,
+   "completion_tokens": 725,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's age in whole years at application, computed from the stored days of age (a negative number) divided by 365.25 and rounded down to the nearest whole year.\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's total income as recorded on the current application.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their annuity\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The periodic payment (annuity) of the current loan as recorded on the application.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"annuity\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_annuity\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"n_records\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The number of records for the applicant in the source data.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"n_records\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.sk_id_curr\"\n        ],\n        \"when_no_rows\": \"zero\"\n      }\n    ],\n    \"excluded\": [],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"Applicants whose current loan is a cash loan.\",\n    \"population_filter\": \"name_contract_type = 'Cash loans'\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Cash loan applicants with age, income, annuity and record count\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8923,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "S24",
+   "shape": "schema",
+   "concurrency": 1,
+   "submit": 1797952294.0670733,
+   "first_token": 1797952294.4083931,
+   "end": 1797952319.184192,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8917,
+   "completion_tokens": 687,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"cash loans applicants\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant id\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"sk_id_curr\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.sk_id_curr\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's age at application in years, computed from the stored days\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's total income\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"count\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"how many credit bureau records each has (0 if none)\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the number of credit bureau records for the applicant\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"n_records\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.bureau.sk_id_bureau\"\n        ],\n        \"when_no_rows\": \"zero\"\n      }\n    ],\n    \"excluded\": [],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"applicants whose current loan is a cash loan\",\n    \"population_filter\": \"name_contract_type = 'Cash loans'\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Cash loan applicants with age, income and bureau record count\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8917,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "S25",
+   "shape": "schema",
+   "concurrency": 1,
+   "submit": 1797952319.1886797,
+   "first_token": 1797952323.772101,
+   "end": 1797952346.246716,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8936,
+   "completion_tokens": 642,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's age in whole years at application, computed from the stored days of age (a negative number) divided by 365.25 and rounded down to the nearest whole year.\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's total income as recorded on the current application.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"count\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"how many credit bureau records each has (0 if none)\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The number of external credit records the applicant has on file with the credit bureau; 0 when the applicant has none.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"n_bureau_records\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.bureau.sk_id_bureau\"\n        ],\n        \"when_no_rows\": \"zero\"\n      }\n    ],\n    \"excluded\": [],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"Applicants for a cash loan who are above 30 years old.\",\n    \"population_filter\": \"name_contract_type = 'Cash loans' AND (-days_birth / 365.25) > 30\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Cash-loan applicants above 30: age, income and number of credit bureau records\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8936,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "S26",
+   "shape": "schema",
+   "concurrency": 2,
+   "submit": 1797952347.7587063,
+   "first_token": 1797952348.9663959,
+   "end": 1797952375.040533,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8938,
+   "completion_tokens": 586,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's age at application in whole years, computed from the stored days\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's total income\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their annuity\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the periodic payment of the current loan\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"annuity\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_annuity\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      }\n    ],\n    \"excluded\": [\n      {\n        \"column\": \"\",\n        \"quote\": \"Nothing else\",\n        \"what\": \"column\"\n      }\n    ],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"applicants whose current loan is a cash loan\",\n    \"population_filter\": \"name_contract_type = 'Cash loans'\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Cash loan applicants: age, income and annuity\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8938,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "S27",
+   "shape": "schema",
+   "concurrency": 2,
+   "submit": 1797952347.7597315,
+   "first_token": 1797952352.889062,
+   "end": 1797952375.9432876,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8915,
+   "completion_tokens": 601,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"classification\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's age in whole years at application, computed from the stored days of age (a negative number) divided by 365.25 and rounded down to the nearest whole year.\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's total income as recorded on the current application.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their annuity\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The periodic loan annuity of the current application.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"annuity\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_annuity\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      }\n    ],\n    \"excluded\": [],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": false,\n    \"output_scope\": \"listed\",\n    \"population\": \"Applicants for cash loans whose repayment outcome is known.\",\n    \"population_filter\": \"name_contract_type = 'Cash loans' AND target IS NOT NULL\",\n    \"target\": \"hc.application.target\",\n    \"temporal\": \"none\",\n    \"title\": \"Cash-loan applicants with known outcome: age, income, annuity\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8915,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "S28",
+   "shape": "schema",
+   "concurrency": 2,
+   "submit": 1797952375.0457652,
+   "first_token": 1797952375.4058955,
+   "end": 1797952401.7557206,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8905,
+   "completion_tokens": 591,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's age at application in years, computed from the stored days\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's total income\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"max\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their most recent bureau update\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the day of the applicant's most recent bureau credit update (the largest value, closest to zero)\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"most_recent_bureau_update\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.bureau.days_credit_update\"\n        ],\n        \"when_no_rows\": \"null\"\n      }\n    ],\n    \"excluded\": [],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"cash loan applicants above 30\",\n    \"population_filter\": \"name_contract_type = 'Cash loans' AND (-days_birth / 365.25) > 30\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Cash loan applicants above 30 with age, income and most recent bureau update\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8905,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "S29",
+   "shape": "schema",
+   "concurrency": 2,
+   "submit": 1797952375.9470556,
+   "first_token": 1797952380.4235024,
+   "end": 1797952404.298434,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8932,
+   "completion_tokens": 647,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"classification\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's age in whole years at application, computed from the stored days of age (a negative number) divided by 365.25 and rounded down to the nearest whole year.\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's total income as recorded on the current application.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"max\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their most recent bureau update\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The day of the applicant's most recent external credit bureau update, taken as the largest (closest to zero) days_credit_update across all of their bureau credits; empty when the applicant has no bureau credits.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"most_recent_bureau_update\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.bureau.days_credit_update\"\n        ],\n        \"when_no_rows\": \"null\"\n      }\n    ],\n    \"excluded\": [],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": false,\n    \"output_scope\": \"listed\",\n    \"population\": \"Applicants whose current loan is a revolving loan and whose repayment outcome is known.\",\n    \"population_filter\": \"name_contract_type = 'Revolving loans' AND target IS NOT NULL\",\n    \"target\": \"hc.application.target\",\n    \"temporal\": \"none\",\n    \"title\": \"Revolving-loan applicants with known outcome: age, income, most recent bureau update\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8932,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "S31",
+   "shape": "schema",
+   "concurrency": 4,
+   "submit": 1797952405.8125615,
+   "first_token": 1797952412.3167596,
+   "end": 1797952439.8388188,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8915,
+   "completion_tokens": 615,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's age in whole years at application, computed from the stored days of age (a negative number) divided by 365.25 and rounded down to the nearest whole year.\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's total income as recorded on the current application.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"count\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"how many credit bureau records each has (0 if none)\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The number of external credit records the applicant has on file with the credit bureau; 0 when the applicant has no bureau records.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"n_bureau_records\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.bureau.sk_id_bureau\"\n        ],\n        \"when_no_rows\": \"zero\"\n      }\n    ],\n    \"excluded\": [],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"Applicants whose current loan is a cash loan.\",\n    \"population_filter\": \"name_contract_type = 'Cash loans'\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Cash-loan applicants: age, income and number of credit bureau records\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8915,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "S33",
+   "shape": "schema",
+   "concurrency": 4,
+   "submit": 1797952405.8146465,
+   "first_token": 1797952415.457956,
+   "end": 1797952441.0070171,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8935,
+   "completion_tokens": 635,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's age in whole years at application, computed from the stored days of age (a negative number) divided by 365.25 and rounded down to the nearest whole year.\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's total income as recorded on the current application.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their total credit amount\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The credit amount of the applicant's current loan.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"n_records\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_credit\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      }\n    ],\n    \"excluded\": [\n      {\n        \"column\": \"\",\n        \"quote\": \"Name the columns exactly sk_id_curr, age_years, income and n_records\"\n      ,\n        \"what\": \"key\"\n      }\n    ],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"Applicants whose current loan is a cash loan\",\n    \"population_filter\": \"name_contract_type = 'Cash loans'\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Cash loan applicants with age, income and credit amount\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8935,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "S32",
+   "shape": "schema",
+   "concurrency": 4,
+   "submit": 1797952405.8136683,
+   "first_token": 1797952413.4953434,
+   "end": 1797952442.2104971,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8898,
+   "completion_tokens": 673,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's age at application in whole years, computed from the stored days (a negative number) as the absolute value divided by 365.25, rounded down to a whole number.\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's total income.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their most recent bureau update\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The day of the applicant's most recent bureau credit update, as stored (a negative number of days before the application; empty if they have no bureau credits).\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"latest_bureau_update\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.applicant_history.latest_days_credit_update\"\n        ],\n        \"when_no_rows\": \"null\"\n      }\n    ],\n    \"excluded\": [\n      {\n        \"column\": \"\",\n        \"quote\": \"Nothing else\"\n      , \"what\": \"outcome\"\n      },\n      {\n        \"column\": \"\",\n        \"quote\": \"Nothing else\"\n      , \"what\": \"key\"\n      }\n    ],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"Applicants whose current loan is a cash loan\",\n    \"population_filter\": \"name_contract_type = 'Cash loans'\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Cash loan applicants: age, income, latest bureau update\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8898,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "S30",
+   "shape": "schema",
+   "concurrency": 4,
+   "submit": 1797952405.811292,
+   "first_token": 1797952406.7680838,
+   "end": 1797952442.8005457,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8935,
+   "completion_tokens": 698,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"cash loans applicants\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the type of the current loan\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"name_contract_type\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.name_contract_type\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's age at application in days, stored as a negative number, negated and divided by 365.25\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"applicant total income\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"amt_income_total\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their annuity\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"loan annuity (periodic payment) of the current loan\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"amt_annuity\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_annuity\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      }\n    ],\n    \"excluded\": [],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"applicants whose current loan is a cash loan\",\n    \"population_filter\": \"name_contract_type = 'Cash loans'\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Cash loan applicants with age, income and annuity\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8935,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "S34",
+   "shape": "schema",
+   "concurrency": 8,
+   "submit": 1797952444.3110228,
+   "first_token": 1797952445.330182,
+   "end": 1797952489.32657,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8947,
+   "completion_tokens": 570,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"revolving loans applicants\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's age in years, computed from the stored days at application\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's total income\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"count\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"how many credit bureau records each has (0 if none)\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the number of credit bureau records for the applicant\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"n_bureau_records\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.bureau.sk_id_bureau\"\n        ],\n        \"when_no_rows\": \"zero\"\n      }\n    ],\n    \"excluded\": [],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"applicants whose current loan is a revolving loan\",\n    \"population_filter\": \"name_contract_type = 'Revolving loans'\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Revolving loan applicants: age, income and bureau record count\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8947,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "S38",
+   "shape": "schema",
+   "concurrency": 8,
+   "submit": 1797952444.3143728,
+   "first_token": 1797952447.7469778,
+   "end": 1797952491.4110456,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8951,
+   "completion_tokens": 615,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's age at application in whole years, computed from the stored days\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's total income\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"count\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"how many credit bureau records each has (0 if none)\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the number of the applicant's external credit records on file\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"n_bureau_records\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.bureau.sk_id_bureau\"\n        ],\n        \"when_no_rows\": \"zero\"\n      }\n    ],\n    \"excluded\": [\n      {\n        \"column\": \"hc.application.code_gender\",\n        \"quote\": \"Leave out gender\"\n      ,\n        \"what\": \"column\"\n      }\n    ],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"applicants whose current loan is a revolving loan\",\n    \"population_filter\": \"name_contract_type = 'Revolving loans'\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Revolving-loan applicants: age, income and bureau record count\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8951,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "S37",
+   "shape": "schema",
+   "concurrency": 8,
+   "submit": 1797952444.3134942,
+   "first_token": 1797952456.8928769,
+   "end": 1797952491.6911116,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8943,
+   "completion_tokens": 615,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"classification\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's age at application in whole years, computed from the stored days\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the applicant's total income\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"count\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"how many instalments they have paid late (0 if none)\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"the number of the applicant's previous-loan instalments that were paid late\",\n        \"divide_by\": null,\n        \"filters\": [\n          {\n            \"column\": \"hc.instalment.is_late\",\n            \"op\": \"=\",\n            \"values\": [\n              \n              ]\n            }\n          ]\n        ,\n        \"name\": \"n_records\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.instalment.sk_id_prev\"\n        ],\n        \"when_no_rows\": \"zero\"\n      }\n    ],\n    \"excluded\": [],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": false,\n    \"output_scope\": \"listed\",\n    \"population\": \"cash loans applicants\",\n    \"population_filter\": \"name_contract_type = 'Cash loans'\",\n    \"target\": \"hc.application.target\",\n    \"temporal\": \"none\",\n    \"title\": \"Cash-loan applicants: age, income and late instalments\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8943,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "S36",
+   "shape": "schema",
+   "concurrency": 8,
+   "submit": 1797952444.3126478,
+   "first_token": 1797952446.5678594,
+   "end": 1797952491.8766735,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8900,
+   "completion_tokens": 628,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's age in whole years at application, computed from the stored days of age (a negative number) divided by 365.25 and rounded down to the nearest whole year.\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's total income as recorded on the current application.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their annuity\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The periodic payment (annuity) of the current loan.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"annuity\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_annuity\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      }\n    ],\n    \"excluded\": [\n      {\n        \"column\": \"\",\n        \"quote\": \"Nothing else\"\n      ,\n        \"what\": \"outcome\"\n      }\n    ],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"Applicants whose current loan is a revolving loan\",\n    \"population_filter\": \"name_contract_type = 'Revolving loans'\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Revolving loan applicants: age, income, annuity\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8900,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "S35",
+   "shape": "schema",
+   "concurrency": 8,
+   "submit": 1797952444.311917,
+   "first_token": 1797952452.8732543,
+   "end": 1797952491.9840696,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8922,
+   "completion_tokens": 626,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's age in whole years at application, computed from the stored days of age (a negative number) divided by 365.25 and rounded down to the nearest whole year.\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's total income as recorded on the current application.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their total credit amount\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The credit amount of the applicant's current loan.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"total_credit_amount\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_credit\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      }\n    ],\n    \"excluded\": [],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"Applicants whose current loan is a revolving loan and who are above 30 years old at application.\",\n    \"population_filter\": \"name_contract_type = 'Revolving loans' AND (-days_birth / 365.25) > 30\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Revolving loan applicants above 30 with age, income and credit amount\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8922,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "S40",
+   "shape": "schema",
+   "concurrency": 8,
+   "submit": 1797952444.3165278,
+   "first_token": 1797952458.07607,
+   "end": 1797952493.6474364,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8914,
+   "completion_tokens": 670,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"sk_id_curr\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"Applicant identifier\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"sk_id_curr\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.sk_id_curr\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"Applicant age in years, calculated from days_birth\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"Applicant total income\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"total credit amount\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"Credit amount of the current loan\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"n_records\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_credit\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      }\n    ],\n    \"excluded\": [],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"Applicants with revolving loans\",\n    \"population_filter\": \"name_contract_type = 'Revolving loans'\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Revolving loan applicants with age, income, and credit amount\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8914,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "shared_catalog"
+  },
+  {
+   "id": "S41",
+   "shape": "schema",
+   "concurrency": 8,
+   "submit": 1797952444.3176596,
+   "first_token": 1797952464.3316708,
+   "end": 1797952494.1605854,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8945,
+   "completion_tokens": 677,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"descriptive\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"sk_id_curr\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"Applicant identifier\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"sk_id_curr\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.sk_id_curr\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"Applicant age in years, calculated from days_birth\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"Applicant total income\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"count\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"how many earlier applications each has (0 if none)\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"Number of earlier applications with this lender\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"n_records\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.previous_application.sk_id_prev\"\n        ],\n        \"when_no_rows\": \"zero\"\n      }\n    ],\n    \"excluded\": [],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": true,\n    \"output_scope\": \"listed\",\n    \"population\": \"Applicants with revolving loans\",\n    \"population_filter\": \"name_contract_type = 'Revolving loans'\",\n    \"target\": \"\",\n    \"temporal\": \"none\",\n    \"title\": \"Revolving loan applicants with age, income, and application history\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8945,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  },
+  {
+   "id": "S39",
+   "shape": "schema",
+   "concurrency": 8,
+   "submit": 1797952444.315265,
+   "first_token": 1797952461.3710856,
+   "end": 1797952495.6776912,
+   "status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "prompt_tokens": 8924,
+   "completion_tokens": 728,
+   "content": "{\n  \"action\": \"plan\",\n  \"plan\": {\n    \"approach_type\": \"classification\",\n    \"columns\": [\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their age in years\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's age in whole years at application, computed from the stored days of age (a negative number) by dividing by 365.25 and rounding down to the nearest whole year.\",\n        \"divide_by\": 365.25,\n        \"filters\": [],\n        \"name\": \"age_years\",\n        \"rounding\": \"down\",\n        \"sources\": [\n          \"hc.application.days_birth\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"none\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"their income\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The applicant's total income as recorded on the current application.\",\n        \"divide_by\": null,\n        \"filters\": [],\n        \"name\": \"income\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.application.amt_income_total\"\n        ],\n        \"when_no_rows\": \"not_applicable\"\n      },\n      {\n        \"aggregation\": \"count\",\n        \"basis\": {\n          \"kind\": \"requested\",\n          \"quote\": \"how many instalments they have paid late (0 if none)\"\n        },\n        \"combine\": \"none\",\n        \"definition\": \"The number of the applicant's previous-loan instalments that were paid late (the last recorded payment arrived after the due day), counting only instalments with a recorded payment; an applicant with no late instalments gets 0.\",\n        \"divide_by\": null,\n        \"filters\": [\n          {\n            \"column\": \"hc.instalment.is_late\",\n            \"op\": \"=\",\n            \"values\": [\n              \n              ]\n          }\n        ],\n        \"name\": \"n_late_instalments\",\n        \"rounding\": \"none\",\n        \"sources\": [\n          \"hc.instalment.sk_id_prev\"\n        ],\n        \"when_no_rows\": \"zero\"\n      }\n    ],\n    \"excluded\": [\n      {\n        \"column\": \"hc.application.code_gender\",\n        \"quote\": \"Leave out gender\"\n      ,\n        \"what\": \"column\"\n      }\n    ],\n    \"grain\": \"applicant\",\n    \"group_by\": [],\n    \"include_unknown_outcomes\": false,\n    \"output_scope\": \"listed\",\n    \"population\": \"Applicants whose current loan is a revolving loan\",\n    \"population_filter\": \"name_contract_type = 'Revolving loans'\",\n    \"target\": \"hc.application.target\",\n    \"temporal\": \"none\",\n    \"title\": \"Revolving-loan applicants: age, income and late instalments\",\n    \"unit_table\": \"hc.application\",\n    \"unmet\": []\n  }\n}",
+   "local_prompt_tokens": 8924,
+   "max_tokens_sent": 3000,
+   "class": "ok",
+   "class_detail": null,
+   "role": "measured",
+   "regime": "reordered_catalog"
+  }
+ ],
+ "ambient": {
+  "preflight": {
+   "t": 1797952038.9937584,
+   "loadavg": [
+    36.53,
+    34.13,
+    32.8
+   ],
+   "gpu": {
+    "mem_used_mb": 56340.0,
+    "mem_total_mb": 81920.0,
+    "util_pct": 99.0,
+    "power_w": 133.38,
+    "foreign_process_count": 3,
+    "foreign_mem_mb": 22306,
+    "ours_mem_mb": 34066
+   }
+  },
+  "postflight": {
+   "t": 1797952497.1880693,
+   "loadavg": [
+    34.05,
+    35.61,
+    34.2
+   ],
+   "gpu": {
+    "mem_used_mb": 56854.0,
+    "mem_total_mb": 81920.0,
+    "util_pct": 99.0,
+    "power_w": 136.29,
+    "foreign_process_count": 4,
+    "foreign_mem_mb": 22680,
+    "ours_mem_mb": 34194
+   }
+  }
+ },
+ "stop_class": null,
+ "totals": {
+  "calls": 42,
+  "prompt_tokens": 374907,
+  "completion_tokens": 21444,
+  "inflight": 0,
+  "refusals": [],
+  "max_inflight": 8
+ },
+ "max_tokens_sent": 3000,
+ "max_inflight_reserved_completion_tokens": 24000,
+ "failure_taxonomy": {
+  "all": {
+   "ok": 42,
+   "http_and_transport": 0,
+   "completed_provider_responses": 42
+  },
+  "measured": {
+   "ok": 40,
+   "http_and_transport": 0,
+   "completed_provider_responses": 40
+  }
+ },
+ "regime_comparison": {
+  "controlled_causal_ablation": false,
+  "note": "descriptive cache observations only; no causal claim about the prefix cache",
+  "cells": [
+   {
+    "shape": "plain",
+    "C": 1,
+    "shared_catalog": {
+     "n": 2,
+     "ttft_p50": 0.3051128387451172,
+     "ttft_max": 0.32191944122314453
+    },
+    "reordered_catalog": {
+     "n": 2,
+     "ttft_p50": 0.2933692932128906,
+     "ttft_max": 0.29560089111328125
+    }
+   },
+   {
+    "shape": "plain",
+    "C": 2,
+    "shared_catalog": {
+     "n": 2,
+     "ttft_p50": 1.6563880443572998,
+     "ttft_max": 3.00543212890625
+    },
+    "reordered_catalog": {
+     "n": 2,
+     "ttft_p50": 5.15282142162323,
+     "ttft_max": 5.69229531288147
+    }
+   },
+   {
+    "shape": "plain",
+    "C": 4,
+    "shared_catalog": {
+     "n": 2,
+     "ttft_p50": 3.5871167182922363,
+     "ttft_max": 4.161559820175171
+    },
+    "reordered_catalog": {
+     "n": 2,
+     "ttft_p50": 7.939013838768005,
+     "ttft_max": 9.40788459777832
+    }
+   },
+   {
+    "shape": "plain",
+    "C": 8,
+    "shared_catalog": {
+     "n": 4,
+     "ttft_p50": 10.886966824531555,
+     "ttft_max": 18.313952207565308
+    },
+    "reordered_catalog": {
+     "n": 4,
+     "ttft_p50": 14.759612441062927,
+     "ttft_max": 21.157373666763306
+    }
+   },
+   {
+    "shape": "schema",
+    "C": 1,
+    "shared_catalog": {
+     "n": 2,
+     "ttft_p50": 0.4695397615432739,
+     "ttft_max": 0.5977597236633301
+    },
+    "reordered_catalog": {
+     "n": 2,
+     "ttft_p50": 4.5539391040802,
+     "ttft_max": 4.583421230316162
+    }
+   },
+   {
+    "shape": "schema",
+    "C": 2,
+    "shared_catalog": {
+     "n": 2,
+     "ttft_p50": 0.7839099168777466,
+     "ttft_max": 1.2076895236968994
+    },
+    "reordered_catalog": {
+     "n": 2,
+     "ttft_p50": 4.802888631820679,
+     "ttft_max": 5.129330396652222
+    }
+   },
+   {
+    "shape": "schema",
+    "C": 4,
+    "shared_catalog": {
+     "n": 2,
+     "ttft_p50": 4.319233536720276,
+     "ttft_max": 7.68167519569397
+    },
+    "reordered_catalog": {
+     "n": 2,
+     "ttft_p50": 8.073753833770752,
+     "ttft_max": 9.643309593200684
+    }
+   },
+   {
+    "shape": "schema",
+    "C": 8,
+    "shared_catalog": {
+     "n": 4,
+     "ttft_p50": 2.8439083099365234,
+     "ttft_max": 13.759542226791382
+    },
+    "reordered_catalog": {
+     "n": 4,
+     "ttft_p50": 14.817601680755615,
+     "ttft_max": 20.01401114463806
+    }
+   }
+  ],
+  "pooled_measured": {
+   "plain": {
+    "shared_catalog": {
+     "label": "ttft_s[plain,shared_catalog]",
+     "n": 10,
+     "min": 0.28830623626708984,
+     "p50": 3.2644999027252197,
+     "p95": 16.20384711027145,
+     "max": 18.313952207565308,
+     "mean": 5.470144724845886,
+     "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+     "raw": [
+      0.3219,
+      0.2883,
+      3.0054,
+      0.3073,
+      4.1616,
+      3.0127,
+      18.314,
+      8.1491,
+      3.5163,
+      13.6248
+     ]
+    },
+    "reordered_catalog": {
+     "label": "ttft_s[plain,reordered_catalog]",
+     "n": 10,
+     "min": 0.2911376953125,
+     "p50": 6.729535102844238,
+     "p95": 19.343038439750668,
+     "max": 21.157373666763306,
+     "mean": 8.44359347820282,
+     "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+     "raw": [
+      0.2911,
+      0.2956,
+      5.6923,
+      4.6133,
+      9.4079,
+      6.4701,
+      17.1255,
+      21.1574,
+      12.3937,
+      6.9889
+     ]
+    }
+   },
+   "schema": {
+    "shared_catalog": {
+     "label": "ttft_s[schema,shared_catalog]",
+     "n": 10,
+     "min": 0.3413197994232178,
+     "p50": 1.1134244203567505,
+     "p95": 11.02450206279754,
+     "max": 13.759542226791382,
+     "mean": 3.1611884593963624,
+     "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+     "raw": [
+      0.5978,
+      0.3413,
+      1.2077,
+      0.3601,
+      7.6817,
+      0.9568,
+      1.0192,
+      3.4326,
+      2.2552,
+      13.7595
+     ]
+    },
+    "reordered_catalog": {
+     "label": "ttft_s[schema,reordered_catalog]",
+     "n": 10,
+     "min": 4.476446866989136,
+     "p50": 7.532767653465271,
+     "p95": 18.68282544612884,
+     "max": 20.01401114463806,
+     "mean": 9.307171487808228,
+     "reliability": "n < 20: P95 is the maximum or near it; descriptive only, no percentile claim",
+     "raw": [
+      4.5245,
+      4.5834,
+      5.1293,
+      4.4764,
+      6.5042,
+      9.6433,
+      12.5794,
+      8.5613,
+      20.014,
+      17.0558
+     ]
+    }
+   }
+  }
+ },
+ "finished": 1797952497.7344878,
+ "wall_s": 458.7,
+ "saturation": {
+  "plain": {
+   "ttft_p50_c1": 0.2933692932128906,
+   "indicators": [
+    {
+     "C": 2,
+     "queue_wait_s_p50": 3.516,
+     "flags": [
+      "TTFT P95 above 3x the C=1 median TTFT"
+     ],
+     "n": 4,
+     "note": "n < 20: indicator is descriptive only"
+    },
+    {
+     "C": 4,
+     "queue_wait_s_p50": 5.022,
+     "flags": [
+      "TTFT P95 above 3x the C=1 median TTFT"
+     ],
+     "n": 4,
+     "note": "n < 20: indicator is descriptive only"
+    },
+    {
+     "C": 8,
+     "queue_wait_s_p50": 12.716,
+     "flags": [
+      "TTFT P95 above 3x the C=1 median TTFT"
+     ],
+     "n": 8,
+     "note": "n < 20: indicator is descriptive only"
+    }
+   ],
+   "first_flagged_C": 2
+  },
+  "schema": {
+   "ttft_p50_c1": 2.561108350753784,
+   "indicators": [
+    {
+     "C": 2,
+     "queue_wait_s_p50": 0.281,
+     "flags": [],
+     "n": 4,
+     "note": "n < 20: indicator is descriptive only"
+    },
+    {
+     "C": 4,
+     "queue_wait_s_p50": 4.532,
+     "flags": [
+      "TTFT P95 above 3x the C=1 median TTFT"
+     ],
+     "n": 4,
+     "note": "n < 20: indicator is descriptive only"
+    },
+    {
+     "C": 8,
+     "queue_wait_s_p50": 8.009,
+     "flags": [
+      "TTFT P95 above 3x the C=1 median TTFT"
+     ],
+     "n": 8,
+     "note": "n < 20: indicator is descriptive only"
+    }
+   ],
+   "first_flagged_C": 4
+  }
+ },
+ "claims": "Provider-only measurement of the listed request shapes against one model server (INT4, one engine, one GPU, a shared host); a cell has 4 or 8 requests, so percentiles are descriptive of the sample, P95 is the maximum or near it; nothing here is application or end-to-end analytical throughput; a response cut off by the generation ceiling (finish `length`) is reported as truncated and never as a completed response; cache observations are descriptive, not a controlled ablation; ambient load of other work on the shared host and GPU is recorded as context and never corrected for; values do not extrapolate beyond C=8 or to other request shapes; warm-up requests are reported separately and never pooled; the prefix cache of the server was active (hit rate from its own log is reported) and the payloads share the real prefix (system prompt and catalogue) as real sessions do."
+}

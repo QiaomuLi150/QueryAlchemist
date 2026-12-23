@@ -1,0 +1,49 @@
+{
+ "scripted_model": true,
+ "live_model_calls": 0,
+ "browser": "real Chromium",
+ "journeys": {
+  "A": {
+   "rows": 3300,
+   "export_files": [
+    "dataset.csv",
+    "query.sql",
+    "specification.json"
+   ],
+   "output_contract": {
+    "mode": "exact",
+    "by": "model",
+    "columns": [
+     "sk_id_curr",
+     "income",
+     "n_credits"
+    ],
+    "left_out": [],
+    "grounding": {
+     "income": {
+      "kind": "requested",
+      "status": "requested",
+      "evidence": "words",
+      "quote": "the income"
+     },
+     "n_credits": {
+      "kind": "requested",
+      "status": "requested",
+      "evidence": "words",
+      "quote": "the number of bureau credits opened more than 365 days before the application"
+     }
+    },
+    "unmet": [],
+    "excluded": []
+   },
+   "model_requests": 4
+  },
+  "C": {
+   "rows": 3300,
+   "rows_differing_from_original_intent_oracle": 3299,
+   "rows_in_oracle": 3300,
+   "corrected_equals_oracle": true
+  }
+ },
+ "failed": []
+}

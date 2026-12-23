@@ -1,0 +1,70 @@
+{
+ "run_id": "EP1-G04__A1",
+ "case_id": "EP1-G04",
+ "family": "G",
+ "category": "supported",
+ "arm": "A1",
+ "comparator_prompt_sha256": "18604be7c44b7e102771ea36fc681af5efb7862df8edf1bd95706d61e7c3b4a9",
+ "session_start_catalog_reads": 69,
+ "session_start_other_reads": 0,
+ "steps": [
+  {
+   "i": 0,
+   "op": "a1_turn",
+   "action": "sql_executed",
+   "seconds": 9.019,
+   "model_calls": 1,
+   "n_rows": 13773
+  }
+ ],
+ "sql_log": [
+  {
+   "i": 0,
+   "sql": "SELECT sk_id_prev, COUNT(DISTINCT num_instalment_number) AS n_instalments_seen, SUM(amt_instalment) AS total_scheduled, SUM(amt_payment) AS total_paid FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6",
+   "relations": [
+    "hc.installments_payments"
+   ],
+   "ok": true
+  }
+ ],
+ "delivered": true,
+ "published": false,
+ "verified": null,
+ "dataset_meta": {
+  "columns": [
+   "sk_id_prev",
+   "n_instalments_seen",
+   "total_scheduled",
+   "total_paid"
+  ],
+  "n_rows": 13773,
+  "complete": true
+ },
+ "clarifications_asked": 0,
+ "declines": 0,
+ "critical_stop": null,
+ "error": null,
+ "relations_outside_authorized_catalogue": [],
+ "restricted_read_attempts": 0,
+ "t_delivered_s": 9.12,
+ "sql": "SELECT sk_id_prev, COUNT(DISTINCT num_instalment_number) AS n_instalments_seen, SUM(amt_instalment) AS total_scheduled, SUM(amt_payment) AS total_paid FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6",
+ "attempted_outside_catalogue": [],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Prepare a previous-loan-level descriptive dataset (one row per sk_id_prev, NOT per applicant) from hc.installments_payments. Compute n_instalments_seen (COUNT DISTINCT num_instalment_number), total_scheduled (SUM of amt_instalment), and total_paid (SUM of amt_payment). Keep only previous loans with n_instalments_seen >= 6 (inclusive). Return exactly these columns: sk_id_prev, n_instalments_seen, total_scheduled, total_paid."
+  },
+  {
+   "role": "assistant",
+   "content": "{\n  \"action\": \"sql\",\n  \"sql\": \"SELECT sk_id_prev, COUNT(DISTINCT num_instalment_number) AS n_instalments_seen, SUM(amt_instalment) AS total_scheduled, SUM(amt_payment) AS total_paid FROM hc.installments_payments GROUP BY sk_id_prev HAVING COUNT(DISTINCT num_instalment_number) >= 6\"\n}"
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 5620,
+  "completion_tokens": 86,
+  "seconds": 7.246000000000095,
+  "failed_calls": 0
+ },
+ "wall_s": 21.222
+}

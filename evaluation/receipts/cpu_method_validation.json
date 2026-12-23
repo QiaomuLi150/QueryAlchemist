@@ -1,0 +1,16 @@
+[
+ {
+  "case": "single_thread_burn",
+  "wall_s": 7.447,
+  "cpu_s": 7.44,
+  "cpu_over_wall": 1.0,
+  "workers_launched_in_explain": 0
+ },
+ {
+  "case": "parallel_scan",
+  "wall_s": 0.557,
+  "cpu_s": 2.77,
+  "cpu_over_wall": 4.97,
+  "workers_launched_in_explain": 4
+ }
+]

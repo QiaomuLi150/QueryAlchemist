@@ -1,0 +1,5 @@
+# Test and lint dependencies on top of the runtime set.
+-r requirements.txt
+pytest==9.2.0
+# Lint (make lint, CI).
+ruff==0.17.6

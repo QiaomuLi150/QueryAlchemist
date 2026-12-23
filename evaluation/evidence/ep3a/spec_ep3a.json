@@ -1,0 +1,192 @@
+{
+ "cells": {
+  "F:100": {
+   "family": "F",
+   "size": "100",
+   "q": 0.949577,
+   "expected_rows": 100,
+   "digest": "66680792eeee3f67531ab4a9df1a1d361adc2e66772be5de4b284a28cf75caf1",
+   "columns": [
+    "amt_credit",
+    "amt_income_total",
+    "days_birth",
+    "ext_source_2",
+    "name_education_type",
+    "sk_id_curr",
+    "target"
+   ],
+   "key": [
+    "sk_id_curr"
+   ]
+  },
+  "F:300": {
+   "family": "F",
+   "size": "300",
+   "q": 0.827433,
+   "expected_rows": 300,
+   "digest": "7c66c8057dce10cc013abe351a1634826d3b46cf9538791a0f52ea555b1a21d1",
+   "columns": [
+    "amt_credit",
+    "amt_income_total",
+    "days_birth",
+    "ext_source_2",
+    "name_education_type",
+    "sk_id_curr",
+    "target"
+   ],
+   "key": [
+    "sk_id_curr"
+   ]
+  },
+  "F:600": {
+   "family": "F",
+   "size": "600",
+   "q": 0.673921,
+   "expected_rows": 600,
+   "digest": "79de8ad0de33e58fba8a651b445c2e7aa2058499040544cd504a69057182e006",
+   "columns": [
+    "amt_credit",
+    "amt_income_total",
+    "days_birth",
+    "ext_source_2",
+    "name_education_type",
+    "sk_id_curr",
+    "target"
+   ],
+   "key": [
+    "sk_id_curr"
+   ]
+  },
+  "J:100": {
+   "family": "J",
+   "size": "100",
+   "q": 0.949577,
+   "expected_rows": 100,
+   "digest": "76edd16bd24bc6a2ec0b6700a9e5e5128a4cc184db52111815554dbfd7e7fcb9",
+   "columns": [
+    "amt_income_total",
+    "bureau_credits",
+    "bureau_total",
+    "instalments",
+    "prev_approved",
+    "prev_apps",
+    "sk_id_curr",
+    "target"
+   ],
+   "key": [
+    "sk_id_curr"
+   ]
+  },
+  "J:300": {
+   "family": "J",
+   "size": "300",
+   "q": 0.827433,
+   "expected_rows": 300,
+   "digest": "10d404cec51da6e38dc354432454be01ee3ef0f374c52338d0505913bb407581",
+   "columns": [
+    "amt_income_total",
+    "bureau_credits",
+    "bureau_total",
+    "instalments",
+    "prev_approved",
+    "prev_apps",
+    "sk_id_curr",
+    "target"
+   ],
+   "key": [
+    "sk_id_curr"
+   ]
+  },
+  "J:600": {
+   "family": "J",
+   "size": "600",
+   "q": 0.673921,
+   "expected_rows": 600,
+   "digest": "4466f7a685916319bece6eb258d5fdee0275f6eaa299216c1ae1113fc13fa57d",
+   "columns": [
+    "amt_income_total",
+    "bureau_credits",
+    "bureau_total",
+    "instalments",
+    "prev_approved",
+    "prev_apps",
+    "sk_id_curr",
+    "target"
+   ],
+   "key": [
+    "sk_id_curr"
+   ]
+  },
+  "T:100": {
+   "family": "T",
+   "size": "100",
+   "q": 0.949577,
+   "expected_rows": 100,
+   "digest": "71f05f6934d4dbf6654e0b24f26658aa5f258e30ae182df66afb517629365fc9",
+   "columns": [
+    "amt_income_total",
+    "instal_180",
+    "recent_open",
+    "sk_id_curr",
+    "target",
+    "year_amount",
+    "year_open"
+   ],
+   "key": [
+    "sk_id_curr"
+   ]
+  },
+  "T:300": {
+   "family": "T",
+   "size": "300",
+   "q": 0.827433,
+   "expected_rows": 300,
+   "digest": "32ac914f016a556ec625541cbd6ffa14d828494e947b5e16aaef170ea185e50f",
+   "columns": [
+    "amt_income_total",
+    "instal_180",
+    "recent_open",
+    "sk_id_curr",
+    "target",
+    "year_amount",
+    "year_open"
+   ],
+   "key": [
+    "sk_id_curr"
+   ]
+  },
+  "T:600": {
+   "family": "T",
+   "size": "600",
+   "q": 0.673921,
+   "expected_rows": 600,
+   "digest": "d3bdbc1e49ea32d086b9b8e58f0ed28e7b901b45c08fdc35dcdce452880512ac",
+   "columns": [
+    "amt_income_total",
+    "instal_180",
+    "recent_open",
+    "sk_id_curr",
+    "target",
+    "year_amount",
+    "year_open"
+   ],
+   "key": [
+    "sk_id_curr"
+   ]
+  },
+  "G:fixed": {
+   "family": "G",
+   "size": "fixed",
+   "q": null,
+   "expected_rows": 2,
+   "digest": "75611d5e0e7389afe86ae675e1171361e51a8a52004c3d0563ab9f103863ec43",
+   "columns": [
+    "code_gender",
+    "measure"
+   ],
+   "key": [
+    "code_gender"
+   ]
+  }
+ }
+}
