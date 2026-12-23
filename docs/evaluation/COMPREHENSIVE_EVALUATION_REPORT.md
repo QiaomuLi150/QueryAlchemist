@@ -42,7 +42,7 @@
 | Prompt accounting | exact local tokenizer; maximum difference between the local count and the provider's reported prompt tokens: 0 tokens over every call of E-P1 attempt 2 and 0 over E-P3-C attempt 2 |
 | Server | one GPU (A100 80 GB) shared with other users' jobs at 99 to 100% utilization during the live runs (the independent reviewer recorded GPU memory, utilization and the number, not the identity, of co-resident processes); sequence limit 64, GPU memory fraction 0.50 |
 | Database | PostgreSQL 16.2 (embedded, default configuration, `shared_buffers` 128 MB), synthetic consumer-credit-style data |
-| Offline host | a shared 256-CPU host, load average 27 to 38; benchmarks pinned to 30 cores |
+| Offline host | a shared 256-CPU host; benchmarks pinned to 30 cores; load average 26.96 to 33.87 at stage boundaries (data plane) and one-minute 31.07 to 64.01 read per cell (control plane), see `docs/evidence/ERRATUM_HOST_LOAD.md` |
 | Software | Python 3.12, pandas 3.1.1, psycopg 3.3.9, sqlglot 30.33.0 |
 | Comparator | the same model asked to write one read-only SQL statement (section 4), prompt+neutral-reply+schema hash `18604be7c44b7e102771ea36fc681af5efb7862df8edf1bd95706d61e7c3b4a9` |
 

@@ -11,7 +11,8 @@ N = json.load(open(ROOT / "evaluation" / "data" / "NUMBERS.json"))
 FD = json.load(open(ROOT / "evaluation" / "data" / "figure_data.json"))
 V121 = "V1.2.1 fdd33505765e (runtime tree 0a085e21)"
 MODEL = "served as Qwen/Qwen3.8-27B-INT4 (weights: Hugging Face repository RedHatAI/Qwen3.8-27B-INT4, snapshot 71dface38d4c, a quantized derivative of Qwen/Qwen3.8-27B), vLLM :8006, GPU 5 of a shared host, window 16,384, exact tokenizer (0-token parity)"
-HOST = "shared 256-CPU host, load average 27-38"
+HOST_EP2 = "shared 256-CPU host; load average read at eight stage boundaries only (26.96 to 33.87 over all three windows; see docs/evidence/ERRATUM_HOST_LOAD.md)"
+HOST_EP3A = "shared 256-CPU host; load average read before and after every cell, one-minute 31.07 to 64.01, rising over the run (see docs/evidence/ERRATUM_HOST_LOAD.md)"
 WT = (ROOT / "ep1_and_ep3c_live").exists()          # True in the working tree; False in the release layout
 SRC = lambda wt, rc: wt if WT else rc
 e2, e3 = N["ep2"], N["ep3a"]
@@ -25,7 +26,7 @@ ENTRIES = [
          workload="4 operation families (filter+projection, multi-table features, temporal features, grouped aggregation) x 4 source tiers (9,761 / 98,616 / 1,002,315 / 10,027,398 rows) x delivered 1 K to 211,318 rows x arms direct, governed, governed with numeric threads pinned to 1",
          denominator=f"{e2['runs']} runs = 5 timed repetitions + 1 first execution per cell and arm; every raw record kept; medians with min-max",
          headline=f"{e2['digest_ok']}/{e2['runs']} delivered datasets equal an independent pandas oracle; governed 0.58-12.1 s vs direct 0.05-2.3 s at 10.0 M aggregate source rows (7 tables, largest 4,071,666); verification 35-70% of governed approval time; default numeric threads use 2.5-5.6x the CPU of one pinned thread; peak application RSS {e2['max_app_rss_mb']:.0f} MB",
-         resources=f"30 pinned cores (least busy at start), {HOST}; scratch peak 1.85 GB; 63 minutes; PostgreSQL shared_buffers 128 MB cold; OS page cache NOT dropped (so 'cold' means cold PostgreSQL buffers only)",
+         resources=f"30 pinned cores (least busy at start), {HOST_EP2}; scratch peak 1.85 GB; 63 minutes; PostgreSQL shared_buffers 128 MB cold; OS page cache NOT dropped (so 'cold' means cold PostgreSQL buffers only)",
          independence="REV (independent audit 2026-12-22: all 546 raw records re-parsed, VALID_WITH_REQUIRED_QUALIFIERS; not re-executed)", exposure="n/a (infrastructure measurement; no workload exposure issue)",
          limits="REQUIRED QUALIFIERS: 10,027,398 is the AGGREGATE over 7 base tables (largest single table hc.bureau_balance 4,071,666), never 'a 10 M-row table'; OS page cache not dropped; unrelated offline tests ran on other cores during the 1 M tier; fan-out skew shape not run. Also: scripted deterministic plans, not workflow throughput; synthetic data with no skew; four plan families; one PostgreSQL version and default configuration; shared host; fan-out skew shape not run; nothing beyond 10.0 M source rows or 211 K delivered rows",
          sources="v1_2_1_ep/evidence/ep2/runs_*.jsonl; v1_2_1_ep/reports/EP2_SCALABILITY_REPORT.md; publication/figures/fig1-fig4"),
@@ -37,7 +38,7 @@ ENTRIES = [
          workload="closed loop 1-32 sessions x 1-8 processes (18 cells x 3 repetitions), simulated-latency cells (8/16/32 sessions), slot-cap variant (4 to 8), open loop 0.5-3 arrivals/s",
          denominator=f"{e3['throughput_cells']} throughput cells, {e3['workflows']:,} workflows, {e3['correct']:,} correct (every delivered dataset equal to an independent oracle); medians of 3 repetitions with min-max",
          headline=f"one process peaks at {e3['peak_one_process_wf_per_min']:.1f} correct workflows/min; 8 processes at 32 sessions {e3['n32']['P8']['wf_per_min']:.0f}/min (94% efficiency at 8 sessions); median latency at 32 sessions {e3['n32']['P1']['p50_s']:.1f} s (1 process) vs {e3['n32']['P8']['p50_s']:.1f} s (8 processes); max PostgreSQL connections {e3['max_pg_connections']} of 100; lock waiters {e3['max_lock_waiters']}; 0 isolation violations; 0 incorrect publications",
-         resources=f"30 pinned cores, {HOST}; 84,464 source rows; PostgreSQL max_connections 100; 67 minutes", independence="REV (independent audit: 78 raw records re-parsed, 5,663/5,663 correct, scaling efficiency 94.06% = P8N8 477.4 / (8 x P1N1 63.5) and 93.97% = P8N32 552.6 / (8 x P1N32 73.5); VALID_WITH_REQUIRED_QUALIFIERS)", exposure="n/a",
+         resources=f"30 pinned cores, {HOST_EP3A}; 84,464 source rows; PostgreSQL max_connections 100; 67 minutes", independence="REV (independent audit: 78 raw records re-parsed, 5,663/5,663 correct, scaling efficiency 94.06% = P8N8 477.4 / (8 x P1N1 63.5) and 93.97% = P8N32 552.6 / (8 x P1N32 73.5); VALID_WITH_REQUIRED_QUALIFIERS)", exposure="n/a",
          limits="REQUIRED QUALIFIERS: 552.6 correct SCRIPTED workflows/min is control-plane capacity and says nothing about model serving; one journey; threads in one process; one fault kind; scripted model. Also: one journey (plan, compile, approve, export); sessions are threads in one engine; 100-600 row deliveries; one host; no overload protection exists to test; process counts above 8 and sessions above 32 untested",
          sources="v1_2_1_ep/evidence/ep3a/cells.jsonl; v1_2_1_ep/reports/EP3A_CONCURRENCY_REPORT.md; publication/figures/fig5-fig6"),
     dict(id="EP-5", title="E-P3-A isolation, authorization audit, double approval, fault injection", cls="S", version=V121, mode="offline, scripted",

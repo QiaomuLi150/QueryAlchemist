@@ -2,7 +2,7 @@
 
 Everything offline reproduces on one machine with Python 3.12 and no network, GPU or model server. Versions used for all recorded results: Python 3.12.3; PostgreSQL 16.2 (embedded via `pgserver` 0.1.4); `psycopg` 3.3.9; `pandas` 3.1.1; `numpy` 2.5.5; `psutil` 7.2.2; `sqlglot` 30.33.0; `streamlit` 1.67.0; `pytest` 9.2.0; `jsonschema` 4.26.0. Install `requirements.txt` and `requirements-dev.txt` into a fresh virtual environment. Figures need only the standard library plus an optional headless Chromium for PNG output.
 
-Hardware of the recorded runs: one shared 256-CPU / 2 TB host, load average 27-38, 30 cores pinned for the benchmarks. Absolute times differ on other hosts; digests, counts, correctness and the shapes of the curves should not.
+Hardware of the recorded runs: one shared 256-CPU / 2 TB host, 30 cores pinned for the benchmarks; its load average was read at stage boundaries in the data-plane run (26.96 to 33.87) and before and after each cell in the control-plane run (one-minute 31.07 to 64.01); see [`evidence/ERRATUM_HOST_LOAD.md`](evidence/ERRATUM_HOST_LOAD.md). Absolute times differ on other hosts; digests, counts, correctness and the shapes of the curves should not.
 
 The application (`app/`, `nl2sql/`) is byte-identical to the frozen commit `fdd33505765ec67db6b374878a905a2c0ecc652a`; `RELEASE_IDENTITY.json` lists the SHA-256 of every file and the evaluation harness refuses to run if one differs.
 
