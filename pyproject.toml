@@ -1,6 +1,6 @@
 [project]
 name = "queryalchemist"
-version = "1.2.1"
+version = "1.3.0"
 description = "Conversational AI data consultant for governed dataset engineering"
 requires-python = ">=3.10"
 # License: Apache-2.0 (see the LICENSE file).

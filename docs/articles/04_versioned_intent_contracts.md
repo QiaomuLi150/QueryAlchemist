@@ -179,6 +179,10 @@ Internals are described from code and traces. The failure gallery comes from sma
 
 [Article 1](01_inside_queryalchemist.md) puts this failure in the context of the paired evaluation it comes from; [Article 3](03_high_concurrency_llm_analytics.md) shows it recurring at every concurrency level. The code, the preserved record of EP1-D02 and the tests are in the [repository](https://github.com/QiaomuLi150/QueryAlchemist/tree/v1.2.1-research-prototype/evaluation/evidence/live/ep1/attempt2).
 
+## Update (v1.3.0, 2026-12-23)
+
+The explicit unsupported-operation response listed among the remedies above is now built, in part. `check_plan` (`nl2sql/m22/consultant.py`) rejects a row-level column of two or more sources whose own quoted words contain a strong division word (divided by, divide, division, quotient, ratio, " / ") unless the divisor is a numeric constant. The rejection says that this version cannot divide one column by another and that no other operator may stand in; it reaches the analyst the same way other unsupported requests do. It does not add a quotient operator, it does not check the other operators against their words, and it leaves aggregated ratio and share columns alone. The regression tests (`tests/test_operator_guard.py`) replay the recorded EP1-D02 column; the V2F-02 test is a labelled reconstruction, because that case's receipt is not shipped. The text of this article describes the frozen V1.2.1 and is unchanged. Pull request: [https://github.com/QiaomuLi150/QueryAlchemist/pull/5](https://github.com/QiaomuLi150/QueryAlchemist/pull/5).
+
 ## References
 
 - [R8] T. Yu et al. CoSQL: a conversational text-to-SQL challenge towards cross-domain natural language interfaces to databases. <https://arxiv.org/abs/1909.05378> (abstract only: includes a task of SQL-grounded dialogue-state tracking).
