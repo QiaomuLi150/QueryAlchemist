@@ -1112,7 +1112,6 @@ def _canonicalize_inner(plan: dict, view: View, ledger: "Ledger | None" = None) 
         for f in typed.get("filters") or []:
             if f["column"].rpartition(".")[0] == rel[0]:
                 user = _user_predicate(f, req, view)
-                malformed = f["operation"] in ("is_null", "not_null") and f.get("value") is not None
                 if user:
                     e.predicates.append(user)
                 elif _traceable(f, req, contract) or f["operation"] not in ("is_null", "not_null"):
@@ -1860,7 +1859,7 @@ def _phrasing_words(words: list[str], req: str, shadow: set) -> set:
     """Words the understanding call labelled as pure phrasing. Code keeps only single request words that cannot carry a
     condition: never numbers, months, comparison/dedup words, evaluative words, words in a negation's scope, capitalised names
     or words naming an unused column; each must occur in the request as a whole word."""
-    out, low = set(), req.lower()
+    out = set()
     toks = re.findall(r"[A-Za-z][A-Za-z0-9_']*|\d+", req)
     for w in words:
         w = w.strip().lower()

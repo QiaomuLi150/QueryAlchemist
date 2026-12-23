@@ -4,7 +4,7 @@ Everything offline reproduces on one machine with Python 3.12 and no network, GP
 
 Hardware of the recorded runs: one shared 256-CPU / 2 TB host, 30 cores pinned for the benchmarks; its load average was read at stage boundaries in the data-plane run (26.96 to 33.87) and before and after each cell in the control-plane run (one-minute 31.07 to 64.01); see [`evidence/ERRATUM_HOST_LOAD.md`](evidence/ERRATUM_HOST_LOAD.md). Absolute times differ on other hosts; digests, counts, correctness and the shapes of the curves should not.
 
-The application (`app/`, `nl2sql/`) is byte-identical to the frozen commit `fdd33505765ec67db6b374878a905a2c0ecc652a`; `RELEASE_IDENTITY.json` lists the SHA-256 of every file and the evaluation harness refuses to run if one differs.
+The application (`app/`, `nl2sql/`) at the release tag is byte-identical to the frozen commit `fdd33505765ec67db6b374878a905a2c0ecc652a`; `RELEASE_IDENTITY.json` lists the SHA-256 of every file of that commit and the evaluation harness refuses to run if one differs. `main` carries a lint-only cleanup of 19 of those files (no behaviour change), so run the evaluation harness from the source archive of the release tag `v1.2.1-research-prototype`, not from `main`.
 
 | tier | what it reproduces | command (from the repository root) | time on the recorded host | needs |
 |---|---|---|---|---|

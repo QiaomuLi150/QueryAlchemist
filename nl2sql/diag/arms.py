@@ -37,7 +37,6 @@ def samples_from_rows(tables: list[dict], rows: dict[str, list], max_distinct: i
     out = {}
     for t in tables:
         name = t["table_id"].split(".")[1]
-        cols = [c["name"] for c in t["columns"]]
         for i, c in enumerate(t["columns"]):
             textual = str(c.get("data_type", "")).startswith(("text", "char", "varchar")) or (
                 "data_type" not in c and any(isinstance(r[i], str) and not re.fullmatch(r"\d{4}-\d{2}-\d{2}.*", r[i]) for r in rows.get(name, []) if r[i] is not None))

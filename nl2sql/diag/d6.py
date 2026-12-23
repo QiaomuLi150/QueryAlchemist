@@ -163,7 +163,6 @@ def make(name: str, screen: bool, verify: bool, readings_always: bool = False):
         # ---- G: generate (the D0 mechanism)
         msgs = [{"role": "system", "content": A._SYS_SQL}, {"role": "user", "content": f"SCHEMA:\n{ctx}\n\nQUESTION: {question}"}]
         escalated = False
-        reason = ""
         for attempt in range(2):
             if res.calls >= MAX_CALLS:
                 break

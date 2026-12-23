@@ -123,7 +123,6 @@ def compare(claim: Claim, iv, name: str) -> tuple[list[str], list[str]]:
     if claim.kind == "between":
         far, near = claim.ends
         if not iv.two_sided():
-            side = "lower" if iv.low is None else "upper"
             est.append(f"you gave both ends of a period ({near} and {far} {unit} before the application); {name} bounds only one side of it")
             return est, doubt
         if iv.ends() != {far, near}:

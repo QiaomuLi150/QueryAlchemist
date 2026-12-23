@@ -19,9 +19,9 @@ import logging
 import threading
 import time
 import uuid
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable
+from typing import Callable
 
 from ..m21.profiling import StageTimer
 from . import authorization as AUTH
@@ -277,7 +277,7 @@ class QASession:
         t0 = time.perf_counter()
         try:
             prop = self.engine.propose(self._compose(run), self._metered(run, self.engine.chat, timer), force=force, **kw)
-        except Busy as e:
+        except Busy as e:  # noqa: F841  (ruff misses the use of `e` inside the lambda)
             return self._finish_profile(run, timer, t0, "proposal", lambda: self._fail(run, "busy", str(e)))
         except Exception as e:  # noqa: BLE001
             kind = "provider" if isinstance(e, (ProviderError, TimeoutError, ConnectionError)) else "engine"

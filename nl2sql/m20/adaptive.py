@@ -344,8 +344,8 @@ def assess(question, sql, tables, samples, cfg: AdaptiveConfig, **kw) -> Risk:
     return Risk(r["features"], round(combine(r["features"], cfg.weight_map()), 4), r["detail"])
 
 
-def tier_of(score: float, cfg: AdaptiveConfig) -> str:
-    return "low" if score < cfg.t_low else ("high" if score >= cfg.t_high else "medium")
+def tier_of(risk_score: float, cfg: AdaptiveConfig) -> str:
+    return "low" if risk_score < cfg.t_low else ("high" if risk_score >= cfg.t_high else "medium")
 
 
 def random_tier(question: str, cfg: AdaptiveConfig) -> str:

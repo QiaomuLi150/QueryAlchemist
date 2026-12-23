@@ -454,7 +454,6 @@ class _Static:
 
     # -- C3: relationship / predicate scope --------------------------------
     def scope(self, ctx: _SelectCtx):
-        s = ctx.s
         for al in ctx.order:
             if ctx.sides.get(al) != "LEFT":
                 continue
@@ -471,7 +470,6 @@ class _Static:
                          probe=None)
             elif bad:
                 others = [c for c in ctx.where if c not in bad]
-                ref = (sorted(jcols) or ctx.meta.pk(tid) if tid else None)
                 self.add(cls="scope", code="left_join_where_inner", tier="candidate", key=f"scope:leftwhere:{al}",
                          msg=f"WHERE filters the optional side {al} of a LEFT JOIN ({'; '.join(_sql(c) for c in bad)}): rows without a match are discarded, the LEFT JOIN behaves as an INNER JOIN",
                          probe=self._leftwhere_probe(ctx, al, sorted(jcols), others))
@@ -558,7 +556,6 @@ class _Static:
                 for k in ("order", "limit", "offset", "having", "group", "distinct"):
                     p.set(k, None)
                 if sc.external_columns:                         # correlated: table-level over-approximation
-                    t = e.table
                     q = f"SELECT COUNT(*) FROM {tid} WHERE {e.name} IS NULL"
                 else:
                     w = [x for x in _conj(sub.args["where"].this)] if sub.args.get("where") else []
@@ -671,7 +668,6 @@ class _Static:
 
     def _stored_probe(self, tid, col, vals):
         def probe(ev: _Ev):
-            lits = ", ".join("'" + v.replace("'", "''") + "'" for v in vals)
             absent = []
             near = {}
             for v in vals:
