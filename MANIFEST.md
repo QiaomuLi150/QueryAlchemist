@@ -1,6 +1,6 @@
 # Manifest: what is in this repository, and what was left out
 
-The application under `app/` and `nl2sql/` is the frozen V1.2.1 runtime (commit `fdd33505765ec67db6b374878a905a2c0ecc652a`) with one lint-only cleanup on `main`: unused imports and variables removed in 19 files, no behaviour change. The release tag `v1.2.1-research-prototype` is **byte-identical** to the frozen commit; the file hashes in [`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json) are those of the frozen commit.
+The application under `app/` and `nl2sql/` are no longer byte-identical to the frozen V1.2.1 runtime (commit `fdd33505765ec67db6b374878a905a2c0ecc652a`). Version 1.3.0 on `main` adds a lint-only cleanup (unused imports and variables removed in 19 files, no behaviour change) and an operator guard in `nl2sql/m22/consultant.py` (a plan column whose own words ask to divide one column by another is stopped instead of being given another operator). The release tag `v1.2.1-research-prototype` is **byte-identical** to the frozen commit; the file hashes in [`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json) are those of the frozen commit.
 
 ## Reading paths
 
