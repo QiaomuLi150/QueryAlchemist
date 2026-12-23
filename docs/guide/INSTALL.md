@@ -41,7 +41,7 @@ You must provide the model. Nothing in this repository downloads or serves one.
 | Endpoint | OpenAI-compatible chat completions with `response_format` of type `json_schema` (structured output) |
 | Evaluated with | Qwen3.8-27B-INT4 served by vLLM 0.28.0, 16,384-token context, temperature 0 |
 | Licence | Model weights and tokenizer carry **their own licence**. Check it before use; it is not covered by this repository |
-| Data | Synthetic by default (a seeded generator); every evaluation reported in this repository used it. Earlier developer-run evaluations that some documents mention used a sample of the public Home Credit Default Risk data; that data is not distributed here and none of those results is part of this repository's evidence ([`DATA_PROVENANCE.md`](../DATA_PROVENANCE.md)). An optional loader reads a copy you obtain yourself, under its own terms: `M22_CSV_DIR=/path/to/csvs` |
+| Data | Synthetic by default (a seeded generator); every evaluation reported in this repository used it. Earlier developer-run evaluations that some documents mention used a sample of the public Home Credit Default Risk data; that data is not distributed here and none of those results is part of this repository's evidence ([`DATA_PROVENANCE.md`](../release/DATA_PROVENANCE.md)). An optional loader reads a copy you obtain yourself, under its own terms: `M22_CSV_DIR=/path/to/csvs` |
 
 ```bash
 export NL2SQL_LLM_URL=http://localhost:8000/v1 NL2SQL_LLM_MODEL=<model name served there>

@@ -1,9 +1,9 @@
-"""Renders register_data.ENTRIES to EVALUATION_REGISTER.md / .csv / .json. Usage: python build_register.py"""
+"""Renders register_data.ENTRIES to EVALUATION_REGISTER.md / .csv / .json. Usage (from the repository root): python evaluation/tools/build_register.py"""
 import csv, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from register_data import ENTRIES
-here = Path(__file__).parent
+here = Path(__file__).resolve().parents[2] / "docs" / "evidence"  # outputs live beside the other evidence documents
 FIELDS = ["id", "title", "cls", "version", "mode", "workload", "denominator", "headline", "resources", "independence", "exposure", "limits", "sources"]
 json.dump(ENTRIES, open(here / "EVALUATION_REGISTER.json", "w"), indent=1)
 with open(here / "EVALUATION_REGISTER.csv", "w", newline="") as f:

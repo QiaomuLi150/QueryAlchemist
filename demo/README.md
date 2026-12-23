@@ -1,4 +1,16 @@
-# Demo fixture
+# demo/
+
+Ways to see the application work without a model, a GPU or a network.
+
+| file | what it is |
+|---|---|
+| `run_demos.py` | Four scripted demonstrations (D1-D4) through the public `Consultation` API, about a minute: `python demo/run_demos.py` |
+| `transcripts/` | The transcript each demonstration writes; rerunning regenerates them byte-identically |
+| `fixture.json` | The synthetic e-bike shop database of the single-question app (`app/qa_app.py`), described below |
+
+What the scenarios show is in [docs/demo/DEMO_SCENARIOS.md](../docs/demo/DEMO_SCENARIOS.md). For the interactive consultant journey with a scripted model, run `python scripts/release/demo_offline.py A`.
+
+## Demo fixture
 
 `fixture.json` is the synthetic e-bike shop database used by the Phase D demo (`schema`, `ddl`, `rows`, `tables`). It is fully synthetic
 (invented names, example.org e-mails). It contains no questions, answers or evaluation material.

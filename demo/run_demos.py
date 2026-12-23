@@ -1,7 +1,7 @@
 """Offline demonstration scenarios for frozen V1.2.1 (scripted model, synthetic fixture, embedded PostgreSQL; no provider, no GPU, no network).
 Drives the PUBLIC Consultation API exactly as the Streamlit app's buttons do, and writes one markdown transcript per scenario to demo/transcripts/.
 SCRIPTED: the 'model' replays a fixed proposal; these demonstrations show the application's mechanisms (plan, SQL, approval, verification, export, refusal, single-use approval, withholding of a wrong dataset), not model capability.
-Usage (from NL2SQL_system): python showcase/run_demos.py [d1 d2 d3 d4]"""
+Usage (from the repository root): python demo/run_demos.py [d1 d2 d3 d4]"""
 import io, json, sys, tempfile, threading, zipfile
 from pathlib import Path
 

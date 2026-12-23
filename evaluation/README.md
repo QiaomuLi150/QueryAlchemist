@@ -13,6 +13,6 @@ The harnesses, the sealed workload, the raw receipts and the report generators t
 | `receipts/` | Validation receipts for the CPU method and for the correctness check's negative controls |
 | `reports/` | The reports of the offline studies (E-P2, E-P3-A) and the E-P1 harness readiness report |
 | `data/` | `NUMBERS.json` and `figure_data.json`: the values the figures and the first-edition articles are generated from |
-| `tools/` | Generators and checks: `check_article_trace.py` (the revised articles against their evidence trace), `verify_figures.py` (figure accuracy against the raw receipts), `build_articles.py` (the first edition) |
+| `tools/` | Generators and checks: `check_article_trace.py` (the revised articles against their evidence trace), `verify_figures.py` (figure accuracy against the raw receipts), `build_articles.py` (the first edition), `build_register.py` and `claim_matrix.py` (the evaluation register and claim matrix in `docs/evidence/`) |
 
 Version suffixes (`l1_harness_v3`, `l2_harness_v2`, `ep1_live_runner_v2`) mark successive versions of a harness; the stopped or corrected earlier attempts are listed in the register and the report. The reports, budgets and first-attempt results in this folder are kept as they were written when the runs were made: they use the project's decision labels (for example "owner decision D-07") and cite table files of the research archive that are not distributed.

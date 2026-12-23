@@ -6,7 +6,7 @@ Lifecycle: question -> screen (ANSWER / ASK / DECLINE) -> multi-turn clarificati
 ## Run
 
 ```bash
-python -m venv .venv && . .venv/bin/activate && pip install -r requirements-demo.txt     # or use an existing venv
+python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt          # or use an existing venv
 export NL2SQL_LLM_URL=http://localhost:8000/v1          # your OpenAI-compatible endpoint
 export NL2SQL_LLM_MODEL=Qwen/Qwen3.8-27B-INT4           # default shown
 streamlit run app/qa_app.py

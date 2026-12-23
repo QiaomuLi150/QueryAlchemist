@@ -1,10 +1,10 @@
 # Demonstration scenarios (all offline unless marked)
 
-Every scripted scenario drives the **public `Consultation` API** that the Streamlit buttons call, with a scripted model: they show mechanisms, not model capability. Transcripts of D1-D4 were generated in this stage (`showcase/transcripts/`).
+Every scripted scenario drives the **public `Consultation` API** that the Streamlit buttons call, with a scripted model: they show mechanisms, not model capability. Transcripts of D1-D4 were generated in this stage (`demo/transcripts/`).
 
 | id | scenario | what it shows | command | duration | status |
 |---|---|---|---|---|---|
-| D1 | one consultation to a verified, exported modeling dataset | typed plan, SQL shown before anything runs, approval gate, 14 verification checks, delivered rows, export zip (`dataset.csv`, `query.sql`, `specification.json`) | `python showcase/run_demos.py d1` | 20 s | **run; transcript written** |
+| D1 | one consultation to a verified, exported modeling dataset | typed plan, SQL shown before anything runs, approval gate, 14 verification checks, delivered rows, export zip (`dataset.csv`, `query.sql`, `specification.json`) | `python demo/run_demos.py d1` | 20 s | **run; transcript written** |
 | D2 | unsupported objective refused with zero model calls | deterministic capability gate with a quoted, typed explanation and an alternative; nothing published | `... d2` | 5 s | **run** |
 | D3 | single-use approval under three simultaneous clicks | one execution, two `replayed` | `... d3` | 5 s | **run** |
 | D4 | a wrong dataset is withheld, not published | model-written SQL that forgets the population rule is executed, fails the population check (279 rows outside the population), and **nothing is delivered** | `... d4` | 10 s | **run** |

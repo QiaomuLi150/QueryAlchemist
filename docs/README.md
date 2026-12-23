@@ -15,7 +15,8 @@ Some pages cite working documents of earlier stages that are not in this reposit
 ## See it working
 
 - [demo/APPLICATION_WALKTHROUGH.md](demo/APPLICATION_WALKTHROUGH.md): the application's screens in order (scripted model, synthetic data), with the receipts they come from.
-- [demo/WALKTHROUGH.md](demo/WALKTHROUGH.md): the longer technical walkthrough (15 to 20 minutes). [DEMO_SCENARIOS.md](DEMO_SCENARIOS.md) and [../showcase/transcripts/](../showcase/transcripts/): four scripted demonstrations.
+- [demo/WALKTHROUGH.md](demo/WALKTHROUGH.md): the longer technical walkthrough (15 to 20 minutes). [demo/DEMO_SCENARIOS.md](demo/DEMO_SCENARIOS.md) and [../demo/transcripts/](../demo/transcripts/): four scripted demonstrations.
+- [demo/QA_APP.md](demo/QA_APP.md): running the single-question app (`app/qa_app.py`) against a model endpoint.
 
 ## Engineering articles
 
@@ -31,9 +32,9 @@ Some pages cite working documents of earlier stages that are not in this reposit
 
 ## Reproduce and install
 
-- [REPRODUCE.md](REPRODUCE.md): what reruns offline, by tier. [guide/REPRODUCIBILITY.md](guide/REPRODUCIBILITY.md): what can be reproduced from this repository alone, what needs more, and what is restricted. [guide/INSTALL.md](guide/INSTALL.md): installation and configurations. [INSTALL_CHECK.md](INSTALL_CHECK.md): the developer's clean-environment check.
+- [REPRODUCE.md](REPRODUCE.md): what reruns offline, by tier. [guide/REPRODUCIBILITY.md](guide/REPRODUCIBILITY.md): what can be reproduced from this repository alone, what needs more, and what is restricted. [guide/INSTALL.md](guide/INSTALL.md): installation and configurations. [guide/INSTALL_CHECK.md](guide/INSTALL_CHECK.md): the developer's clean-environment check.
 
 ## Limits, security and provenance
 
 - [LIMITATIONS_AND_BOUNDARIES.md](LIMITATIONS_AND_BOUNDARIES.md): the limits of the frozen V1.2.1, the precise authorization-boundary wording, and what "independent" means. [guide/LIMITATIONS.md](guide/LIMITATIONS.md): one list of what the system does not do and what the evidence does not show. [guide/SECURITY.md](guide/SECURITY.md): the security model and safe use.
-- [DATA_PROVENANCE.md](DATA_PROVENANCE.md): what data is, and is not, distributed. [SANITIZATION_SUMMARY.md](SANITIZATION_SUMMARY.md): how this public copy was prepared.
+- [release/DATA_PROVENANCE.md](release/DATA_PROVENANCE.md): what data is, and is not, distributed. [release/SANITIZATION_SUMMARY.md](release/SANITIZATION_SUMMARY.md): how this public copy was prepared.
