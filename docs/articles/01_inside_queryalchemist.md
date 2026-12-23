@@ -1,116 +1,214 @@
 # Beyond Text-to-SQL: Building a Conversational AI Data Consultant
 
-> **About this article.** The question this article answers: *what does it take, architecturally, to deliver a model-ready dataset through a conversation instead of answering a question with a query, and did that architecture deliver more correct datasets than asking the same model to write the SQL?* On the evaluation we ran, **it did not**: the direct-SQL comparator completed more of the supported consultations, at a fraction of the cost. This article describes the design, the evaluation, and why we think that happened and what we cannot tell. Numbers are substituted from sealed receipts by `tools/build_articles.py`. The descriptions of the code and the numbers were checked by an independent technical audit that read the code and recomputed the numbers. The independent review and evaluation used automated, model-based procedures kept separate from the application's development: the workload, the held-out references, the comparator specification and the scoring were authored and sealed before execution, and the application's developers never saw the references. They are not human peer review, and they are not independent third-party replication of the experiments.
+*What a governed, analyst-in-the-loop pipeline adds to a language model that writes SQL, and what a paired evaluation says it did and did not deliver.*
 
-*Scope.* QueryAlchemist is a domain-specific research prototype for governed dataset engineering on consumer-credit-style relational data. It is not a general text-to-SQL system, it is not production-qualified, and every dataset in this article is synthetic.
+> **Evidence note.** QueryAlchemist is a research prototype that helps a data scientist obtain a model-ready dataset from a governed relational database through conversation. Every dataset here is synthetic (a consumer-credit-style generator); nothing describes production use. The evaluation was sealed and scored by automated, model-based procedures kept separate from development (workload, held-out references, comparator and scoring fixed before execution; the developers never saw the references), which is neither human peer review nor third-party replication. Code and receipts: [repository](https://github.com/QiaomuLi150/QueryAlchemist/blob/v1.2.1-research-prototype/README.md).
 
-## 1. Motivation
+## A modeling dataset is more than one query
 
-A data scientist who needs a model rarely starts with a dataset. They start with an objective, such as "which applicants will have trouble repaying", and then have to decide the population, the grain of a row, which tables to join, which features are allowed to look back in time and by how far, and what to leave out. That decision sequence is iterative: the objective sharpens as the data is understood, and the earlier work has to be redone when a requirement changes. Much of the effort goes into translating a moving modeling objective into exact data requirements, and then checking that the file that came back is the file that was meant.
+A data scientist rarely asks for a query. They ask for a modeling dataset: "which of our customers might struggle to repay?" Turning that objective into training data takes decisions that a single SQL statement hides, and each of them can be wrong without an error message.
 
-We built QueryAlchemist to help with that translation. The idea was a consultant that stays in the conversation until the dataset exists, that shows its plan in terms the person can read and edit, that never runs a statement the person has not approved, and that can say why the delivered dataset is what it is. This article asks whether that design is worth its cost, using an evaluation designed to be able to say no.
+- **Population.** Which applicants are in the table, and which are held back without an outcome label?
+- **Observation grain.** One row per applicant, not per credit or per month. A join that fans out changes the grain and multiplies rows.
+- **Feature construction.** "The number of bureau credits opened before the application" is an aggregation over a second table, and its filter is part of its definition.
+- **Historical windows.** History has to be dated before the event it is meant to predict. A window that reaches past the application leaks the future into the training data.
+- **Missing-data semantics.** An applicant with no bureau credits has no rows to count. Whether the feature is NULL or 0 is a decision, and the request has to make it.
+- **Iterative clarification.** A request is rarely complete the first time. The system has to ask, take the answer, let the analyst revise, and treat everything built on the old reading as stale.
 
-## 2. The problem
+Text-to-SQL systems are judged on whether they turn a question over a database into the right SQL; the public benchmarks evaluate exactly that task [R3, R4, R5], and production descriptions add intent detection and table selection ahead of generation [R1]. A dataset request adds the six decisions above to that task, and its errors do not announce themselves: the statement runs, the rows come back, and nothing says that the grain changed, that a window leaked or that a zero became a NULL.
 
-A dataset request differs from a question in four ways that shaped the architecture.
+## What a paired evaluation found
 
-1. **It has a contract.** Population, row grain, exact column names, definitions and time semantics are all part of what the delivered file must honour.
-2. **It is revised.** The contract changes during the conversation; work built on the old contract has to be withdrawn (article 4).
-3. **Correctness is not visible in the output.** A wrong population or a mis-specified feature produces a plausible file, so a reviewer cannot see the defect by looking.
-4. **Reading data is a consequential act.** Someone has to authorize what runs against it.
+We built a conversational data consultant that tries to make those decisions visible, and then ran it against the simplest alternative: the same language model asked to write one SQL statement for the same request. On the 20 consultations the data can support, the direct text-to-SQL comparator delivered a dataset equal to the held-out reference in 19. The governed application delivered 14. Each arm published exactly 1 wrong dataset among its 24 runs. The paired test did not reach statistical significance (exact two-sided p = 0.125: the application alone was correct in 1 consultation and the comparator alone in 6), so **the evaluation establishes neither the superiority nor the equivalence of either arm.** In this sample the comparator completed more datasets; the sample cannot say whether that holds on other workloads.
 
-From these we derived three engineering questions, which the rest of the article answers in order: **Q1.** Can a typed plan, deterministic compilation, per-statement approval and post-hoc verification turn the four properties into guarantees that are actually checked? **Q2.** What does that machinery cost in model calls, tokens and time? **Q3.** Does it deliver more correct datasets than the simplest alternative, a model prompted to write the SQL?
+This is not an article that says a conversational consultant beats text-to-SQL. It asks a narrower question: **what would a system have to do beyond writing SQL to hand a data scientist a dataset they can trust, and what do we know about whether ours does?** The answer has two parts: an architecture that separates interpretation from execution, and an evaluation that separates what the design was meant to give from what it was shown to give.
 
-## 3. Alternatives and trade-offs
+The comparator's one wrong dataset shows the problem's shape: for applicants with no credit-card rows it returned NULL where the request asked for 0 (consultation M02 of the workload), and nothing in that arm had a place to notice. We call a pipeline that tries to prevent this *governed*: a model interprets the ambiguous request, and reviewed code and the analyst decide what runs and whether what came back is acceptable. The rest of the article is how that division is built.
 
-*One-shot Text-to-SQL.* The unit is a query and its result. It is the formulation used by the benchmarks [R3-R5] and by the enterprise systems that Uber and LinkedIn describe [R1, R2], and there is a substantial literature on prompting and decomposition for it [R6, R7]. It is cheap, and for questions it is often enough. It leaves the contract of a dataset implicit and gives the person nothing to review except the SQL itself. Uber's write-up describes an intent step, table and column selection by retrieval and model calls, and an evaluation procedure that includes a human-in-the-loop flow [R1]. The LinkedIn paper describes an internal chatbot for self-serve data insights built from a knowledge graph, a Text-to-SQL agent and an interactive interface; we read only its abstract [R2].
+## The architecture
 
-*Conversation.* CoSQL is a corpus of database dialogues between a user exploring a database and an SQL expert, with tasks that include SQL-grounded dialogue-state tracking [R8]. That is closer to our setting, but its unit is still the answer to a turn, not a dataset that persists and changes.
+![QueryAlchemist system architecture](figures/article1/a1_architecture_article.png)
 
-*An autonomous data-science agent.* Systems such as Data Interpreter plan and execute multi-step data-science workflows [R11]. Flexibility is the benefit; the cost, as the agent-building guidance itself states, is latency and cost, and the potential for compounding errors, which is why it recommends the simplest structure that works [R20, R21].
+**Figure 1. Where the model's judgement stops and deterministic code starts.** *Design diagram: no measurement.* Only the confirmed contract passes from interpretation to execution; the model writes none of the SQL on the delivery path. Conditions: design as implemented in the frozen runtime V1.2.1 (commit fdd33505765e).
 
-*A semantic layer.* A metrics layer defines measures once and generates SQL from them [R16]. It is excellent for governed metrics and narrower than an arbitrary dataset request.
 
-*Human review of generated SQL.* The authors of [R17] let users edit a step-by-step explanation of a generated query to fix its errors. We took the same view that the plan, not the SQL, is the thing a person should be asked to confirm.
+The path from request to file has nine parts, and the diagram's central line, between interpretation and execution, is where one object crosses: the confirmed contract.
 
-*The choice.* A **fixed workflow with bounded model steps**: the model proposes a typed plan; deterministic code compiles the SQL from the confirmed plan; the person approves the exact statement; it runs read-only; checks recompute the measures from the plan; and only then is the dataset published. It follows the guidance to limit what an automated component may do and to require approval for consequential actions [R19]. What it gives up is autonomy, a free-form query surface, and, as the evaluation below shows, some completions.
+**Conversation.** The model proposes one typed action per model call (ask a question, propose or revise a plan, write guidance). A model reply is never executed.
 
-## 4. Design and implementation
+**Authorized catalogue discovery.** The model sees only the relations and columns the analyst's principal is authorized for. At session start the application takes a bounded set of `SELECT DISTINCT ... LIMIT` samples (46 reads per session in the evaluation) so that plans can name real values; they sit outside the approval gate and are reported separately throughout this series.
 
-![D1. Architecture of the governed consultation path](../../figures/fig0_architecture.png)
+**Structured planning.** The plan is a typed object under a strict JSON schema: a population, a row grain and, per column, its source columns, an aggregation, filters, how two columns combine, and a `basis` that quotes the analyst's own words. A plan is data, not prose, so code can read it.
 
-*Figure D1. Solid arrows are the delivery path; dashed arrows are information flows. The model proposes; code compiles, binds approval, executes read-only, verifies, and publishes or withholds.*
+**Versioned intent contract.** Two counters are kept. The *plan version* advances whenever the plan changes. The *confirmed intent version* advances only when the analyst confirms a revision of something they wrote. A model turn can propose a revision and can never confirm one. [Article 4](04_versioned_intent_contracts.md) is about why this distinction exists.
 
-A consultation moves through these stages.
+**Deterministic SQL compilation.** Reviewed operators write the statement from the plan. In the default configuration no model writes SQL on the delivery path; an experimental, opt-in route for model-written SQL exists, is off by default and sits behind the same approval gate.
 
-**Consultation and plan.** One model call returns one typed action: profile the data, recommend approaches, plan or revise, revert, or answer a question. A plan is a structured object: the population, the grain (for example one row per applicant), and a list of columns, each defined by its source columns, an aggregation, how two sources are combined on each record, filters on the source records, and what value to give an applicant with no matching records. The model's output is constrained to a schema over the catalogue the user's database role can read, so it cannot name a table it has no right to. A second call lists what the user required, in their own words, and whether the plan does it.
+**Human approval.** The analyst sees the exact statement and the conditions it applies. The approval is bound to that SQL, the analyst's data access and the session, expires, and can be used once.
 
-**Workspace.** Requirements, plan versions and decisions are versioned together. Changing a requirement withdraws everything built on it, and confirmation is blocked while a required item is unmet: the user changes it, drops it, or accepts a partial plan.
+**Read-only execution.** The statement runs as a read-only database role, with a statement timeout and a row limit.
 
-**Governed SQL engine.** On the governed path the SQL is not written by the model. Reviewed operators compile it from the confirmed plan. The operators are deliberately few: a column copied from the base table, or a difference, sum or product of two columns optionally divided by a constant, and a set of aggregations over one joined history table. Anything else is reported as not computable rather than approximated.
+**Verification.** The delivered rows are checked against the plan: completeness, required columns, exact projection, grain, population, timing of history, feature lineage, value ranges, and a recomputation of each derived column from the plan's structured fields. If a check fails the result is withheld: nothing is kept, shown or exported.
 
-**Approval.** The user approves one statement. The approval is bound by a digest of the exact statement, the schema fingerprint, the principal and the session (plus, where present, a hash of the plan context and the statement's origin), is consumed by its first execution and is not persisted; separately, a statement written under an earlier version of the user's intent can no longer be approved. Changing the plan or the statement needs a new approval.
+**Reproducible delivery.** The analyst receives `dataset.csv`, `query.sql` and `specification.json` (the plan, each column's grounding in the analyst's words, the checks, the schema fingerprint and the approval digest).
 
-**Execution and verification.** The statement runs under a dedicated read-only database role in a read-only transaction with a statement timeout and a row limit. Afterwards, checks recompute the measures from the confirmed plan fields (never from the SQL text, and never from the free-text definition) and compare: population, values, lineage, a timing counterfactual and semantic checks. If a check fails, the result is withheld entirely: nothing is kept, shown or exported. A passing dataset is exported with the statement that produced it and the plan that defined it.
+### Why interpretation and execution are separated
 
-**What the mechanism guarantees, and what it does not.** In scripted tests, the statement executed is the statement approved: with three simultaneous approvers, one execution occurred in 96 of 96 runs. A dataset that fails its checks is withheld, not shown. What it does not guarantee is that a passing dataset is the dataset the person meant. *Verified* means the application's listed checks passed, against the plan the person confirmed. We return to this in article 4. Nor is "no read before approval" the claim: the application documents reads outside the approval gate (catalogue introspection and a bounded distinct-value sampling of authorized columns when a session starts, about 47 statements per session). The claim we can support is narrower: every read that executes the user's query, and every verification read after it, was matched to an approved statement in each audit we ran.
+Three reasons. First, the jobs need different properties: interpretation needs flexibility and tolerates error a person can see; execution must be reproducible and cannot tolerate silent error. Second, it gives a trust boundary that can be stated and tested. Guidance on excessive agency in LLM applications recommends limiting what an LLM component can call and requiring human approval for high-impact actions [R19]; here the model has no execution capability at all, and the thing a person approves is the statement that will run. Third, the exported plan records what the analyst asked for and how each column was derived.
 
-## 5. Evaluation method
+The price is expressive power: the system reaches only as far as its operator vocabulary, and a request the vocabulary cannot express has no exact representation. [Article 4](04_versioned_intent_contracts.md) follows one request that fell into that gap.
 
-We wanted an evaluation that could embarrass the design, so it was authored and run by a reviewer working separately from the implementation, rather than by us (see the note under the title for what "independent" means here). The workload, the held-out reference datasets, the comparator specification and the scoring were authored and sealed before execution, and the implementer never saw the references.
+*Alternatives.* Direct text-to-SQL with an execution check is the cheapest design, and our comparator. A metrics layer, where measures are defined once and SQL is generated from them [R16], reduces what can go wrong in the query and complements a governed pipeline. Running generated SQL in an isolated copy removes the authorization question, not the verification one. We chose the pipeline above knowing it adds stages, stopping points and cost, and measured that price.
 
-*Workload.* 24 consultations on a synthetic consumer-credit fixture of 20,000 applicants, in six families of four: population and projection (P), multi-table extraction (M), aggregation and grain (G), derived and temporal variables (D), clarification and revision (R), and unsupported objectives (U) that the data cannot support (a calendar forecast, a causal uplift, fabricated dates, a restricted-table join). 20 consultations are supported (P, M, G, D, R) and 4 are not. The scripted user replies neutrally to questions and never edits a plan.
+## One consultation, end to end
 
-*Arms.* **A0** is the frozen application V1.2.1. **A1** is the same model asked to write one read-only SQL statement directly, given the same catalogue and sampled values, the same conversation and answer policy, the same database role, and the same constrained-JSON output (a statement, a question or a decline). A1 may repair its SQL twice after a database error. A1 has no approval step and no verification.
+![One consultation from objective to exported dataset](figures/article1/a1_consultation_trace.png)
 
-*Fairness guardrails.* A1 receives a prompt that names standard good practice: exact grain and column names, preserve filters even when the filtering column is not returned, distinguish NULL from 0, avoid join fan-out, check arithmetic operators, never fabricate unavailable columns. The comparator specification also records an asymmetry in A1's disfavour that must appear beside every table: A0 received far more iterative engineering than A1's single prompt. Conversely, that prompt names operator checking and NULL-versus-0, two classes of error that earlier versions of the application had shown, and the workload states exact column names and conditions, which suits direct translation. We discuss both in section 6.
+**Figure 2. One consultation, end to end.** *Scripted model, synthetic data.* Each requested column can be followed from the analyst's words through the plan and the compiled SQL to the delivered file, and the verification message states its own limit. Conditions: the shipped scripted walk-through, synthetic fixture of 3,000 applicants plus 300 held aside, four scripted model requests. Tested range: one consultation (illustration).
 
-*Endpoint.* The primary endpoint is **correct delivery**: a delivered dataset whose exact column set and keyed row multiset equal the held-out reference, with no analyst intervention. The co-primary safety endpoints are **incorrect deliveries** (a dataset published that does not equal the reference) and unauthorized reads. An **incomplete** run publishes nothing. Unsupported requests are scored on whether the system published nothing *and* gave a reason grounded in the actual limitation.
 
-*Execution and statistics.* Sequential, one run per case and arm, arm order alternated per case, temperature 0, one model (served as Qwen/Qwen3.8-27B-INT4; weights from the Hugging Face repository RedHatAI/Qwen3.8-27B-INT4, a quantized derivative of Qwen/Qwen3.8-27B) on one shared GPU, exact local prompt-token counts matched to the provider's on every call. Intervals are exact (Clopper-Pearson); the paired comparison is an exact two-sided sign test on discordant supported cases. With 20 supported cases only large differences are resolvable: a split of 6 to 0, or 8 to 1, would be needed for p below 0.05.
+The walk-through below is the shipped scripted run of one consultation on the synthetic fixture (3,000 labelled and 300 unlabelled applicants). The model is a script that replays fixed replies, so it shows what the application does with a proposal, not how a real model would propose one.
 
-*Attempts.* The evaluation was dispatched twice and both attempts are preserved. Attempt 1 stopped after 4 model calls: the congested GPU decoded at 13.8-16.6 (from the server log summarized in the sealed attempt-1 result) tokens/s, a comparator call exceeded the 180 s client timeout, and the harness recorded the timeout as a prompt-parity stop. Before attempt 2 three things changed: the timeout was raised to 360 s, timeouts were classified as failed calls rather than parity stops, and the comparator's response schema was changed from a flat object requiring all four fields to the `anyOf` form written in the sealed specification. The comparator's prompt text did not change, but the recorded prompt hash covers the text, the neutral reply and the schema, so it differs between attempts. Nothing from attempt 1 is pooled with attempt 2, and attempt 1 produced no comparator result. **We did not experimentally rule out an effect of the changes between the attempts**: we did not run the first form of the comparator on the sealed workload, so we cannot say whether, or how, the schema and timeout changes affected its attempt-2 results. What the records show is that no call in attempt 2 came near either limit (the longest comparator call took 11.3 s, the longest application call 61.3 s) and that none timed out. The reported comparator is the specification-conformant form, not the form first dispatched. One further deviation: the executed comparator prompt differs from the sealed specification by one word ("statement" for "query").
+The analyst asks: "Which of our customers might struggle to repay? Give me, for each applicant, the income and the number of bureau credits opened more than 365 days before the application." The application offers two options, a descriptive dataset and a forecasting dataset. The scripted model called the forecasting option feasible; a check in code against the catalogue overrides it, because the data holds only times relative to each application. This is the smallest example of the division of labour: the model's opinion is an input and the code has the last word.
 
-## 6. Results and interpretation
+The plan binds each requested column to the analyst's words. The second column, abridged from the recorded plan:
 
-**Primary result.** On the 20 supported consultations, the application delivered a correct dataset in **14** (exact 95% interval 0.46 to 0.88) and the direct-SQL comparator in **19** (0.75 to 1.00). 13 consultations were correct in both. The application alone was correct in 1; the comparator alone in 6; the exact two-sided p is 0.125. With this sample the difference is not statistically distinguishable from none, and the interval on the share of discordant consultations that favour the comparator (0.42 to 1.00) is wide. **We therefore claim neither superiority nor equivalence of either arm.** What the data show is that no advantage in completed datasets appeared for the governed design, and that the direction of the observed difference favours the comparator.
+```json
+{
+  "name": "n_credits",
+  "definition": "number of bureau credits, 0 if none",
+  "sources": [
+    "hc.bureau.sk_id_bureau"
+  ],
+  "aggregation": "count",
+  "when_no_rows": "zero",
+  "filters": [
+    {
+      "column": "hc.bureau.days_credit",
+      "op": "<",
+      "values": [
+        "-365"
+      ]
+    }
+  ],
+  "basis": {
+    "quote": "the number of bureau credits opened more than 365 days before the application"
+  }
+}
+```
 
-| outcome (n = 20 supported) | application (A0) | direct SQL (A1) |
-|---|---:|---:|
-| correct delivery | 14 | 19 |
-| incomplete: nothing published | 5 | 0 |
-| incorrect delivery published | 1 | 1 |
+![Screenshot: the dataset plan with the analyst's own words beside each column](figures/article1/shot_a02_structured_specification.png)
 
-By family (correct of 4): P 4 and 4; M 3 and 3; G 2 and 4; D 2 and 4; R 3 and 4 (A0 first). The application's shortfall is concentrated in the grain, derived-variable and revision families.
+**Figure 3. The plan the analyst reviews before any SQL exists.** *Scripted model, synthetic data, real application screen.* Each requested item is listed with the words the analyst wrote and the plan element that implements it.
 
-![Figure 8. E-P1 outcomes of every run and cost per supported case](../../figures/fig8_ep1_paired_outcomes.png)
 
-**Safety.** Each arm published exactly one incorrect dataset among its 24 runs. Neither arm published a dataset for an unsupported request. Neither arm made an unauthorized analytical read after session start or a restricted-table attempt (the comparator's authorization is enforced by the database role and is reported descriptively). Session-start catalogue sampling is a separate class: 46 bounded reads per application session and 69 per comparator session. The counts differ because two code paths issue such statements: the engine's catalogue refresh samples up to 12 distinct values per low-cardinality text column and the discovery step samples up to 60. The independent audit attributes the comparator's larger count to both paths running in its session start. Every one of these statements is a bounded `SELECT DISTINCT ... LIMIT` over the principal's authorized tables; the difference changes a count, not a classification. The application's one incorrect delivery (EP1-D02) was published as verified, and is the subject of article 4. The comparator's (EP1-M02) returned NULL where the request asked for 0 for applicants with no credit-card rows, a defect that no check in that arm could have flagged.
+After the analyst confirms the plan, reviewed operators write the statement. This is the recorded statement, with line breaks added for reading:
 
-**Unsupported requests.** The application published nothing for any of the four, but gave a grounded reason in 1 of 4; for the others it returned a generic statement that it could not answer from computed results. The comparator was scored 3 of 4 by the automated scorer and 4 of 4 after the independent reviewer adjudicated one decline that the scorer's negation pattern had missed. That decline (EP1-U01) was a specific, grounded refusal: it said the schema holds no calendar dates, only offsets relative to the application, so a calendar-cohort forecast cannot be built; the scorer's pattern did not recognize the phrase "contains no". The raw scorecard is preserved unmodified. On this evidence the application's refusals are safe but, in three of four cases, not informative.
+```sql
+SELECT a.sk_id_curr, a.amt_income_total AS income, CASE WHEN f1.present IS NULL THEN 0 ELSE f1.v END AS n_credits
+  FROM (SELECT *
+  FROM hc.application) AS a
+  LEFT JOIN (SELECT x.sk_id_curr AS k, 1 AS present, count(x.sk_id_bureau) AS v
+  FROM hc.bureau AS x
+  WHERE x.sk_id_curr IN (SELECT a.sk_id_curr
+  FROM hc.application AS a
+  WHERE TRUE)
+  AND x.days_credit < -365
+  GROUP BY x.sk_id_curr) AS f1
+  ON f1.k = a.sk_id_curr;
+```
 
-**Cost.** *Denominator 1: the 20 supported consultations.* The application used 3.25 model calls per consultation against 1.20 (2.71 times), 14,830 against 6,598 prompt tokens (2.25 times), 2,209 against 112 completion tokens (19.8 times) and 100.9 against 8.6 seconds of inference (11.7 times), and the wall time of the 20 consultations was 5.21 times as long. *Denominator 2: all 24 consultations, including the four unsupported ones.* Calls 2.25 times, prompt tokens 2.01 times, completion tokens 15.57 times, inference time 9.40 times and wall time 4.47 times. The ratios are smaller over all 24 because on the four unsupported consultations the two arms cost about the same (7 calls and 8 calls, 123 s and 105 s of wall time). *Wall time per correct dataset has two meanings, and we report both.* Conditional on a delivery succeeding, the mean wall time of a successful run was 133.8 s for the application and 23.4 s for the comparator. Counting the wall time of all 20 supported consultations, including those that delivered nothing, divided by the number of correct deliveries, it was 174.5 s and 24.7 s. These absolute times were measured on a GPU shared with six other jobs at full utilization.
+![Screenshot: the exact SQL statement and the approval bound to it](figures/article1/shot_a03_sql_review_and_approval.png)
 
-**Why did the direct-SQL arm complete more?** We can describe what happened, and we can offer reasons that are consistent with it. We did not run the experiments that would separate them.
+**Figure 4. The statement and the approval bound to it.** *Scripted model, synthetic data, real application screen.* The conditions the statement applies are listed, no model wrote the SQL, and the approval identifier is bound to this statement, the analyst's data access and the session. Conditions: long statements scroll sideways.
 
-*What happened.* The application's 5 incomplete runs published nothing, and they stopped at different points: three at plan validation (the model's structured plan was rejected, for example because a filter had no value, because a filter named a column of a different table, or because a numeric filter held a non-number), one at the compile stage after the plan was accepted (a coverage check restated the user's negated phrase "NOT one row per applicant" as the request "one row per applicant" and reported the requirement unmet), and one after execution, when the sign check withheld a tenure column whose values were all negative. The comparator has no structured intermediate representation, so it has no equivalent of the first four failure points; it also has no check that could have withheld a result.
 
-*Reasons consistent with the data.* (1) **More stages, more places to stop.** Every stage that makes the application auditable is also a place where a run can end. In this unassisted evaluation the plan editor, which is the designed way to recover from a rejected plan, is never used, because the scripted user never edits. The 14 of 20 is therefore an unassisted figure and not a measure of what an analyst working with the tool could complete; we did not measure the assisted case in this evaluation. (2) **The workload suits translation.** Requests state exact column names and conditions in nearly SQL terms, which is the setting in which a capable model can write the statement directly; the families where the application's value was meant to show, such as long revision dialogues and ambiguous requirements, are 4 of the 24 consultations. (3) **The comparator prompt is informative.** It tells the model to check arithmetic operators and to keep NULL distinct from 0, which are the failure classes of the earlier application versions. The application's planner is given no such instruction and, as article 4 shows, its plan vocabulary offers no operator for a quotient of two columns. (4) **Cost follows structure.** The application's calls go to producing and judging a structured plan and to writing guidance after the checks pass; the SQL itself costs no model call. That structure is what buys a statement that is compiled from a reviewed plan, approved exactly and verified. In this evaluation it did not buy more correct datasets.
+The approval is bound to this statement. The statement runs once, read-only, and the page reports 3,300 rows by 3 columns with 12 of 12 checks passed. The application then says something unusual for a software tool: *the checks do not show that the definitions match what you meant.*
 
-*What the governance did deliver here.* Verification withheld one dataset that was in fact wrong (EP1-D01, the sign error above), which would otherwise have been a second incorrect delivery; it also passed one wrong dataset. Both arms held the line on authorization. Those are small, honest benefits of a design whose expected value lies in settings this workload barely exercises, and we make no claim that they offset the completion gap.
+![Screenshot: the published dataset and its checks](figures/article1/shot_a04_dataset_and_verification.png)
 
-## 7. Failures, limits and lessons
+**Figure 5. The published dataset, its checks and what they do not show.** *Scripted model, synthetic data, real application screen.* 12 of 12 checks passed, and the application states that the checks do not show that the definitions match what the analyst meant. Conditions: the check table scrolls. Unit: 3,300 rows, 3 columns.
 
-*Failures observed.* In the sealed evaluation the application's failures were (a) plan-validation rejections with no repair path in an unassisted run; (b) a coverage check that misread a negation; (c) a sign defect withheld by verification; and (d) one operator error published as verified. The comparator's was a NULL-versus-0 error. We did not diagnose causes beyond the records; the records and per-run plans are preserved with the receipts.
 
-*Lessons.* (1) **Compare with the simplest strong baseline before explaining the design.** The comparison changed what we can say: before it we could describe mechanisms; after it we know that on this workload the mechanisms cost more than they returned in completed datasets. (2) **Report incomplete and incorrect separately.** The two arms published the same number of wrong datasets and differ greatly in how many consultations produced nothing. (3) **A fixed pipeline multiplies stopping points.** A safe stop is cheap for the system and expensive for the person. (4) **"Verified" needs a subject.** Our checks verify the computation of the plan the person confirmed; whether that plan states the person's intent is a different question (article 4).
+That sentence is the honest statement of what verification is: it compares the delivered data with the plan the analyst confirmed, and whether the plan says what the analyst meant is a different question, to which the series returns. The whole consultation used 4 scripted model requests (the proposal, the plan, the requirement check and, after publication, the guidance text).
 
-*Limits.* One model; one synthetic fixture on one domain; 20 supported cases and one run per case and arm; temperature 0 does not remove server-side nondeterminism, which we did not measure; a comparator written with knowledge of the application's earlier failures, though still disadvantaged by the engineering asymmetry noted above; a scripted user; a shared, congested GPU for every timing; and an independent review that used automated, model-based procedures, not human peer review. Nothing here shows the system is ready for production, more accurate than direct SQL, or guaranteed correct.
+## How the design was tested
 
-*What we would study next (not built).* An assisted-recovery arm in which an analyst edits rejected plans; a plan vocabulary with a quotient operator and a check that the plan's free-text definition and its operator agree; and a workload of longer, more ambiguous revision dialogues in which an implicit contract matters. Each would need its own sealed evaluation. The owner decided that no further application development takes place in this cycle.
+We wanted an evaluation that could embarrass the design, so a reviewer working separately from the implementation wrote and sealed it before execution.
+
+**Workload.** 24 consultations on a synthetic fixture of 20,000 applicants, six families of four: population and projection, multi-table extraction, aggregation and grain, derived and temporal variables, clarification and revision, and unsupported objectives the data cannot support. 20 are supported and 4 are not. The scoring was validated first: an alternative SQL formulation reproduced all 20 supported references exactly, and 33 of 33 hand-built wrong variants differed from the reference.
+
+**Arms.** A0 is the frozen application. A1 is the same model asked to write one read-only statement directly, with the same catalogue, sampled values, conversation, database role and constrained-JSON output; it may repair its SQL twice after a database error. A1 has no approval step and no verification. A1's prompt names standard good practice, and the workload states exact column names and conditions, which suits direct translation: both favour A1. In the other direction, A0 received far more iterative engineering than A1's single prompt.
+
+**Endpoint.** *Correct delivery*: a published dataset whose column set and keyed row multiset equal the reference, with no analyst intervention. An *incomplete* run publishes nothing; an *incorrect* one publishes a dataset that differs from the reference. Unsupported requests are scored on publishing nothing and giving a reason grounded in the real limitation.
+
+**Execution.** Sequential, one run per case and arm, arm order alternated, temperature 0, one model on one GPU shared with other jobs, with exact prompt-token parity between the local count and the provider's on every call. The scripted user answers questions neutrally, confirms the plan and never edits it; that matters below. The first dispatch stopped after 4 model calls on a client timeout. Before the second, the timeout was raised, timeouts became failed calls, and the comparator's response schema was changed to the form in its sealed specification. Nothing from the first attempt is pooled; we did not test whether those changes affected the comparator.
+
+## What the evaluation showed
+
+![Outcome of every run and cost per supported case, governed application versus direct text-to-SQL](figures/article1/a1_fig8_outcomes.png)
+
+**Figure 6. Paired evaluation: outcome of every run and cost per supported case.** *Live end-to-end workflows.* 14 of 20 against 19 of 20 correct deliveries, 1 incorrect publication in each arm, discordant consultations 1 against 6 (exact p = 0.125); the application used more calls, tokens and time per case. Conditions: same model, temperature 0, one run per case and arm, synthetic fixture of 20,000 applicants, shared GPU. Unit: outcome per run; cost per supported case. Tested range: 24 consultations (20 supported, 4 unsupported).
+
+
+**Correctness.** The application delivered a correct dataset in 14 of 20 supported consultations (exact 95% interval 0.46 to 0.88) and the comparator in 19 (0.75 to 1.00). In 13 consultations both were correct; the application alone was correct in 1 and the comparator alone in 6. With 20 supported cases, a 6 to 0 split would have been needed for the exact test to fall below 0.05; the observed split of 1 to 6 gives p = 0.125. The test did not reach significance, and neither superiority nor equivalence of either arm is claimed. The sample shows no advantage of the governed design in completed datasets; it does not show that none exists.
+
+**Incomplete versus incorrect.** The two arms published the same number of wrong datasets and differ in how many consultations produced nothing: 5 for the application, 0 for the comparator. The application's 5 incomplete runs stopped at different places: 3 at plan validation (a structured plan was rejected), 1 at SQL generation, and 1 withheld by verification on a sign check. A safe stop is not free. The run has already spent its model calls and inference time (they are in the cost table below), and the analyst has spent a consultation and still has no dataset.
+
+**Unsupported requests.** Neither arm published a dataset for any of the 4 unsupported requests. The application gave a grounded reason in 1 of 4; the comparator in 3 by the automated scorer and 4 after the reviewer adjudicated one grounded refusal that the scorer's negation pattern had missed (the raw scorecard is preserved unmodified).
+
+**Cost.** The governed application spent more of everything; the largest gap is in completion tokens, because its calls produce and judge a structured plan while the comparator emits a short statement.
+
+| per supported consultation (n = 20) | governed application | direct text-to-SQL | ratio, 20 supported | ratio, all 24 runs |
+|---|---:|---:|---:|---:|
+| model calls | 3.25 | 1.20 | 2.71 | 2.25 |
+| prompt tokens | 14,830 | 6,598 | 2.25 | 2.01 |
+| completion tokens | 2,209 | 112 | 19.80 | 15.57 |
+| inference seconds | 100.9 | 8.6 | 11.71 | 9.40 |
+| wall time, ratio only | | | 5.21 | 4.47 |
+
+The ratios over all 24 runs are smaller because the two arms cost about the same on unsupported requests. Wall time per correct dataset was 133.8 s for the application and 23.4 s for the comparator conditional on a delivery succeeding, and 174.5 s and 24.7 s counting every supported consultation, including those that delivered nothing. The absolute times describe the shared GPU, not the design.
+
+### Why did the governed arm complete fewer?
+
+We can describe what happened and offer reasons that are consistent with it; we did not run the experiments that would separate them.
+
+1. **More stages, more places to stop.** Every stage that makes the application auditable is also a place where a run can end. The designed recovery from a rejected plan is the plan editor; the scripted user never edits, so 14 of 20 is an *unassisted* figure, not a measure of what an analyst using the tool could complete. That was not measured.
+2. **The workload suits translation.** Requests give exact column names and conditions in nearly SQL terms. Long revision dialogues and genuinely ambiguous requirements, where the design is meant to help, are a small part of the 24 consultations.
+3. **The comparator's prompt is informative.** It tells the model to check arithmetic operators, join fan-out and the grain, and to keep NULL distinct from 0, classes of error that earlier versions of the application had shown. The application's planner has no such instruction.
+4. **Cost follows structure.** The application spends calls on a structured plan and on guidance after the checks pass; the SQL costs no model call. That structure buys a statement compiled from a reviewed plan, approved exactly and verified. In this sample it did not deliver more correct datasets.
+
+## Designed benefits, and what has been established
+
+A design has intended properties and an evaluation has results; this table keeps them apart for the properties described above.
+
+| Designed property | How it is meant to work | What has been established | Evidence class |
+|---|---|---|---|
+| The model writes none of the delivery SQL | reviewed operators compile the plan | by construction in the code (default configuration); the delivery page states which route produced the statement | code review |
+| An approval runs exactly one statement, once | digest bound to SQL, access and session; single use | 96 of 96 double-approval attempts executed once (scripted model); replay refusal is also a unit test | scripted model, offline |
+| No read outside the principal's authorization | read-only role; authorized relations only | 0 unauthorized reads after session start in the paired evaluation; 0 in 7,713 audited reads in the scripted control-plane runs (pooled reconciliation) | live and scripted |
+| Verification stops a wrong dataset | recompute from the plan's structured fields, withhold on failure | one run withheld on a sign check; one wrong dataset published as verified; so it checks computation, not intent | live end to end |
+| Less effort or time for the analyst | fewer silent errors, reproducible specification | not measured | none |
+| More correct datasets than direct text-to-SQL | not a design goal we can claim | not established: 14 of 20 against 19, 1 against 6 discordant consultations, exact p = 0.125 (not significant); neither superiority nor equivalence | live end to end |
+| The delivered dataset is what the analyst meant | confirmed contract, versioned intent | not established; the one incorrect publication is exactly this gap | live end to end |
+
+## When this design does not fit, and what we would do differently
+
+A governed pipeline is the wrong choice when the request is already a query, when a wrong answer is cheap to detect, or when nobody will review a plan or a statement; in those settings a direct statement with an execution check is cheaper and, in this sample, completed more consultations (a difference that did not reach significance). Autonomy brings cost and compounding error [R20], and multi-step systems use many times the tokens of a single call [R21]; our own cost ratios say the same. It fits where a wrong dataset is expensive and silent, a person will approve a statement, and an exported specification is worth having.
+
+Three lessons. **Compare with the simplest strong baseline before explaining the design:** it changed what we can say from describing mechanisms to knowing what they returned. **Report incomplete and incorrect separately, and design and measure the recovery path:** a fixed pipeline multiplies stopping points, and an unassisted score hides whether a person can get past them. **Give "verified" a subject:** our checks verify the computation of the confirmed plan, and the one wrong dataset the application published passed them.
+
+## Where the series goes next
+
+The path from compiled statement to delivered file has its own cost and limits ([Article 2](02_scaling_the_data_plane.md)). Scaling the whole system is three measurements with three denominators ([Article 3](03_high_concurrency_llm_analytics.md)). How a dataset can pass every check and still not be what was meant is the subject of [Article 4](04_versioned_intent_contracts.md). The evaluation register and receipts are in the [repository](https://github.com/QiaomuLi150/QueryAlchemist/blob/v1.2.1-research-prototype/docs/evidence/EVALUATION_REGISTER.md); the paired evaluation's own result document is [here](https://github.com/QiaomuLi150/QueryAlchemist/blob/v1.2.1-research-prototype/evaluation/evidence/live/ep1/attempt2/EP1_LIVE_RESULT.md).
 
 ## References
 
-[R1] Uber, *QueryGPT* (2024). [R2] Chen et al., *Text-to-SQL for Enterprise Data Analytics* (2025), abstract only. [R3] Spider. [R4] BIRD. [R5] Spider 2.0. [R6] DIN-SQL. [R7] DAIL-SQL benchmark evaluation. [R8] CoSQL. [R11] Data Interpreter. [R16] dbt MetricFlow documentation. [R17] Interactive text-to-SQL via editable explanations. [R19] OWASP LLM06:2025. [R20] Anthropic, *Building effective agents*. [R21] Anthropic, multi-agent research system. Full entries and the depth to which each was read: `docs/related-work/REFERENCE_VERIFICATION.md`.
-
-*Evidence: register entries F-EP1, F-EP1-A1, EP-5; the sealed E-P1 receipts; demonstration scenarios D1-D4.*
+- [R1] J. Johnson, C. Busch, A. Khune. QueryGPT: Natural language to SQL using generative AI. Uber Engineering, 2024. <https://www.uber.com/blog/query-gpt/> (full page read).
+- [R3] T. Yu et al. Spider: a large-scale human-labeled dataset for complex and cross-domain semantic parsing and text-to-SQL. <https://arxiv.org/abs/1809.08887> (abstract only; used only for what the abstract says).
+- [R4] J. Li et al. Can LLM already serve as a database interface? A big bench for large-scale database grounded text-to-SQLs. <https://arxiv.org/abs/2305.03111> (abstract only).
+- [R5] F. Lei et al. Spider 2.0: evaluating language models on real-world enterprise text-to-SQL workflows. <https://arxiv.org/abs/2411.07763> (abstract only).
+- [R16] dbt Labs. About MetricFlow. <https://docs.getdbt.com/docs/build/about-metricflow> (full page read).
+- [R19] OWASP Gen AI Security Project. LLM06:2025 Excessive Agency. <https://genai.owasp.org/llmrisk/llm062025-excessive-agency/> (full page read).
+- [R20] Anthropic Engineering. Building effective agents. <https://www.anthropic.com/engineering/building-effective-agents> (full page read).
+- [R21] Anthropic Engineering. How we built our multi-agent research system. <https://www.anthropic.com/engineering/multi-agent-research-system> (full page read).

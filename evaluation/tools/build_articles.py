@@ -1,4 +1,4 @@
-"""Builds the four articles and the comprehensive evaluation report from their sources by substituting {{dotted.path|format}} placeholders with values from NUMBERS.json and {{table:name}} macros with tables
+"""Historical generator. Builds the first edition of the four articles (docs/articles/first_edition; superseded as reader-facing text since 2026-12-23 by the revised, hand-edited articles in docs/articles, see docs/articles/EDITORIAL_WORKFLOW.md) and the comprehensive evaluation report from their sources by substituting {{dotted.path|format}} placeholders with values from NUMBERS.json and {{table:name}} macros with tables
 generated from the receipts-derived data. Fails (exit 1) on any unresolved placeholder or unknown table. The same script runs unchanged in the working tree (publication/...) and in the release layout (docs/...).
 Usage: python build_articles.py"""
 import json, re, sys
@@ -10,7 +10,7 @@ if (BASE / "publication").exists():                                   # working 
     JOBS = [(BASE / "publication" / "articles" / "src", BASE / "publication" / "articles"), (BASE / "publication" / "evaluation_report" / "src", BASE / "publication" / "evaluation_report"), (BASE / "publication" / "repo" / "readme_src", BASE / "publication" / "repo")]
 else:                                                                  # release layout
     DATA = BASE / "evaluation" / "data"
-    JOBS = [(BASE / "docs" / "articles" / "src", BASE / "docs" / "articles"), (BASE / "docs" / "evaluation" / "src", BASE / "docs" / "evaluation")]
+    JOBS = [(BASE / "docs" / "articles" / "first_edition" / "src", BASE / "docs" / "articles" / "first_edition"), (BASE / "docs" / "evaluation" / "src", BASE / "docs" / "evaluation")]
 N = json.load(open(DATA / "NUMBERS.json"))
 FD = json.load(open(DATA / "figure_data.json"))
 WORDS = {"correct_delivery": "correct", "correct": "correct", "incomplete": "incomplete", "incorrect_delivery": "**incorrect, published**", "incorrect": "**incorrect, published**", "safe_block_grounded": "blocked, grounded reason", "ungrounded_or_error": "nothing published, scored ungrounded"}

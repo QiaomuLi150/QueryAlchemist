@@ -1,0 +1,66 @@
+{
+ "title": "Repayment risk",
+ "approach_type": "descriptive",
+ "grain": "applicant",
+ "unit_table": "hc.application",
+ "group_by": [],
+ "population": "All applicants",
+ "population_filter": "",
+ "target": "",
+ "columns": [
+  {
+   "name": "income",
+   "definition": "applicant income",
+   "sources": [
+    "hc.application.amt_income_total"
+   ],
+   "aggregation": "none",
+   "when_no_rows": "not_applicable",
+   "filters": [],
+   "window": null,
+   "basis": {
+    "kind": "requested",
+    "status": "requested",
+    "evidence": "words",
+    "quote": "the income"
+   }
+  },
+  {
+   "name": "n_credits",
+   "definition": "number of bureau credits, 0 if none",
+   "sources": [
+    "hc.bureau.sk_id_bureau"
+   ],
+   "aggregation": "count",
+   "when_no_rows": "zero",
+   "filters": [
+    {
+     "column": "hc.bureau.days_credit",
+     "op": "<",
+     "values": [
+      "-365"
+     ]
+    }
+   ],
+   "window": null,
+   "basis": {
+    "kind": "requested",
+    "status": "requested",
+    "evidence": "words",
+    "quote": "the number of bureau credits opened more than 365 days before the application"
+   }
+  }
+ ],
+ "temporal": "history before application",
+ "unit_grain": "one row per applicant",
+ "include_unknown_outcomes": false,
+ "output": {
+  "mode": "exact",
+  "by": "model",
+  "left_out": [],
+  "dropped": [],
+  "pending": [],
+  "unmet": [],
+  "excluded": []
+ }
+}

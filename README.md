@@ -40,8 +40,8 @@ The model interprets: it proposes one typed action per model call in a loop wher
 
 Engineering decisions, not claims of novelty or superiority:
 
-- **Structured planning:** typed actions over the catalog the user may read ([Article 1](docs/articles/01_inside_queryalchemist.md#4-design-and-implementation)).
-- **Plan versions and confirmed intent:** each plan change is a new version that makes dependent SQL and datasets stale. The analyst's stated requirement is superseded only by a revision the analyst confirms; a model turn can propose one, never confirm it ([Article 4](docs/articles/04_versioned_intent_contracts.md#4-design-and-implementation)).
+- **Structured planning:** typed actions over the catalog the user may read ([Article 1](docs/articles/01_inside_queryalchemist.md#the-architecture)).
+- **Plan versions and confirmed intent:** each plan change is a new version that makes dependent SQL and datasets stale. The analyst's stated requirement is superseded only by a revision the analyst confirms; a model turn can propose one, never confirm it ([Article 4](docs/articles/04_versioned_intent_contracts.md#what-the-contract-does-implement)).
 - **Deterministic compilation:** reviewed operators write the SQL; the verifier recomputes from structured fields ([SQL engine](docs/guide/SQL_ENGINE.md)).
 - **Approval and execution:** a single-use approval bound to the exact SQL, schema, principal and session and voided when the contract changes; read-only execution, with reads reconciled to approved statements and application-initiated reads reported separately ([walkthrough](docs/demo/APPLICATION_WALKTHROUGH.md#2-revising-a-requirement-and-the-stale-approval), [authorization boundary](docs/authorization/BOUNDARY.md)).
 - **Separate scalability layers:** data plane, control plane and inference measured on their own ([Article 2](docs/articles/02_scaling_the_data_plane.md), [Article 3](docs/articles/03_high_concurrency_llm_analytics.md)).

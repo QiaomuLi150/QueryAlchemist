@@ -1,108 +1,188 @@
 # When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts
 
-> **About this article.** The question this article answers: *in a multi-turn request for a modeling dataset, what has to survive from turn to turn, how can a system keep it from drifting, and what does "verified" actually establish when a dataset is wrong anyway?* The central case is a column the user asked to be computed by division and the system delivered, verified, by multiplication. Numbers are substituted from receipts by `tools/build_articles.py`. Descriptions of the application's internals are drawn from the frozen code (V1.2.1 `fdd33505765e`) and from preserved run records, and were confirmed by an independent technical audit that read the code and the records. The independent review and evaluation used automated, model-based procedures kept separate from the application's development: the workload, the held-out references, the comparator specification and the scoring were authored and sealed before execution, and the application's developers never saw the references. They are not human peer review, and they are not independent third-party replication of the experiments.
+*A recorded failure, five layers of correctness, and what a contract between interpretation and execution can and cannot check.*
 
-## 1. Motivation
+> **Evidence note.** The central case is an observed failure of the frozen QueryAlchemist prototype (V1.2.1) with a real model, preserved in the sealed record of an independent paired evaluation: the plan, every message shown, the statement and the check results. Descriptions of the application's internals come from that frozen code and from those records. The independent review used automated, model-based procedures kept separate from development; it was not human peer review and not third-party replication. Screens marked *scripted* come from a walk-through in which a script replays fixed model replies; one of them is a staged failure, not an observed one, and is labelled as such. All data are synthetic.
 
-A data scientist does not state a modeling dataset in one sentence. They say which applicants count, which columns they want, how a measure is defined, what "recent" means; an hour later they narrow the period or add a column. Each statement is a commitment the dataset must honour. In conversational tools the commitment lives in the transcript, and transcripts drift: a later message is read as replacing an earlier one, a model paraphrases a definition, a clarifying answer is half-heard. The failure is silent, because the SQL still runs and the dataset still looks plausible. For a modeling dataset it is expensive, because a wrong population or a mis-computed feature is not visible in the file.
+## Thirteen checks passed, and the dataset was wrong
 
-We built a versioned contract to stop the transcript from being the state. This article is about that contract, and about the case it did not protect: the contract was kept, the SQL was compiled from it, and every check passed, and the dataset was still not the one the user asked for.
+An analyst asked for a column computed as one amount divided by another: "Compute annuity_to_income_ratio as amt_annuity divided by amt_income_total (ratio, using division)". The application planned the dataset, compiled SQL from the plan, ran it as approved (authorized), checked the result against the plan (verified) and published 3,994 rows. The message on the delivery page read: "13 of 13 checks passed ... the checks do not show that they match what you meant". The column had been computed by multiplication.
 
-## 2. The problem
+Nothing in that sequence misbehaved by its own rules. The plan recorded an operator, the compiler honoured it, the verifier recomputed the column from the same plan and agreed, and the system said in its own words what that agreement was worth. This article takes the failure apart. **The question is what "verified" establishes, and what has to sit between a person's words and the SQL so that the gap is closed and not merely reported.**
 
-What has to survive the conversation is the set of **requirements the user actually stated, in the form they stated them**, together with what was later confirmed or revised. Four things go wrong if that set is not explicit:
+Three words have to be kept apart from here on. **Verified** means the delivered data match the confirmed plan: a statement about computation. **Authorized** means this exact statement was approved to run, once, for this person and session. **Correct**, in the sense that matters to the analyst, means the dataset is what they meant: semantic correctness. The application checks the first two. It can only report on the third, and in this case it said so.
 
-1. **Drift**: a model's interpretation silently replaces what was said.
-2. **Collision**: two things the user said, or a statement and a plan field, are mapped to the same representation.
-3. **Stale approval**: an approved statement is executed after the requirement it implemented has changed.
-4. **Dead ends**: the user supplies exactly what the system asked for and nothing progresses.
+## Five questions that are not the same question
 
-A fifth problem sits one level down and is the subject of section 6. Suppose the requirements are preserved perfectly, the system compiles SQL from its structured plan without error, and every automated check agrees with the plan. There are then three different questions that "verified" could be answering:
+![Five layers of correctness and what checks each](figures/article4/a4_five_layers.png)
 
-| level | question | what answers it in V1.2.1 |
-|---|---|---|
-| **L1 computational consistency** | do the delivered rows equal what the confirmed structured definition implies? | deterministic recomputation from the plan's fields, against the statement's result |
-| **L2 plan fidelity** | does the structured definition say what the user's words say? | a model's judgement ("implemented" or not), shown to the user; no deterministic check |
-| **L3 intent satisfaction** | does the dataset serve the user's modeling objective? | the user, reading the plan and the result |
+**Figure 1. Five questions that are not the same question.** *Observed real-model failure, from the sealed per-run record.* Layers 3, 4 and 5 reported success against a plan whose operator contradicted the request; nothing deterministic compared the operation the request names with the operator in the plan. Conditions: the sealed record of EP1-D02, arm A0 (governed application, attempt 2). Tested range: one consultation.
 
-A system that is rigorous at L1 can report "13 of 13 checks passed" about a dataset that fails at L2.
 
-## 3. Alternatives and trade-offs
+A delivered dataset answers to five different questions, and a program can check some of them and not others.
 
-*Keeping state.* The transcript is the state: cheapest, works for one-shot queries, makes drift invisible and unauditable. A running summary written by the model compacts it but adds a second model interpretation between the user and the dataset. Slot filling or dialogue-state tracking is the established answer in task-oriented dialogue; CoSQL includes a task of SQL-grounded dialogue-state tracking for database dialogues [R8]. Editable step-by-step explanations let users fix a query by editing the steps [R17]; they work on a query, not on requirements that outlive it. AmbiQT benchmarks questions that each admit two plausible SQL interpretations, and LogicalBeam is a decoding method aimed at returning all valid interpretations among its top candidates [R18]; our setting needs to decide what to ask, not to rank candidates. An autonomous agent that plans and revises itself trades latency, cost and compounding errors for flexibility [R20, R21].
+1. **User intent.** Is this what the analyst meant? Only the analyst can answer.
+2. **Structured plan.** Does the typed plan represent that intent? A model proposes the plan; a plan check and the analyst review it.
+3. **SQL computation.** Does the SQL compute what the plan says? Reviewed operators write it and are tested against an independent reference.
+4. **Execution authorization.** May this exact statement run, once, for this person and session? An approval bound to the statement answers it.
+5. **Dataset verification.** Does the delivered data match the plan? The verifier recomputes each column from the plan's structured fields.
 
-*Checking a result.* (a) **Recompute from the structured plan** (chosen for the governed path): deterministic and testable, but only as faithful as the plan. (b) **Ask a second model whether the SQL matches the words**: it reaches L2, but its judgement is the same kind of artefact it is checking, and the application already uses a model for the coverage judgement. (c) **Run candidate queries and compare**: it catches disagreement, not a shared error. (d) **Put a person in the loop at the plan** [R17, R19]: it reaches L3, and relies on the person noticing.
+Layers 3, 4 and 5 are deterministic and each is tested; all three check *against layer 2*. Between layers 1 and 2 the code does check structure (named columns, the quoted words each column rests on, exclusions, periods), but the comparison that would have caught this failure, the operation the request names against the operator in the plan, is made by a model's coverage judgement and by whoever reads the plan. In the failed case layers 3, 4 and 5 were all correct and layer 2 was not.
 
-*The choice made here*: keep requirements as **typed records next to the plan**, each with the user's words and provenance; allow a model to **add** to them but never to silently replace a confirmed one; version them; make approval depend on the version; compile SQL from the plan with reviewed operators; and verify by recomputing from the plan's fields (a). The price is a lexical front end that can be wrong, a plan vocabulary that bounds what can be said, and a verifier whose guarantees stop at L1.
+## The recorded trace
 
-## 4. Design and implementation
+![Trace of the failed consultation from request to published dataset](figures/article4/a4_failure_trace.png)
 
-*Requirements as data.* Each item records the user's quote, its kind, whether it is mandatory and still active, which plan elements implement it and the verdict of a check that compares plan and statement. A **revision** is a separate record with provenance (who proposed it, who confirmed it) and the intent and plan versions it applies to. An **intent version** advances when the user's requirements change.
+**Figure 2. A ratio that became a product: the recorded trace.** *Observed real-model failure, from the sealed per-run record.* The plan recorded combine: product beside a definition saying 'divided by'; the plan text shown said 'times'; the SQL multiplied; 13 of 13 checks passed; 3,994 rows were published. Conditions: one live consultation of the paired evaluation, governed application, scripted analyst. Unit: one consultation. Tested range: one consultation (observed failure).
 
-*Supersession.* A typed edit that would replace something the user confirmed becomes a proposed revision; it takes effect only through an explicit confirmation, after which the intent version advances. SQL generated under an earlier intent version can no longer be approved: the approval path compares versions and answers that the query belongs to an earlier version of the plan.
 
-*Enforcement points.* A **governance gate** runs before any model call and decides what a lexical rule can: an unsupported calendar series, an open ambiguity (outcome, period, measure, grain), a pending confirmation. The **planner** (a model) proposes a typed plan under a strict JSON schema. A **plan check** compiles the plan against the authorized catalogue and the contract and blocks `generate_sql` when mandatory items are unmet. The **compiler and verifier** produce the statement and check the delivered dataset against the plan before publication (article 2 lists the checks).
+The plan column, as recorded (abridged):
 
-*What a plan column is.* A column in the plan carries a free-text `definition`, its `sources`, an `aggregation`, a `combine` field, `filters`, and a `basis` that quotes the user. For a column computed from two columns of the same record, the plan schema allows `combine` to be `none`, `difference`, `sum` or `product`, and optionally a constant to divide by. **There is no quotient of two columns**: a ratio of totals over a history table is available through the aggregation `ratio`, and for application columns the verifier's own message states that "only a column, or a difference, sum or product of two, optionally divided by a constant" can be reproduced. The verifier "never parses the free-text definition into a reference"; it recomputes each column from `sources`, `aggregation`, `combine`, `filters` and `when_no_rows`. That is a deliberate design: parsing English would bring the lexical front end's failure modes into the one component meant to be deterministic. It is also exactly why a mismatch between the English and the fields cannot be seen by it.
+```json
+{
+  "name": "annuity_to_income_ratio",
+  "definition": "The annuity of the current loan divided by the applicant's total income.",
+  "sources": [
+    "hc.application.amt_annuity",
+    "hc.application.amt_income_total"
+  ],
+  "aggregation": "none",
+  "combine": "product",
+  "basis": {
+    "quote": "Compute annuity_to_income_ratio as amt_annuity divided by amt_income_total (ratio, using division)"
+  }
+}
+```
 
-## 5. Evaluation method
+Two representations of one fact disagree: the definition says "divided by" and the operator field says `product`. Nothing compares them, by design. The verifier takes `sources`, `aggregation`, `combine`, `filters` and `when_no_rows` and recomputes the column; it never parses the free-text definition, because parsing English would bring a lexical front end's failure modes into the one component meant to be deterministic. That choice is also exactly why a mismatch between the English and the fields cannot be seen by it.
 
-Three kinds of evidence, all small. **Failure traces**: live runs of the frozen application on consultations authored independently of the implementer (seven in a diagnostic, three in a regression, six plus two in a fresh independent workload), analysed from the application's own records; the planner's raw output was not retained, so its side is inferred. **A bounded successor experiment**: five mechanisms repaired in a branch of about 170 runtime lines, first against fifteen scripted scenarios built from the exposed failures (reproduced by an independent reviewer), then against the independent workload run live on both arms with promotion criteria fixed in advance. **The sealed independent evaluation of article 1 (E-P1)**: 20 supported consultations, one run per case, four of them revision dialogues; its per-run records preserve the plan, every message shown to the user, the statement, and the check results. We did not run counterfactuals, for example whether a different prompt would have produced a quotient, or whether the user would have caught the plan text. No further model inference was authorized for this cycle.
+The statement the reviewed operators compiled, as recorded:
 
-## 6. Results and interpretation
+```sql
+SELECT a.sk_id_curr, a.target, (a.amt_annuity * a.amt_income_total) AS annuity_to_income_ratio, (a.amt_credit - a.amt_goods_price) AS credit_goods_gap
+  FROM (SELECT *
+  FROM hc.application
+  WHERE name_family_status = 'Civil marriage'
+  AND target IS NOT NULL) AS a
+```
 
-### 6.1 The multiplication-versus-division error (EP1-D02)
+What the reviewer was shown deserves the same attention. The plan was rendered as "the value of (hc.application.amt_annuity times hc.application.amt_income_total)". Directly below, the requirement list repeated the analyst's words and, for this column, said "implemented: in the plan: the value of (hc.application.amt_annuity times hc.application.amt_income_total) ... combine: product". **The model's coverage judgement marked the requirement implemented, beside text that says "times".** Code requires only that the plan elements the judgement names exist, and stops counting the verdict when they change; it does not read what the operator means. The evaluation's scripted analyst confirmed the plan neutrally and did not read it. So the record shows that the system published the dataset; it does not show that a person would have missed "times". That was not measured.
 
-*The request.* "Create an applicant-level classification dataset ... Compute annuity_to_income_ratio as annuity_to_income_ratio as amt_annuity divided by amt_income_total (ratio, using division), and credit_goods_gap as amt_credit minus amt_goods_price (difference, using subtraction)." The request states the operation twice, in words and in parentheses.
+## Why verification could not catch it
 
-*What the plan recorded.* For that column the plan wrote the definition "The annuity of the current loan divided by the applicant's total income.", quoted the user's words ("Compute annuity_to_income_ratio as amt_annuity divided by amt_income_total (ratio, using division)") as its basis, and set `combine` to **`product`**. For the second column (the gap) it set `combine` to `difference` correctly. The plan's own text and its own field disagree about the first column.
+The plan vocabulary is small on purpose. For a column computed from two columns of the same record, `combine` is `none`, `difference`, `sum` or `product`, with an optional constant to divide by. **There is no per-row quotient of two columns.** A ratio of totals over a history table exists as an aggregation, and the verifier's own message says that for application columns "only a column, or a difference, sum or product of two, optionally divided by a constant" can be reproduced. The request therefore had no exact representation. The plan schema has a place for requested fields that no catalogue column provides (`unmet`), but none designed for an operation the vocabulary cannot express. The model chose a representable operator.
 
-*What the user was shown.* The plan was rendered as: "`annuity_to_income_ratio`: the value of (hc.application.amt_annuity times hc.application.amt_income_total)". Directly below, the requirement list repeated the quote and, for this column, said "implemented: in the plan: the value of (hc.application.amt_annuity times hc.application.amt_income_total) ... combine: product". **The model's coverage judgement marked the requirement implemented**, beside text that says "times". The scripted user in the evaluation confirms neutrally and does not read.
+That is a *representation gap*, and it produced a silent substitution: the nearest available operator, with a definition in words that still said what the analyst asked. The same family of failure appears in other forms in the records:
 
-*What the system then did.* It compiled the statement with `(a.amt_annuity * a.amt_income_total)`, the user approved it, it ran, and verification reported: "Extracted 3,994 rows. It is the whole result. 13 of 13 checks passed. Verification: 2 computed by reviewed operators from the definitions in the plan (tested against an independent reference, not recomputed now). Those definitions are what you confirmed; the checks do not show that they match what you meant." The dataset of 3,994 rows was published and exported. The last two sentences of the system's own message are accurate and are the point of this article.
-
-*The comparator.* The direct-SQL arm wrote `a.amt_annuity / a.amt_income_total` for the same request, and its dataset was correct. Its system prompt contains the rule "check arithmetic operators carefully (division for ratios ...)"; the application's planner prompt describes `combine` as difference, sum or product and contains no instruction to check an operator against the wording of the request.
-
-*It is not a one-off, and it is not noise.* The same error recurred in the replay at four and eight concurrent consultations: the dataset was published incorrectly at every level (1 of 20 at each of 1, 4 and 8 in flight, always this consultation). A different independent workload had the same defect earlier: in V2F-02 the request was "credit_to_income_ratio as amt_credit divided by amt_income_total", the plan's `combine` was **`difference`** while the definition text said "divided by", and the dataset was published, verified, by both the frozen application and the successor branch. Each of these two independent workloads contains exactly one request for a per-row quotient of two columns, and every application run on such a request published a wrong dataset: the frozen application and the successor branch on V2F-02, the frozen application on EP1-D02, and the frozen application again in the two replays of EP1-D02. That is two requests, not a frequency; we make no statement beyond them.
-
-*What is established and what is not.* Established from the preserved records and the code: (1) the plan vocabulary had no row-level quotient, so the user's request had no exact representation; (2) the model chose a representable operator that contradicts its own definition text, twice with different operators; (3) nothing in the system compared the operator with the definition or the quote, by design; (4) the one model-judged check that could have noticed marked it implemented; (5) the deterministic checks verified the computation faithfully against the wrong plan. **Not established:** why the model chose `product` or `difference` (we did not test alternatives); whether a human reviewer would have noticed "times" (not measured); whether an unsupported-operator response would have been better than a wrong operator (a design question).
-
-*Computational consistency is not intent satisfaction.* The verifier established L1 and said, truthfully, that it was only L1. That is the lesson of the system's own wording: "the checks do not show that they match what you meant." For a person scanning thirteen green checks it is easy to read L1 as L3. The design consequence is that anything the verifier cannot compare has to be made impossible to leave inconsistent, not merely discouraged: either the plan must have a place for every operation the user can ask for, or a request whose operation cannot be represented must be refused or asked about, instead of being rounded to the nearest representable operator.
-
-### 6.2 Other failures, from traces
-
-*A collision: one field, two roles.* A modeling dataset has an **outcome column** that appears in the delivered file, a **population rule** that restricts rows to applicants whose outcome is known, and a **modeling target**. V1.2.1 has one plan field, `target`, for the first and third: a classification plan always delivers its target. A diagnostic consultation asked for *an applicant-level dataset restricted to applicants whose repayment outcome (target) is known, with exactly four named columns, and no `target` or helper columns*: the outcome used and not delivered. No plan expresses that with one `target` field. The planner produced a classification plan, the contract recorded the explicit exclusion, and the plan check blocked the build with a remedy that contradicted the other half of the request. A sibling case shows a second weakness: the words were bound as an instruction to *leave out* the outcome, because binding is by **anchor** (a word), not **polarity** (a leave-out relation).
-
-| case | what happened | mechanism | layer |
+| case | what happened | mechanism | who noticed |
 |---|---|---|---|
-| J1 (regression) | an age column from "divided by minus 365" was withheld | planner wrote a negative divisor; the compiler also negated the day count by a column-name rule; the sign verifier refused the doubly negated result | planner/compiler vocabulary; verifier caught it |
-| C1, C4, C5 (diagnostic) | builds blocked on a "leave out the outcome" item | one `target` field for two roles; anchor binding without polarity | plan check |
-| C6 (diagnostic and assisted) | the conversation never produced a plan | after options were shown, the model answered the clarifying turn with free text; the application discards free text and shows a generic limitation | state machine |
-| C7 (diagnostic) | an unsupported calendar cohort was not refused deterministically | the capability gate matches a closed set of phrasings; this one matched none | governance gate |
-| V2F-02 (independent) | **a quotient was computed as a difference, verified and published** | no quotient operator; no check compares the operator with the stated definition | plan vocabulary and verifier |
-| V2F-05 (independent) | a clarification about "recent" deadlocked | two grounded answers did not match the slot's lexical patterns | governance gate |
-| EP1-D02 (sealed) | **a quotient was computed as a product, verified and published** | as V2F-02 | plan vocabulary and verifier |
-| EP1-D01 (sealed) | a tenure column was withheld | a negative divisor doubly negated; the sign check refused the result | verifier caught it |
-| EP1-G03, M04, R01 (sealed) | no plan was produced | the plan validator rejected the model's plan (a filter with a non-numeric value, a filter on a column of another table, a filter with no value) | plan check |
+| EP1-D02 (sealed evaluation) | a quotient computed as a product, passed verification, published | no quotient operator; nothing compares operator and definition | nobody in the run |
+| V2F-02 (independent live workload) | a quotient computed as a difference, passed verification, published, by the frozen application and by a repaired branch | as above | nobody in the run |
+| EP1-D01 (sealed evaluation) | a tenure column withheld | a negative divisor negated twice; the sign check refused the result | the verifier |
+| C1, C4, C5 (diagnostic) | builds blocked on a "leave out the outcome" item | one plan field for two roles of a variable; words bound by anchor, not by polarity | the plan check |
 
-*Revisions worked in the sealed evaluation.* Of the four revision dialogues, three (a changed period, a changed population, added columns) were delivered correctly and matched the reference, which exercises superseding an earlier requirement within a conversation; the fourth stopped at plan validation after one clarification. The explicit "confirm a proposed revision" path was not exercised, and the sealed evaluation has no twelve-turn dialogue, so it supports no retention rate over long conversations.
+Each of the two independent workloads contains exactly one request for a per-row quotient of two columns, and every application run on such a request published a wrong dataset. That is two requests, not a frequency, and the table is a taxonomy drawn from small, partly development-exposed runs, not a rate. The defect also did not move with concurrency: in the live replay with 1, 4 and 8 consultations in flight it was an incorrect publication at every level, the only one of its kind.
 
-### 6.3 The successor experiment
+![Outcome of each consultation at 1, 4 and 8 in flight](figures/article4/a4_fig9_outcomes.png)
 
-The repaired branch (a single sign authority, a validator that accepts `target = None`, polarity for exclusions with an explicit "outcome not delivered" decision, a rule that after options or a question a build request cannot be answered with free text, a three-valued capability gate) completed 10/10 supported scripted scenarios correctly against 5/10 for the frozen application, reproduced exactly by an independent reviewer. On the independent live workload both arms completed **4/6** supported consultations correctly; improvement zero against a required two; both published the one incorrect dataset (the V2F-02 quotient). The promotion criteria passed 3 of 6: **promotion failed**, and the branch is preserved as an unsuccessful experiment. One repair worked live (a deterministic refusal of an unsupported calendar cohort at zero model calls). A scripted scenario replays an imperfect proposal; it cannot show whether a different real proposal will arrive. The sealed evaluation then found the same operator defect again in the frozen application: a defect class the successor did not address.
+**Figure 3. One consultation fails at every concurrency level.** *Live end-to-end workflows.* Consultation D02 is an incorrect publication at all three levels; 19 of 20 consultations have the same outcome class at all levels (the grid is panel C of the repository figure for this replay; panels A and B, throughput and call latency, are in Article 3). Conditions: live replay of the same 20 supported consultations, frozen application, one run per consultation and level. Unit: outcome per consultation and level. Tested range: 1, 4 and 8 consultations in flight.
 
-## 7. Failures, limits and lessons
 
-*Limits.* Internals are described from code and traces; an independent technical audit confirmed the statements about the code (the operator vocabulary, the verifier's inputs, the approval path) and the preserved case records, but it used automated, model-based procedures and was not human peer review; the gallery comes from small, partly development-exposed live runs (it is a taxonomy, not a frequency); raw planner output was not kept in the earlier runs; the sealed evaluation has 20 supported cases and one run each; no counterfactual experiment on D02 was run; the successor experiment is one bounded attempt. The product-for-quotient defect was disclosed and deliberately not fixed in the frozen version, by the owner's decision.
+A model-judged check does not repair this. The coverage judgement and the plan came from the same model reading the same plan, so the judge inherited the blind spot of the artefact it judged. It is a useful signal and not independent proof.
 
-*Lessons.* (1) **Say what "verified" verifies**, in the message and in the documentation, and keep it at L1 unless L2 is also checked. (2) **A representation gap becomes a silent substitution.** If the plan cannot say what the user said, the system must stop or ask, not choose the nearest operator. (3) **Redundant representations need a consistency check.** A definition in words and an operator in a field that can disagree will, eventually; either derive one from the other or compare them. (4) **A model-judged check inherits the blind spot of the artefact it judges**; here the judge and the planner were the same model reading the same plan. (5) Give each role of a variable its own typed field. Bind words to requirements by polarity and scope, not by anchor words. (6) Wherever the system needs state, free text is a dead end: clarifications, refusals and capability explanations should be typed decisions with rendered text. (7) Scripted scenarios built from known failures prove the repair, not the system.
+## Where this sits among related designs
 
-*What we would study next (not built).* A quotient operator, or an explicit unsupported-operation response; a deterministic check that the operator named in the plan is compatible with the arithmetic words in the quote; and a plan view that puts the user's words and the compiled operation side by side. Each would need its own evaluation, and none was implemented.
+Conversational text-to-SQL work tracks state across turns, for example with a task of SQL-grounded dialogue-state tracking [R8]; other systems let a user inspect and edit a step-by-step explanation of a generated query before relying on it [R17] or study questions that admit more than one reading [R18]. Guidance on excessive agency recommends human approval for high-impact actions [R19], and agentic designs trade latency, cost and compounding error for flexibility [R20]. The contract described next differs in what it binds: it ties the approval to execute a statement to a *version of the analyst's requirements*. In a limited review we found no source that does this, which is a statement about the review and not a claim of novelty.
 
-*Related work and what we claim.* Our design follows established ideas (SQL-grounded conversational state [R8], user inspection and editing before execution [R17], attention to ambiguity [R18], approval for consequential actions [R19]). In a limited review we found no source that ties execution approval to a requirement version, but that is a statement about the review, not a claim of novelty (`docs/related-work/`).
+## What the contract does implement
+
+The design response to *drift* (a later message silently replacing an earlier one) and *stale approval* (a statement approved for requirements that have since changed) is a versioned contract. It is implemented in V1.2.1 and asserted by regression tests.
+
+![Plan version, confirmed intent version and approval](figures/article4/a4_versions.png)
+
+**Figure 4. Two version counters: only the analyst moves intent.** *Design diagram: no measurement.* A model turn can propose a revision but never confirm one; an approval is valid for one intent version and one exact statement. Conditions: design as implemented in V1.2.1.
+
+
+**Evidence-bound requirements.** Each requirement is a typed record with the analyst's own quotation, bound by whole words, and every plan column carries a `basis` quoting the words it rests on or marking itself as added.
+
+**Versioned plans.** A change to the plan's core increments the plan version, keeps the earlier plan in history, marks the artifacts built from it stale and clears the plan confirmation.
+
+**Confirmed intent revisions, scoped supersession.** A typed period edit that disagrees with the analyst's words becomes a *proposed* revision: the original requirement stays in force and the build is held. Only the analyst's confirmation supersedes it, the intent version then advances, an earlier confirmed revision of the same requirement and column becomes *superseded* and unconfirmed ones *void*. A model turn can propose and can never confirm; confirming is refused while a model turn is running.
+
+**Single-use, version-bound approvals.** An approval is bound to the exact SQL, the schema fingerprint, the principal and the session. It is refused if its artifact belongs to an earlier intent version ("that query belongs to an earlier version of the plan and can no longer be approved"), and a replay of an approval that was already used changes nothing.
+
+**Fail-closed execution and verification.** If a check fails the result is withheld: nothing is kept, shown or exported.
+
+Regression tests in the repository assert these behaviours, among them that the model cannot confirm or supersede (`test_the_model_cannot_confirm_or_supersede`), that a confirmed revision makes an earlier approval stale (`test_a_confirmed_revision_then_stale_approval_and_execution_integrity`), that a material edit invalidates a pending approval so the statement cannot run (`test_a_material_edit_invalidates_a_pending_approval_and_the_statement_cannot_run`) and that a replayed approval does not run again (`test_an_approval_is_bound_to_its_exact_text_and_is_not_replayed`).
+
+Two scripted screens show the visible side of this. The analyst changes a confirmed period while a statement waits for approval; the plan is rebuilt and the changed item is held because it now contradicts the analyst's words, and the earlier statement and its Approve button are gone.
+
+![Screenshot: the plan after a changed parameter, with the changed item held](figures/article4/shot_b05_plan_after_parameter_change.png)
+
+**Figure 5. A changed parameter: the plan is rebuilt and the item is held.** *Scripted model, synthetic data, real application screen.* The changed item is marked not implemented because it contradicts the analyst's own words (the right-hand column of the table is cut off by the crop of the screen). Conditions: (Journey B).
+
+
+![Screenshot: no approval offered after the change](figures/article4/shot_b05_no_approval_offered.png)
+
+**Figure 6. No approval is offered for the earlier statement.** *Scripted model, synthetic data, real application screen.* The earlier statement and its Approve button are gone and the earlier statement did not run (analytical source reads: 0). Conditions: scripted model, synthetic data (Journey B).
+
+
+**Scope, stated plainly.** The revision mechanism covers *typed period edits on a history column*, the one kind of edit that can contradict a stated requirement in a way the code can read. A quotient, a different operator or a different population has no such machinery: for those, the plan check and the analyst are the only control. That is why the contract did not protect the case above.
+
+**What real-model evidence exists for these mechanisms.** Three things, which should not be blurred.
+
+1. *The sealed paired evaluation did not exercise typed revision confirmation.* Three of four revision dialogues (a changed period, a changed population, added columns) were delivered correctly, which exercises superseding an earlier requirement within a conversation. But the scripted analyst never typed a period edit and never confirmed a proposed revision, so the explicit confirmation step has no record there, and there is no long dialogue.
+2. *Two earlier live runs did exercise it, and succeeded.* Journey J2 of the first regression demonstrations (a conditional window with a typed period revision) and consultation C3 of the seven-consultation diagnostic (a revision of a period filter) each ran a typed period edit followed by an explicit confirmation of the proposed revision, with no model call for those two steps, and published the revised dataset. These are single, development-exposed diagnostic runs, described in the evaluation register (entries F-L1B and F-L1C); their per-run records are in the project's research archive and not in the public repository.
+3. *Neither supports a rate.* The evidence supports no retention rate over long conversations. The mechanisms are proven at the level of code and tests, and thinly on live runs: one confirmed-revision path in each of two diagnostic runs, and none in the sealed evaluation.
+
+### A staged failure, labelled as one
+
+The next screen is not an observed failure. A scripted model was told to attach the analyst's genuine words, "the income", to a column whose source is the credit amount. The quotation is genuine, so the plan is not held, the statement runs, and the page reports 12 of 12 checks passed. Against an independent oracle for the original request, 3,299 of 3,300 rows differ. It illustrates a failure class and cannot be read as a rate.
+
+![Screenshot: 12 of 12 checks passed and the dataset published](figures/article4/shot_c03_published_but_wrong.png)
+
+**Figure 7. Staged illustration: verified and published, and wrong.** *Staged failure illustration.* The page reports 12 of 12 checks passed and the caveat that the checks do not show the definitions match what was meant; against an independent oracle 3,299 of 3,300 rows differ. Conditions: scripted model told to propose the wrong source (a staged failure). Unit: 3,300 rows.
+
+
+## The repair that did not promote
+
+After the diagnostic runs we built a small successor branch (the repairs exist in that branch only; none is in V1.2.1) with five repairs: a single sign authority, a validator that accepts `target = None`, polarity for exclusions with an explicit "outcome not delivered" decision, a rule that after options or a question a build request cannot be answered with free text, and a three-valued capability gate. Against 15 scripted scenarios built from the exposed failures it completed 10/10 supported scenarios correctly against 5/10 for the frozen application, and an independent reviewer reproduced that exactly. It is not evidence of real-model improvement: a scripted scenario replays an imperfect proposal and cannot show whether a different real proposal will arrive.
+
+The live test was fixed in advance. On an independent workload, both arms completed 4/6 supported consultations correctly; the improvement was zero against a required two; both published the one incorrect dataset, the V2F-02 quotient. The branch met 3 of 6 promotion criteria. **Promotion failed**, the branch is preserved as an unsuccessful experiment, and the frozen V1.2.1 remains the released prototype. One repair did work live: a deterministic refusal of an unsupported calendar cohort at zero model calls. Then the sealed evaluation found the same operator defect again in the frozen application, a class the successor had not addressed. The owner's decision was to disclose that defect and not to fix it in the frozen version.
+
+## What generalizes
+
+Item 6 describes what is implemented in V1.2.1; items 2 to 4 are remedies that are proposed and not built; items 1, 5 and 7 are lessons.
+
+1. **Give "verified" a subject, and say it in the message.** Ours said what it verified. The line that saved the system from overclaiming was the line most likely to be skimmed after thirteen green checks.
+2. **A representation gap becomes a silent substitution.** If the plan cannot say what the person said, the system must stop or ask, not round to the nearest operator. This is the central design lesson and it is *proposed, not built*: an explicit "unsupported operation" response, or a quotient operator.
+3. **Redundant representations need a consistency check.** A definition in words and an operator in a field will eventually disagree. Derive one from the other, or compare them. A deterministic check that the operator named in the plan is compatible with the arithmetic words in the quote is proposed, not built.
+4. **Show the words and the operation side by side.** Putting the analyst's quotation next to the compiled operation in the plan view is cheaper than any model check and reaches layer 1. Proposed, not built.
+5. **A model-judged check inherits the blind spot of what it judges.** Do not count it as a second opinion when the judge and the author are the same model reading the same artefact.
+6. **Version the contract and bind approval to the version.** This is implemented, tested and has nothing to say about the failure above, which is a different kind of problem: versioning protects the contract from drifting, not from being wrong when written.
+7. **Scripted tests built from known failures prove the repair, not the system.** Our successor passed its own scenarios and still repeated the failure that mattered.
+
+| | Implemented in V1.2.1 | Proposed, not built |
+|---|---|---|
+| Typed requirements with the analyst's quotation | yes | |
+| Plan versions, stale marking, history | yes | |
+| Confirmed intent revisions for period edits, model cannot confirm | yes | |
+| Approval bound to SQL, access, session and intent version; single use | yes | |
+| Fail-closed verification | yes | |
+| An operator for a per-row quotient, or an "unsupported operation" response | | yes |
+| Deterministic check of operator against the quoted arithmetic words | | yes |
+| Words and compiled operation shown side by side | | yes |
+
+## Limits
+
+Internals are described from code and traces. The failure gallery comes from small, partly development-exposed live runs, and the raw planner output was not kept in the earlier runs, so the planner's side is inferred. The sealed evaluation has 20 supported cases and one run each, and no counterfactual was run on EP1-D02: we do not know why the model chose `product`, whether a different prompt would have produced a quotient, or whether a person would have caught the plan text. The successor was one bounded attempt.
+
+[Article 1](01_inside_queryalchemist.md) puts this failure in the context of the paired evaluation it comes from; [Article 3](03_high_concurrency_llm_analytics.md) shows it recurring at every concurrency level. The code, the preserved record of EP1-D02 and the tests are in the [repository](https://github.com/QiaomuLi150/QueryAlchemist/tree/v1.2.1-research-prototype/evaluation/evidence/live/ep1/attempt2).
 
 ## References
 
-[R8] Yu et al., *CoSQL* (EMNLP 2019). [R17] Tian et al., *Interactive Text-to-SQL Generation via Editable Step-by-Step Explanations* (EMNLP 2023). [R18] Bhaskar et al., *Benchmarking and Improving Text-to-SQL Generation under Ambiguity* (EMNLP 2023). [R19] OWASP, *LLM06:2025 Excessive Agency*. [R20] Anthropic, *Building effective agents*. [R21] Anthropic, *How we built our multi-agent research system*. All abstract-level or page-level, as listed in `docs/related-work/REFERENCE_VERIFICATION.md`.
-
-*Evidence: register entries F-EP1, F-EP3C, F-L1B, F-L1C, F-L1D, V2F-S, V2F-L; the preserved per-run record of EP1-D02; `nl2sql/m22/verify.py` and `consultant.py` in the frozen runtime.*
+- [R8] T. Yu et al. CoSQL: a conversational text-to-SQL challenge towards cross-domain natural language interfaces to databases. <https://arxiv.org/abs/1909.05378> (abstract only: includes a task of SQL-grounded dialogue-state tracking).
+- [R17] Y. Tian et al. Interactive text-to-SQL generation via editable step-by-step explanations. <https://arxiv.org/abs/2305.07372> (abstract and body sections 1 and 3: users edit a step-by-step explanation of a generated query to fix errors).
+- [R18] A. Bhaskar et al. Benchmarking and improving text-to-SQL generation under ambiguity. <https://arxiv.org/abs/2310.13659> (abstract only).
+- [R19] OWASP Gen AI Security Project. LLM06:2025 Excessive Agency. <https://genai.owasp.org/llmrisk/llm062025-excessive-agency/> (full page read: limit what an LLM component may call, and require human approval for high-impact actions).
+- [R20] Anthropic Engineering. Building effective agents. <https://www.anthropic.com/engineering/building-effective-agents> (full page read).

@@ -1,0 +1,277 @@
+{
+ "prompt": "Which of our customers might struggle to repay? Give me, for each applicant, the income and the number of bureau credits opened more than 365 days before the application.",
+ "options": [
+  {
+   "title": "Option 1: a descriptive dataset",
+   "feasibility": "feasible",
+   "limitations": []
+  },
+  {
+   "title": "Option 2: a forecasting dataset",
+   "feasibility": "unsupported",
+   "limitations": []
+  }
+ ],
+ "state_before_approval": "awaiting_approval",
+ "approve_result": {
+  "action": "published",
+  "guidance": true
+ },
+ "plan": {
+  "title": "Repayment risk",
+  "approach_type": "descriptive",
+  "grain": "applicant",
+  "unit_table": "hc.application",
+  "group_by": [],
+  "population": "All applicants",
+  "population_filter": "",
+  "target": "",
+  "columns": [
+   {
+    "name": "income",
+    "definition": "applicant income",
+    "sources": [
+     "hc.application.amt_income_total"
+    ],
+    "aggregation": "none",
+    "when_no_rows": "not_applicable",
+    "filters": [],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "the income"
+    }
+   },
+   {
+    "name": "n_credits",
+    "definition": "number of bureau credits, 0 if none",
+    "sources": [
+     "hc.bureau.sk_id_bureau"
+    ],
+    "aggregation": "count",
+    "when_no_rows": "zero",
+    "filters": [
+     {
+      "column": "hc.bureau.days_credit",
+      "op": "<",
+      "values": [
+       "-365"
+      ]
+     }
+    ],
+    "window": null,
+    "basis": {
+     "kind": "requested",
+     "status": "requested",
+     "evidence": "words",
+     "quote": "the number of bureau credits opened more than 365 days before the application"
+    }
+   }
+  ],
+  "temporal": "history before application",
+  "unit_grain": "one row per applicant",
+  "include_unknown_outcomes": false,
+  "output": {
+   "mode": "exact",
+   "by": "model",
+   "left_out": [],
+   "dropped": [],
+   "pending": [],
+   "unmet": [],
+   "excluded": []
+  }
+ },
+ "statement_shown_for_approval_equals_exported_query_sql": false,
+ "export_files": [
+  "dataset.csv",
+  "query.sql",
+  "specification.json"
+ ],
+ "dataset_header": [
+  "sk_id_curr",
+  "income",
+  "n_credits"
+ ],
+ "dataset_rows": 3300,
+ "spec_keys": [
+  "approval_digest",
+  "columns",
+  "columns_missing_from_the_dataset",
+  "complete",
+  "decisions",
+  "delivery",
+  "guidance",
+  "incomplete_reason",
+  "left_out",
+  "objective",
+  "options_offered",
+  "output_contract",
+  "plan",
+  "profile",
+  "requirements",
+  "row_limit",
+  "rows",
+  "run_id",
+  "schema_fingerprint",
+  "validated",
+  "validation",
+  "verification",
+  "workspace_version"
+ ],
+ "output_contract": {
+  "mode": "exact",
+  "by": "model",
+  "columns": [
+   "sk_id_curr",
+   "income",
+   "n_credits"
+  ],
+  "left_out": [],
+  "grounding": {
+   "income": {
+    "kind": "requested",
+    "status": "requested",
+    "evidence": "words",
+    "quote": "the income"
+   },
+   "n_credits": {
+    "kind": "requested",
+    "status": "requested",
+    "evidence": "words",
+    "quote": "the number of bureau credits opened more than 365 days before the application"
+   }
+  },
+  "unmet": [],
+  "excluded": []
+ },
+ "checks": {
+  "checks": [
+   {
+    "id": "complete_result",
+    "status": "pass",
+    "detail": "3,300 rows, the whole result"
+   },
+   {
+    "id": "required_columns",
+    "status": "pass",
+    "detail": "all 3 planned columns present"
+   },
+   {
+    "id": "projection_exact",
+    "status": "pass",
+    "detail": "exactly the 3 columns of the plan, in its order: the fields the user listed"
+   },
+   {
+    "id": "entity_grain",
+    "status": "pass",
+    "detail": "one row per (sk_id_curr): no duplicates"
+   },
+   {
+    "id": "population",
+    "status": "pass",
+    "detail": "exactly the 3,300 applicants of the stated population"
+   },
+   {
+    "id": "sample_size",
+    "status": "pass",
+    "detail": "3,300 rows"
+   },
+   {
+    "id": "missing_values",
+    "status": "pass",
+    "detail": "no column is more than 40% missing"
+   },
+   {
+    "id": "timing",
+    "status": "pass",
+    "detail": "history used is dated before the application: hc.bureau (all 8,579 rows are dated before the application (latest days_credit_update -1, latest days_credit -366 days))"
+   },
+   {
+    "id": "feature_lineage",
+    "status": "pass",
+    "detail": "2 of 2 columns traced to the planned tables"
+   },
+   {
+    "id": "value_ranges",
+    "status": "pass",
+    "detail": "1 aggregated column(s) lie within the possible range of their source"
+   },
+   {
+    "id": "reviewed_operator",
+    "status": "pass",
+    "detail": "the approved statement is the reviewed operators' computation of this plan; 2 column(s) computed from their confirmed definitions (the operators are tested against an independent oracle; values are not recomputed at run time)"
+   },
+   {
+    "id": "sql_logic",
+    "status": "pass",
+    "detail": "no column borrowed from an outer query, no match between different identifiers, no partial record identifier, no balance summed over months, no applicant dropped that the plan keeps, no delinquent measure computed without its condition"
+   }
+  ],
+  "lineage": [
+   {
+    "column": "income",
+    "planned": [
+     "hc.application.amt_income_total"
+    ],
+    "sql_reads": [
+     "hc.application.amt_income_total"
+    ]
+   },
+   {
+    "column": "n_credits",
+    "planned": [
+     "hc.bureau.sk_id_bureau"
+    ],
+    "sql_reads": [
+     "hc.bureau.sk_id_bureau"
+    ]
+   }
+  ],
+  "coverage": [
+   {
+    "column": "income",
+    "how": "computed by a reviewed operator from its confirmed definition"
+   },
+   {
+    "column": "n_credits",
+    "how": "computed by a reviewed operator from its confirmed definition"
+   }
+  ],
+  "ok": true,
+  "failed": [],
+  "unestablished": [],
+  "warnings": [],
+  "unplanned": [],
+  "timings": {
+   "population_reference": 0.01,
+   "value_checks": 0.0,
+   "lineage": 0.02,
+   "timing_counterfactual": 0.02,
+   "semantic_checks": 0.0,
+   "feature_references": 0.0,
+   "sql_checks": 0.0
+  },
+  "computation": "reviewed_operators",
+  "methodology": {
+   "verified": [
+    "Row grain: one row per (sk_id_curr): no duplicates.",
+    "Population: exactly the 3,300 applicants of the stated population.",
+    "Timing of hc.bureau: all 8,579 rows are dated before the application (latest days_credit_update -1, latest days_credit -366 days).",
+    "There are no calendar dates, so out-of-time validation, trends and forecasting are not possible with this data."
+   ],
+   "assumed": [
+    "Application attributes (income, family, housing, contract type, ages) come from the application and are assumed to be known when it was made.",
+    "History rows dated before the application are assumed to have been recorded by then (no later corrections or reporting delays)."
+   ],
+   "unresolved": [
+    "When the external scores ext_source_1/2/3 were computed is not documented. Using them assumes they were available at the application; if they were computed later they leak information.",
+    "The outcome is known only for loans that were granted, so anything learnt about it describes granted loans, not every applicant who might apply (no reject inference).",
+    "hc.bureau: days_credit_enddate is the scheduled end and can lie after the application; it is a contract term, not later information. Whether the SQL handles this is not checked automatically; see the SQL tab.",
+    "Aggregated columns (n_credits) come from the approved SQL. They were checked for value ranges and for rows without history, not recomputed independently against their written definitions.",
+    "631 of 3,300 rows have no rows in hc.bureau; for them n_credits is 0, which cannot be told apart from 'none happened'."
+   ]
+  }
+ }
+}

@@ -44,13 +44,13 @@ The approved-to-delivered path has these stages, each with its own timer in the 
 
 **Correctness first: {{ep2.digest_ok}} of {{ep2.runs}} delivered datasets equalled the oracle.** The reviewer re-parsed every raw record and found the same {{ep2.digest_ok}}.
 
-![Figure 1: source volume versus governed and direct latency](../../figures/fig1_source_volume_latency.png)
+![Figure 1: source volume versus governed and direct latency](../../../figures/fig1_source_volume_latency.png)
 
 *Source volume.* At about 1,000 delivered rows, going from 1 M to 10 M source rows (10x) multiplies governed latency by {{a.src_growth_x.F|.2f}} (filter), {{a.src_growth_x.J|.2f}} (multi-table) and {{a.src_growth_x.T|.2f}} (temporal), because those plans reach their rows through indexes; the grouped plan, which scans, grows nearly linearly (direct execution {{a.dir.1m.G:fixed|.3f}} s to {{a.dir.10m.G:fixed|.3f}} s).
 
 *What governance adds* is mostly a fixed cost plus a part that grows with the data. At the smallest tier the governed path is {{a.ratio.10k.F:all|.0f}}x to {{a.ratio.10k.J:all|.0f}}x slower than direct execution, because {{a.gov.10k.F:all|.2f}} to {{a.gov.10k.J:all|.2f}} s of fixed work dwarfs a {{a.dir.10k.F:all|.3f}} to {{a.dir.10k.J:all|.3f}} s query. At {{a.src.10m|,}} aggregate source rows the ratio ranges from {{a.ratio.10m.J:100000|.1f}}x (multi-table, 100,000 rows delivered) to {{a.ratio.10m.F:1000|.1f}}x (filter, 1,000 rows), and the absolute governed latency is {{a.gov.10m.F:1000|.2f}} s to {{a.gov.10m.J:all|.1f}} s depending on what is delivered. The ratio shrinks because the floor grows while the fixed cost does not; it is not evidence that governance gets cheaper in absolute terms.
 
-![Figure 2: delivered volume versus stage costs](../../figures/fig2_delivered_volume_costs.png)
+![Figure 2: delivered volume versus stage costs](../../../figures/fig2_delivered_volume_costs.png)
 
 *Delivered volume* is the stronger driver: at {{a.src.10m|,}} source rows, 1,000 to {{a.delivered_all.J|,.0f}} delivered rows multiplies governed time by x{{a.deliv_growth_x.F|.1f}} (filter), x{{a.deliv_growth_x.J|.1f}} (multi-table) and x{{a.deliv_growth_x.T|.1f}} (temporal). Between 10,000 and 100,000 delivered rows each extra 1,000 rows costs {{a.marg_gov_ms_per_1000.F|.0f}}, {{a.marg_gov_ms_per_1000.J|.0f}} and {{a.marg_gov_ms_per_1000.T|.0f}} ms governed against {{a.marg_dir_ms_per_1000.F|.1f}}, {{a.marg_dir_ms_per_1000.J|.1f}} and {{a.marg_dir_ms_per_1000.T|.1f}} ms direct. Whole-path throughput at the largest tier is {{a.thr_rows_s.10m.F:all|,.0f}} delivered rows per second (filter) and {{a.thr_rows_s.10m.J:all|,.0f}} (multi-table).
 
@@ -66,11 +66,11 @@ The approved-to-delivered path has these stages, each with its own timer in the 
 
 Materialization is the conversion of the fetched rows to a frame plus saving the workspace record; the direct arm has no equivalent. Export is the zip of the three files; the direct arm writes one CSV in {{a.stage10m.J:100000.direct_csv_write_s|.2f}} s for the multi-table plan at 100,000 rows.
 
-![Figure 3: where verification time goes](../../figures/fig3_verification_breakdown.png)
+![Figure 3: where verification time goes](../../../figures/fig3_verification_breakdown.png)
 
 *Verification dominates the feature plans.* It is {{a.valshare.10m.J:100000|.0f}}% of the approval step for the multi-table plan (100,000 rows) and {{a.valshare.10m.T:100000|.0f}}% for the temporal plan, but {{a.valshare.10m.F:100000|.0f}}% for plain filtering; executing the approved statement is only {{a.exec_share.10m.J:100000|.0f}}% of the approval at that point. One check accounts for {{a.cf_share_of_validate_J100000|.0f}}% of verification there: the timing counterfactual ({{a.cf.10m.J:100000|.1f}} s of {{ep2.j100000_10m_stages.validate|.1f}} s). Because it reads source data, it grows with source volume as well as delivered volume: for the same 1,000 delivered rows its median is {{ep2.timing_counterfactual_J1000_by_tier_s.100k|.2f}} s at {{a.src.100k|,}} source rows, {{ep2.timing_counterfactual_J1000_by_tier_s.1m|.2f}} s at {{a.src.1m|,}} and {{ep2.timing_counterfactual_J1000_by_tier_s.10m|.2f}} s at {{a.src.10m|,}}. A governed approval issues {{a.pg_statements.J:100000.total}} PostgreSQL statements, {{a.pg_statements.J:100000.source_reads}} of which read source data (the direct arm runs one by construction). If one wanted to make this path cheaper, the evidence says to look at that check first, not at the query. We did not change it.
 
-![Figure 4: CPU and memory](../../figures/fig4_cpu_memory.png)
+![Figure 4: CPU and memory](../../../figures/fig4_cpu_memory.png)
 
 *CPU and memory.* With default settings the application burned {{a.app_cpu.J:100000.G|.0f}} CPU-seconds to deliver the multi-table dataset at 100,000 rows in {{a.wall.J:100000.G|.1f}} s of wall time; pinning the numeric libraries to one thread cut that to {{a.app_cpu.J:100000.G1|.1f}} CPU-seconds with wall time {{a.wall.J:100000.G1|.1f}} s. Across the six large cells the default used {{ep2.cpu_ratio_min|.1f}}x to {{ep2.cpu_ratio_max|.1f}}x the CPU of the pinned configuration, while its wall time was {{ep2.wall_ratio_min|.2f}}x to {{ep2.wall_ratio_max|.2f}}x that of the pinned one (never shorter): on a shared host that is wasted energy and stolen cores. Memory is not the constraint: the application's peak resident memory over all {{ep2.runs}} runs was {{ep2.max_app_rss_mb|.0f}} MB; PostgreSQL's tree peaked at {{ep2.max_pg_pss_mb|.0f}} MB proportional memory at default settings.
 
