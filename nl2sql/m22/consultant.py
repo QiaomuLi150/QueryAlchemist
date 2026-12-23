@@ -22,6 +22,21 @@ from . import windows as W
 
 APPROACHES = ["descriptive", "segmentation", "utilization_analysis", "payment_behavior", "factor_analysis", "classification", "regression", "forecasting", "survival", "other"]
 NEEDS_CALENDAR = {"forecasting": "forecasting needs a calendar time series", "survival": "survival analysis needs event times"}
+
+# A row-level quotient of two columns is outside the plan vocabulary (combine: difference, sum, product; divide_by is a constant), so a column whose OWN quoted
+# words ask for one is stopped instead of being given another operator (EP1-D02: "divided by" was planned as a product and published after 13 of 13 checks).
+_DIVISION_WORDS = re.compile(r"\bdivided\s+by\b|\bdivide\b|\bdivision\b|\bquotient\b|\bratio\b|\s/\s", re.I)
+_DIVIDED_BY_CONSTANT = re.compile(r"\bdivided\s+by\s+[-+]?\d", re.I)           # "divided by 12" is the supported constant divisor
+
+
+def division_request(col: dict, sources: list[str]) -> str:
+    """The division word in the column's own quote when the column combines two or more source columns row by row ("" otherwise)."""
+    basis = col.get("basis")
+    quote = basis.get("quote") if isinstance(basis, dict) else ""
+    if not isinstance(quote, str) or len(set(sources)) < 2 or col.get("aggregation") not in (None, "none", "other"):
+        return ""
+    m = _DIVISION_WORDS.search(_DIVIDED_BY_CONSTANT.sub(" ", quote))
+    return m.group(0).strip() if m else ""
 FEASIBILITY = ["feasible", "conditional", "unsupported"]
 
 
@@ -393,6 +408,11 @@ def check_plan(plan: dict, disc, notes: list | None = None) -> tuple[dict, list[
             problems.append(f"column {name}: unknown source(s) {', '.join(bad)}")
         if name in seen:
             problems.append(f"column {name} is defined twice")
+        said = division_request(c, sources)
+        if said:
+            problems.append(f"column {name}: your words ask to divide one column by another ({said!r} in {c['basis']['quote']!r}), which this version cannot compute: its operators are "
+                            "difference, sum and product, plus a constant divisor. Do not substitute one of them, because that would deliver a different number; tell the user this is "
+                            "unsupported (action ask) and offer each part as its own column, or a difference, sum or product")
         if p["target"] and p["target"] in sources and p["grain"] != "group":
             problems.append(f"column {name} is derived from the target: that leaks the outcome into the features")
         seen.add(name)
