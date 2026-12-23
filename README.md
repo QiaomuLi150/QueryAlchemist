@@ -107,7 +107,7 @@ python scripts/release/demo_offline.py A   # interactive: the journey shown abov
 python -m pytest -q tests/test_v121_corrections.py
 ```
 
-Run as a non-root user; nothing above needs a GPU or a model (the model-backed configuration needs an OpenAI-compatible endpoint you provide: [`INSTALL.md`](docs/guide/INSTALL.md)). `app/` and `nl2sql/` are byte-identical to commit `fdd33505765ec67db6b374878a905a2c0ecc652a` ([`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json)); held-out references are not distributed.
+Run as a non-root user; nothing above needs a GPU or a model (the model-backed configuration needs an OpenAI-compatible endpoint you provide: [`INSTALL.md`](docs/guide/INSTALL.md)). `app/` and `nl2sql/` are the frozen V1.2.1 runtime (commit `fdd33505765ec67db6b374878a905a2c0ecc652a`) with one lint-only cleanup on `main` (unused imports and variables removed in 19 files, no behaviour change); the release tag is byte-identical to the frozen commit ([`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json)); held-out references are not distributed.
 
 ## Scope and limitations
 

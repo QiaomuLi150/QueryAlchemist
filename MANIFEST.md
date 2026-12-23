@@ -1,6 +1,6 @@
 # Manifest: what is in this repository, and what was left out
 
-The application under `app/` and `nl2sql/` is **byte-identical** to the frozen commit `fdd33505765ec67db6b374878a905a2c0ecc652a`; the file hashes are in [`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json).
+The application under `app/` and `nl2sql/` is the frozen V1.2.1 runtime (commit `fdd33505765ec67db6b374878a905a2c0ecc652a`) with one lint-only cleanup on `main`: unused imports and variables removed in 19 files, no behaviour change. The release tag `v1.2.1-research-prototype` is **byte-identical** to the frozen commit; the file hashes in [`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json) are those of the frozen commit.
 
 ## Reading paths
 

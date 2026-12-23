@@ -2,7 +2,7 @@
 
 This repository was built as a separate release copy. No original evidence, receipt or frozen source file was changed to produce it.
 
-- **Application code** (`app/`, `nl2sql/`) is byte-identical to the frozen commit; this was verified file by file when the copy was built.
+- **Application code** (`app/`, `nl2sql/`) was byte-identical to the frozen commit when the copy was built (verified file by file; the release tag still is). On `main` it differs only by a lint cleanup in 19 files: unused imports and variables removed, no behaviour change.
 - **Receipts** (raw measurement records) are copied byte-for-byte, or excluded when they embed a local command line or path. They are never edited.
 - **Code and prose** copied from the working tree carry only these rewrites: absolute local paths become repository-relative; internal reviewer and implementer role names become generic role names; links to files that are not in this repository are marked as pointing to the research archive.
 - **Excluded:** per-milestone development records and scripts of earlier stages, internal release-governance and review-process documents, restricted evidence and the placeholder licence text.
