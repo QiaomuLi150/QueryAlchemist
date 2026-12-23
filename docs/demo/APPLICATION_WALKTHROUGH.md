@@ -128,7 +128,7 @@ The analyst, reading the source of the column named `income`, asks for a revisio
 
 ### 4.4 The live counterpart
 
-The scripted failure above is a staged illustration. The same class of failure occurred with a live model in the sealed evaluation: a column requested as a ratio ("divided by") was published as a product, after passing 13 of 13 checks, and a ratio of two columns was published as a difference in an earlier workload. The plan vocabulary of this version has no per-row quotient, and the verifier checks computation against the confirmed plan, never the plan against the analyst's words. No screenshot of the live failure exists; it is documented from the recorded plan, statement and message in [Article 4](../articles/04_versioned_intent_contracts.md#61-the-multiplication-versus-division-error-ep1-d02).
+The scripted failure above is a staged illustration. The same class of failure occurred with a live model in the sealed evaluation: a column requested as a ratio ("divided by") was published as a product, after passing 13 of 13 checks, and a ratio of two columns was published as a difference in an earlier workload. The plan vocabulary of this version has no per-row quotient, and the verifier checks computation against the confirmed plan, never the plan against the analyst's words. No screenshot of the live failure exists; it is documented from the recorded plan, statement and message in [Article 4](../articles/04_versioned_intent_contracts.md#the-recorded-trace).
 
 ## Reproducing the journeys
 

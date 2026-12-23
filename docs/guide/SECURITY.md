@@ -46,4 +46,4 @@ check; it does not mean the class of problem is closed in general.
 
 ## Reporting
 
-This repository has no security reporting channel yet; that is an open owner decision (`release/OWNER_CHECKLIST.md`).
+This repository has no dedicated security reporting channel. It is a research prototype with no supported deployment.

@@ -4,62 +4,45 @@
 
 Through conversation, QueryAlchemist helps a data scientist turn an evolving modeling objective into a verified, model-ready dataset. It agrees a typed specification with the analyst, shows the exact SQL for approval, runs it read-only, checks the result and delivers the dataset with the specification behind it. It is a domain-specific research prototype, evaluated on synthetic consumer-credit-style relational data.
 
-[Demonstration](#application-demonstration) · [Architecture](#architecture-and-engineering-design) · [Evaluation](#evaluation-and-scalability) · [Articles](#engineering-articles) · [Quick start](#quick-start-and-reproduction) · [Limitations](#scope-and-limitations)
+[Problem](#the-problem) · [Contributions](#engineering-contributions) · [Architecture](#architecture) · [Results](#evaluation-highlights) · [Articles](#engineering-articles) · [Repo map](#repository-map) · [Demo](#application-demonstration) · [Quick start](#quick-start-and-reproduction) · [Limitations](#scope-and-limitations)
 
-## Motivation
+- **Built:** typed dataset specifications agreed in conversation; SQL compiled by reviewed code, not the model; exact-statement approval; read-only execution; verification against the confirmed plan; reproducible delivery.
+- **Measured:** a sealed paired comparison with direct text-to-SQL; data-plane scaling to 10,027,398 rows; scripted control-plane concurrency; real-model serving and concurrent consultations.
+- **Found:** growing the source data tenfold raised governed latency 1.56 to 2.14 times at about 1,000 delivered rows (scripted, offline); model inference is the likely limit under concurrency; no correctness advantage over direct text-to-SQL (14 of 20 supported cases against 19 of 20, not statistically significant); and one dataset that passed every check yet was wrong for the request.
+- **Articles:** [Beyond Text-to-SQL](docs/articles/01_inside_queryalchemist.md) · [Scaling Governed Analytics to Ten Million Records](docs/articles/02_scaling_the_data_plane.md) · [Scaling an LLM Analytics System](docs/articles/03_high_concurrency_llm_analytics.md) · [When Verified SQL Is Still Wrong](docs/articles/04_versioned_intent_contracts.md)
 
-Before any model is trained, data scientists work out what data exists, who is in the population, how a row is defined and which features may look back in time. The work is iterative: a changed requirement means redoing earlier work.
+## The problem
 
-QueryAlchemist supports that process through continuous conversation instead of translating one question into one query. In single-turn text-to-SQL the model writes the SQL and the user reads a result. Here the model proposes typed plans, reviewed code writes the SQL, and the analyst confirms the plan and approves the exact statement.
+Before a model is trained, a data scientist turns an objective ("which customers might struggle to repay?") into a table, and every step is a decision: the **population** (who is in, who is held out), the **observation grain** (one row per applicant, not per credit), how each **feature** is aggregated, the **historical window** it may look back over (never past the event it predicts) and what a **missing value** means (no bureau record: NULL or zero?). The decisions are iterative, and a changed requirement invalidates earlier work.
 
-## Application demonstration
+Single-turn text-to-SQL answers one question with one query and keeps no agreed specification. A revised requirement leaves earlier SQL and datasets in place, and a statement that runs and returns plausible rows can still have changed the grain, leaked future history or turned a zero into a NULL. QueryAlchemist makes the dataset specification, not the query, the object the conversation produces: the model proposes typed plans, reviewed code writes the SQL, and the analyst confirms the plan and approves the exact statement.
 
-The screens are the real Streamlit application on a synthetic lending database, driven by a **scripted model** that replays fixed replies. They show what the application does with a proposal, not how a live model behaves (that is measured under [Evaluation](#evaluation-and-scalability)).
+## Engineering contributions
 
-**Define the dataset → Review the SQL → Receive the dataset**
+Engineering decisions, not claims of novelty or superiority. Each entry says what the mechanism achieves and where it stops.
 
-![Panel 1, define the dataset: the objective, the feasibility assessment and the typed specification with each column tied to the user's own words](docs/demo/screenshots/panels/demo_1_define_the_dataset.png)
+- **Conversational dataset specification.** The objective becomes a typed plan (population, grain, column sources, aggregations, historical windows, missing-value rule), each column tied to the analyst's own words. *Limit:* the operator vocabulary is small by design; a per-row quotient, for one, cannot be expressed. [Article 1](docs/articles/01_inside_queryalchemist.md)
+- **Interpretation separated from execution.** The model proposes one typed action per call and executes nothing; by default it writes none of the delivery SQL (an opt-in model-SQL route is off and sits behind the same approval). *Limit:* only the plan check and the analyst stop a wrong but representable plan. [ADR-0001](docs/adr/0001-separate-planning-from-computation.md)
+- **Versioned intent contracts.** Each change to a plan's core makes dependent SQL and datasets stale; a requirement is superseded only by a revision the analyst confirms, never by a model turn. *Limit:* implemented for typed period edits only. [Article 4](docs/articles/04_versioned_intent_contracts.md#what-the-contract-does-implement)
+- **Governed SQL and authorization.** A single-use approval bound to the exact statement, schema, principal and session; a read-only role with a statement timeout and row cap; reads reconciled with approved statements. *Limit:* reconciliation is in aggregate, not per principal, and session-start sampling sits outside the gate. [Authorization boundary](docs/authorization/BOUNDARY.md)
+- **Verification and reproducible delivery.** Delivered rows are recomputed from the confirmed plan and a failing result is withheld; delivery is the dataset, its SQL and a specification of the plan, checks and approval. *Limit:* the data match the plan, not necessarily what the analyst meant. [SQL engine guide](docs/guide/SQL_ENGINE.md)
+- **Layer-by-layer scalability.** The data plane, the control plane and model serving are measured separately; in the first two, a result counts only if the delivered dataset equals an independent oracle. *Limit:* tested ranges only. [Article 2](docs/articles/02_scaling_the_data_plane.md), [Article 3](docs/articles/03_high_concurrency_llm_analytics.md)
+- **Comparative evaluation and failure analysis.** A sealed paired comparison with direct text-to-SQL; stopped attempts, corrected benchmarks and a repair that failed its promotion criteria are published with the results. [Evaluation report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md)
 
-*The analyst states an objective. The application separates what the data supports from what it does not and proposes a typed specification, each column carrying the analyst's own words.*
+## Architecture
 
-![Panel 2, review the SQL: the exact statement, the conditions it applies and the approval bound to it](docs/demo/screenshots/panels/demo_2_review_the_sql.png)
+![System architecture: model-assisted interpretation with a review loop produces a versioned intent contract; deterministic code compiles, approves, executes, verifies and delivers](docs/articles/figures/article1/a1_architecture_article.png)
 
-*Reviewed operators, not the model, write the statement; the approval is bound to it. The statement has not run and no analytical read of the source tables has occurred (session-start catalogue sampling is separate). Long statements scroll sideways.*
+The model interprets: it proposes one typed action per model call in a loop where the analyst reviews, revises and confirms. Once the contract is confirmed, deterministic code compiles the SQL, binds the approval, executes read-only and verifies, against the confirmed contract and not against what the analyst meant. Nine [decision records](docs/adr/) give the reasoning and the alternatives rejected, for example [planning separate from computation](docs/adr/0001-separate-planning-from-computation.md), [one approval-bound execution gateway](docs/adr/0002-approval-bound-gateway.md) and [no automatic semantic repair loop](docs/adr/0006-narrow-checking-no-repair-loop.md). See also [`CONSULTANT.md`](docs/CONSULTANT.md) and the component-level [`fig0_architecture.png`](figures/fig0_architecture.png).
 
-![Panel 3, receive the dataset: the published dataset, the checks that passed and the application's statement of what they do not show](docs/demo/screenshots/panels/demo_3_receive_the_dataset.png)
+## Evaluation highlights
 
-*The dataset arrives with its checks and the application's own caveat that they do not show the definitions match what the analyst meant.*
+All results are from the frozen application (V1.2.1) on synthetic data and derive from the raw receipts shipped here. Each is labelled *scripted* (no model latency) or *real model* (a live model on one shared GPU, small samples); the two are never combined.
 
-The [application walkthrough](docs/demo/APPLICATION_WALKTHROUGH.md) adds revision, stale approvals, an unsupported objective and a known semantic failure.
-
-## Architecture and engineering design
-
-![QueryAlchemist system architecture: a model-assisted interpretation stage with an iterative review loop produces a versioned intent contract; deterministic application code compiles, approves, executes, verifies and delivers](figures/fig0b_architecture_overview.png)
-
-The model interprets: it proposes one typed action per model call in a loop where the analyst reviews, revises and confirms. Once the contract is confirmed, deterministic code compiles the SQL, binds the approval, executes read-only and verifies; the model writes none of the SQL on this path. Verification checks a dataset against the confirmed contract, not against what the analyst meant. Detail: [`fig0_architecture.png`](figures/fig0_architecture.png), [SVG](figures/fig0b_architecture_overview.svg).
-
-Engineering decisions, not claims of novelty or superiority:
-
-- **Structured planning:** typed actions over the catalog the user may read ([Article 1](docs/articles/01_inside_queryalchemist.md#the-architecture)).
-- **Plan versions and confirmed intent:** each plan change is a new version that makes dependent SQL and datasets stale. The analyst's stated requirement is superseded only by a revision the analyst confirms; a model turn can propose one, never confirm it ([Article 4](docs/articles/04_versioned_intent_contracts.md#what-the-contract-does-implement)).
-- **Deterministic compilation:** reviewed operators write the SQL; the verifier recomputes from structured fields ([SQL engine](docs/guide/SQL_ENGINE.md)).
-- **Approval and execution:** a single-use approval bound to the exact SQL, schema, principal and session and voided when the contract changes; read-only execution, with reads reconciled to approved statements and application-initiated reads reported separately ([walkthrough](docs/demo/APPLICATION_WALKTHROUGH.md#2-revising-a-requirement-and-the-stale-approval), [authorization boundary](docs/authorization/BOUNDARY.md)).
-- **Separate scalability layers:** data plane, control plane and inference measured on their own ([Article 2](docs/articles/02_scaling_the_data_plane.md), [Article 3](docs/articles/03_high_concurrency_llm_analytics.md)).
-
-## Evaluation and scalability
-
-All results are from the frozen application (V1.2.1) on synthetic data, derived from raw receipts shipped here.
-
-<table>
-<tr>
-<td><b>10,027,398</b><br>synthetic source rows in aggregate across 7 tables<br><i>offline, data plane</i></td>
-<td><b>546 / 546</b><br>correct data-plane benchmark runs, deterministic plans<br><i>offline, data plane</i></td>
-</tr>
-<tr>
-<td><b>552.6</b><br>correct scripted workflows per minute at 8 processes and 32 sessions<br><i>scripted model, <b>control plane only</b></i></td>
-<td><b>3.71×</b><br>correct-dataset throughput at 8 concurrent real-model consultations, relative to sequential<br><i>live model, one shared GPU</i></td>
-</tr>
-</table>
+- **Data plane (scripted, offline).** 546 of 546 runs delivered a dataset equal to an independent pandas oracle, on synthetic databases of up to 10,027,398 rows over 7 tables. Growing the database tenfold at about 1,000 delivered rows raised governed latency 1.56 to 2.14 times; delivering 211 times more rows raised it 4.3 to 8.8 times. The governed path costs 51 to 83 times direct execution at the smallest tier and 5.1 to 10.8 times at the largest, because of a fixed floor; at the largest delivered size verification is the largest stage for the multi-table and temporal plans. Pinning numeric-library threads cut CPU 2.5 to 5.6 times. Figures: [Article 2](docs/articles/02_scaling_the_data_plane.md).
+- **Control plane (scripted model).** 5,663 of 5,663 workflows correct with 0 isolation violations; 552.6 correct workflows per minute at 8 processes and 32 sessions, a control-plane figure and not model throughput. [Article 3](docs/articles/03_high_concurrency_llm_analytics.md)
+- **Real model (shared GPU, small samples).** Served alone, aggregate output rose from 27.6 to 86.4 tokens per second from 1 to 8 clients as the time to the first token grew. Whole consultations delivered 0.34, 0.96 and 1.28 correct datasets per minute at 1, 4 and 8 in flight (3.71 times sequential); inference is the likely limit, and nothing above 8 was measured.
+- **Authorization and verification.** Three simultaneous approvers produced one execution in 96 of 96 runs (scripted). No unauthorized analytical read after session start was found in the audited runs (reconciled in aggregate, not per principal; about 47 session-start catalogue samples per session are reported separately). Verification withheld one wrong result and passed one wrong dataset: a requested ratio published as a product after 13 of 13 checks. [Article 4](docs/articles/04_versioned_intent_contracts.md)
 
 **Against direct LLM-to-SQL** (the same model writing the SQL directly, on the same sealed workload of 24 consultations, 20 of them supported):
 
@@ -69,38 +52,48 @@ All results are from the frozen application (V1.2.1) on synthetic data, derived 
 | Incorrect publications | 1/24 | 1/24 |
 | Model calls, completion tokens (supported cases) | 2.7×, 19.8× | 1×, 1× |
 
-**No correctness advantage was established.** Where the two differed, direct SQL alone was correct on 6 cases and QueryAlchemist alone on 1 (exact p = 0.125), and QueryAlchemist used materially more inference: over all 24 consultations, 2.25× the calls and 15.6× the completion tokens. Neither superiority nor equivalence is claimed.
+**No correctness advantage was established.** Where the two differed, direct SQL alone was correct on 6 cases and QueryAlchemist alone on 1 (exact p = 0.125, not significant), and QueryAlchemist used materially more inference: over all 24 consultations, 2.25× the calls and 15.6× the completion tokens. Neither superiority nor equivalence is claimed.
 
-![Data-plane latency versus source volume for four plan families, governed and direct, up to 10,027,398 source rows](figures/readme_excerpts/readme_fig1_data_plane.png)
+![Real-model correct datasets per minute and call latency at 1, 4 and 8 concurrent consultations](docs/articles/figures/article3/a3_fig9_workflows.png)
 
-*Governed latency rises gently with source volume. Across the 10,027,398-row tier it is 0.6 to 12 s, 5 to 11 times direct execution.*
+*Real model, one shared GPU, one run per level; 19 of 20 consultations had the same outcome class at every level.*
 
-| Concurrent real-model consultations | 1 | 4 | 8 |
-|---|---|---|---|
-| Correct datasets per minute | 0.3438 | 0.9624 | 1.2763 |
-| Relative to sequential | 1.00× | 2.80× | 3.71× |
-
-![Real-model correct datasets per minute and model-call latency at 1, 4 and 8 concurrent consultations](figures/readme_excerpts/readme_fig9_concurrency.png)
-
-*19 of 20 consultations had the same outcome class at every level. Nothing above 8 concurrent consultations was measured.*
-
-The evidence comes in four classes that are not interchangeable:
-
-| Class | What was measured | Model |
-|---|---|---|
-| Offline deterministic data plane | Latency and correctness of the approved-to-delivered path against data volume | scripted plans |
-| Scripted-model control plane | Application scalability: 5,663 of 5,663 workflows correct, 0 isolation violations | scripted model |
-| Live provider serving | The model server alone, replaying recorded requests: 27.6 to 86.4 output tokens/s from 1 to 8 clients | live model, shared GPU |
-| Live application workflows | Whole consultations: the comparison and concurrency results above; an earlier compact-journey run, 1.12 to 3.92 correct workflows/min from 1 to 4 | live model, shared GPU |
-
-**Limits.** Synthetic data; 24 consultations, one run per case and level, on one GPU shared with other jobs at full utilization. Application-initiated reads outside the approval gate (about 47 bounded sampling reads per session) are reported separately, and the concurrency audit reconciles reads wave by wave (pooled), not per principal. Stopped first attempts are published. The independent review used automated, model-based procedures kept separate from development (workload, held-out references, comparator and scoring sealed before execution; references never seen by the developers). It was not human peer review or independent third-party replication. Methods and statistics: [`COMPREHENSIVE_EVALUATION_REPORT.md`](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md).
+The [evidence register](docs/evidence/EVALUATION_REGISTER.md) lists every experiment with its evidence class, denominators and limits, including stopped first attempts; the [evaluation report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md) gives methods, statistics and threats to validity. The independent review used automated, model-based procedures kept separate from development (workload, held-out references, comparator and scoring sealed before execution; references never seen by the developers); it was not human peer review or independent third-party replication.
 
 ## Engineering articles
 
-1. **[Beyond Text-to-SQL: Building a Conversational AI Data Consultant](docs/articles/01_inside_queryalchemist.md)**<br>What it takes to deliver a model-ready dataset through conversation, and how that design compared with asking the same model for SQL.
-2. **[Scaling Governed Analytics to Ten Million Records](docs/articles/02_scaling_the_data_plane.md)**<br>How cost and correctness of the approved-to-delivered path change with data volume, up to 10,027,398 rows in aggregate.
-3. **[Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](docs/articles/03_high_concurrency_llm_analytics.md)**<br>What limits correct datasets per minute (application, model server or both) and how to measure each layer separately.
-4. **[When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](docs/articles/04_versioned_intent_contracts.md)**<br>What a multi-turn dataset request must preserve, and what "verified" does and does not establish.
+1. **[Beyond Text-to-SQL: Building a Conversational AI Data Consultant](docs/articles/01_inside_queryalchemist.md)**<br>Why a modeling dataset is more than one query, how the pipeline separates interpretation from execution, and what a sealed paired evaluation against direct text-to-SQL did and did not show.
+2. **[Scaling Governed Analytics to Ten Million Records](docs/articles/02_scaling_the_data_plane.md)**<br>What the path from a compiled statement to a delivered file costs as source volume and delivered volume grow separately: a fixed floor, one verification check that reads source data, and a threading effect on CPU.
+3. **[Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](docs/articles/03_high_concurrency_llm_analytics.md)**<br>Three layers of "throughput" with different denominators, a benchmark that failed on its own token caps, and why eight concurrent consultations scaled sublinearly.
+4. **[When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](docs/articles/04_versioned_intent_contracts.md)**<br>A ratio computed as a product passed 13 of 13 checks and was published: the recorded trace, five layers of correctness, what the contract does and does not cover, and a repair that failed its promotion criteria.
+
+The [first edition](docs/articles/first_edition/) of the articles and its generator are preserved; [how the articles are maintained](docs/articles/EDITORIAL_WORKFLOW.md).
+
+## Repository map
+
+- **Design rationale:** [`docs/adr/`](docs/adr/), [`docs/CONSULTANT.md`](docs/CONSULTANT.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (the question-answering engine beneath the consultant).
+- **Core implementation:** [`nl2sql/m22/`](nl2sql/m22/) is the consultant (typed actions in `consultant.py` and `service.py`, plan versions in `workspace.py`, reviewed SQL operators in `compile.py`, the verifier in `verify.py`; `m22` is a development milestone label); [`nl2sql/qa/`](nl2sql/qa/) is the approval-bound execution gateway; [`app/consultant_app.py`](app/consultant_app.py) is the Streamlit interface.
+- **Tests:** [`tests/`](tests/) holds the offline suite, 1,875 tests collected, 1,872 passing and 3 skipped for documented reasons, on embedded PostgreSQL with no model; it runs in CI. The contract's regression tests include [`test_v121_corrections.py`](tests/test_v121_corrections.py), [`test_m26f.py`](tests/test_m26f.py) and [`test_m22_4r1.py`](tests/test_m22_4r1.py).
+- **Methodology and results:** the [evaluation report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md), the [claim matrix](docs/evidence/CLAIM_MATRIX.md), and the raw receipts and harnesses in [`evaluation/`](evaluation/).
+- **Reproduction and limits:** [`docs/REPRODUCE.md`](docs/REPRODUCE.md) by tier, [`docs/LIMITATIONS_AND_BOUNDARIES.md`](docs/LIMITATIONS_AND_BOUNDARIES.md). Everything else: the [documentation index](docs/INDEX.md) and the [manifest](MANIFEST.md).
+
+## Application demonstration
+
+The screens are the real Streamlit application on a synthetic lending database, driven by a **scripted model** that replays fixed replies. They show what the application does with a proposal, not how a live model behaves (that is measured above). An analyst moves from an objective to a delivered dataset in three steps: **define the dataset, review the SQL, receive the dataset**.
+
+![Panel 1, define the dataset: objective, feasibility assessment and typed specification](docs/demo/screenshots/panels/demo_1_define_the_dataset.png)
+
+*The analyst states an objective. The application separates what the data supports from what it does not and proposes a typed specification, each column carrying the analyst's own words.*
+
+![Panel 2, review the SQL: the exact statement, its conditions and the bound approval](docs/demo/screenshots/panels/demo_2_review_the_sql.png)
+
+*Reviewed operators, not the model, write the statement; the approval is bound to it. The statement has not run and no analytical read of the source tables has occurred (session-start catalogue sampling is separate). Long statements scroll sideways.*
+
+![Panel 3, receive the dataset: the dataset, its checks and what they do not show](docs/demo/screenshots/panels/demo_3_receive_the_dataset.png)
+
+*The dataset arrives with its checks and the application's own caveat that they do not show the definitions match what the analyst meant.*
+
+The [application walkthrough](docs/demo/APPLICATION_WALKTHROUGH.md) adds revision, stale approvals, an unsupported objective and a known semantic failure; four scripted demonstrations are in [`showcase/transcripts/`](showcase/transcripts/).
 
 ## Quick start and reproduction
 
@@ -114,13 +107,13 @@ python scripts/release/demo_offline.py A   # the journey shown above (scripted m
 python -m pytest -q tests/test_v121_corrections.py
 ```
 
-Run as a non-root user; nothing above needs a GPU or a model (the model-backed configuration needs an OpenAI-compatible endpoint you provide: [`INSTALL.md`](docs/guide/INSTALL.md)). Reproduce by tier: [`REPRODUCE.md`](docs/REPRODUCE.md). Raw receipts and harnesses: [`evaluation/`](evaluation/). Claims: [claim matrix](docs/evidence/CLAIM_MATRIX.md). Contents: [manifest](MANIFEST.md). `app/` and `nl2sql/` are byte-identical to commit `fdd33505765ec67db6b374878a905a2c0ecc652a` ([`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json)); held-out references are not distributed.
+Run as a non-root user; nothing above needs a GPU or a model (the model-backed configuration needs an OpenAI-compatible endpoint you provide: [`INSTALL.md`](docs/guide/INSTALL.md)). `app/` and `nl2sql/` are byte-identical to commit `fdd33505765ec67db6b374878a905a2c0ecc652a` ([`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json)); held-out references are not distributed.
 
 ## Scope and limitations
 
 - **A domain-specific research prototype** on a consumer-credit-style schema and synthetic data. It is not a general text-to-SQL system and has not been qualified for production; no productivity improvement has been measured.
 - **Verified is not the same as correct.** In one live case a column requested as a ratio ("divided by") was published as a product after passing 13 of 13 checks: they compare the computation with the confirmed plan, not the plan with the analyst's words, and this version has no per-row quotient ([Article 4](docs/articles/04_versioned_intent_contracts.md), [walkthrough](docs/demo/APPLICATION_WALKTHROUGH.md#4-a-verified-dataset-that-is-wrong-for-the-request)).
-- **Small, shared evidence:** 20 supported cases, one run each, a shared GPU, and no correctness advantage over direct LLM-to-SQL.
+- **Small, shared evidence, tested ranges only:** 20 supported cases, one run each, a shared GPU, and no correctness advantage over direct LLM-to-SQL. Nothing was measured beyond 32 sessions, 8 processes, 8 concurrent real-model consultations or 10,027,398 aggregate rows.
 - **Disclosed, not fixed:** the frozen V1.2.1 has ten known limitations, listed with the precise authorization-boundary wording in [`LIMITATIONS_AND_BOUNDARIES.md`](docs/LIMITATIONS_AND_BOUNDARIES.md).
 
-*Licence: Apache-2.0 ([`LICENSE`](LICENSE)). The schema is modeled on a public consumer-credit dataset; no original data is distributed ([`docs/DATA_PROVENANCE.md`](docs/DATA_PROVENANCE.md)).*
+*Licence: Apache-2.0 ([LICENSE](LICENSE)). The schema is modeled on a public consumer-credit dataset; no original data is distributed ([data provenance](docs/DATA_PROVENANCE.md)).*

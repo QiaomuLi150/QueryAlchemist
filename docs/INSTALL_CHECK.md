@@ -1,7 +1,7 @@
 # Clean-environment install check
 
-This is a **developer check**, run by the author of the change on a development machine. Independent offline qualification of V1.2.1 later passed (register entry Q-V121); this page remains the developer's install check. The GitHub Actions
-workflow has not been executed (the repository has no remote); only its YAML was parsed and its `make` commands run locally.
+This is a **developer check**, run by the author of the change on a development machine. Independent offline qualification of V1.2.1 later passed (register entry Q-V121); this page remains the developer's install check. The repository had no remote
+at the time, so the GitHub Actions workflow was not executed: only its YAML was parsed and its `make` commands run locally. The workflow has since run on GitHub for the published commits.
 
 - Date: 2026-12-10. Commit checked: `bb16996` (the following commit adds only this file).
 - Platform: Linux x86_64, CPython 3.12.3. Fresh clone into an empty temporary directory, new virtual environment, `PYTHONPATH` unset.

@@ -235,9 +235,9 @@ if you have it), the model weights and tokenizer, and the fresh blind comparison
 - `nl2sql/canon.py` is carried over unchanged from a larger codebase; only the parts used by the arms are exercised, and some of its
   other functions import modules that are not part of this repository.
 - The LLM client sends a placeholder API key ("EMPTY"), which suits local servers; edit `nl2sql/qa/engine.py` for hosted endpoints that need a key.
-- CI runs against a scripted / fake model only; it says nothing about answer quality. Results and caveats: docs/EVALUATION.md.
+- CI runs against a scripted / fake model only; it says nothing about answer quality. Results and caveats: docs/EVALUATION.md *(research archive, not in this repository)*.
 - Concurrency is bounded within one process; there is no load testing or horizontal scaling.
 
 ## License
 
-Not yet selected: an open owner decision. See release/LICENSE_STATUS.md *(research archive, not in this repository)*. The demo fixture (`demo/fixture.json`) is synthetic and authored in-house.
+Apache License 2.0 ([LICENSE](../../LICENSE)). The demo fixture (`demo/fixture.json`) is synthetic and authored in-house.
