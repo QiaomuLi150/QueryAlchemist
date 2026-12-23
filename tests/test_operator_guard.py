@@ -48,11 +48,12 @@ def test_ep1_d02_ratio_planned_as_a_product_is_stopped(db, tmp_path):
 
 def test_v2f_02_quotient_planned_as_a_difference_is_stopped_RECONSTRUCTION(db, tmp_path):
     """RECONSTRUCTION, not a replay. V2F-02 (a quotient published as a difference on the independent workload) is described in Article 4 and the register, but its
-    request, plan and SQL are not among the shipped receipts. This column is built from that description: a quotient request carrying `combine: difference`."""
-    column = col("credit_to_annuity", "credit divided by annuity", "hc.application.amt_credit", "hc.application.amt_annuity", aggregation="none", combine="difference",
-                 basis={"kind": "requested", "quote": "credit_to_annuity as amt_credit divided by amt_annuity"})
+    request, plan and SQL are not among the shipped receipts. This column is built from that description (first edition of Article 4: the request was
+    "credit_to_income_ratio as amt_credit divided by amt_income_total" and the plan's `combine` was `difference`)."""
+    column = col("credit_to_income_ratio", "credit divided by total income", "hc.application.amt_credit", "hc.application.amt_income_total", aggregation="none",
+                 combine="difference", basis={"kind": "requested", "quote": "credit_to_income_ratio as amt_credit divided by amt_income_total"})
     problems = problems_of(db, tmp_path, column)
-    assert any(MARKER in p and "credit_to_annuity" in p for p in problems), problems
+    assert any(MARKER in p and "credit_to_income_ratio" in p for p in problems), problems
 
 
 def test_the_recorded_difference_column_still_passes(db, tmp_path):
