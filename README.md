@@ -2,7 +2,9 @@
 
 **A conversational AI data consultant for governed dataset engineering.**
 
-Through conversation, QueryAlchemist helps a data scientist turn an evolving modeling objective into a verified, model-ready dataset. It agrees a typed specification with the analyst, shows the exact SQL for approval, runs it read-only, checks the result and delivers the dataset with the specification behind it. It is a domain-specific research prototype, evaluated on synthetic consumer-credit-style relational data.
+**What this shows.** A governed LLM pipeline can pass every check and still ship the wrong dataset; this repository has the evidence, the failure and the design response.
+
+Through conversation, QueryAlchemist helps a data scientist turn an evolving modeling objective into a verified, model-ready dataset. It agrees a typed specification with the analyst, shows the exact SQL for approval, runs it read-only, checks the result and delivers the dataset with the specification behind it. It is a domain-specific research prototype, evaluated on synthetic consumer-credit-style relational data. The product is the consultant (`app/consultant_app.py`); `app/qa_app.py` is the earlier single-question interface to the engine beneath it.
 
 [Problem](#the-problem) · [Contributions](#engineering-contributions) · [Architecture](#architecture) · [Results](#evaluation-highlights) · [Articles](#engineering-articles) · [Repo map](#repository-map) · [Demo](#application-demonstration) · [Quick start](#quick-start-and-reproduction) · [Limitations](#scope-and-limitations)
 
@@ -10,6 +12,11 @@ Through conversation, QueryAlchemist helps a data scientist turn an evolving mod
 - **Measured:** a sealed paired comparison with direct text-to-SQL; data-plane scaling to 10,027,398 rows; scripted control-plane concurrency; real-model serving and concurrent consultations.
 - **Found:** growing the source data tenfold raised governed latency 1.56 to 2.14 times at about 1,000 delivered rows (scripted, offline); model inference is the likely limit under concurrency; no correctness advantage over direct text-to-SQL (14 of 20 supported cases against 19 of 20, not statistically significant); and one dataset that passed every check yet was wrong for the request.
 - **Articles:** [Beyond Text-to-SQL](docs/articles/01_inside_queryalchemist.md) · [Scaling Governed Analytics to Ten Million Records](docs/articles/02_scaling_the_data_plane.md) · [Scaling an LLM Analytics System](docs/articles/03_high_concurrency_llm_analytics.md) · [When Verified SQL Is Still Wrong](docs/articles/04_versioned_intent_contracts.md)
+
+## How this was built and checked
+
+The application, its tests and the evaluation harnesses were developed by the maintainer working with AI coding assistants. The independent review was not a human peer review and not a third-party replication: it used automated, model-based procedures kept separate from development (the workload, held-out references, comparator and scoring were sealed before execution, and the developers never saw the references). The project was developed in a private repository; this repository is the public release snapshot of V1.2.1.
+<!-- TODO(owner): add the development date range here. -->
 
 ## The problem
 
@@ -58,7 +65,7 @@ All results are from the frozen application (V1.2.1) on synthetic data and deriv
 
 *Real model, one shared GPU, one run per level; 19 of 20 consultations had the same outcome class at every level.*
 
-The [evidence register](docs/evidence/EVALUATION_REGISTER.md) lists every experiment with its evidence class, denominators and limits, including stopped first attempts; the [evaluation report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md) gives methods, statistics and threats to validity. The independent review used automated, model-based procedures kept separate from development (workload, held-out references, comparator and scoring sealed before execution; references never seen by the developers); it was not human peer review or independent third-party replication.
+The [evidence register](docs/evidence/EVALUATION_REGISTER.md) lists every experiment with its evidence class, denominators and limits, including stopped first attempts; the [evaluation report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md) gives methods, statistics and threats to validity.
 
 ## Engineering articles
 
@@ -72,7 +79,7 @@ The [first edition](docs/articles/first_edition/) of the articles and its genera
 ## Repository map
 
 - **Design rationale:** [`docs/adr/`](docs/adr/), [`docs/CONSULTANT.md`](docs/CONSULTANT.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (the question-answering engine beneath the consultant).
-- **Core implementation:** [`nl2sql/m22/`](nl2sql/m22/) is the consultant (typed actions in `consultant.py` and `service.py`, plan versions in `workspace.py`, reviewed SQL operators in `compile.py`, the verifier in `verify.py`; `m22` is a development milestone label); [`nl2sql/qa/`](nl2sql/qa/) is the approval-bound execution gateway; [`app/consultant_app.py`](app/consultant_app.py) is the Streamlit interface.
+- **Core implementation:** [`nl2sql/m22/`](nl2sql/m22/) is the consultant (typed actions in `consultant.py` and `service.py`, plan versions in `workspace.py`, reviewed SQL operators in `compile.py`, the verifier in `verify.py`; `m22` is a development milestone label); [`nl2sql/qa/`](nl2sql/qa/) is the approval-bound execution gateway; [`app/consultant_app.py`](app/consultant_app.py) is the product's Streamlit interface (`app/qa_app.py` is the earlier single-question interface to the engine in `nl2sql/qa/`).
 - **Tests:** [`tests/`](tests/) holds the offline suite, 1,875 tests collected, 1,872 passing and 3 skipped for documented reasons, on embedded PostgreSQL with no model; it runs in CI. The contract's regression tests include [`test_v121_corrections.py`](tests/test_v121_corrections.py), [`test_m26f.py`](tests/test_m26f.py) and [`test_m22_4r1.py`](tests/test_m22_4r1.py).
 - **Methodology and results:** the [evaluation report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md), the [claim matrix](docs/evidence/CLAIM_MATRIX.md), and the raw receipts and harnesses in [`evaluation/`](evaluation/).
 - **Reproduction and limits:** [`docs/REPRODUCE.md`](docs/REPRODUCE.md) by tier, [`docs/LIMITATIONS_AND_BOUNDARIES.md`](docs/LIMITATIONS_AND_BOUNDARIES.md). Everything else: the [documentation index](docs/README.md) and the [manifest](MANIFEST.md).
