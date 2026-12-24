@@ -4,6 +4,13 @@ Pages are grouped by what a reader wants to do. The root [README](../README.md) 
 
 Some pages cite working documents of earlier stages that are not in this repository (in places marked *(research archive, not in this repository)*); they are not published. The claims of the README and of the four articles are traced to files that are shipped ([articles/EVIDENCE_TRACE.md](articles/EVIDENCE_TRACE.md)). In the evaluation documents, "owner" means the project maintainer who authorised or dispatched a run, as distinct from the independent reviewer.
 
+## Start here
+
+1. The root [README](../README.md): the problem, the design and the headline result.
+2. [evaluation/QUESTION_BANK_EVALUATION_V130.md](evaluation/QUESTION_BANK_EVALUATION_V130.md): the 308-case head-to-head against direct SQL.
+3. [Article 1](articles/01_inside_queryalchemist.md) for the design, then [Article 4](articles/04_versioned_intent_contracts.md) for a verified dataset that was still wrong.
+4. [demo/APPLICATION_WALKTHROUGH.md](demo/APPLICATION_WALKTHROUGH.md): the application's screens.
+
 ## Understand the design
 
 - [CONSULTANT.md](CONSULTANT.md): the governed consultant (typed plan, workspace, approval, verification) and its stated limits.
