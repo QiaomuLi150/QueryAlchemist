@@ -1,6 +1,7 @@
 # Optional, NOT needed for the tests or the offline studies.
-# transformers: exact prompt-token counts in scripts/track_b_context.py when QA_TOKENIZER_DIR is set (version used for the reported numbers).
-transformers==5.16.1
+# transformers: exact prompt-token counts in scripts/track_b_context.py when QA_TOKENIZER_DIR is set. The reported numbers were counted with 5.16.1;
+# 5.25.1 is pinned because releases before 5.25.0 carry GHSA-p9cj-vqc4-6qf6 (in `transformers serve`, which this repository does not use).
+transformers==5.25.1
 # playwright: only for scripts/qa_browser_qualification.py (live browser run; version not pinned here, install a current release).
 # playwright
 # tokenizers: exact request-token budget of the V1.1 candidate (nl2sql/m22/budget.py) when QA_TOKENIZER_DIR names the deployed model's tokenizer directory; without it the budget falls back to a named, calibrated estimate. Apache-2.0.
