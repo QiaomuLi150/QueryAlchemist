@@ -1,5 +1,11 @@
 # QueryAlchemist
 
+[![ci](https://github.com/QiaomuLi150/QueryAlchemist/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/QiaomuLi150/QueryAlchemist/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](.python-version)
+[![Release: v1.2.1-research-prototype](https://img.shields.io/badge/release-v1.2.1--research--prototype-lightgrey.svg)](https://github.com/QiaomuLi150/QueryAlchemist/tree/v1.2.1-research-prototype)
+[![Engineering articles: 4](https://img.shields.io/badge/engineering%20articles-4-orange.svg)](docs/articles/README.md)
+
 **A conversational AI data consultant for governed dataset engineering.**
 
 **What this shows.** A governed LLM pipeline can pass every check and still ship the wrong dataset; this repository has the evidence, the failure and the design response.
@@ -69,18 +75,18 @@ The [evidence register](docs/evidence/EVALUATION_REGISTER.md) lists every experi
 
 ## Engineering articles
 
-1. **[Beyond Text-to-SQL: Building a Conversational AI Data Consultant](docs/articles/01_inside_queryalchemist.md)**<br>Why a modeling dataset is more than one query, how the pipeline separates interpretation from execution, and what a sealed paired evaluation against direct text-to-SQL did and did not show.
-2. **[Scaling Governed Analytics to Ten Million Records](docs/articles/02_scaling_the_data_plane.md)**<br>What the path from a compiled statement to a delivered file costs as source volume and delivered volume grow separately: a fixed floor, one verification check that reads source data, and a threading effect on CPU.
-3. **[Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](docs/articles/03_high_concurrency_llm_analytics.md)**<br>Three layers of "throughput" with different denominators, a benchmark that failed on its own token caps, and why eight concurrent consultations scaled sublinearly.
-4. **[When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](docs/articles/04_versioned_intent_contracts.md)**<br>A ratio computed as a product passed 13 of 13 checks and was published: the recorded trace, five layers of correctness, what the contract does and does not cover, and a repair that failed its promotion criteria.
+1. **[Beyond Text-to-SQL: Building a Conversational AI Data Consultant](docs/articles/01_inside_queryalchemist.md)** · 17 min read<br>Why a modeling dataset is more than one query, how the pipeline separates interpretation from execution, and what a sealed paired evaluation against direct text-to-SQL did and did not show.
+2. **[Scaling Governed Analytics to Ten Million Records](docs/articles/02_scaling_the_data_plane.md)** · 13 min read<br>What the path from a compiled statement to a delivered file costs as source volume and delivered volume grow separately: a fixed floor, one verification check that reads source data, and a threading effect on CPU.
+3. **[Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](docs/articles/03_high_concurrency_llm_analytics.md)** · 14 min read<br>Three layers of "throughput" with different denominators, a benchmark that failed on its own token caps, and why eight concurrent consultations scaled sublinearly.
+4. **[When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](docs/articles/04_versioned_intent_contracts.md)** · 16 min read<br>A ratio computed as a product passed 13 of 13 checks and was published: the recorded trace, five layers of correctness, what the contract does and does not cover, and a repair that failed its promotion criteria.
 
-The [first edition](docs/articles/first_edition/) of the articles and its generator are preserved; [how the articles are maintained](docs/articles/EDITORIAL_WORKFLOW.md).
+The [articles page](docs/articles/README.md) lists all four; every number in them is traced to a shipped record in the [evidence trace](docs/articles/EVIDENCE_TRACE.md). The [first edition](docs/articles/first_edition/) of the articles and its generator are preserved; [how the articles are maintained](docs/articles/EDITORIAL_WORKFLOW.md).
 
 ## Repository map
 
 - **Design rationale:** [`docs/adr/`](docs/adr/), [`docs/CONSULTANT.md`](docs/CONSULTANT.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (the question-answering engine beneath the consultant).
 - **Core implementation:** [`nl2sql/m22/`](nl2sql/m22/) is the consultant (typed actions in `consultant.py` and `service.py`, plan versions in `workspace.py`, reviewed SQL operators in `compile.py`, the verifier in `verify.py`; `m22` is a development milestone label); [`nl2sql/qa/`](nl2sql/qa/) is the approval-bound execution gateway; [`app/consultant_app.py`](app/consultant_app.py) is the product's Streamlit interface (`app/qa_app.py` is the earlier single-question interface to the engine in `nl2sql/qa/`).
-- **Tests:** [`tests/`](tests/) holds the offline suite, 1,875 tests collected, 1,872 passing and 3 skipped for documented reasons, on embedded PostgreSQL with no model; it runs in CI. The contract's regression tests include [`test_v121_corrections.py`](tests/test_v121_corrections.py), [`test_m26f.py`](tests/test_m26f.py) and [`test_m22_4r1.py`](tests/test_m22_4r1.py).
+- **Tests:** [`tests/`](tests/) holds the offline suite, 1,889 tests collected on `main`, 1,886 passing and 3 skipped for documented reasons (1,875 collected at the release tag), on embedded PostgreSQL with no model; it runs in CI. The contract's regression tests include [`test_v121_corrections.py`](tests/test_v121_corrections.py), [`test_m26f.py`](tests/test_m26f.py) and [`test_m22_4r1.py`](tests/test_m22_4r1.py).
 - **Methodology and results:** the [evaluation report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md), the [claim matrix](docs/evidence/CLAIM_MATRIX.md), and the raw receipts and harnesses in [`evaluation/`](evaluation/).
 - **Reproduction and limits:** [`docs/REPRODUCE.md`](docs/REPRODUCE.md) by tier, [`docs/LIMITATIONS_AND_BOUNDARIES.md`](docs/LIMITATIONS_AND_BOUNDARIES.md). Everything else: the [documentation index](docs/README.md) and the [manifest](MANIFEST.md).
 

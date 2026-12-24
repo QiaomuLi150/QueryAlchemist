@@ -20,7 +20,11 @@ Some pages cite working documents of earlier stages that are not in this reposit
 
 ## Engineering articles
 
-- [articles/](articles/): four articles, each answering one technical question: [1](articles/01_inside_queryalchemist.md), [2](articles/02_scaling_the_data_plane.md), [3](articles/03_high_concurrency_llm_analytics.md), [4](articles/04_versioned_intent_contracts.md).
+- [articles/](articles/README.md): four articles, each answering one technical question:
+  1. [Beyond Text-to-SQL: Building a Conversational AI Data Consultant](articles/01_inside_queryalchemist.md)
+  2. [Scaling Governed Analytics to Ten Million Records](articles/02_scaling_the_data_plane.md)
+  3. [Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](articles/03_high_concurrency_llm_analytics.md)
+  4. [When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](articles/04_versioned_intent_contracts.md)
 - [articles/EVIDENCE_TRACE.md](articles/EVIDENCE_TRACE.md): every claim with its evidence class and source. [articles/FIGURES.md](articles/FIGURES.md): what each figure shows and under what conditions. [articles/EDITORIAL_WORKFLOW.md](articles/EDITORIAL_WORKFLOW.md): how the articles are maintained. [articles/first_edition/](articles/first_edition/README.md): the first edition, kept with its generator.
 
 ## Evidence and methodology
