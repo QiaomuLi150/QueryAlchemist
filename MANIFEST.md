@@ -6,7 +6,7 @@ The application under `app/` and `nl2sql/` are no longer byte-identical to the f
 
 - **Two minutes:** [README.md](README.md) (problem, contributions, architecture, results, articles, repository map), then [docs/demo/APPLICATION_WALKTHROUGH.md](docs/demo/APPLICATION_WALKTHROUGH.md).
 - **Ten minutes:** [docs/articles/](docs/articles/) (four write-ups, each answering one technical question), [demo/transcripts/](demo/transcripts/) (four scripted demonstrations), [docs/LIMITATIONS_AND_BOUNDARIES.md](docs/LIMITATIONS_AND_BOUNDARIES.md), [docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md), [docs/related-work/](docs/related-work/), [docs/evidence/CLAIM_MATRIX.md](docs/evidence/CLAIM_MATRIX.md), [figures/](figures/).
-- **Inspect and reproduce:** [docs/REPRODUCE.md](docs/REPRODUCE.md), [evaluation/](evaluation/README.md) (harness, raw receipts, reports), [tests/](tests/) (the offline suite), [docs/evidence/EVALUATION_REGISTER.md](docs/evidence/EVALUATION_REGISTER.md). [docs/INDEX.md](docs/README.md) groups every document by purpose.
+- **Inspect and reproduce:** [docs/REPRODUCE.md](docs/REPRODUCE.md), [evaluation/](evaluation/README.md) (harness, raw receipts, reports), [tests/](tests/) (the offline suite), [docs/evidence/EVALUATION_REGISTER.md](docs/evidence/EVALUATION_REGISTER.md). [docs/README.md](docs/README.md) groups every document by purpose.
 
 ## What is here, by purpose
 

@@ -1,5 +1,11 @@
 # QueryAlchemist
 
+[![ci](https://github.com/QiaomuLi150/QueryAlchemist/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/QiaomuLi150/QueryAlchemist/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](.python-version)
+[![Release: v1.2.1-research-prototype](https://img.shields.io/badge/release-v1.2.1--research--prototype-lightgrey.svg)](https://github.com/QiaomuLi150/QueryAlchemist/tree/v1.2.1-research-prototype)
+[![Engineering articles: 4](https://img.shields.io/badge/engineering%20articles-4-orange.svg)](docs/articles/README.md)
+
 **A conversational AI data consultant for governed dataset engineering.**
 
 **What this shows.** A governed LLM pipeline can pass every check and still ship the wrong dataset; this repository has the evidence, the failure and the design response.
@@ -69,12 +75,12 @@ The [evidence register](docs/evidence/EVALUATION_REGISTER.md) lists every experi
 
 ## Engineering articles
 
-1. **[Beyond Text-to-SQL: Building a Conversational AI Data Consultant](docs/articles/01_inside_queryalchemist.md)**<br>Why a modeling dataset is more than one query, how the pipeline separates interpretation from execution, and what a sealed paired evaluation against direct text-to-SQL did and did not show.
-2. **[Scaling Governed Analytics to Ten Million Records](docs/articles/02_scaling_the_data_plane.md)**<br>What the path from a compiled statement to a delivered file costs as source volume and delivered volume grow separately: a fixed floor, one verification check that reads source data, and a threading effect on CPU.
-3. **[Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](docs/articles/03_high_concurrency_llm_analytics.md)**<br>Three layers of "throughput" with different denominators, a benchmark that failed on its own token caps, and why eight concurrent consultations scaled sublinearly.
-4. **[When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](docs/articles/04_versioned_intent_contracts.md)**<br>A ratio computed as a product passed 13 of 13 checks and was published: the recorded trace, five layers of correctness, what the contract does and does not cover, and a repair that failed its promotion criteria.
+1. **[Beyond Text-to-SQL: Building a Conversational AI Data Consultant](docs/articles/01_inside_queryalchemist.md)** · 17 min read<br>Why a modeling dataset is more than one query, how the pipeline separates interpretation from execution, and what a sealed paired evaluation against direct text-to-SQL did and did not show.
+2. **[Scaling Governed Analytics to Ten Million Records](docs/articles/02_scaling_the_data_plane.md)** · 13 min read<br>What the path from a compiled statement to a delivered file costs as source volume and delivered volume grow separately: a fixed floor, one verification check that reads source data, and a threading effect on CPU.
+3. **[Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](docs/articles/03_high_concurrency_llm_analytics.md)** · 14 min read<br>Three layers of "throughput" with different denominators, a benchmark that failed on its own token caps, and why eight concurrent consultations scaled sublinearly.
+4. **[When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](docs/articles/04_versioned_intent_contracts.md)** · 16 min read<br>A ratio computed as a product passed 13 of 13 checks and was published: the recorded trace, five layers of correctness, what the contract does and does not cover, and a repair that failed its promotion criteria.
 
-The [first edition](docs/articles/first_edition/) of the articles and its generator are preserved; [how the articles are maintained](docs/articles/EDITORIAL_WORKFLOW.md).
+The [articles page](docs/articles/README.md) lists all four; every number in them is traced to a shipped record in the [evidence trace](docs/articles/EVIDENCE_TRACE.md). The [first edition](docs/articles/first_edition/) of the articles and its generator are preserved; [how the articles are maintained](docs/articles/EDITORIAL_WORKFLOW.md).
 
 ## Repository map
 
