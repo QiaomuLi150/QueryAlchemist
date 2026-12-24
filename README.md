@@ -3,7 +3,7 @@
 [![ci](https://github.com/QiaomuLi150/QueryAlchemist/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/QiaomuLi150/QueryAlchemist/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](.python-version)
-[![Release: v1.2.1-research-prototype](https://img.shields.io/badge/release-v1.2.1--research--prototype-lightgrey.svg)](https://github.com/QiaomuLi150/QueryAlchemist/tree/v1.2.1-research-prototype)
+[![Version: 1.3.0](https://img.shields.io/badge/version-1.3.0-lightgrey.svg)](pyproject.toml)
 [![Engineering articles: 4](https://img.shields.io/badge/engineering%20articles-4-orange.svg)](docs/articles/README.md)
 
 **A conversational AI data consultant for governed dataset engineering.**
@@ -24,14 +24,7 @@ Through conversation, QueryAlchemist helps a data scientist turn an evolving mod
 
 [Problem](#the-problem) · [Contributions](#engineering-contributions) · [Architecture](#architecture) · [Results](#evaluation-highlights) · [Articles](#engineering-articles) · [Repo map](#repository-map) · [Demo](#application-demonstration) · [Quick start](#quick-start-and-reproduction) · [Limitations](#scope-and-limitations)
 
-- **Built:** typed dataset specifications agreed in conversation; SQL compiled by reviewed code, not the model; exact-statement approval; read-only execution; verification against the confirmed plan; reproducible delivery.
-- **Measured:** data-plane scaling to 10,027,398 rows; scripted control-plane concurrency; real-model serving and concurrent consultations; a 308-case head-to-head against the same model writing SQL directly.
-- **Found:** growing the source data tenfold raised governed latency 1.56 to 2.14 times at about 1,000 delivered rows (scripted, offline); model inference is the likely limit under concurrency; and one dataset that passed every check yet was wrong for the request. Against the same model writing SQL directly, the consultant got fewer of 308 cases right and published fewer wrong datasets only than SQL written without its context layer, so on this bank most of the protection came from that layer.
-- **Articles:** [Beyond Text-to-SQL](docs/articles/01_inside_queryalchemist.md) · [Scaling Governed Analytics to Ten Million Records](docs/articles/02_scaling_the_data_plane.md) · [Scaling an LLM Analytics System](docs/articles/03_high_concurrency_llm_analytics.md) · [When Verified SQL Is Still Wrong](docs/articles/04_versioned_intent_contracts.md)
-
-## How this was built and checked
-
-The application, its tests and the evaluation harnesses were developed by the maintainer working with AI coding assistants. The independent review was not a human peer review and not a third-party replication: it used automated, model-based procedures kept separate from development (the workload, held-out references and scoring were sealed before execution, and the developers never saw the references). The project was developed in a private repository; this repository is the public release snapshot of V1.2.1.
+**Stack:** Python 3.12 · PostgreSQL 16 (read-only role, embedded via pgserver for tests) · Streamlit · any OpenAI-compatible LLM endpoint (vLLM serving Qwen3.8-27B in the evaluations) · sqlglot · pydantic · pytest (1,889 tests in CI).
 
 ## The problem
 
@@ -59,16 +52,7 @@ The model interprets: it proposes one typed action per model call in a loop wher
 
 ## Evaluation highlights
 
-All results are on synthetic data. Those above the head-to-head subsection are from the frozen application (V1.2.1) and derive from the raw receipts shipped here; the head-to-head ran on v1.3.0 (`main`). Each is labelled *scripted* (no model latency) or *real model* (a live model on one shared GPU, small samples); the two are never combined.
-
-- **Data plane (scripted, offline).** 546 of 546 runs delivered a dataset equal to an independent pandas oracle, on synthetic databases of up to 10,027,398 rows over 7 tables. Growing the database tenfold at about 1,000 delivered rows raised governed latency 1.56 to 2.14 times; delivering 211 times more rows raised it 4.3 to 8.8 times. The governed path costs 51 to 83 times direct execution at the smallest tier and 5.1 to 10.8 times at the largest, because of a fixed floor; at the largest delivered size verification is the largest stage for the multi-table and temporal plans. Pinning numeric-library threads cut CPU 2.5 to 5.6 times. Figures: [Article 2](docs/articles/02_scaling_the_data_plane.md).
-- **Control plane (scripted model).** 5,663 of 5,663 workflows correct with 0 isolation violations; 552.6 correct workflows per minute at 8 processes and 32 sessions, a control-plane figure and not model throughput. [Article 3](docs/articles/03_high_concurrency_llm_analytics.md)
-- **Real model (shared GPU, small samples).** Served alone, aggregate output rose from 27.6 to 86.4 tokens per second from 1 to 8 clients as the time to the first token grew. Whole consultations delivered 0.34, 0.96 and 1.28 correct datasets per minute at 1, 4 and 8 in flight (3.71 times sequential); inference is the likely limit, and nothing above 8 was measured.
-- **Authorization and verification.** Three simultaneous approvers produced one execution in 96 of 96 runs (scripted). No unauthorized analytical read after session start was found in the audited runs (reconciled in aggregate, not per principal; about 47 session-start catalogue samples per session are reported separately). Verification withheld one wrong result and passed one wrong dataset: a requested ratio published as a product after 13 of 13 checks. [Article 4](docs/articles/04_versioned_intent_contracts.md)
-
-![Real-model correct datasets per minute and call latency at 1, 4 and 8 concurrent consultations](docs/articles/figures/article3/a3_fig9_workflows.png)
-
-*Real model, one shared GPU, one run per level; 19 of 20 consultations had the same outcome class at every level.*
+All results are on synthetic data. Each is labelled *scripted* (no model latency) or *real model* (a live model on a shared GPU); the two are never combined.
 
 ### Head-to-head against direct SQL (real model, v1.3.0, 308 cases)
 
@@ -95,6 +79,17 @@ The first-scored column is the pre-registered result. The scripted analyst had l
 
 *Limits:* synthetic Home Credit-style data; a bank written by an AI session that had read the consultant's semantics files; one model, one run per case, and replays that are not bit-identical; a scripted analyst who approves whatever the consultant plans; side-query results scored as published; in the sealed split, wording is confounded with which of two servers ran the case (the single-server dev run shows the same pattern); 4 of the consultant's 87 first-scored deliver-case stops came from the 3,000-token cap. The maintainer hand-checked the 40-case spot check, the model-judged rubric verdicts and the 195 clarifying-question rows and changed no outcome. Full results: [question-bank evaluation](docs/evaluation/QUESTION_BANK_EVALUATION_V130.md).
 
+### Scale, concurrency and governance (frozen V1.2.1, raw receipts shipped here)
+
+- **Data plane (scripted, offline).** 546 of 546 runs delivered a dataset equal to an independent pandas oracle, on synthetic databases of up to 10,027,398 rows over 7 tables. Growing the database tenfold at about 1,000 delivered rows raised governed latency 1.56 to 2.14 times; delivering 211 times more rows raised it 4.3 to 8.8 times. The governed path costs 51 to 83 times direct execution at the smallest tier and 5.1 to 10.8 times at the largest, because of a fixed floor; at the largest delivered size verification is the largest stage for the multi-table and temporal plans. Pinning numeric-library threads cut CPU 2.5 to 5.6 times. Figures: [Article 2](docs/articles/02_scaling_the_data_plane.md).
+- **Control plane (scripted model).** 5,663 of 5,663 workflows correct with 0 isolation violations; 552.6 correct workflows per minute at 8 processes and 32 sessions, a control-plane figure and not model throughput. [Article 3](docs/articles/03_high_concurrency_llm_analytics.md)
+- **Real model (shared GPU, small samples).** Served alone, aggregate output rose from 27.6 to 86.4 tokens per second from 1 to 8 clients as the time to the first token grew. Whole consultations delivered 0.34, 0.96 and 1.28 correct datasets per minute at 1, 4 and 8 in flight (3.71 times sequential); inference is the likely limit, and nothing above 8 was measured.
+- **Authorization and verification.** Three simultaneous approvers produced one execution in 96 of 96 runs (scripted). No unauthorized analytical read after session start was found in the audited runs (reconciled in aggregate, not per principal; about 47 session-start catalogue samples per session are reported separately). Verification withheld one wrong result and passed one wrong dataset: a requested ratio published as a product after 13 of 13 checks. [Article 4](docs/articles/04_versioned_intent_contracts.md)
+
+![Real-model correct datasets per minute and call latency at 1, 4 and 8 concurrent consultations](docs/articles/figures/article3/a3_fig9_workflows.png)
+
+*Real model, one shared GPU, one run per level; 19 of 20 consultations had the same outcome class at every level.*
+
 The [evidence register](docs/evidence/EVALUATION_REGISTER.md) lists every experiment with its evidence class, denominators and limits, including stopped first attempts; the [evaluation report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md) gives methods, statistics and threats to validity.
 
 ## Engineering articles
@@ -108,11 +103,20 @@ The [articles page](docs/articles/README.md) lists all four; every number in the
 
 ## Repository map
 
-- **Design rationale:** [`docs/adr/`](docs/adr/), [`docs/CONSULTANT.md`](docs/CONSULTANT.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (the question-answering engine beneath the consultant).
-- **Core implementation:** [`nl2sql/m22/`](nl2sql/m22/) is the consultant (typed actions in `consultant.py` and `service.py`, plan versions in `workspace.py`, reviewed SQL operators in `compile.py`, the verifier in `verify.py`; `m22` is a development milestone label); [`nl2sql/qa/`](nl2sql/qa/) is the approval-bound execution gateway; [`app/consultant_app.py`](app/consultant_app.py) is the product's Streamlit interface (`app/qa_app.py` is the earlier single-question interface to the engine in `nl2sql/qa/`).
-- **Tests:** [`tests/`](tests/) holds the offline suite, 1,889 tests collected on `main`, 1,886 passing and 3 skipped for documented reasons (1,875 collected at the release tag), on embedded PostgreSQL with no model; it runs in CI. The contract's regression tests include [`test_v121_corrections.py`](tests/test_v121_corrections.py), [`test_m26f.py`](tests/test_m26f.py) and [`test_m22_4r1.py`](tests/test_m22_4r1.py).
-- **Methodology and results:** the [evaluation report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md), the [claim matrix](docs/evidence/CLAIM_MATRIX.md), and the raw receipts and harnesses in [`evaluation/`](evaluation/).
-- **Reproduction and limits:** [`docs/REPRODUCE.md`](docs/REPRODUCE.md) by tier, [`docs/LIMITATIONS_AND_BOUNDARIES.md`](docs/LIMITATIONS_AND_BOUNDARIES.md). Everything else: the [documentation index](docs/README.md) and the [manifest](MANIFEST.md).
+| Where | What it holds |
+|---|---|
+| [`app/`](app/) | The Streamlit interfaces: [`consultant_app.py`](app/consultant_app.py) is the product; `qa_app.py` is the earlier single-question interface |
+| [`nl2sql/m22/`](nl2sql/m22/) | The consultant: typed actions (`consultant.py`, `service.py`), plan versions (`workspace.py`), reviewed SQL operators (`compile.py`), the verifier (`verify.py`). `m22` is a development milestone label |
+| [`nl2sql/qa/`](nl2sql/qa/) | The approval-bound execution gateway beneath it: guarded SQL, approvals bound to the exact statement, authorization |
+| `nl2sql/m15ir.py`, `m20/`, `m21/`, `diag/` | Research code from earlier milestones (context, retrieval and repair studies), behind flags and not used by default |
+| [`tests/`](tests/) | The offline suite: 1,889 tests collected on `main`, 1,886 passing and 3 skipped for documented reasons, on embedded PostgreSQL with no model; it runs in CI |
+| [`evaluation/`](evaluation/) | The evaluation: harnesses, workloads, raw receipts, report generators and the register and claim-matrix tools |
+| [`eval/`](eval/) | Experiment modules from development milestones that the tests import; not the evaluation |
+| [`demo/`](demo/), [`scripts/`](scripts/) | Scripted demonstrations; helper and release scripts |
+| [`docs/`](docs/README.md) | Decision records, articles, evaluation reports, evidence, guides and the [project history](docs/PROJECT_HISTORY.md) |
+| [`figures/`](figures/) | Figures with their verification receipt |
+
+Reproduction by tier is in [`docs/REPRODUCE.md`](docs/REPRODUCE.md), the known limits in [`docs/LIMITATIONS_AND_BOUNDARIES.md`](docs/LIMITATIONS_AND_BOUNDARIES.md), and a full inventory in the [manifest](MANIFEST.md).
 
 ## Application demonstration
 
@@ -145,6 +149,10 @@ python -m pytest -q tests/test_v121_corrections.py
 ```
 
 Run as a non-root user; nothing above needs a GPU or a model (the model-backed configuration needs an OpenAI-compatible endpoint you provide: [`INSTALL.md`](docs/guide/INSTALL.md)). `app/` and `nl2sql/` are no longer byte-identical to the frozen V1.2.1 runtime (commit `fdd33505765ec67db6b374878a905a2c0ecc652a`): version 1.3.0 on `main` adds a lint-only cleanup (19 files, no behaviour change) and an operator guard in `nl2sql/m22/consultant.py` that stops a plan column asking to divide one column by another; the release tag is byte-identical to the frozen commit ([`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json)); held-out references are not distributed. The reproduction guide, by tier, is [`docs/REPRODUCE.md`](docs/REPRODUCE.md). The evaluation harness checks those frozen-runtime hashes, so run it from the source archive of the release tag `v1.2.1-research-prototype`, not from `main`.
+
+## How this was built and checked
+
+The application, its tests and the evaluation harnesses were developed by the maintainer working with AI coding assistants. The independent review was not a human peer review and not a third-party replication: it used automated, model-based procedures kept separate from development (the workload, held-out references and scoring were sealed before execution, and the developers never saw the references). The project was developed in a private repository; this repository is the public release snapshot of V1.2.1.
 
 ## Scope and limitations
 
