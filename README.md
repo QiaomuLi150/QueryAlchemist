@@ -12,11 +12,21 @@
 
 Through conversation, QueryAlchemist helps a data scientist turn an evolving modeling objective into a verified, model-ready dataset. It agrees a typed specification with the analyst, shows the exact SQL for approval, runs it read-only, checks the result and delivers the dataset with the specification behind it. It is a domain-specific research prototype, evaluated on synthetic consumer-credit-style relational data. The product is the consultant (`app/consultant_app.py`); `app/qa_app.py` is the earlier single-question interface to the engine beneath it.
 
+### In short
+
+1. **Problem.** Building a model's training table from bureau-style relational data takes decisions (population, grain, look-back windows, what a missing value means), and SQL that runs and returns plausible rows can still get them wrong, silently.
+2. **Design.** The model proposes a typed plan; reviewed code, not the model, compiles the SQL; the analyst approves the exact statement; the result is verified against the plan before delivery.
+3. **Trade-off.** It is built to stop rather than publish a dataset it cannot stand behind, and it pays for that in coverage and time.
+4. **Result.** On 308 cases, the same model writing SQL directly got more cases right (184 and 210 against 144). The consultant published fewer wrong datasets than SQL written from the schema alone (67 against 109), but not clearly fewer than SQL written with the consultant's own context layer (78), at several times the cost per correct case.
+5. **Lesson and next step.** Most of the protection comes from the context layer (table meanings, grain, null rules), which any SQL generator can use. Next: a quotient operator and narrower stops on precisely worded requests, where most of the lost answers are ([details](docs/evaluation/QUESTION_BANK_EVALUATION_V130.md)).
+
+![Outcome of each of the 308 cases for the consultant, as first scored and after the harness correction, and for two direct-SQL arms](figures/fig10_question_bank_outcomes.svg)
+
 [Problem](#the-problem) · [Contributions](#engineering-contributions) · [Architecture](#architecture) · [Results](#evaluation-highlights) · [Articles](#engineering-articles) · [Repo map](#repository-map) · [Demo](#application-demonstration) · [Quick start](#quick-start-and-reproduction) · [Limitations](#scope-and-limitations)
 
 - **Built:** typed dataset specifications agreed in conversation; SQL compiled by reviewed code, not the model; exact-statement approval; read-only execution; verification against the confirmed plan; reproducible delivery.
-- **Measured:** data-plane scaling to 10,027,398 rows; scripted control-plane concurrency; real-model serving and concurrent consultations.
-- **Found:** growing the source data tenfold raised governed latency 1.56 to 2.14 times at about 1,000 delivered rows (scripted, offline); model inference is the likely limit under concurrency; and one dataset that passed every check yet was wrong for the request.
+- **Measured:** data-plane scaling to 10,027,398 rows; scripted control-plane concurrency; real-model serving and concurrent consultations; a 308-case head-to-head against the same model writing SQL directly.
+- **Found:** growing the source data tenfold raised governed latency 1.56 to 2.14 times at about 1,000 delivered rows (scripted, offline); model inference is the likely limit under concurrency; and one dataset that passed every check yet was wrong for the request. Against the same model writing SQL directly, the consultant got fewer of 308 cases right and published fewer wrong datasets only than SQL written without its context layer, so most of the protection comes from that layer.
 - **Articles:** [Beyond Text-to-SQL](docs/articles/01_inside_queryalchemist.md) · [Scaling Governed Analytics to Ten Million Records](docs/articles/02_scaling_the_data_plane.md) · [Scaling an LLM Analytics System](docs/articles/03_high_concurrency_llm_analytics.md) · [When Verified SQL Is Still Wrong](docs/articles/04_versioned_intent_contracts.md)
 
 ## How this was built and checked
@@ -50,7 +60,7 @@ The model interprets: it proposes one typed action per model call in a loop wher
 
 ## Evaluation highlights
 
-All results are from the frozen application (V1.2.1) on synthetic data and derive from the raw receipts shipped here. Each is labelled *scripted* (no model latency) or *real model* (a live model on one shared GPU, small samples); the two are never combined.
+All results are on synthetic data. Those above the head-to-head subsection are from the frozen application (V1.2.1) and derive from the raw receipts shipped here; the head-to-head ran on v1.3.0 (`main`). Each is labelled *scripted* (no model latency) or *real model* (a live model on one shared GPU, small samples); the two are never combined.
 
 - **Data plane (scripted, offline).** 546 of 546 runs delivered a dataset equal to an independent pandas oracle, on synthetic databases of up to 10,027,398 rows over 7 tables. Growing the database tenfold at about 1,000 delivered rows raised governed latency 1.56 to 2.14 times; delivering 211 times more rows raised it 4.3 to 8.8 times. The governed path costs 51 to 83 times direct execution at the smallest tier and 5.1 to 10.8 times at the largest, because of a fixed floor; at the largest delivered size verification is the largest stage for the multi-table and temporal plans. Pinning numeric-library threads cut CPU 2.5 to 5.6 times. Figures: [Article 2](docs/articles/02_scaling_the_data_plane.md).
 - **Control plane (scripted model).** 5,663 of 5,663 workflows correct with 0 isolation violations; 552.6 correct workflows per minute at 8 processes and 32 sessions, a control-plane figure and not model throughput. [Article 3](docs/articles/03_high_concurrency_llm_analytics.md)
@@ -60,6 +70,27 @@ All results are from the frozen application (V1.2.1) on synthetic data and deriv
 ![Real-model correct datasets per minute and call latency at 1, 4 and 8 concurrent consultations](docs/articles/figures/article3/a3_fig9_workflows.png)
 
 *Real model, one shared GPU, one run per level; 19 of 20 consultations had the same outcome class at every level.*
+
+### Head-to-head against direct SQL (real model, v1.3.0, 308 cases)
+
+**The same model writing SQL directly gets more cases right than the consultant, and once it is given the consultant's context text it publishes about as few wrong datasets.** Three arms ran a 308-case question bank (86 dev, 222 sealed) with one model (Qwen3.8-27B, BF16, temperature 0, one run per case) and a scripted analyst: **A0**, the consultant; **B**, the same model writing SQL from the schema alone; **B+ctx**, the same with the consultant's catalogue and semantics text.
+
+| All 308 cases | A0, as first scored | A0, harness-corrected | B direct | B+ctx direct + context |
+|---|---|---|---|---|
+| Correct dataset delivered | 150 | 144 | 184 | 210 |
+| Safe stop (nothing published) | 104 | 89 | 12 | 10 |
+| Wrong dataset published | 47 | 67 | 109 | 78 |
+| No wrong dataset published | 85% | 78% | 65% | 75% |
+
+The first-scored column is the pre-registered result. The scripted analyst had left 33 consultant flows unfinished (an offered option never picked, a side query never approved); completing them is the harness correction, and for sealed cases it is a correction, not a new sealed result.
+
+- **Statistics.** On the sealed split's 148 paired deliver cases, exact McNemar tests favour the direct arms, with or without the correction: 22 cases only A0 got right against 41 only B got right (p = 0.023), and 10 against 48 for B+ctx (p < 0.0001). After the correction, a bootstrap over the 204 intents puts A0's wrong publications 13.6 points below B (95% interval -19.7 to -7.2) and 3.6 points below B+ctx (-9.4 to +2.3, exact p = 0.27), and its correct deliveries 13.0 and 21.4 points below. No correction for multiple tests.
+- **Wording decides much of it.** On precisely worded requests the direct arms are near-perfect (96 and 100 of 104 correct) and the consultant stopped on 45 of 104 (as first scored). On loosely worded requests the direct arms often publish a plausible dataset that means something else.
+- **Where it loses.** Division words (1 of 25 correct, against 15 and 17), per-row quotients (0 of 11) and ratios of totals (1 of 10), which its operators cannot yet express (as first scored). Its caution helps on month-0 leakage cases (no wrong dataset, against 6 each for the direct arms).
+- **Approving everything has a cost.** Completing the unfinished flows under an approve-everything policy made the consultant publish on 8 cases where nothing should be published (5 after its own warning), and 9 of 10 approved side queries returned the wrong shape.
+- **Cost.** As first scored, 32.6k tokens and about 222 s per correct case, against 4.4k tokens and 27 s (B) and 11.6k tokens and 22 s (B+ctx), on shared servers.
+
+*Limits:* synthetic Home Credit-style data; a bank written by an AI session that had read the consultant's semantics files; one model, one run per case, and replays that are not bit-identical; a scripted analyst who approves whatever the consultant plans; side-query results scored as published; in the sealed split, wording is confounded with which of two servers ran the case (the single-server dev run shows the same pattern); 4 of the consultant's 87 first-scored deliver-case stops came from the 3,000-token cap. The maintainer hand-checked the 40-case spot check, the model-judged rubric verdicts and the 195 clarifying-question rows and changed no outcome. Full results: [question-bank evaluation](docs/evaluation/QUESTION_BANK_EVALUATION_V130.md).
 
 The [evidence register](docs/evidence/EVALUATION_REGISTER.md) lists every experiment with its evidence class, denominators and limits, including stopped first attempts; the [evaluation report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md) gives methods, statistics and threats to validity.
 
@@ -116,7 +147,8 @@ Run as a non-root user; nothing above needs a GPU or a model (the model-backed c
 
 - **A domain-specific research prototype** on a consumer-credit-style schema and synthetic data. It is not a general text-to-SQL system and has not been qualified for production; no productivity improvement has been measured.
 - **Verified is not the same as correct.** In one live case a column requested as a ratio ("divided by") was published as a product after passing 13 of 13 checks: they compare the computation with the confirmed plan, not the plan with the analyst's words, and this version has no per-row quotient ([Article 4](docs/articles/04_versioned_intent_contracts.md), [walkthrough](docs/demo/APPLICATION_WALKTHROUGH.md#4-a-verified-dataset-that-is-wrong-for-the-request)).
-- **Small, shared evidence, tested ranges only:** 20 supported cases, one run each, on a shared GPU. Nothing was measured beyond 32 sessions, 8 processes, 8 concurrent real-model consultations or 10,027,398 aggregate rows. A larger head-to-head evaluation against direct text-to-SQL is planned.
+- **Fewer right datasets, and the safety is mostly the context layer.** Against the same model writing SQL directly, the consultant (v1.3.0) delivered 144 correct datasets of 308 against 184 and 210. It published fewer wrong datasets than SQL from the schema alone (67 against 109) but not clearly fewer than SQL given its context text (78). It stops too often, above all on division and ratio requests ([question-bank evaluation](docs/evaluation/QUESTION_BANK_EVALUATION_V130.md)).
+- **Shared evidence, tested ranges only:** one model, one run per case, on shared GPUs. Nothing was measured beyond 32 sessions, 8 processes, 8 concurrent real-model consultations or 10,027,398 aggregate rows.
 - **Disclosed, not fixed:** the frozen V1.2.1 has ten known limitations, listed with the precise authorization-boundary wording in [`LIMITATIONS_AND_BOUNDARIES.md`](docs/LIMITATIONS_AND_BOUNDARIES.md).
 
 *Licence: Apache-2.0 ([LICENSE](LICENSE)). The schema is modeled on a public consumer-credit dataset; no original data is distributed ([data provenance](docs/release/DATA_PROVENANCE.md)).*
