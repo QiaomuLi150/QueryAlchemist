@@ -2,7 +2,28 @@
 
 *What the governed path from a compiled statement to a delivered file costs as source data and delivered data grow, measured against running the same statement directly.*
 
+**QueryAlchemist engineering series, part 2 of 4** · about 13 min read · [all articles](README.md)
+
 > **Evidence note.** This article measures the data plane of QueryAlchemist, a research prototype, on synthetic consumer-credit-style data, with a scripted model and fixed, preapproved plans. It says nothing about how long a consultation takes or how many a system can serve; [Article 3](03_high_concurrency_llm_analytics.md) covers that. "Ten million" is an aggregate: the largest database holds 10,027,398 rows summed over 7 tables. The measurements were checked by an independent reviewer using automated, model-based procedures (not human peer review, not third-party replication), who re-parsed every raw record and found the same 546 runs.
+
+**In short**
+
+- **Correct first, then timed.** 546 of 546 runs delivered a dataset equal to an independent oracle, on synthetic databases of up to 10,027,398 rows summed over 7 tables, with a scripted model and no model latency. [More](#results)
+- **The ratio hides the floor.** The governed path cost 51 to 83 times direct execution at the smallest tier and 5.1 to 10.8 times at the largest, because it has a floor of fixed work; the absolute gap still grew. [More](#the-ratio-hides-the-floor)
+- **One check reads source data.** For the multi-table and temporal plans verification is the largest stage at the largest delivered size, and the timing counterfactual grows with source volume; pinning numeric-library threads cut CPU 2.5 to 5.6 times. [More](#bottlenecks-in-the-order-we-would-attack-them)
+
+<details>
+<summary>Contents</summary>
+
+- [The ratio hides the floor](#the-ratio-hides-the-floor)
+- [From compiled statement to delivered file](#from-compiled-statement-to-delivered-file)
+- [How we measured it](#how-we-measured-it)
+- [Results](#results)
+- [Bottlenecks, in the order we would attack them](#bottlenecks-in-the-order-we-would-attack-them)
+- [What this does not show](#what-this-does-not-show)
+- [Lessons](#lessons)
+
+</details>
 
 ## The ratio hides the floor
 
@@ -133,3 +154,8 @@ The measurements, the oracle and the figure sources are in the [repository](http
 
 - [R13] C. Wang et al. Robust text-to-SQL generation with execution-guided decoding. <https://arxiv.org/abs/1807.03100> (abstract and the execution-guided decoding section read).
 - [R16] dbt Labs. About MetricFlow. <https://docs.getdbt.com/docs/build/about-metricflow> (full page read).
+
+---
+
+**QueryAlchemist engineering series** · ← [Part 1: Beyond Text-to-SQL](01_inside_queryalchemist.md) · [All articles](README.md) · [Part 3: Scaling an LLM Analytics System](03_high_concurrency_llm_analytics.md) →  
+Every result in this article is traced to a shipped record in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md); figure conditions are in [FIGURES.md](FIGURES.md).
