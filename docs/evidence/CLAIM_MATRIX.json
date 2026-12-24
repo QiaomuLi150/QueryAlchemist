@@ -342,7 +342,7 @@
  {
   "id": "QB-1",
   "where": "README; 01 update; ER note",
-  "claim": "On a 308-case bank (v1.3.0) the same model writing SQL directly delivered more correct datasets than the consultant: 184 and 210 against 150 (144 after the harness correction); sealed paired deliver cases exact p = 0.023 and p < 0.0001, unchanged by the correction",
+  "claim": "On a 308-case bank (v1.3.0) the same model writing SQL directly delivered more correct datasets than the consultant: 132 and 158 against 97 (99 after the harness correction); correct outcomes, counting correct stops, 184 and 210 against 150 (144); sealed paired deliver cases exact p = 0.023 and p < 0.0001, unchanged by the correction",
   "evidence": "O-QB308",
   "keys": "",
   "numbers_used_in_articles": "",

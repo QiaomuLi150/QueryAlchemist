@@ -6,10 +6,11 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[2]
 D = json.loads((ROOT / "evaluation" / "data" / "question_bank_v130.json").read_text())
 N = D["cases"]
-SEG = [("correct", "Correct dataset", "#2e7d32"), ("safe_stop", "Stopped, nothing published", "#9e9e9e"),
-       ("clarify_miss", "Published without the expected question", "#f9a825"), ("wrong", "Wrong dataset published", "#c62828")]
+SEG = [("correct_delivered", "Correct dataset delivered", "#2e7d32"), ("correct_stop", "Correctly stopped", "#81c784"),
+       ("missed_stop", "Stopped where a dataset was expected", "#9e9e9e"), ("clarify_miss", "Right data, required question not asked", "#f9a825"),
+       ("wrong", "Wrong dataset published", "#c62828")]
 W, LEFT, BAR_W, BAR_H, GAP, TOP = 860, 250, 560, 34, 18, 62
-H = TOP + len(D["arms"]) * (BAR_H + GAP) + 64
+H = TOP + len(D["arms"]) * (BAR_H + GAP) + 84
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Helvetica, Arial, sans-serif">',
        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
        f'<text x="20" y="28" font-size="17" font-weight="bold" fill="#212121">Outcome of each of the {N} cases, by arm</text>',
