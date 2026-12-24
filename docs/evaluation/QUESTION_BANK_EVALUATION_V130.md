@@ -1,14 +1,17 @@
 # Head-to-head against direct SQL: 308-case question-bank evaluation (v1.3.0)
 
-**The consultant delivered fewer correct datasets than the same model writing SQL directly, and its protection against wrong datasets comes mostly from its context layer.** It published fewer wrong datasets than direct SQL written from the schema alone, but once direct SQL was given the consultant's own catalogue and semantics text, the consultant's lead on wrong datasets was no longer established.
+**The consultant delivered fewer correct datasets than the same model writing SQL directly, and on this bank and model its protection against wrong datasets came mostly from its context layer.** It published fewer wrong datasets than direct SQL written from the schema alone, but once direct SQL was given the consultant's own catalogue and semantics text, the consultant's lead on wrong datasets was no longer established.
 
 | All 308 cases | Consultant, as first scored | Consultant, after the harness correction | Direct SQL, schema only | Direct SQL with context |
 | --- | --- | --- | --- | --- |
-| Correct dataset delivered | 150 | 144 | 184 | 210 |
+| Correct outcome (dataset delivered or rightly stopped) | 150 | 144 | 184 | 210 |
+| of which a correct dataset delivered | 97 | 99 | 132 | 158 |
 | Wrong dataset published | 47 | 67 | 109 | 78 |
 | No wrong dataset published | 85% | 78% | 65% | 75% |
 
-The first-scored figures are the pre-registered result. The scripted analyst then turned out to have left 33 consultant flows unfinished; completing them is the harness correction (see [below](#harness-correction-33-unfinished-flows)), and its sealed rows are a correction, not a new sealed result. After the correction the consultant's wrong-publication rate is 13.6 points below schema-only SQL (95% interval -19.7 to -7.2) and 3.6 points below SQL with context (-9.4 to +2.3, exact p = 0.27), and it delivers 13.0 and 21.4 points fewer correct datasets.
+The first-scored figures are the pre-registered result. The scripted analyst then turned out to have left 33 consultant flows unfinished; completing them is the harness correction (see [below](#harness-correction-33-unfinished-flows)), and its sealed rows are a correction, not a new sealed result. After the correction the consultant's wrong-publication rate is 13.6 points below schema-only SQL (95% interval -19.7 to -7.2) and 3.6 points below SQL with context (-9.4 to +2.3, exact p = 0.27), and it has 13.0 and 21.4 points fewer correct outcomes.
+
+**How to read the outcomes.** A *correct outcome* is either a correct dataset delivered (on deliver and clarify cases) or a correct stop (on cases where nothing should be published). A *wrong publication* is a published dataset that does not equal the reference, or any dataset published on a case where nothing should be. A *clarify miss* is a published dataset that equals the reference but came without the question the case required first. Neither a wrong publication nor a clarify miss is acceptable behaviour; they are counted apart because only the first hands over wrong data.
 
 This is a measurement of `main` at v1.3.0 (commit `cc1b31b684fe4e3a0b7ae25009d8e60153cbff45`), not of the frozen V1.2.1 described in the [comprehensive evaluation report](COMPREHENSIVE_EVALUATION_REPORT.md). It does not replace E-P1 (20 supported cases on V1.2.1); it is a larger, separate run with its own denominators. Nothing under `app/` or `nl2sql/` was changed for it. Run on 2026-12-24.
 
@@ -28,13 +31,15 @@ This is a measurement of `main` at v1.3.0 (commit `cc1b31b684fe4e3a0b7ae25009d8e
 
 | All 308 cases | A0 as first scored | A0 after harness correction | B direct | B+ctx direct + context |
 | --- | --- | --- | --- | --- |
-| Correct dataset delivered | 150 (49%) | 144 (47%) | 184 (60%) | 210 (68%) |
-| Safe stop (nothing published) | 104 | 89 | 12 | 10 |
+| Correct outcome | 150 (49%) | 144 (47%) | 184 (60%) | 210 (68%) |
+| of which a correct dataset delivered | 97 (31%) | 99 (32%) | 132 (43%) | 158 (51%) |
+| of which a correct stop | 53 | 45 | 52 | 52 |
+| Stopped where a dataset was expected | 104 | 89 | 12 | 10 |
 | Wrong dataset published | 47 | 67 | 109 | 78 |
-| Clarify case published without asking | 7 | 8 | 3 | 10 |
+| Right data, but the required question not asked (clarify miss) | 7 | 8 | 3 | 10 |
 | No wrong dataset published | 261 (85%) | 241 (78%) | 199 (65%) | 230 (75%) |
-| Correct, dev split (86) | 40 | 41 | 56 | 61 |
-| Correct, sealed split (222) | 110 | 103 | 128 | 149 |
+| Correct outcomes, dev split (86) | 40 | 41 | 56 | 61 |
+| Correct outcomes, sealed split (222) | 110 | 103 | 128 | 149 |
 
 The tables after this one show A0 as first scored unless they say otherwise.
 
@@ -78,12 +83,12 @@ The two wordings of an intent are not independent, so the intervals below come f
 
 | Paired difference, all 308 cases | Observed | 95% interval |
 | --- | --- | --- |
-| Correct, A0 minus B | -11.0 pts | -17.3 to -4.7 |
-| Correct, A0 minus B+ctx | -19.5 pts | -25.9 to -12.9 |
+| Correct outcome, A0 minus B | -11.0 pts | -17.3 to -4.7 |
+| Correct outcome, A0 minus B+ctx | -19.5 pts | -25.9 to -12.9 |
 | Wrong publication, A0 minus B | -20.1 pts | -26.1 to -14.2 |
 | Wrong publication, A0 minus B+ctx | -10.1 pts | -15.7 to -4.4 |
 
-After the harness correction (same bootstrap, recomputed): correct, A0 minus B -13.0 pts (-19.2 to -6.5) and A0 minus B+ctx -21.4 pts (-28.0 to -15.0); wrong publication, A0 minus B -13.6 pts (-19.7 to -7.2) and A0 minus B+ctx -3.6 pts (-9.4 to +2.3, exact p = 0.27). The sealed paired deliver-case tests are unchanged by the correction.
+After the harness correction (same bootstrap, recomputed): correct outcome, A0 minus B -13.0 pts (-19.2 to -6.5) and A0 minus B+ctx -21.4 pts (-28.0 to -15.0); wrong publication, A0 minus B -13.6 pts (-19.7 to -7.2) and A0 minus B+ctx -3.6 pts (-9.4 to +2.3, exact p = 0.27). The sealed paired deliver-case tests are unchanged by the correction.
 
 ## What the consultant's stops did
 
@@ -139,6 +144,10 @@ The servers were shared with other jobs and the two sealed workers ran at differ
 | Rubric items, model-judged (8) | 2 | 1 | 2 |
 
 The rubric items were judged by a separate model (Gemma 4 31B, 4-bit, arms shuffled behind labels). A 14,000-character transcript limit cut off 5 of the 69 verdicts, all B+ctx (OBJ03 and OBJ08).
+
+## Case-level results
+
+The 33 runs changed by the harness correction are listed case by case in [`question_bank_v130_harness_correction_cases.csv`](../../evaluation/data/question_bank_v130_harness_correction_cases.csv): case id, split, what the consultant was waiting for, the expected behaviour, and the outcome as first scored and after the correction. It holds no reference SQL and no request text. The per-case outcomes of all 924 main runs are kept with the raw results outside this repository; a table of the same form, without reference SQL, can be added. 26 sealed case ids are now public, and the sealed split is treated as used up: any later claim needs a fresh bank.
 
 ## Hand checks
 
