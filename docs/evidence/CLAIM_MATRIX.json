@@ -342,7 +342,7 @@
  {
   "id": "QB-1",
   "where": "README; 01 update; ER note",
-  "claim": "On a 308-case bank (v1.3.0) the same model writing SQL directly delivered more correct datasets than the consultant: 184 and 210 against 150; sealed paired deliver cases exact p = 0.023 and p < 0.0001",
+  "claim": "On a 308-case bank (v1.3.0) the same model writing SQL directly delivered more correct datasets than the consultant: 184 and 210 against 150 (144 after the harness correction); sealed paired deliver cases exact p = 0.023 and p < 0.0001, unchanged by the correction",
   "evidence": "O-QB308",
   "keys": "",
   "numbers_used_in_articles": "",
@@ -352,12 +352,12 @@
  {
   "id": "QB-2",
   "where": "README; 01 update; ER note",
-  "claim": "On the same bank the consultant published fewer wrong datasets: 47 against 109 and 78 (85% of cases with no wrong dataset against 65% and 75%)",
+  "claim": "The consultant published fewer wrong datasets than direct SQL from the schema alone (67 against 109 after the harness correction, -13.6 pts, 95% interval -19.7 to -7.2) but not established fewer than direct SQL given its context text (67 against 78, exact p = 0.27)",
   "evidence": "O-QB308",
   "keys": "",
   "numbers_used_in_articles": "",
   "status": "SUPPORTED-LIVE-SEALED",
-  "required_qualifier": "always stated with QB-1: the reduction comes mostly from stopping; same qualifiers as QB-1"
+  "required_qualifier": "quote the corrected figures with the first-scored ones (47); never claim fewer wrong datasets than direct SQL with context; same qualifiers as QB-1"
  },
  {
   "id": "QB-3",
@@ -367,7 +367,7 @@
   "keys": "",
   "numbers_used_in_articles": "",
   "status": "SUPPORTED-LIVE-SEALED",
-  "required_qualifier": "category counts on one run; provisional until the 33 unfinished flows are re-run"
+  "required_qualifier": "category counts as first scored, on one run"
  },
  {
   "id": "QB-4",
@@ -377,7 +377,7 @@
   "keys": "",
   "numbers_used_in_articles": "",
   "status": "SUPPORTED-LIVE-SEALED",
-  "required_qualifier": "n = 16; one run per case"
+  "required_qualifier": "n = 16; one run per case; as first scored"
  },
  {
   "id": "RD-1",

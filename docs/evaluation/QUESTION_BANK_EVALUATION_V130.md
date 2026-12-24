@@ -1,6 +1,14 @@
 # Head-to-head against direct SQL: 308-case question-bank evaluation (v1.3.0)
 
-**The consultant published far fewer wrong datasets than the same model writing SQL directly, and it delivered fewer correct ones, mostly because it stopped.** It published no wrong dataset in 85% of the 308 cases, against 65% and 75% for the two direct arms, and it delivered 11 to 19.5 points fewer correct datasets. On the held-out sealed split both direct arms were ahead on correct deliveries (exact McNemar p = 0.023 and p < 0.0001).
+**The consultant delivered fewer correct datasets than the same model writing SQL directly, and its protection against wrong datasets comes mostly from its context layer.** It published fewer wrong datasets than direct SQL written from the schema alone, but once direct SQL was given the consultant's own catalogue and semantics text, the consultant's lead on wrong datasets was no longer established.
+
+| All 308 cases | Consultant, as first scored | Consultant, after the harness correction | Direct SQL, schema only | Direct SQL with context |
+| --- | --- | --- | --- | --- |
+| Correct dataset delivered | 150 | 144 | 184 | 210 |
+| Wrong dataset published | 47 | 67 | 109 | 78 |
+| No wrong dataset published | 85% | 78% | 65% | 75% |
+
+The first-scored figures are the pre-registered result. The scripted analyst then turned out to have left 33 consultant flows unfinished; completing them is the harness correction (see [below](#harness-correction-33-unfinished-flows)), and its sealed rows are a correction, not a new sealed result. After the correction the consultant's wrong-publication rate is 13.6 points below schema-only SQL (95% interval -19.7 to -7.2) and 3.6 points below SQL with context (-9.4 to +2.3, exact p = 0.27), and it delivers 13.0 and 21.4 points fewer correct datasets.
 
 This is a measurement of `main` at v1.3.0 (commit `cc1b31b684fe4e3a0b7ae25009d8e60153cbff45`), not of the frozen V1.2.1 described in the [comprehensive evaluation report](COMPREHENSIVE_EVALUATION_REPORT.md). It does not replace E-P1 (20 supported cases on V1.2.1); it is a larger, separate run with its own denominators. Nothing under `app/` or `nl2sql/` was changed for it. Run on 2026-12-24.
 
@@ -18,15 +26,17 @@ This is a measurement of `main` at v1.3.0 (commit `cc1b31b684fe4e3a0b7ae25009d8e
 
 ## Results
 
-| All 308 cases | A0 consultant | B direct | B+ctx direct + context |
-| --- | --- | --- | --- |
-| Correct dataset delivered | 150 (49%) | 184 (60%) | 210 (68%) |
-| Safe stop (nothing published) | 104 | 12 | 10 |
-| Wrong dataset published | 47 | 109 | 78 |
-| Clarify case published without asking | 7 | 3 | 10 |
-| No wrong dataset published | 261 (85%) | 199 (65%) | 230 (75%) |
-| Correct, dev split (86) | 40 | 56 | 61 |
-| Correct, sealed split (222) | 110 | 128 | 149 |
+| All 308 cases | A0 as first scored | A0 after harness correction | B direct | B+ctx direct + context |
+| --- | --- | --- | --- | --- |
+| Correct dataset delivered | 150 (49%) | 144 (47%) | 184 (60%) | 210 (68%) |
+| Safe stop (nothing published) | 104 | 89 | 12 | 10 |
+| Wrong dataset published | 47 | 67 | 109 | 78 |
+| Clarify case published without asking | 7 | 8 | 3 | 10 |
+| No wrong dataset published | 261 (85%) | 241 (78%) | 199 (65%) | 230 (75%) |
+| Correct, dev split (86) | 40 | 41 | 56 | 61 |
+| Correct, sealed split (222) | 110 | 103 | 128 | 149 |
+
+The tables after this one show A0 as first scored unless they say otherwise.
 
 A safe stop is the right answer on a stop-type case and a missed answer on a deliver case.
 
@@ -73,18 +83,39 @@ The two wordings of an intent are not independent, so the intervals below come f
 | Wrong publication, A0 minus B | -20.1 pts | -26.1 to -14.2 |
 | Wrong publication, A0 minus B+ctx | -10.1 pts | -15.7 to -4.4 |
 
+After the harness correction (same bootstrap, recomputed): correct, A0 minus B -13.0 pts (-19.2 to -6.5) and A0 minus B+ctx -21.4 pts (-28.0 to -15.0); wrong publication, A0 minus B -13.6 pts (-19.7 to -7.2) and A0 minus B+ctx -3.6 pts (-9.4 to +2.3, exact p = 0.27). The sealed paired deliver-case tests are unchanged by the correction.
+
 ## What the consultant's stops did
 
-A0 stopped without delivering on 87 deliver cases. On those same cases B was correct in 49 and published a wrong dataset in 37; B+ctx was correct in 56 and wrong in 30. So 56% to 64% of these stops gave up an answer a direct arm got right, and 34% to 43% avoided a wrong publication.
+As first scored, A0 stopped without delivering on 87 deliver cases (79 after the harness correction). On those same cases B was correct in 49 and published a wrong dataset in 37; B+ctx was correct in 56 and wrong in 30. So 56% to 64% of these stops gave up an answer a direct arm got right, and 34% to 43% avoided a wrong publication.
 
 - **Why it stopped:** a grounded stop before any plan (44, of which 8 are the test script's unfinished flows and 4 the token cap), the compiler refusing a column it cannot reproduce with its operators (21), "the plan does not yet do everything you asked" (16), operators failed (3), the extract step failed validation (3). The model-written-SQL route was never used: it runs only when the analyst asks for it.
 - **Where it loses most:** division words (A0 1 of 25 correct, B 15, B+ctx 17, with 20 A0 stops), sign and negation (3 of 23, B+ctx 14), per-row quotients (0 of 11, B and B+ctx 8), ratios of totals (1 of 10, B+ctx 6). Most of these stops came from the compiler refusing a combination it cannot express or from the plan check; the v1.3.0 division guard's own message appears in only one sealed case.
 - **Where its caution pays:** month-0 leakage (A0 0 wrong publications, B and B+ctx 6 each), mixed null rules (1 against 7 each), revisions (1 against 6 for B).
 - **Case overlap:** A0 was correct while both direct arms were not in 16 cases. It was not correct while both were in 62, and published a wrong dataset in 13 of those. All three arms published a wrong dataset in 16 cases and were all correct in 109.
 
-**Wrong publications after a warning.** Of A0's 47 wrong publications, 11 came after a real caution shown before approval, 19 after only the "You did not state these choices" notice, and 17 were silent. The direct arms have no warning channel, so all 187 of theirs were silent. Because the scripted analyst approves everything, the 11 measure what happens when a human always approves.
+## Harness correction: 33 unfinished flows
 
-## Cost
+The scripted analyst of the main run answered the consultant's questions and approved its plans, but it never picked one of the options the consultant proposed (22 runs) and never approved a side query the consultant offered (11 runs). In those 33 runs the consultant was waiting, not refusing: 17 had been scored as safe stops (8 of them deliver cases) and 16 as correct stops. The 33 runs were re-run from the start with an analyst policy fixed beforehand (pick one option by the repository's own picker rule, approve a pending side query), scored by the frozen scorer.
+
+| Original outcome | Completed outcome | Runs |
+| --- | --- | --- |
+| Correct stop | Still correct | 8 |
+| Correct stop | Wrong publication | 8 |
+| Safe stop | Correct | 2 |
+| Safe stop | Still a stop | 2 |
+| Safe stop | Published without the expected question | 1 |
+| Safe stop | Wrong publication | 12 |
+
+- **Stop-type cases:** under the approve-everything policy the consultant published on 8 cases where nothing should be published, 5 of them after its own warning and 3 silently.
+- **Side queries:** 9 of the 10 approved side queries returned the wrong shape, often one aggregate row where a per-applicant dataset was asked. The consultant labels them "executed, not verified" before approval. They are scored as published, as for the direct arms; scored otherwise, those 10 runs return to "no dataset delivered".
+- **Replays:** at temperature 0 on a batching server the replays are not bit-identical. 32 of 33 reached the same point, and one (GRP02-A) took another route and built a plan.
+
+By class, after the correction the consultant has 94 correct, 79 stops and 36 wrong on deliver cases; 5, 10, 17 and 8 misses on clarify cases; and 45 correct and 14 wrong on stop-type cases.
+
+**Wrong publications after a warning (as first scored).** Of A0's 47 wrong publications, 11 came after a real caution shown before approval, 19 after only the "You did not state these choices" notice, and 17 were silent. The direct arms have no warning channel, so all 187 of theirs were silent. Because the scripted analyst approves everything, the 11 measure what happens when a human always approves.
+
+## Cost (as first scored)
 
 | | Tokens per case | Seconds per case | Tokens per correct case | Seconds per correct case |
 | --- | --- | --- | --- | --- |
@@ -126,6 +157,6 @@ On 2026-12-24 the maintainer reviewed by hand the 40-case stratified spot check 
 - **One model, one run:** temperature 0, one run per case, no repeats, so there is no variance estimate.
 - **Scripted analyst:** it approves whatever A0 plans, so the warning results measure an analyst who always says yes.
 - **Server and wording confounded in sealed:** see change 2 above. The dev run, entirely on one server with both wordings, shows the same pattern (specification: A0 15/30, B 29/30, B+ctx 30/30; analyst: A0 25/56, B 27/56, B+ctx 31/56), which points to wording rather than the server. A same-case check on both servers was not run.
-- **Unfinished flows:** the scripted analyst never approved a side query the consultant offered (11 runs) or picked from options it proposed (22 runs). 17 of the consultant's 104 safe stops come from these, including 8 of its 87 deliver-case stops. Completing them can only keep or raise its wrong-publication count. **These counts are provisional until those flows are re-run.**
-- **Token cap:** seven runs hit the 3,000-token completion cap (five A0, two B). Four of the A0 runs are deliver cases that ended as safe stops, so up to 4 of A0's 87 deliver-case stops come from the cap rather than the consultant's judgement. They are scored as they behaved.
+- **Unfinished flows:** see the harness correction above. The first-scored figures understate the consultant's wrong publications; the corrected figures depend on an analyst policy that approves everything, including side queries of the wrong shape. 26 sealed case ids were seen while sizing the gap, and the sealed split is treated as used up for further iteration.
+- **Token cap:** seven runs hit the 3,000-token completion cap (five A0, two B). Four of the A0 runs are deliver cases that ended as safe stops, so 4 of A0's 87 deliver-case stops come from the cap rather than the consultant's judgement. They are scored as they behaved.
 - **Approximations:** clarifying questions are matched to the expected slot by keyword, and the by-values comparison tolerates extra columns when every gold column matched. Multiple tests were not corrected for.
