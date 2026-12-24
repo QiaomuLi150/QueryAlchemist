@@ -2,7 +2,31 @@
 
 *A recorded failure, five layers of correctness, and what a contract between interpretation and execution can and cannot check.*
 
+**QueryAlchemist engineering series, part 4 of 4** · about 16 min read · [all articles](README.md)
+
 > **Evidence note.** The central case is an observed failure of the frozen QueryAlchemist prototype (V1.2.1) with a real model, preserved in the sealed record of an independent paired evaluation: the plan, every message shown, the statement and the check results. Descriptions of the application's internals come from that frozen code and from those records. The independent review used automated, model-based procedures kept separate from development; it was not human peer review and not third-party replication. Screens marked *scripted* come from a walk-through in which a script replays fixed model replies; one of them is a staged failure, not an observed one, and is labelled as such. All data are synthetic.
+
+**In short**
+
+- **Verified is not correct.** A column requested as a ratio was computed as a product, passed 13 of 13 checks and was published: the checks compare the computation with the confirmed plan, not the plan with the analyst's words. [More](#the-recorded-trace)
+- **A representation gap became a silent substitution.** The plan vocabulary has no per-row quotient of two columns, so the model chose a representable operator while the definition in words still said what the analyst asked. [More](#why-verification-could-not-catch-it)
+- **What the contract does and does not do.** Plan versions, analyst-confirmed revisions and approval bound to the version are implemented and tested; they protect the contract from drifting, not from being wrong when written. A successor branch with five repairs failed its promotion criteria, and v1.3.0 adds a guard for this case. [More](#what-the-contract-does-implement)
+
+<details>
+<summary>Contents</summary>
+
+- [Thirteen checks passed, and the dataset was wrong](#thirteen-checks-passed-and-the-dataset-was-wrong)
+- [Five questions that are not the same question](#five-questions-that-are-not-the-same-question)
+- [The recorded trace](#the-recorded-trace)
+- [Why verification could not catch it](#why-verification-could-not-catch-it)
+- [Where this sits among related designs](#where-this-sits-among-related-designs)
+- [What the contract does implement](#what-the-contract-does-implement)
+- [The repair that did not promote](#the-repair-that-did-not-promote)
+- [What generalizes](#what-generalizes)
+- [Limits](#limits)
+- [Update (v1.3.0, 2026-12-23)](#update-v130-2026-12-23)
+
+</details>
 
 ## Thirteen checks passed, and the dataset was wrong
 
@@ -181,7 +205,7 @@ Internals are described from code and traces. The failure gallery comes from sma
 
 ## Update (v1.3.0, 2026-12-23)
 
-The explicit unsupported-operation response listed among the remedies above is now built, in part. `check_plan` (`nl2sql/m22/consultant.py`) rejects a row-level column of two or more sources whose own quoted words contain a strong division word (divided by, divide, division, quotient, ratio, " / ") unless the divisor is a numeric constant. The rejection says that this version cannot divide one column by another and that no other operator may stand in; it reaches the analyst the same way other unsupported requests do. It does not add a quotient operator, it does not check the other operators against their words, and it leaves aggregated ratio and share columns alone. The regression tests (`tests/test_operator_guard.py`) replay the recorded EP1-D02 column; the V2F-02 test is a labelled reconstruction, because that case's receipt is not shipped. The text of this article describes the frozen V1.2.1 and is unchanged. Pull request: [https://github.com/QiaomuLi150/QueryAlchemist/pull/5](https://github.com/QiaomuLi150/QueryAlchemist/pull/5).
+The explicit unsupported-operation response listed among the remedies above is now built, in part. `check_plan` (`nl2sql/m22/consultant.py`) rejects a row-level column of two or more sources whose own quoted words contain a strong division word (divided by, divide, division, quotient, ratio, " / ") unless the divisor is a numeric constant. The rejection says that this version cannot divide one column by another and that no other operator may stand in; it reaches the analyst the same way other unsupported requests do. It does not add a quotient operator, it does not check the other operators against their words, and it leaves aggregated ratio and share columns alone. The regression tests (`tests/test_operator_guard.py`) replay the recorded EP1-D02 column; the V2F-02 test is a labelled reconstruction, because that case's receipt is not shipped. The text of this article describes the frozen V1.2.1 and is unchanged. Pull request: [#5](https://github.com/QiaomuLi150/QueryAlchemist/pull/5).
 
 ## References
 
@@ -190,3 +214,8 @@ The explicit unsupported-operation response listed among the remedies above is n
 - [R18] A. Bhaskar et al. Benchmarking and improving text-to-SQL generation under ambiguity. <https://arxiv.org/abs/2310.13659> (abstract only).
 - [R19] OWASP Gen AI Security Project. LLM06:2025 Excessive Agency. <https://genai.owasp.org/llmrisk/llm062025-excessive-agency/> (full page read: limit what an LLM component may call, and require human approval for high-impact actions).
 - [R20] Anthropic Engineering. Building effective agents. <https://www.anthropic.com/engineering/building-effective-agents> (full page read).
+
+---
+
+**QueryAlchemist engineering series** · ← [Part 3: Scaling an LLM Analytics System](03_high_concurrency_llm_analytics.md) · [All articles](README.md)  
+Every result in this article is traced to a shipped record in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md); figure conditions are in [FIGURES.md](FIGURES.md).

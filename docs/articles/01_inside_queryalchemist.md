@@ -2,7 +2,30 @@
 
 *What a governed, analyst-in-the-loop pipeline adds to a language model that writes SQL, and what a paired evaluation says it did and did not deliver.*
 
+**QueryAlchemist engineering series, part 1 of 4** · about 17 min read · [all articles](README.md)
+
 > **Evidence note.** QueryAlchemist is a research prototype that helps a data scientist obtain a model-ready dataset from a governed relational database through conversation. Every dataset here is synthetic (a consumer-credit-style generator); nothing describes production use. The evaluation was sealed and scored by automated, model-based procedures kept separate from development (workload, held-out references, comparator and scoring fixed before execution; the developers never saw the references), which is neither human peer review nor third-party replication. Code and receipts: [repository](https://github.com/QiaomuLi150/QueryAlchemist/blob/v1.2.1-research-prototype/README.md).
+
+**In short**
+
+- **A modeling dataset is more than one query.** Population, grain, feature construction, historical windows, missing-data semantics and iterative clarification are decisions a single SQL statement hides, and their errors are silent. [More](#a-modeling-dataset-is-more-than-one-query)
+- **Interpretation is separated from execution.** The model proposes typed plans and, in the default configuration, writes none of the delivery SQL; reviewed operators compile it, the analyst approves the exact statement, and the result is verified against the confirmed plan before delivery. [More](#the-architecture)
+- **No correctness advantage was established.** In a sealed paired evaluation, direct text-to-SQL delivered 19 of 20 supported consultations correctly and the governed application 14; each published 1 wrong dataset in 24 runs (exact p = 0.125). Per supported consultation the governed arm used 2.71 times the model calls and 19.80 times the completion tokens. [More](#what-the-evaluation-showed)
+
+<details>
+<summary>Contents</summary>
+
+- [A modeling dataset is more than one query](#a-modeling-dataset-is-more-than-one-query)
+- [What a paired evaluation found](#what-a-paired-evaluation-found)
+- [The architecture](#the-architecture)
+- [One consultation, end to end](#one-consultation-end-to-end)
+- [How the design was tested](#how-the-design-was-tested)
+- [What the evaluation showed](#what-the-evaluation-showed)
+- [Designed benefits, and what has been established](#designed-benefits-and-what-has-been-established)
+- [When this design does not fit, and what we would do differently](#when-this-design-does-not-fit-and-what-we-would-do-differently)
+- [Where the series goes next](#where-the-series-goes-next)
+
+</details>
 
 ## A modeling dataset is more than one query
 
@@ -212,3 +235,8 @@ The path from compiled statement to delivered file has its own cost and limits (
 - [R19] OWASP Gen AI Security Project. LLM06:2025 Excessive Agency. <https://genai.owasp.org/llmrisk/llm062025-excessive-agency/> (full page read).
 - [R20] Anthropic Engineering. Building effective agents. <https://www.anthropic.com/engineering/building-effective-agents> (full page read).
 - [R21] Anthropic Engineering. How we built our multi-agent research system. <https://www.anthropic.com/engineering/multi-agent-research-system> (full page read).
+
+---
+
+**QueryAlchemist engineering series** · [All articles](README.md) · [Part 2: Scaling Governed Analytics to Ten Million Records](02_scaling_the_data_plane.md) →  
+Every result in this article is traced to a shipped record in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md); figure conditions are in [FIGURES.md](FIGURES.md).

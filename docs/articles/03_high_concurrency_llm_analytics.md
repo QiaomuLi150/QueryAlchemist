@@ -2,7 +2,28 @@
 
 *Three layers of "throughput", three different denominators, and the one number a data scientist cares about.*
 
+**QueryAlchemist engineering series, part 3 of 4** · about 14 min read · [all articles](README.md)
+
 > **Evidence note.** The same application, QueryAlchemist (a research prototype on synthetic data), was measured in three ways. Layer A uses a scripted model and a real PostgreSQL; layers B and C use a real model (Qwen3.8-27B-INT4 served by vLLM) on a GPU shared with other jobs at 99 to 100% utilization, so every live number includes interference and describes that device. Live samples are small and descriptive. The measurements ran on sealed protocols and were checked by automated, model-based procedures kept separate from development (not human peer review, not third-party replication). Nothing is extrapolated beyond the tested ranges.
+
+**In short**
+
+- **"Throughput" is three measurements.** 552.6 correct workflows per minute for the control plane with a scripted model; 27.6 to 86.4 output tokens per second for the model server alone (plain requests, one to eight clients); 1.28 correct datasets per minute for whole consultations with the real model at eight in flight. They count different things and are not added up. [More](#three-layers-three-denominators)
+- **Scaling is sublinear.** Eight consultations in flight bought 3.71 times the sequential rate, not eight, as each model call slowed; within the tested configuration model inference is the likely dominant bottleneck. [More](#layer-c-complete-workflows)
+- **Two measurements were redone.** A serving benchmark whose generation caps cut plans off, and a replay whose database monitor did not advance its read offset; both first runs are kept in the evidence record. [More](#a-measurement-we-had-to-redo)
+
+<details>
+<summary>Contents</summary>
+
+- [Two true numbers that cannot be compared](#two-true-numbers-that-cannot-be-compared)
+- [Three layers, three denominators](#three-layers-three-denominators)
+- [Layer A: the control plane](#layer-a-the-control-plane)
+- [Layer B: serving the model](#layer-b-serving-the-model)
+- [Layer C: complete workflows](#layer-c-complete-workflows)
+- [A measurement we had to redo](#a-measurement-we-had-to-redo)
+- [What we would do with this](#what-we-would-do-with-this)
+
+</details>
 
 ## Two true numbers that cannot be compared
 
@@ -113,3 +134,8 @@ The levers are in a clear order. Add worker processes for the control plane (the
 - [R24] A. Agrawal et al. Taming throughput-latency tradeoff in LLM inference with Sarathi-Serve. <https://arxiv.org/abs/2403.02310> (abstract only)
 - [R25] Y. Zhong et al. DistServe: disaggregating prefill and decoding for goodput-optimized large language model serving. OSDI 2024. <https://arxiv.org/abs/2401.09670> (abstract only)
 - [R27] A. Gordic. Inside vLLM: anatomy of a high-throughput LLM inference system. <https://vllm.ai/blog/anatomy-of-vllm> (about 40,000 of about 63,000 characters read; only statements from that part are used)
+
+---
+
+**QueryAlchemist engineering series** · ← [Part 2: Scaling Governed Analytics to Ten Million Records](02_scaling_the_data_plane.md) · [All articles](README.md) · [Part 4: When Verified SQL Is Still Wrong](04_versioned_intent_contracts.md) →  
+Every result in this article is traced to a shipped record in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md); figure conditions are in [FIGURES.md](FIGURES.md).
