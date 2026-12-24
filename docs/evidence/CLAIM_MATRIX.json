@@ -362,12 +362,12 @@
  {
   "id": "QB-3",
   "where": "README; 04 update",
-  "claim": "Division and ratio requests account for much of the consultant's loss: division words 1 of 25 correct (20 stops), per-row quotients 0 of 11, ratios of totals 1 of 10; the link to the v1.3.0 operator guard is inferred from the stop pattern",
+  "claim": "Division and ratio requests account for much of the consultant's loss: division words 1 of 25 correct (20 stops), per-row quotients 0 of 11, ratios of totals 1 of 10; most of these stops came from the compiler and the plan check, and the v1.3.0 division guard fired in one sealed case",
   "evidence": "O-QB308",
   "keys": "",
   "numbers_used_in_articles": "",
   "status": "SUPPORTED-LIVE-SEALED",
-  "required_qualifier": "category counts on one run; the guard attribution is an inference, not counted per guard"
+  "required_qualifier": "category counts on one run; provisional until the 33 unfinished flows are re-run"
  },
  {
   "id": "QB-4",

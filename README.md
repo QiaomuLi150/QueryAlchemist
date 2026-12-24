@@ -12,6 +12,17 @@
 
 Through conversation, QueryAlchemist helps a data scientist turn an evolving modeling objective into a verified, model-ready dataset. It agrees a typed specification with the analyst, shows the exact SQL for approval, runs it read-only, checks the result and delivers the dataset with the specification behind it. It is a domain-specific research prototype, evaluated on synthetic consumer-credit-style relational data. The product is the consultant (`app/consultant_app.py`); `app/qa_app.py` is the earlier single-question interface to the engine beneath it.
 
+### In short
+<!-- Counts are provisional until the 33 unfinished consultant flows of the question-bank run are re-run; update them with evaluation/data/question_bank_v130.json. -->
+
+1. **Problem.** Building a model's training table from bureau-style relational data takes decisions (population, grain, look-back windows, what a missing value means), and SQL that runs and returns plausible rows can still get them wrong, silently.
+2. **Design.** The model proposes a typed plan; reviewed code, not the model, compiles the SQL; the analyst approves the exact statement; the result is verified against the plan before delivery.
+3. **Trade-off.** It is built to stop rather than publish a dataset it cannot stand behind, and it pays for that in coverage and time.
+4. **Result.** On 308 cases against the same model writing SQL directly, it published a wrong dataset in 15% of cases (direct SQL: 35% and 25%) and delivered 11 to 19.5 points fewer correct datasets, at 8 to 10 times the time per correct case.
+5. **Next.** A quotient operator and narrower stops on precisely worded requests, where most of the lost answers are ([details](docs/evaluation/QUESTION_BANK_EVALUATION_V130.md)).
+
+![Outcome of each of the 308 cases for the consultant and two direct-SQL arms](figures/fig10_question_bank_outcomes.svg)
+
 [Problem](#the-problem) · [Contributions](#engineering-contributions) · [Architecture](#architecture) · [Results](#evaluation-highlights) · [Articles](#engineering-articles) · [Repo map](#repository-map) · [Demo](#application-demonstration) · [Quick start](#quick-start-and-reproduction) · [Limitations](#scope-and-limitations)
 
 - **Built:** typed dataset specifications agreed in conversation; SQL compiled by reviewed code, not the model; exact-statement approval; read-only execution; verification against the confirmed plan; reproducible delivery.

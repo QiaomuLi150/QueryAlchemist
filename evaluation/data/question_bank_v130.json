@@ -1,0 +1,10 @@
+{
+ "_note": "Counts for the 308-case question-bank run on v1.3.0 (docs/evaluation/QUESTION_BANK_EVALUATION_V130.md). PROVISIONAL until the 33 unfinished A0 flows are re-run; update here and regenerate figures/fig10_question_bank_outcomes.svg with evaluation/tools/make_qb_figure.py.",
+ "status": "provisional",
+ "cases": 308,
+ "arms": [
+  {"label": "A0 consultant", "correct": 150, "safe_stop": 104, "clarify_miss": 7, "wrong": 47},
+  {"label": "B direct SQL", "correct": 184, "safe_stop": 12, "clarify_miss": 3, "wrong": 109},
+  {"label": "B+ctx direct SQL + context", "correct": 210, "safe_stop": 10, "clarify_miss": 10, "wrong": 78}
+ ]
+}
