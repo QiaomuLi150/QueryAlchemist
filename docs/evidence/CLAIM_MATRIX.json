@@ -337,7 +337,47 @@
   "keys": "",
   "numbers_used_in_articles": "",
   "status": "DESIGN",
-  "required_qualifier": "no claim they are new or beneficial; only E-P1 could support D1-D5"
+  "required_qualifier": "no claim they are new or beneficial; only E-P1 and O-QB308 (v1.3.0) bear on D1-D5"
+ },
+ {
+  "id": "QB-1",
+  "where": "README; 01 update; ER note",
+  "claim": "On a 308-case bank (v1.3.0) the same model writing SQL directly delivered more correct datasets than the consultant: 184 and 210 against 150; sealed paired deliver cases exact p = 0.023 and p < 0.0001",
+  "evidence": "O-QB308",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "SUPPORTED-LIVE-SEALED",
+  "required_qualifier": "v1.3.0, not V1.2.1; one model, one run per case; synthetic data; AI-written bank; scripted analyst; sealed wording confounded with server"
+ },
+ {
+  "id": "QB-2",
+  "where": "README; 01 update; ER note",
+  "claim": "On the same bank the consultant published fewer wrong datasets: 47 against 109 and 78 (85% of cases with no wrong dataset against 65% and 75%)",
+  "evidence": "O-QB308",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "SUPPORTED-LIVE-SEALED",
+  "required_qualifier": "always stated with QB-1: the reduction comes mostly from stopping; same qualifiers as QB-1"
+ },
+ {
+  "id": "QB-3",
+  "where": "README; 04 update",
+  "claim": "Division and ratio requests account for much of the consultant's loss: division words 1 of 25 correct (20 stops), per-row quotients 0 of 11, ratios of totals 1 of 10; the link to the v1.3.0 operator guard is inferred from the stop pattern",
+  "evidence": "O-QB308",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "SUPPORTED-LIVE-SEALED",
+  "required_qualifier": "category counts on one run; the guard attribution is an inference, not counted per guard"
+ },
+ {
+  "id": "QB-4",
+  "where": "04 s6",
+  "claim": "Revision cases on the 308-case bank: correct A0 9, B 10, B+ctx 15 of 16",
+  "evidence": "O-QB308",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "SUPPORTED-LIVE-SEALED",
+  "required_qualifier": "n = 16; one run per case"
  },
  {
   "id": "RD-1",
@@ -367,7 +407,7 @@
   "keys": "ep1.arms.A0.correct;ep1.arms.A1.correct;ep1.paired.n_A0_only;ep1.paired.n_A1_only;ep1.paired.exact_two_sided_p",
   "numbers_used_in_articles": "01,ER",
   "status": "SUPPORTED-LIVE-INDEP",
-  "required_qualifier": "n = 20, one run per case and arm, one model, shared GPU; disclosed asymmetries (application engineered far more; comparator prompt names error classes; workload suits translation); independent = automated, model-based procedures separate from the application's development, not human review or third-party replication"
+  "required_qualifier": "E-P1 only; the larger v1.3.0 run (QB-1) found the direct arms significantly ahead; n = 20, one run per case and arm, one model, shared GPU; disclosed asymmetries (application engineered far more; comparator prompt names error classes; workload suits translation); independent = automated, model-based procedures separate from the application's development, not human review or third-party replication"
  },
  {
   "id": "A1-10",

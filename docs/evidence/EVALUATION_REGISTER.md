@@ -283,6 +283,19 @@ Source paths: those beginning with `evaluation/` or `docs/` are shipped in the r
 - **Limitations:** superseded
 - **Sources:** v1_2_independent_qualification/verdict.json
 
+### O-QB308 Question-bank head-to-head on v1.3.0: the consultant (A0) against the same model writing SQL directly, schema only (B) and with the consultant's context text (B+ctx)
+
+- **Version:** v1.3.0 cc1b31b684fe (main; not V1.2.1)
+- **Execution mode:** LIVE, real model, one run per case and arm, temperature 0, scripted analyst that approves whatever A0 plans
+- **Workload:** 308-case question bank (SHA-256 628ac2b4...ba19f) on the synthetic LendingDB (22,000 applicants, seed 22): 209 deliver, 40 clarify, 59 stop-type cases; 104 intents with a specification and an analyst wording; split by intent into dev 86 and sealed 222; supplement of 34 cases run separately
+- **Denominator:** all 308: correct A0 150, B 184, B+ctx 210; safe stops 104, 12, 10; wrong publications 47, 109, 78; no wrong dataset published 85%, 65%, 75%. Sealed 222: correct 110, 128, 149
+- **Headline:** The direct arms delivered more correct datasets (sealed 148 paired deliver cases: A0-only 22 vs B-only 41, exact p = 0.023; A0-only 10 vs B+ctx-only 48, p < 0.0001) and the consultant published fewer wrong datasets (bootstrap over 204 intents: A0 minus B -20.1 pts, 95% interval -26.1 to -14.2; A0 minus B+ctx -10.1, -15.7 to -4.4). Correct, A0 minus B -11.0 pts (-17.3 to -4.7), A0 minus B+ctx -19.5 (-25.9 to -12.9). A0 stopped on 87 deliver cases; on specification wordings the direct arms were correct in 96 and 100 of 104 and A0 stopped on 45
+- **Resource conditions:** Qwen3.8-27B BF16 on vLLM, two shared servers in the sealed run; A0 32.6k tokens and about 222 s per correct case, B 4.4k and 27 s, B+ctx 11.6k and 22 s (seconds indicative)
+- **Independence:** MIX (bank written by an AI session that had read semantics.json and concepts.json; runner and scorer frozen and hashed before the sealed run, sealed run done once; spot check of 40 sealed cases, 69 judge verdicts and 195 clarifying-question rows hand-checked by the owner with no outcome changed); not the independent reviewer of E-P1
+- **Exposure:** sealed split not opened before its run; the bank text is not shipped
+- **Limitations:** one model, one run per case, no variance estimate; synthetic data in which some documented traps are absent; AI-written bank may favour A0 or B+ctx; scripted analyst approves everything; sealed wording confounded with server (dev, on one server, shows the same pattern); one mid-run server restart with image flags; scorer numeric-string fix on dev before sealing; up to 4 of A0's 87 deliver-case stops from the 3,000-token cap; no multiple-test correction; supplement rubric items model-judged
+- **Sources:** docs/evaluation/QUESTION_BANK_EVALUATION_V130.md; raw results kept by the owner outside the repository (qa-eval/results/2026-12-24/)
+
 ## Class H: historical component-level
 
 ### H-V1REG V1 portfolio evidence register (37 entries)

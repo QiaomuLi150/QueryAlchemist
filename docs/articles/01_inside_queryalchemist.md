@@ -10,7 +10,8 @@
 
 - **A modeling dataset is more than one query.** Population, grain, feature construction, historical windows, missing-data semantics and iterative clarification are decisions a single SQL statement hides, and their errors are silent. [More](#a-modeling-dataset-is-more-than-one-query)
 - **Interpretation is separated from execution.** The model proposes typed plans and, in the default configuration, writes none of the delivery SQL; reviewed operators compile it, the analyst approves the exact statement, and the result is verified against the confirmed plan before delivery. [More](#the-architecture)
-- **No correctness advantage was established.** In a sealed paired evaluation, direct text-to-SQL delivered 19 of 20 supported consultations correctly and the governed application 14; each published 1 wrong dataset in 24 runs (exact p = 0.125). Per supported consultation the governed arm used 2.71 times the model calls and 19.80 times the completion tokens. [More](#what-the-evaluation-showed)
+- **Update (v1.3.0): a 308-case run settles the direction.** On a larger bank, the same model writing SQL directly delivered more correct datasets (184 and 210 against 150; sealed exact p = 0.023 and p < 0.0001), and the consultant published far fewer wrong ones (47 against 109 and 78). [More](#update-v130-2026-12-24)
+- **No correctness advantage was established in E-P1.** In a sealed paired evaluation, direct text-to-SQL delivered 19 of 20 supported consultations correctly and the governed application 14; each published 1 wrong dataset in 24 runs (exact p = 0.125). Per supported consultation the governed arm used 2.71 times the model calls and 19.80 times the completion tokens. [More](#what-the-evaluation-showed)
 
 <details>
 <summary>Contents</summary>
@@ -24,6 +25,7 @@
 - [Designed benefits, and what has been established](#designed-benefits-and-what-has-been-established)
 - [When this design does not fit, and what we would do differently](#when-this-design-does-not-fit-and-what-we-would-do-differently)
 - [Where the series goes next](#where-the-series-goes-next)
+- [Update (v1.3.0, 2026-12-24)](#update-v130-2026-12-24)
 
 </details>
 
@@ -42,7 +44,7 @@ Text-to-SQL systems are judged on whether they turn a question over a database i
 
 ## What a paired evaluation found
 
-We built a conversational data consultant that tries to make those decisions visible, and then ran it against the simplest alternative: the same language model asked to write one SQL statement for the same request. On the 20 consultations the data can support, the direct text-to-SQL comparator delivered a dataset equal to the held-out reference in 19. The governed application delivered 14. Each arm published exactly 1 wrong dataset among its 24 runs. The paired test did not reach statistical significance (exact two-sided p = 0.125: the application alone was correct in 1 consultation and the comparator alone in 6), so **the evaluation establishes neither the superiority nor the equivalence of either arm.** In this sample the comparator completed more datasets; the sample cannot say whether that holds on other workloads.
+We built a conversational data consultant that tries to make those decisions visible, and then ran it against the simplest alternative: the same language model asked to write one SQL statement for the same request. On the 20 consultations the data can support, the direct text-to-SQL comparator delivered a dataset equal to the held-out reference in 19. The governed application delivered 14. Each arm published exactly 1 wrong dataset among its 24 runs. The paired test did not reach statistical significance (exact two-sided p = 0.125: the application alone was correct in 1 consultation and the comparator alone in 6), so **the evaluation establishes neither the superiority nor the equivalence of either arm.** In this sample the comparator completed more datasets; the sample cannot say whether that holds on other workloads. A later 308-case run on v1.3.0 found that it does, and that the consultant published far fewer wrong datasets ([update](#update-v130-2026-12-24)).
 
 This is not an article that says a conversational consultant beats text-to-SQL. It asks a narrower question: **what would a system have to do beyond writing SQL to hand a data scientist a dataset they can trust, and what do we know about whether ours does?** The answer has two parts: an architecture that separates interpretation from execution, and an evaluation that separates what the design was meant to give from what it was shown to give.
 
@@ -174,9 +176,9 @@ We wanted an evaluation that could embarrass the design, so a reviewer working s
 **Figure 6. Paired evaluation: outcome of every run and cost per supported case.** *Live end-to-end workflows.* 14 of 20 against 19 of 20 correct deliveries, 1 incorrect publication in each arm, discordant consultations 1 against 6 (exact p = 0.125); the application used more calls, tokens and time per case. Conditions: same model, temperature 0, one run per case and arm, synthetic fixture of 20,000 applicants, shared GPU. Unit: outcome per run; cost per supported case. Tested range: 24 consultations (20 supported, 4 unsupported).
 
 
-**Correctness.** The application delivered a correct dataset in 14 of 20 supported consultations (exact 95% interval 0.46 to 0.88) and the comparator in 19 (0.75 to 1.00). In 13 consultations both were correct; the application alone was correct in 1 and the comparator alone in 6. With 20 supported cases, a 6 to 0 split would have been needed for the exact test to fall below 0.05; the observed split of 1 to 6 gives p = 0.125. The test did not reach significance, and neither superiority nor equivalence of either arm is claimed. The sample shows no advantage of the governed design in completed datasets; it does not show that none exists.
+**Correctness.** The application delivered a correct dataset in 14 of 20 supported consultations (exact 95% interval 0.46 to 0.88) and the comparator in 19 (0.75 to 1.00). In 13 consultations both were correct; the application alone was correct in 1 and the comparator alone in 6. With 20 supported cases, a 6 to 0 split would have been needed for the exact test to fall below 0.05; the observed split of 1 to 6 gives p = 0.125. The test did not reach significance, and neither superiority nor equivalence of either arm is claimed. The sample shows no advantage of the governed design in completed datasets; it does not show that none exists. The larger v1.3.0 run found the direct arms ahead ([update](#update-v130-2026-12-24)).
 
-**Incomplete versus incorrect.** The two arms published the same number of wrong datasets and differ in how many consultations produced nothing: 5 for the application, 0 for the comparator. The application's 5 incomplete runs stopped at different places: 3 at plan validation (a structured plan was rejected), 1 at SQL generation, and 1 withheld by verification on a sign check. A safe stop is not free. The run has already spent its model calls and inference time (they are in the cost table below), and the analyst has spent a consultation and still has no dataset.
+**Incomplete versus incorrect.** In E-P1 the two arms published the same number of wrong datasets (in the larger v1.3.0 run they did not: 47 against 109 and 78) and differ in how many consultations produced nothing: 5 for the application, 0 for the comparator. The application's 5 incomplete runs stopped at different places: 3 at plan validation (a structured plan was rejected), 1 at SQL generation, and 1 withheld by verification on a sign check. A safe stop is not free. The run has already spent its model calls and inference time (they are in the cost table below), and the analyst has spent a consultation and still has no dataset.
 
 **Unsupported requests.** Neither arm published a dataset for any of the 4 unsupported requests. The application gave a grounded reason in 1 of 4; the comparator in 3 by the automated scorer and 4 after the reviewer adjudicated one grounded refusal that the scorer's negation pattern had missed (the raw scorecard is preserved unmodified).
 
@@ -212,7 +214,8 @@ A design has intended properties and an evaluation has results; this table keeps
 | No read outside the principal's authorization | read-only role; authorized relations only | 0 unauthorized reads after session start in the paired evaluation; 0 in 7,713 audited reads in the scripted control-plane runs (pooled reconciliation) | live and scripted |
 | Verification stops a wrong dataset | recompute from the plan's structured fields, withhold on failure | one run withheld on a sign check; one wrong dataset published as verified; so it checks computation, not intent | live end to end |
 | Less effort or time for the analyst | fewer silent errors, reproducible specification | not measured | none |
-| More correct datasets than direct text-to-SQL | not a design goal we can claim | not established: 14 of 20 against 19, 1 against 6 discordant consultations, exact p = 0.125 (not significant); neither superiority nor equivalence | live end to end |
+| More correct datasets than direct text-to-SQL | not a design goal we can claim | not established in E-P1: 14 of 20 against 19, 1 against 6 discordant consultations, exact p = 0.125 (not significant); in the 308-case v1.3.0 run the opposite: 150 against 184 and 210, sealed exact p = 0.023 and p < 0.0001 | live end to end |
+| Fewer wrong datasets published than direct text-to-SQL | fewer silent errors | shown in the 308-case v1.3.0 run: 47 against 109 and 78 (bootstrap intervals -26.1 to -14.2 and -15.7 to -4.4 points); not in E-P1 (1 against 1) | live end to end |
 | The delivered dataset is what the analyst meant | confirmed contract, versioned intent | not established; the one incorrect publication is exactly this gap | live end to end |
 
 ## When this design does not fit, and what we would do differently
@@ -235,6 +238,16 @@ The path from compiled statement to delivered file has its own cost and limits (
 - [R19] OWASP Gen AI Security Project. LLM06:2025 Excessive Agency. <https://genai.owasp.org/llmrisk/llm062025-excessive-agency/> (full page read).
 - [R20] Anthropic Engineering. Building effective agents. <https://www.anthropic.com/engineering/building-effective-agents> (full page read).
 - [R21] Anthropic Engineering. How we built our multi-agent research system. <https://www.anthropic.com/engineering/multi-agent-research-system> (full page read).
+
+## Update (v1.3.0, 2026-12-24)
+
+The larger head-to-head this article called for has been run, on v1.3.0 rather than the frozen V1.2.1. Three arms answered a 308-case question bank (222 cases in a sealed split run once): the consultant, the same model writing SQL from the schema alone, and the same with the consultant's context text, which separates the effect of the informative comparator prompt (threat 3 above).
+
+- **Correct datasets:** 150, 184 and 210 of 308. On the sealed split's 148 paired deliver cases both direct arms were ahead (exact p = 0.023 and p < 0.0001), so the direction E-P1 could not establish now holds on this bank.
+- **Wrong datasets published:** 47, 109 and 78. The consultant left 85% of cases without a wrong dataset, against 65% and 75%.
+- **Why:** it stopped without delivering on 87 cases the bank expected delivered, above all on division and ratio requests (1 of 25 division-word cases correct). On precisely worded requests the direct arms were near-perfect; on loosely worded ones they mostly published a plausible dataset that meant something else.
+
+The lessons above stand, and the second is now measured: a fixed pipeline multiplies stopping points, and those stops both lose good answers and avoid bad ones. Methods, statistics and limits: [question-bank evaluation](../evaluation/QUESTION_BANK_EVALUATION_V130.md).
 
 ---
 

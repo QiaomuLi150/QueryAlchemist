@@ -199,7 +199,7 @@ Item 6 describes what is implemented in V1.2.1; items 2 to 4 are remedies that a
 
 ## Limits
 
-Internals are described from code and traces. The failure gallery comes from small, partly development-exposed live runs, and the raw planner output was not kept in the earlier runs, so the planner's side is inferred. The sealed evaluation has 20 supported cases and one run each, and no counterfactual was run on EP1-D02: we do not know why the model chose `product`, whether a different prompt would have produced a quotient, or whether a person would have caught the plan text. The successor was one bounded attempt.
+Internals are described from code and traces. The failure gallery comes from small, partly development-exposed live runs, and the raw planner output was not kept in the earlier runs, so the planner's side is inferred. The sealed evaluation has 20 supported cases and one run each (a later 308-case run on v1.3.0 measured the gap directly: 0 of 11 per-row quotient cases and 1 of 25 division-word cases correct, against 8 and 15 to 17 for direct SQL), and no counterfactual was run on EP1-D02: we do not know why the model chose `product`, whether a different prompt would have produced a quotient, or whether a person would have caught the plan text. The successor was one bounded attempt.
 
 [Article 1](01_inside_queryalchemist.md) puts this failure in the context of the paired evaluation it comes from; [Article 3](03_high_concurrency_llm_analytics.md) shows it recurring at every concurrency level. The code, the preserved record of EP1-D02 and the tests are in the [repository](https://github.com/QiaomuLi150/QueryAlchemist/tree/v1.2.1-research-prototype/evaluation/evidence/live/ep1/attempt2).
 
@@ -207,6 +207,8 @@ Internals are described from code and traces. The failure gallery comes from sma
 
 The explicit unsupported-operation response listed among the remedies above is now built, in part. `check_plan` (`nl2sql/m22/consultant.py`) rejects a row-level column of two or more sources whose own quoted words contain a strong division word (divided by, divide, division, quotient, ratio, " / ") unless the divisor is a numeric constant. The rejection says that this version cannot divide one column by another and that no other operator may stand in; it reaches the analyst the same way other unsupported requests do. It does not add a quotient operator, it does not check the other operators against their words, and it leaves aggregated ratio and share columns alone. The regression tests (`tests/test_operator_guard.py`) replay the recorded EP1-D02 column; the V2F-02 test is a labelled reconstruction, because that case's receipt is not shipped. The text of this article describes the frozen V1.2.1 and is unchanged. Pull request: [#5](https://github.com/QiaomuLi150/QueryAlchemist/pull/5).
 
+
+**Measured effect (2026-12-24).** In the 308-case question-bank run on v1.3.0, the consultant was correct in 1 of 25 division-word cases and stopped on 20; the direct-SQL arms were correct in 15 and 17. The guard trades a wrong quotient for a stop, which is the likely cause of most of those stops (inferred from the stop pattern, not counted per guard). A quotient operator is what would turn them into deliveries. [Question-bank evaluation](../evaluation/QUESTION_BANK_EVALUATION_V130.md)
 ## References
 
 - [R8] T. Yu et al. CoSQL: a conversational text-to-SQL challenge towards cross-domain natural language interfaces to databases. <https://arxiv.org/abs/1909.05378> (abstract only: includes a task of SQL-grounded dialogue-state tracking).
