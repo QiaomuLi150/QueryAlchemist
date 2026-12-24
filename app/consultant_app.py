@@ -37,7 +37,12 @@ from nl2sql.qa.config import QAConfig, configure_logging
 from nl2sql.qa.engine import LLMChat
 from nl2sql.qa.session import AWAITING, CLARIFY, DECLINED, EXPIRED, FAILED, INVALIDATED, REJECTED
 
-st.set_page_config(page_title="QueryAlchemist - AI Data Consultant", layout="wide")
+REPO = "https://github.com/QiaomuLi150/QueryAlchemist"
+st.set_page_config(page_title="QueryAlchemist - AI Data Consultant", page_icon="\u2697\ufe0f", layout="wide",
+                   menu_items={"Get help": f"{REPO}#readme", "Report a bug": f"{REPO}/issues",
+                               "About": "**QueryAlchemist**: a research prototype of a conversational AI data consultant for governed dataset engineering. "
+                                        "You agree a typed plan, approve the exact SQL, and receive a checked dataset with its specification. "
+                                        f"Code, evaluation and engineering articles: {REPO}"})
 CFG = QAConfig.from_env()
 configure_logging(CFG.log_level)
 _m22_log = logging.getLogger("nl2sql.m22")                    # stage timings after each approval
@@ -171,6 +176,19 @@ with st.sidebar:
 
 st.title("QueryAlchemist: AI Data Consultant")
 st.caption("Describe what you want to achieve with the lending data. We pick an approach together, you approve every query, and you leave with a checked dataset and next steps.")
+
+if not ws.messages:                                          # first screen only: how a consultation runs, before anything is said
+    with st.container(border=True):
+        st.markdown("**How a consultation works**")
+        for col, (head, body) in zip(st.columns(4), (
+                ("1. Describe the goal", "Say what you want to model or measure, in your own words."),
+                ("2. Agree the plan", "Pick an approach. Each column shows the words of yours it rests on, or that the consultant added it; you can edit the plan."),
+                ("3. Approve the SQL", "You see the exact statement before it runs. It runs read-only, once, under your approval."),
+                ("4. Get the dataset", "It arrives with its checks, its SQL and a specification, in one download."))):
+            col.markdown(f"**{head}**  \n{body}")
+        st.caption("For example: \u201cWhich of our customers might struggle to repay? Give me, for each applicant, the income and the number of bureau credits "
+                   "opened more than 365 days before the application.\u201d The checks compare the dataset with the plan you confirm, not with what you meant, "
+                   "so read the plan before you approve.")
 
 for m in ws.messages:
     with st.chat_message(m["role"]):
