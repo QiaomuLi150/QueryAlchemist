@@ -11,7 +11,7 @@ All commands run from the repository root after the install in [INSTALL.md](INST
 
 | Claim | Command | Expected | Class |
 |---|---|---|---|
-| The offline test suite passes | `make test` | 1,875 collected; 1,872 pass and 3 are skipped for documented reasons ([../REPRODUCE.md](../REPRODUCE.md), tier 0) | DEV |
+| The offline test suite passes | `make test` | 1,889 collected on `main` (1,875 at the release tag); all but 3 pass, and those 3 are skipped for documented reasons ([../REPRODUCE.md](../REPRODUCE.md), tier 0) | DEV |
 | The M26-F mechanism tests | `python -m pytest -q tests/test_m26f.py` | 86 passed | DEV |
 | The release scenarios replay (supported calculation; typed recovery; wrong-column limitation) | `python -m pytest -q tests/test_release_scenarios.py` | 4 passed | DEV |
 | The 31-case control matrix on the frozen successor | `PYTHONPATH=. python eval/m26f/matrix.py out.json` then `python eval/m26f/summarize.py m25.json out.json summary.json` | A: 20 first plans preserved, 8 held, 3 wrong and not held; C: 30 oracle-matching, 1 withheld; 92 model calls | DEV |
