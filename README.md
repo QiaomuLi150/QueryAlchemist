@@ -28,7 +28,7 @@ The application, its tests and the evaluation harnesses were developed by the ma
 
 Before a model is trained, a data scientist turns an objective ("which customers might struggle to repay?") into a table, and every step is a decision: the **population** (who is in, who is held out), the **observation grain** (one row per applicant, not per credit), how each **feature** is aggregated, the **historical window** it may look back over (never past the event it predicts) and what a **missing value** means (no bureau record: NULL or zero?). The decisions are iterative, and a changed requirement invalidates earlier work.
 
-Single-turn text-to-SQL answers one question with one query and keeps no agreed specification. A revised requirement leaves earlier SQL and datasets in place, and a statement that runs and returns plausible rows can still have changed the grain, leaked future history or turned a zero into a NULL. QueryAlchemist makes the dataset specification, not the query, the object the conversation produces: the model proposes typed plans, reviewed code writes the SQL, and the analyst confirms the plan and approves the exact statement.
+Single-turn text-to-SQL answers one question with one query and keeps no agreed specification. A revised requirement leaves earlier SQL and datasets in place, and a statement that runs and returns plausible rows can still have changed the grain, leaked future history or turned a zero into a NULL. QueryAlchemist is designed to make the dataset specification, not the query, the object the conversation produces: the model proposes typed plans, reviewed code writes the SQL, and the analyst confirms the plan and approves the exact statement.
 
 ## Engineering contributions
 
@@ -57,21 +57,11 @@ All results are from the frozen application (V1.2.1) on synthetic data and deriv
 - **Real model (shared GPU, small samples).** Served alone, aggregate output rose from 27.6 to 86.4 tokens per second from 1 to 8 clients as the time to the first token grew. Whole consultations delivered 0.34, 0.96 and 1.28 correct datasets per minute at 1, 4 and 8 in flight (3.71 times sequential); inference is the likely limit, and nothing above 8 was measured.
 - **Authorization and verification.** Three simultaneous approvers produced one execution in 96 of 96 runs (scripted). No unauthorized analytical read after session start was found in the audited runs (reconciled in aggregate, not per principal; about 47 session-start catalogue samples per session are reported separately). Verification withheld one wrong result and passed one wrong dataset: a requested ratio published as a product after 13 of 13 checks. [Article 4](docs/articles/04_versioned_intent_contracts.md)
 
-**Against direct LLM-to-SQL** (the same model writing the SQL directly, on the same sealed workload of 24 consultations, 20 of them supported):
-
-| Metric | QueryAlchemist | Direct LLM-to-SQL |
-|---|---|---|
-| Correct supported cases | 14/20 | 19/20 |
-| Incorrect publications | 1/24 | 1/24 |
-| Model calls, completion tokens (supported cases) | 2.7×, 19.8× | 1×, 1× |
-
-**No correctness advantage was established.** Where the two differed, direct SQL alone was correct on 6 cases and QueryAlchemist alone on 1 (exact p = 0.125, not significant), and QueryAlchemist used materially more inference: over all 24 consultations, 2.25× the calls and 15.6× the completion tokens. Neither superiority nor equivalence is claimed.
-
 ![Real-model correct datasets per minute and call latency at 1, 4 and 8 concurrent consultations](docs/articles/figures/article3/a3_fig9_workflows.png)
 
 *Real model, one shared GPU, one run per level; 19 of 20 consultations had the same outcome class at every level.*
 
-The [evidence register](docs/evidence/EVALUATION_REGISTER.md) lists every experiment with its evidence class, denominators and limits, including stopped first attempts; the [evaluation report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md) gives methods, statistics and threats to validity.
+The [evidence register](docs/evidence/EVALUATION_REGISTER.md) lists every experiment with its evidence class, denominators and limits, including stopped first attempts; the [evaluation report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md) gives methods, statistics and threats to validity, and its [section 4](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md#4-comparative-effectiveness-e-p1) gives the paired comparison with direct LLM-to-SQL.
 
 ## Engineering articles
 
