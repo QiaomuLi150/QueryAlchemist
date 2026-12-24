@@ -20,6 +20,7 @@ def test_consultant_page_renders(tmp_path):
         assert not at.exception, at.exception
         assert "AI Data Consultant" in at.title[0].value
         assert len(at.chat_input) == 1
+        assert any("How a consultation works" in m.value for m in at.markdown)                  # the first screen explains the four steps
 
 
 def test_page_with_a_delivered_dataset_renders_every_section(tmp_path):
@@ -44,6 +45,7 @@ def test_page_with_a_delivered_dataset_renders_every_section(tmp_path):
         text = " ".join(m.value for m in at.markdown)
         for part in ("What the data shows", "Recommended approach", "What this dataset rests on", "Version"):
             assert part in text, part
+        assert "How a consultation works" not in text                                         # the first-screen guide goes once the conversation starts
         assert any("Go back to version" in b.label for b in at.button)
 
 
