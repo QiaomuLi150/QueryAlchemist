@@ -124,7 +124,7 @@ python scripts/release/demo_offline.py A
 
 The first demo command runs four scripted demonstrations; the second opens the interactive consultant (open the printed URL, Ctrl-C to stop). Run as a non-root user. No GPU or model is required for these demos.
 
-Run a targeted regression suite with `python -m pytest -q tests/test_v121_corrections.py`. For live use, supply an OpenAI-compatible model endpoint. Reproduce the frozen V1.2.1 experiments from the [V1.2.1 release tag](https://github.com/QiaomuLi150/QueryAlchemist/releases/tag/v1.2.1-research-prototype), not current `main`; the harnesses check the frozen runtime hashes.
+Run a targeted regression suite with `python -m pytest -q tests/test_v121_corrections.py`. For live use, supply an OpenAI-compatible model endpoint. Reproduce the frozen V1.2.1 experiments from the source archive (ZIP or tarball) of the [V1.2.1 release](https://github.com/QiaomuLi150/QueryAlchemist/releases/tag/v1.2.1-research-prototype), not from current `main` or a git clone; the harnesses check the frozen runtime hashes.
 
 [Installation](docs/guide/INSTALL.md) · [Reproduction by tier](docs/REPRODUCE.md) · [Changelog](CHANGELOG.md)
 

@@ -195,6 +195,8 @@ ok("fig2 stack sums within 3% of the labelled median totals", worst < 0.03, f"wo
 
 # ---------------------------------------------------------------- 4. labelling and 5. ranges
 for svg in sorted(FIG.glob("fig*.svg")):
+    if not (FIG / f"{svg.stem}.points.json").exists():     # fig10 (v1.3.0) comes from make_qb_figure.py and its own data file, not from the V1.2.1 receipts these labels describe
+        continue
     t = " ".join(re.sub(r"\s+", " ", "".join(e.itertext())) for e in ET.parse(svg).getroot().iter("{http://www.w3.org/2000/svg}text"))
     tl = t.lower()
     if svg.name.startswith("fig0"):
