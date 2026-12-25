@@ -13,3 +13,6 @@ eval/out/
 # release candidate: raw receipts are evidence, not scratch
 !evaluation/evidence/**/*.jsonl
 !evaluation/evidence/**/*.json
+
+# built blog (site/build.py)
+_site/
