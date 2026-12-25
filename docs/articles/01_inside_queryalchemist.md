@@ -4,14 +4,16 @@
 
 **QueryAlchemist engineering series, part 1 of 4** · about 21 min read · [all articles](README.md)
 
-> **Evidence note.** QueryAlchemist is a research prototype that helps a data scientist obtain a model-ready dataset from a governed relational database through conversation. Every dataset here is synthetic (a consumer-credit-style generator); nothing describes production use. Two evaluations are reported and kept apart: **E-P1** (frozen V1.2.1, 24 sealed consultations, 2026-12-22) and a **308-case question-bank run** on v1.3.0 (2026-12-24). Both were sealed and scored by automated, model-based procedures kept separate from development, which is neither human peer review nor third-party replication. This article was revised on 2026-12-25 to integrate the v1.3.0 run into the argument; the numbers did not change. Code and receipts: [repository](https://github.com/QiaomuLi150/QueryAlchemist/blob/v1.2.1-research-prototype/README.md).
-
 **In short**
 
 - **A modeling dataset is more than one query.** Population, grain, feature construction, historical windows, missing-data semantics and iterative clarification are decisions a single SQL statement hides, and errors in them are silent. [More](#the-problem-is-dataset-engineering-not-sql)
 - **We separated interpretation from execution.** The model proposes typed plans; reviewed operators compile the SQL; the analyst approves the exact statement; the result is verified against the confirmed plan. [More](#the-design)
-- **It delivered fewer correct datasets than direct SQL, at several times the cost.** On 308 cases the same model writing SQL directly delivered 132 and 158 correct datasets against 99 for the consultant. The consultant published fewer wrong datasets than schema-only SQL (67 against 109) but not established fewer than SQL given its own context text (78; exact p = 0.27), and part of that protection is lower publication coverage. [More](#quality-coverage-and-cost-the-308-case-run)
+- **It delivered fewer correct datasets than direct SQL, at several times the cost.** On 308 cases the same model writing SQL directly delivered 132 and 158 correct datasets against 99 for the consultant. The consultant published fewer wrong datasets than schema-only SQL (67 against 109) but not established fewer than SQL given its own context text (78; exact p = 0.27), and part of that protection is lower publication coverage. Most of its stops were coverage limits of the prototype, not verification. [More](#quality-coverage-and-cost-the-308-case-run)
 - **Where the complexity pays, and where it does not.** The evidence supports a narrower claim than "governance helps": it pays when a wrong dataset is costly and silent and the request is loosely worded, and costs only stops when the request is already precise. A selective design follows from this; it is proposed, not built. [More](#when-is-the-complexity-justified)
+
+**The conclusion, up front.** On this evidence the governed pipeline is not justified by correct-dataset throughput: direct SQL delivered more. Where it stopped, the cause was mostly coverage limits of this prototype (79% of the 87 first-scored deliver-case stops), not the price of approval or verification (7%), so broader operator and plan coverage is the first thing to try; it might recover correct deliveries without removing a control, or might expose wrong ones that the controls must catch, and neither is established. The semantic context is a separate asset that every route should use. Because precise requests gained little from the full pipeline, a **selective** design, which spends extra process only where a request is loose, complex or costly to get wrong, is worth testing. It is proposed, not built, and nothing here validates it.
+
+> **Evidence note.** QueryAlchemist is a research prototype that helps a data scientist obtain a model-ready dataset from a governed relational database through conversation. Every dataset here is synthetic (a consumer-credit-style generator); nothing describes production use. Two evaluations are reported and kept apart: **E-P1** (frozen V1.2.1, 24 sealed consultations, 2026-12-22) and a **308-case question-bank run** on v1.3.0 (2026-12-24). Both were sealed and scored by automated, model-based procedures kept separate from development, which is neither human peer review nor third-party replication. This article was revised on 2026-12-25 to integrate the v1.3.0 run into the argument and again to separate the causes of the consultant's stops; no measured value changed, but the token ratio was recomputed from unrounded per-run means (6.0 rather than 6.1 against schema-only SQL). Code and receipts: [repository](https://github.com/QiaomuLi150/QueryAlchemist/blob/v1.2.1-research-prototype/README.md).
 
 <details>
 <summary>Contents</summary>
@@ -62,19 +64,19 @@ We wrote down what such a system would have to do before choosing a design, and 
 | Reproducible delivery | The dataset must be regenerable and explicable | implemented: `dataset.csv`, `query.sql`, `specification.json` |
 | Semantic reliability | The delivered dataset is the one the analyst meant | **not met** on the 308-case bank (see below) |
 | Authorization and execution integrity | The model must not enlarge what the analyst may read | implemented, audited; the principal is configured, not authenticated |
-| Resource efficiency, data-volume scalability, concurrent workloads, failure containment | A service must be affordable and stay up | measured in [Articles 2 and 3](02_scaling_the_data_plane.md); no admission control, no restart recovery |
+| Resource efficiency, data-volume scalability, concurrent workloads, failure containment | A service must be affordable and stay up | measured in [Articles 2 and 3](02_scaling_the_data_plane.md); no service-wide admission control, no restart recovery |
 
 Two things about this list shaped the design. Semantic reliability cannot be checked by code alone, because only the analyst knows what they meant. And authorization is a property of the execution path, not of the model, which is why the model is kept off that path.
 
 ## Alternatives we considered
 
-| Design | What it gets right | What it leaves open |
-|---|---|---|
-| **Direct text-to-SQL with an execution check** | Cheapest, fastest, strong when the request is precise. It is our comparator | No place for an evolving definition; silent semantic errors; no approval step |
-| **Direct SQL with a rich semantic prompt** (catalogue, definitions, conventions) | Captures most of what the domain knowledge adds, at low cost | Same: one statement, no clarification or approval |
-| **A metrics layer** [R16] | Measures are defined once; SQL is generated from them | Covers recurring measures, not one-off dataset definitions; complements rather than replaces the rest |
-| **Autonomous agentic pipeline** | Handles open-ended tasks | Cost and compounding error grow with autonomy [R20, R21]; harder to bound what runs |
-| **Governed consultation** (this system) | Interpretation and execution are separate; a person approves the exact statement; delivery is checked and traceable | More stages, more stopping points, more cost; reach limited to the operator vocabulary |
+| Design | What it gets right | What it leaves open | What the 308-case run measured |
+|---|---|---|---|
+| **Direct text-to-SQL with an execution check** | Cheapest, fastest, strong when the request is precise. It is our comparator | No place for an evolving definition; silent semantic errors; no approval step | schema only: 132 correct datasets delivered, 109 wrong publications |
+| **Direct SQL with a rich semantic prompt** (catalogue, definitions, conventions) | Captures most of what the domain knowledge adds, at low cost | Same: one statement, no approval or verification | with the consultant's context: 158 delivered, 78 wrong |
+| **A metrics layer** [R16] | Measures are defined once; SQL is generated from them | Covers recurring measures, not one-off dataset definitions; complements rather than replaces the rest | not evaluated |
+| **Autonomous agentic pipeline** | Handles open-ended tasks | Cost and compounding error grow with autonomy [R20, R21]; harder to bound what runs | not evaluated |
+| **Governed consultation** (this system) | Interpretation and execution are separate; a person approves the exact statement; delivery is checked and traceable | More stages, more stopping points, more cost; reach limited to the operator vocabulary | 99 delivered, 67 wrong, 89 unsuccessful stops (corrected scoring) |
 
 We chose the last knowing it adds stages and cost. The first two are measured against it below, which is the point of building the comparison.
 
@@ -114,57 +116,54 @@ A person reviews the plan, approves the statement and can edit typed parameters.
 
 The model in this walk-through is a script that replays fixed replies, so it shows what the application does with a proposal, not how a real model would propose one. The analyst asks: "Which of our customers might struggle to repay? Give me, for each applicant, the income and the number of bureau credits opened more than 365 days before the application." The application offers two options, a descriptive dataset and a forecasting dataset. The scripted model called the forecasting option feasible; a check in code against the catalogue overrides it, because the data holds only times relative to each application. This is the smallest example of the division of labour: the model's opinion is an input and the code has the last word.
 
-The plan binds each requested column to the analyst's words. The second column, abridged from the recorded plan:
+The plan binds each requested column to the analyst's words, and reviewed operators write the statement after the analyst confirms the plan. The recorded plan column and the recorded SQL for this consultation, and its first two screens (Figures 3 and 4), are collapsed below; the [application walkthrough](../demo/APPLICATION_WALKTHROUGH.md) has the full sequence.
+
+<details>
+<summary>The recorded plan column and the SQL statement</summary>
+
+The second column, abridged from the recorded plan:
 
 ```json
 {
   "name": "n_credits",
   "definition": "number of bureau credits, 0 if none",
-  "sources": [
-    "hc.bureau.sk_id_bureau"
-  ],
+  "sources": ["hc.bureau.sk_id_bureau"],
   "aggregation": "count",
   "when_no_rows": "zero",
-  "filters": [
-    {
-      "column": "hc.bureau.days_credit",
-      "op": "<",
-      "values": [
-        "-365"
-      ]
-    }
-  ],
-  "basis": {
-    "quote": "the number of bureau credits opened more than 365 days before the application"
-  }
+  "filters": [{"column": "hc.bureau.days_credit", "op": "<", "values": ["-365"]}],
+  "basis": {"quote": "the number of bureau credits opened more than 365 days before the application"}
 }
 ```
 
-![Screenshot: the dataset plan with the analyst's own words beside each column](figures/article1/shot_a02_structured_specification.png)
-
-**Figure 3. The plan the analyst reviews before any SQL exists.** *Scripted model, synthetic data, real application screen.* Each requested item is listed with the words the analyst wrote and the plan element that implements it.
-
-After the analyst confirms the plan, reviewed operators write the statement. This is the recorded statement, with line breaks added for reading:
+The recorded statement, with line breaks added for reading:
 
 ```sql
 SELECT a.sk_id_curr, a.amt_income_total AS income, CASE WHEN f1.present IS NULL THEN 0 ELSE f1.v END AS n_credits
-  FROM (SELECT *
-  FROM hc.application) AS a
+  FROM (SELECT * FROM hc.application) AS a
   LEFT JOIN (SELECT x.sk_id_curr AS k, 1 AS present, count(x.sk_id_bureau) AS v
   FROM hc.bureau AS x
-  WHERE x.sk_id_curr IN (SELECT a.sk_id_curr
-  FROM hc.application AS a
-  WHERE TRUE)
+  WHERE x.sk_id_curr IN (SELECT a.sk_id_curr FROM hc.application AS a WHERE TRUE)
   AND x.days_credit < -365
   GROUP BY x.sk_id_curr) AS f1
   ON f1.k = a.sk_id_curr;
 ```
 
+</details>
+
+<details>
+<summary>Figures 3 and 4: the plan and the SQL review (screens of the same consultation)</summary>
+
+![Screenshot: the dataset plan with the analyst's own words beside each column](figures/article1/shot_a02_structured_specification.png)
+
+**Figure 3. The plan the analyst reviews before any SQL exists.** *Scripted model, synthetic data, real application screen.* Each requested item is listed with the words the analyst wrote and the plan element that implements it.
+
 ![Screenshot: the exact SQL statement and the approval bound to it](figures/article1/shot_a03_sql_review_and_approval.png)
 
 **Figure 4. The statement and the approval bound to it.** *Scripted model, synthetic data, real application screen.* The conditions the statement applies are listed, no model wrote the SQL, and the approval identifier is bound to this statement, the analyst's data access and the session. Conditions: long statements scroll sideways.
 
-The approval is bound to this statement. The statement runs once, read-only, and the page reports 3,300 rows by 3 columns with 12 of 12 checks passed. The application then says something unusual for a software tool: *the checks do not show that the definitions match what you meant.*
+</details>
+
+The approval is bound to the exact statement. It runs once, read-only, and the page reports 3,300 rows by 3 columns with 12 of 12 checks passed. The application then says something unusual for a software tool: *the checks do not show that the definitions match what you meant.*
 
 ![Screenshot: the published dataset and its checks](figures/article1/shot_a04_dataset_and_verification.png)
 
@@ -240,14 +239,28 @@ Three arms answered a 308-case question bank (a sealed split of 222 cases was ru
 - The governed architecture delivered **fewer correct datasets than both direct alternatives**: 99 against 132 and 158. On the sealed split's 148 paired deliver cases the direct arms were ahead (exact p = 0.023 against schema-only SQL, p < 0.0001 against SQL with context); the correction does not change those tests.
 - It published **fewer wrong datasets than schema-only SQL**: 67 against 109, a paired difference of −13.6 points (95% interval −19.7 to −7.2).
 - A wrong-publication advantage **over SQL given the same context was not established**: 67 against 78, −3.6 points (interval −9.4 to +2.3, exact p = 0.27). As first scored the gap was −10.1 points; the harness correction removed most of it.
-- **Some of the reduction in wrong publications accompanies lower coverage.** The consultant stopped on 89 cases where a dataset was expected, against 12 and 10. As first scored, it stopped on 87 deliver cases; on those same cases schema-only SQL was correct in 49 and wrong in 37, and SQL with context was correct in 56 and wrong in 30. So 56% to 64% of the consultant's stops gave up an answer a direct arm got right, and 34% to 43% avoided a wrong publication.
+- **Some of the reduction in wrong publications accompanies lower coverage.** The consultant stopped on 89 cases where a dataset was expected, against 12 and 10. As first scored, it stopped on 87 deliver cases; on those same cases schema-only SQL was correct in 49 and wrong in 37, and SQL with context was correct in 56 and wrong in 30. So 56% to 64% of the consultant's stops gave up an answer a direct arm got right, and 34% to 43% avoided a wrong publication. What caused the stops is a separate question, answered below: it was mostly coverage, not governance.
 - **The conditional comparison does not favour the consultant.** The wrong share of what each arm published is 38.5%, 44.7% and 31.7%. These rates compare different subsets and are descriptive, not causal. They give no sign that the datasets the consultant does publish are more likely to be right than those of SQL with context; the comparison is descriptive.
 - **Semantic context substantially improved direct SQL**: correct outcomes 184 to 210 (+14.1% relative), wrong publications 109 to 78 (−28.4%).
 - **The experiment does not isolate causes.** It does not decompose the effect of context from the effect of orchestration; B+ctx has the consultant's context but not its typed plan, approval or verification.
 
 **Where it lost and where it did not.** On precisely worded requests the direct arms were near-perfect (as first scored, of 104 specification-worded cases: B 96, B+ctx 100 correct, the consultant 53 with 45 stops). On loosely worded "analyst" requests the direct arms mostly published a plausible dataset that meant something else (wrong publications of 204: B 101, B+ctx 74, the consultant 41, as first scored; per-wording rows after the correction were not published). The consultant's biggest losses were division and ratio requests: 1 of 25 division-word cases correct, against 15 and 17, mostly because the compiler cannot express a row-level quotient. Its caution paid in month-0 leakage (0 wrong publications against 6 and 6), mixed null rules (1 against 7 and 7) and revisions.
 
-**Resource cost (as first scored).** The consultant used 15.9k tokens and 108 s per case, against 2.6k and 16 s for schema-only SQL and 7.9k and 15 s with context; per correct case, 32.6k tokens and 222 s against 4.4k and 27 s and 11.6k and 22 s. That is 6.1× and 2.0× the tokens, and about 7× the seconds of both direct arms. The servers were shared, so the seconds are indicative. The deployment implication is plain: a governed consultation costs minutes of inference per dataset and should be reserved for requests where the extra controls are worth it.
+**Resource cost (as first scored; means over the 308 per-run records).** The consultant used 15,894 tokens and 108 s of wall time per case, against 2,648 tokens and 16 s for schema-only SQL and 7,903 tokens and 15 s with context. That is 6.0 and 2.0 times the tokens and 6.8 and 7.2 times the seconds (ratios of the unrounded means; the rounded 15.9k, 2.6k and 7.9k give 6.1 and 2.0). Per correct outcome the consultant used 32.6k tokens and 222 s against 4.4k and 27 s and 11.6k and 22 s. The servers were shared, so the seconds are indicative. The deployment implication is plain: a governed consultation costs minutes of inference per dataset and should be reserved for requests where the extra controls are worth it.
+
+### Why the consultant stopped: governance, coverage and harness
+
+"Unsuccessful stops" are not all the price of caution. The 87 first-scored stops on *deliver* cases (the 89 corrected stops over all case types also include 10 on *clarify* cases) have three kinds of cause, classified from the recorded trace of each run (details and the rule: [stop causes](../evidence/STOP_CAUSES_QB_V130.md)):
+
+| Cause | Runs of 87 | What happened |
+|---|---:|---|
+| **Implementation coverage and plan validity** | 69 (79%) | the compiler refused a column its operators cannot express (21); the plan was rejected after one repair, mostly a filter with no value (29); the requirement check found the plan did not cover the request (16); operators failed (3) |
+| **Inherent cost of governance** | 6 (7%) | verification withheld the executed rows (3, all one sign check); a clarification exchange ended without a plan (3) |
+| **Harness and generation budget** | 12 (14%) | the scripted analyst left a flow unfinished (8; re-run in the correction); the 3,000-token cap cut a plan off (4) |
+
+Three points of care. The three verification withholds are real verification (the statement ran and the rows were then withheld); their root cause is an operator limitation, so the control did its job on a defect the prototype has. None of the 87 was an approval refusal, because the scripted analyst approves everything. And the classification is by the recorded trigger: the 16 requirement-check stops were not audited for false holds.
+
+So the cost the evaluation measured is mostly **the coverage of this prototype**, and only a small part is **the cost of governance**. That is a hypothesis-generating result, not an established one: broader operator coverage, more tolerant plan validation and a larger completion budget might recover some correct deliveries without removing a control, and might convert some stops that avoided a wrong dataset into wrong publications that approval and verification would then have to catch. Which effect dominates has not been tested; it needs a fresh bank.
 
 ## How the larger experiment changed our conclusions
 
@@ -255,7 +268,7 @@ Before the 308-case run, E-P1 let us write that the evidence established neither
 
 1. **The direction E-P1 could not establish now holds on this bank.** Direct SQL delivers more correct datasets.
 2. **"Fewer wrong publications" splits in two.** It holds against schema-only SQL and does not hold against SQL with context. The earlier suspicion that the comparator's informative prompt explained its E-P1 lead was partly right: context, available to the direct arm, accounts for much of the protection.
-3. **The cost of a stop became visible.** In E-P1 the application's 5 incomplete runs looked like a footnote; at 308 cases, stops are 29% of cases and the main reason for lower delivery.
+3. **The cost of a stop became visible.** In E-P1 the application's 5 incomplete runs looked like a footnote; at 308 cases, stops are 29% of cases and the main reason for lower delivery. Their causes turned out to be mostly coverage limits, not governance (above).
 4. **The loss concentrates.** Division and ratio words, sign and negation, and per-row quotients account for much of the gap, so the remedy is operator coverage, not more pipeline.
 
 What did not change: the pipeline's value is not measured in correct deliveries alone. The consultant's checks, approval binding and traceable specification are properties the direct arms do not have, and none of the three evaluations measured what they are worth to an analyst.
@@ -277,11 +290,13 @@ What did not change: the pipeline's value is not measured in correct deliveries 
 
 Taking the evidence at face value, a governed conversational pipeline is **not justified by correct-dataset throughput**: on both evaluations the direct arms delivered more. Its case rests on other properties, and the evaluation says when they matter:
 
-- **A wrong dataset is expensive and silent**, so that withholding some answers is worth losing others. As first scored, the consultant's stops on deliver cases gave up a correct answer in 56% to 64% of them and avoided a wrong publication in 34% to 43%. Whether that trade is good depends on the cost of each error, which no experiment here measured.
+- **A wrong dataset is expensive and silent**, so that withholding some answers is worth losing others. As first scored, the consultant's stops on deliver cases gave up a correct answer in 56% to 64% of them and avoided a wrong publication in 34% to 43%. Whether that trade is good depends on the cost of each error, which no experiment here measured. And because 79% of those stops were coverage and plan-validity limits, the experiment prices *this prototype's coverage* against wrong publications far more than it prices governance itself.
 - **Requests are loosely worded.** This is where the direct arms did worst. On precise requests the pipeline mostly added stops.
 - **A person will actually review a plan and approve a statement.** The design's controls only work through that person, and our analyst was a script.
 - **Audit, authorization and reproducibility are requirements**, not features: exact-statement approval, a specification export and a bounded read path are things direct SQL does not provide.
 - **The semantic context is maintained.** It was the largest single lever in the data, and direct SQL can use it too.
+
+Keep two costs apart when deciding: the **inherent** cost of governance (clarification, approval, verification, extra calls and seconds), which the evaluation shows is real but small in stops, and the **coverage** cost of an immature operator vocabulary, which is the larger one here and, if reduced, would change the comparison with direct SQL in a way we have not measured.
 
 It is the wrong choice when the request is already a query, when a wrong answer is cheap to detect, or when nobody will review: autonomy and orchestration bring cost and compounding error [R20] and multi-step systems use many times the tokens of one call [R21], as our own cost ratios confirm. A fair statement of our position is that orchestration should be earned per request, not applied to every one.
 

@@ -622,12 +622,12 @@
  {
   "id": "QB-9",
   "where": "01; README",
-  "claim": "Cost per case on the 308 cases, as first scored: consultant 15.9k tokens and 108 s, schema-only SQL 2.6k and 16 s, SQL with context 7.9k and 15 s; ratios 6.1x and 2.0x in tokens, 6.8x and 7.2x in seconds",
+  "claim": "Cost per case on the 308 cases, as first scored (unrounded means of the per-run records): consultant 15,894 tokens and 108.2 s, schema-only SQL 2,648 and 15.9 s, SQL with context 7,903 and 14.9 s; ratios 6.0x and 2.0x in tokens, 6.8x and 7.2x in seconds (the rounded means in the report give 6.1x and 2.0x)",
   "evidence": "O-QB308; derived-metrics note",
   "keys": "",
   "numbers_used_in_articles": "",
   "status": "SUPPORTED-LIVE-SEALED",
-  "required_qualifier": "shared servers: seconds are indicative; the ratios are arithmetic on the published means"
+  "required_qualifier": "shared servers: seconds are indicative; the per-run records are held by the maintainer, not distributed"
  },
  {
   "id": "SO-1",
@@ -708,6 +708,56 @@
   "numbers_used_in_articles": "",
   "status": "SUPPORTED-LIVE-SEALED",
   "required_qualifier": "each row carries its version; V1.2.1 and v1.3.0 numbers are not pooled; the 1,887 passed figure is the offline CI count"
+ },
+ {
+  "id": "QB-10",
+  "where": "01; README",
+  "claim": "Of the 87 first-scored consultant stops on deliver cases, 69 (79%) were implementation coverage or plan validity, 6 (7%) inherent cost of governance (verification withheld 3, clarification exchange ended 3) and 12 (14%) harness or generation budget; none was an approval refusal; the 3 verification withholds all failed the value_sign check",
+  "evidence": "O-QB308; docs/evidence/STOP_CAUSES_QB_V130.md",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "SUPPORTED-LIVE-SEALED",
+  "required_qualifier": "classification by recorded trigger of private per-run records (not distributed; rule stated); 87 first-scored deliver-case stops, kept apart from the 89 corrected stops over all case types; the 16 requirement-check stops were not audited for false holds"
+ },
+ {
+  "id": "QB-11",
+  "where": "01; README",
+  "claim": "Broader operator and plan coverage might recover some correct deliveries without removing a governance control (hypothesis); it might also turn stops that avoided a wrong dataset into wrong publications; neither has been tested",
+  "evidence": "docs/evidence/STOP_CAUSES_QB_V130.md",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "DESIGN",
+  "required_qualifier": "a hypothesis, not an established improvement; needs a fresh bank"
+ },
+ {
+  "id": "CP-3",
+  "where": "03 s7; PR",
+  "claim": "The local limiter is a per-engine BoundedSemaphore (default 4 slots, 30 s wait, Busy on timeout) taken in Engine.execute() and Engine.propose(); it does not bound model calls, ProbeExecutor reads, whole consultations, waiting-thread depth or other processes; it was not binding in the recorded scripted cells (29.5 consultations in flight against 2.43 occupied slots) and no Busy failure was recorded",
+  "evidence": "EP-4; nl2sql/qa/engine.py; nl2sql/qa/config.py",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "SUPPORTED-OFFLINE-REVIEWED",
+  "required_qualifier": "scripted control plane, V1.2.1; the 4-to-8 experiment does not show effective overload protection"
+ },
+ {
+  "id": "IC-2",
+  "where": "04 s7",
+  "claim": "The v1.3.0 division guard is lexical: it reads the model's declared quote only, fires on a short list of phrasings, misses other ways to ask for a quotient and the column definition, and guards the reviewed-operator route only",
+  "evidence": "nl2sql/consultant/consultant.py (direct probes of division_request)",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "DESIGN",
+  "required_qualifier": "a statement about the code, checked by calling the function on crafted columns; coverage of real phrasings not measured"
+ },
+ {
+  "id": "PR-2",
+  "where": "docs/PRODUCTION_READINESS.md",
+  "claim": "Three deployment gates (supervised pilot, broader internal deployment, multi-tenant service) order the readiness gaps; they are proposals, not evidence that a pilot has occurred or is approved",
+  "evidence": "-",
+  "keys": "",
+  "numbers_used_in_articles": "",
+  "status": "DESIGN",
+  "required_qualifier": "proposed gates for stakeholder approval"
  },
  {
   "id": "NC-1",

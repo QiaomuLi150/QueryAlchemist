@@ -46,19 +46,25 @@ Every case in every arm has exactly one of five outcomes, so the five counts add
 
 | Quantity | Formula | Result | Source of the inputs |
 | --- | --- | --- | --- |
-| Consultant tokens per case against schema-only SQL, and against SQL with context (308-case run, as first scored) | 15.9k ÷ 2.6k; 15.9k ÷ 7.9k | 6.1×; 2.0× | cost table of the 308-case report |
-| Consultant seconds per case against both direct arms | 108 s ÷ 16 s; 108 s ÷ 15 s | 6.8×; 7.2× | same; shared servers, indicative |
-| Consultant seconds per *correct* case against both direct arms | 222 s ÷ 27 s; 222 s ÷ 22 s | 8.2×; 10.1× | same |
-| Concurrency efficiency of live complete workflows at 8 in flight (E-P3-C, V1.2.1) | speed-up ÷ concurrency = 3.71 ÷ 8 | 46% | COMPREHENSIVE_EVALUATION_REPORT section 10 |
-| Concurrency efficiency at 4 in flight | 2.80 ÷ 4 | 70% | same |
+| Consultant tokens per case against schema-only SQL and against SQL with context (308-case run, as first scored) | 15,894 ÷ 2,648; 15,894 ÷ 7,903 | 6.0×; 2.0× | **unrounded** means of the per-run usage records (prompt plus completion tokens) of the 308 runs of each arm; the records are kept by the maintainer outside this repository. The rounded means in the report (15.9k, 2.6k, 7.9k) would give 6.1× and 2.0× |
+| Consultant wall seconds per case against both direct arms | 108.18 ÷ 15.86; 108.18 ÷ 14.94 | 6.8×; 7.2× | unrounded means of the per-run wall seconds; shared servers, indicative |
+| Consultant tokens and wall seconds per *correct outcome* against both direct arms | tokens 32,635 ÷ 4,432 and ÷ 11,591; seconds 222.1 ÷ 26.6 and ÷ 21.9 | tokens 7.4× and 2.8×; seconds 8.4× and 10.1× | the same records: total tokens or seconds of all 308 runs ÷ the arm's correct outcomes (150, 184, 210) |
+| Concurrency efficiency of live complete workflows at 8 in flight (E-P3-C, V1.2.1) | speed-up ÷ concurrency = 3.7122 ÷ 8 (unrounded speed-up) | 46% (46.4%) | COMPREHENSIVE_EVALUATION_REPORT section 10; `NUMBERS.json` |
+| Concurrency efficiency at 4 in flight | 2.7993 ÷ 4 | 70% (70.0%) | the same |
 | Scripted control-plane efficiency at 8 processes, 8 sessions (E-P3-A, V1.2.1) | 477.45 ÷ (8 × 63.45), as reported | 94.06% | COMPREHENSIVE_EVALUATION_REPORT section 8 |
 | Wrong publications removed by context alone, and the consultant's count below schema-only SQL (corrected) | 109 − 78; 109 − 67 | 31; 42 | table above |
 | Throughput gain from 4 to 8 in flight (E-P3-C, V1.2.1) | 1.2763 ÷ 0.9624 | 1.33× | COMPREHENSIVE_EVALUATION_REPORT section 10 |
 | Mean wave time, 5 waves of 4 and 2 full waves of 8, against mean wall time of one consultation run alone | (122.96 + 166.69 + 158.29 + 163.41 + 199.10) ÷ 5 = 162.1 s; (212.82 + 269.56) ÷ 2 = 241.2 s; ÷ 122.2 s (E-P1 attempt 2, supported-20 mean) | 1.33× and 1.97× the single run; 1.49× between the two | wave table of section 10; E-P1 cost table. Closed waves wait for their slowest member, so a wave time bounds, and overstates, a typical member's time |
-| Median and P95 model-call slowdown from 4 to 8 in flight (E-P3-C, V1.2.1) | 46.0 ÷ 40.4; 85.8 ÷ 65.3 | +14%; +31% | COMPREHENSIVE_EVALUATION_REPORT section 10 |
-| Verification and execution share of the governed total, multi-table plan, 211,318 delivered rows, largest tier (E-P2, V1.2.1) | 6.82 ÷ 12.12; 2.40 ÷ 12.12 | 56%; 20% | cost-component table of COMPREHENSIVE_EVALUATION_REPORT section 7 (component medians do not sum exactly to the total) |
-| Fixed governed floor, filter plan, 1,000 delivered rows, largest tier (E-P2, V1.2.1) | 0.58 s − 0.054 s | about 0.53 s | latency table of COMPREHENSIVE_EVALUATION_REPORT section 7 |
+| Median and P95 model-call slowdown from 4 to 8 in flight (E-P3-C, V1.2.1) | 46.0 ÷ 40.412; 85.772 ÷ 65.320 | +14% (13.8%); +31% (31.3%) | unrounded latencies in `NUMBERS.json` (`ep3c.levels.C4/C8.call_latency_s`) |
+| Verification and execution share of the governed total, multi-table plan, 211,318 delivered rows, largest tier (E-P2, V1.2.1) | 6.82 ÷ 12.124; 2.40 ÷ 12.124 | 56% (56.3%); 20% (19.8%) | medians of the five repetitions in `runs_10m.jsonl` (cell `J:all`, governed arm); the stage medians do not sum exactly to the total median |
+| Fixed governed floor, filter plan, 1,000 delivered rows, largest tier (E-P2, V1.2.1) | 0.5796 s − 0.0538 s | about 0.53 s | medians of the five repetitions in `runs_10m.jsonl` (cell `F:1000`) |
 | Median model-call latency growth, 1 to 8 in flight | 46.0 s ÷ 31.0 s | 1.48× | COMPREHENSIVE_EVALUATION_REPORT section 10 |
+
+## Rounded and unrounded inputs
+
+- **Unrounded:** every token and second ratio of the 308-case run, the E-P2 stage shares and floor, the E-P3-C efficiencies and latency slowdowns.
+- **From published two-decimal values:** the mean wave times (the wave table of the V1.2.1 report gives each wave to two decimals) and the 4-to-8 throughput gain (1.2763 ÷ 0.9624 = 1.326, from four-decimal rates). These are arithmetic on published values, not a recomputation from the raw records.
+- **Where the report's rounded figures give a different result,** it is stated beside the unrounded one (the token ratio against schema-only SQL is 6.0× from the per-run records and 6.1× from the rounded means).
 
 None of these ratios mixes denominators: each divides two numbers measured in the same run or the same table. The first three combine per-case means from one run of one version (v1.3.0); the fourth subtracts counts from the same run; the V1.2.1 rows (all but the first four) are V1.2.1 measurements and are never combined with the 308-case figures.
 

@@ -4,14 +4,13 @@
 
 **QueryAlchemist engineering series, part 3 of 4** · about 18 min read · [all articles](README.md)
 
-> **Evidence note.** The same application, QueryAlchemist (a research prototype on synthetic data), was measured in three ways. Layer A uses a scripted model and a real PostgreSQL; layers B and C use a real model (Qwen3.8-27B-INT4 served by vLLM) on a GPU shared with other jobs at 99 to 100% utilization, so every live number includes interference and describes that device. Live samples are small and descriptive. The measurements ran on sealed protocols and were checked by automated, model-based procedures kept separate from development (not human peer review, not third-party replication). Nothing is extrapolated beyond the tested ranges.
-
 **In short**
 
 - **"Throughput" is three measurements.** 552.6 correct workflows per minute for the control plane with a scripted model; 27.6 to 86.4 output tokens per second for the model server alone (plain requests, one to eight clients); 1.28 correct datasets per minute for whole consultations with the real model at eight in flight. They count different things and are not added up. [More](#three-layers-three-denominators)
-- **Scaling is sublinear.** Eight consultations in flight bought 3.71 times the sequential rate, not eight, as each model call slowed; within the tested configuration model inference is the likely dominant bottleneck. [More](#layer-c-complete-workflows)
-- **Concurrency bought throughput and cost latency.** From sequential to 8 in flight, correct datasets per minute rose 3.71 times and the median model call slowed from 31.0 to 46.0 s; from 4 to 8, throughput rose 1.33 times for a 14% slower median call and a 31% slower 95th percentile. For an analyst at a screen that is a worse trade than the headline suggests. [More](#reading-the-results-as-an-operations-problem)
-- **Two measurements were redone.** A serving benchmark whose generation caps cut plans off, and a replay whose database monitor did not advance its read offset; both first runs are kept in the evidence record. [More](#a-measurement-we-had-to-redo)
+- **Scaling is sublinear, and concurrency trades latency for throughput.** Eight consultations in flight bought 3.71 times the sequential rate, not eight, while the median model call slowed from 31.0 to 46.0 s; from 4 to 8, throughput rose 1.33 times for a 14% slower median call and a 31% slower 95th percentile. For an analyst at a screen that is a worse trade than the headline suggests, and within the tested configuration model inference is the likely dominant bottleneck. [More](#reading-the-results-as-an-operations-problem)
+- **Two measurements were redone.** A serving benchmark whose generation caps cut plans off, and a replay whose database monitor did not advance its read offset; both first runs are kept in the evidence record, each beside the experiment it belongs to. [More](#the-first-run-failed-and-the-failure-was-in-the-benchmark)
+
+> **Evidence note.** The same application, QueryAlchemist (a research prototype on synthetic data), was measured in three ways. Layer A uses a scripted model and a real PostgreSQL; layers B and C use a real model (Qwen3.8-27B-INT4 served by vLLM) on a GPU shared with other jobs at 99 to 100% utilization, so every live number includes interference and describes that device. Live samples are small and descriptive. The measurements ran on sealed protocols and were checked by automated, model-based procedures kept separate from development (not human peer review, not third-party replication). Nothing is extrapolated beyond the tested ranges.
 
 <details>
 <summary>Contents</summary>
@@ -21,7 +20,6 @@
 - [Layer A: the control plane](#layer-a-the-control-plane)
 - [Layer B: serving the model](#layer-b-serving-the-model)
 - [Layer C: complete workflows](#layer-c-complete-workflows)
-- [A measurement we had to redo](#a-measurement-we-had-to-redo)
 - [Reading the results as an operations problem](#reading-the-results-as-an-operations-problem)
 - [What we would do with this](#what-we-would-do-with-this)
 
@@ -55,7 +53,7 @@ Take the model out and what remains is the application, the database and the app
 
 **One process is CPU-bound near 88 per minute, and processes scale almost linearly.** The peak was 552.6 correct workflows per minute at eight processes and 32 sessions, 7.52 times one process at the same number of sessions. Scaling efficiency, the rate at eight processes and eight sessions (477.45) divided by eight times the rate at one process and one session (63.45), is 94.1%. Latency under load is queueing: median 24.7 s at 32 sessions in one process and 3.0 s with eight.
 
-**Two results ran against our expectation.** PostgreSQL connections never approached the default limit: at most 74 (in the overload test below), about two per session, where we had predicted that 32 sessions in one process would exhaust it. And raising the per-process slot cap from 4 to 8 changed nothing (73.6 and 73.9 workflows per minute at 16 and 32 sessions, against 73.5 at 32 sessions before): the single process, not the cap, is the limit. In an open loop one process saturates between 1.0 and 1.5 arrivals per second; at 1.0 per second the median workflow took 2.5 s, at 1.5 per second 13.8 s, and at 3.0 per second 55.4 s with 74 connections. Nothing failed and nothing was dropped, because there is no admission control: overload shows up as waiting, not as errors.
+**Two results ran against our expectation.** PostgreSQL connections never approached the default limit: at most 74 (in the overload test below), about two per session, where we had predicted that 32 sessions in one process would exhaust it. And raising the per-engine slot cap from 4 to 8 changed nothing (73.6 and 73.9 workflows per minute at 16 and 32 sessions, against 73.5 at 32 sessions before): the single process, not the cap, is the limit. The cap was not binding: with 32 sessions the average number of consultations in flight was 29.5 while the average number of occupied slots was 2.43 (4 at most), because a slot is held only during a database statement. In an open loop one process saturates between 1.0 and 1.5 arrivals per second; at 1.0 per second the median workflow took 2.5 s, at 1.5 per second 13.8 s, and at 3.0 per second 55.4 s with 74 connections. Nothing failed and nothing was dropped: no recorded cell produced a "busy" failure, and overload showed up as waiting, not as errors. (The only limiter is a per-engine one on database statements, described under "Queueing, saturation, admission control and backpressure" below.)
 
 **Once the model is slow, the control plane is idle.** With each model request simulated as a 20-second wait, one process delivered 7.4, 13.6 and 23.9 correct workflows per minute at 8, 16 and 32 sessions while using 0.32 application cores at 32 sessions. It is waiting, not computing.
 
@@ -101,6 +99,10 @@ Then the full replay. The 20 supported consultations of the paired evaluation ([
 
 The speed-ups are computed from unrounded elapsed times and correct counts. (The sealed result document quotes 2.82 and 3.76; those come from dividing already-rounded rates, and we do not use them.) At four in flight one fewer dataset was correct than in the sequential run, so the speed-up in correct datasets (2.80) is smaller than the ratio of wall times (3.01).
 
+### The first full replay stopped early, and was redone
+
+The first dispatch of the full replay stopped after one wave, because the database monitor did not advance its read offset and the first harness version did not reset it before each wave; a later wave's audit would have counted earlier statements. Nothing from that run is used. It is preserved beside the corrected run, which repeated every wave. Together with the serving benchmark's first run (Layer B), that makes two measurement corrections, and both are in the evidence record.
+
 ### Why scaling is sublinear
 
 Scaling is clearly sublinear: eight in flight bought 3.71 times the throughput, not eight. Four observations are consistent with it, and one thing we did not measure may contribute.
@@ -119,13 +121,16 @@ Concurrency introduced no new incorrect publication. 19 of 20 consultations had 
 
 The authorization audit is a *pooled, wave-level* reconciliation: the database's statement log is matched with the application's audit records as a multiset by the hash of each statement. At four in flight there were 61 reads after session start (15 approved executions and 46 verification reads), at eight 66 (16 and 50), with 0 unauthorized and 0 unlogged records at both. This shows no unauthorized analytical read after session start in these waves, here and in the compact journey above. It does not show per-principal isolation of the kind a role-level audit would, and it excludes the 920 session-start samples per level (the same qualifier applies to every audit figure in this series).
 
-## A measurement we had to redo
-
-The first dispatch of the full replay stopped after one wave, because the database monitor did not advance its read offset and the first harness version did not reset it before each wave; a later wave's audit would have counted earlier statements. Nothing from that run is used. It is preserved beside the corrected run, which repeated every wave. Together with the serving benchmark's first run, that makes two measurement corrections in this layer alone, and both are in the evidence record.
-
 ## Reading the results as an operations problem
 
-The three layers answer different questions, and an operator needs all of them. This section turns the measurements into operating decisions, and marks which statements are measured, which are hypotheses the data support, and which are untested.
+The three layers answer different questions, and an operator needs all of them. This section moves from what was measured to what an operating strategy would be, and marks each statement as measured, a hypothesis the data support, or untested.
+
+| Step | Status | Basis |
+|---|---|---|
+| Throughput and latency per concurrency level | **measured** (20 consultations per level, one run each, shared GPU) | the table below |
+| Interactive and batch workloads want different operating points | **hypothesis** the measurements support | latency grows with concurrency; throughput gains shrink |
+| Admission control, cancellation, timeout budgets, priority pools | **proposed, untested** | no service-wide mechanism exists |
+| A deployment operating envelope | **not established** | needs the measurements listed under capacity planning |
 
 ### The throughput-latency trade, per level
 
@@ -147,9 +152,13 @@ Efficiency is the speed-up in correct datasets per minute divided by the number 
 
 ### Queueing, saturation, admission control and backpressure
 
-The scripted control plane gives the only measured saturation: one process saturated between 1.0 and 1.5 arrivals per second (open loop); at 1.0 per second the median workflow took 2.5 s, at 1.5 per second 13.8 s and at 3.0 per second 55.4 s, with 74 PostgreSQL connections. Nothing failed and nothing was dropped, because the application has no admission control across processes (a per-process cap on concurrent execution phases exists, and raising it from 4 to 8 changed nothing). Overload is therefore visible only as waiting. In production this is the dangerous failure mode: an unbounded queue turns a brief overload into a long tail of abandoned consultations that still consume model and database work.
+The scripted control plane gives the only measured saturation: one process saturated between 1.0 and 1.5 arrivals per second (open loop); at 1.0 per second the median workflow took 2.5 s, at 1.5 per second 13.8 s and at 3.0 per second 55.4 s, with 74 PostgreSQL connections. Nothing failed and nothing was dropped. Overload was visible only as waiting.
 
-*Proposed, not built:* an admission policy at the front door (bounded queue, per-user limit, reject-with-retry-after), backpressure from the inference queue to that door, and cancellation of abandoned consultations so their model and database work stops.
+**What the application's limiter does, and does not do.** There is one: a per-engine `BoundedSemaphore` of `QA_MAX_CONCURRENT_RUNS` slots (default 4), acquired with a `QA_QUEUE_TIMEOUT_S` wait (default 30 s) after which the call raises `Busy`. It is taken inside `Engine.execute()` (the approved statement and each verification statement) and `Engine.propose()`. It does **not** bound the consultant's own model calls, the probe reads that go through `ProbeExecutor`, session-start catalogue sampling, whole consultations (a slot is held for one statement), the number of waiting threads, or concurrency across processes. In the recorded cells it was never the binding constraint (above), and no `Busy` failure was recorded, so the **historical 4-to-8 experiment does not show that the limiter protects the system from overload**. It is a local guard on database statements, not admission control.
+
+In production the dangerous failure mode is the one this implies: an unbounded set of consultations turns a brief overload into a long tail of abandoned work that still consumes model and database capacity.
+
+*Proposed, not built, and distinct from the local limiter:* service-wide admission control at the front door (a bounded queue with a stated policy, a per-user limit, reject-with-retry-after), a bound on whole consultations, backpressure from the inference and database tiers to that door, and cancellation of abandoned consultations so their model and database work stops.
 
 ### Timeout budgets
 

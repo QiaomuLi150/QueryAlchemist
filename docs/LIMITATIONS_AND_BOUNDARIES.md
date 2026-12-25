@@ -15,7 +15,7 @@ A user asked for a column "as amt_annuity divided by amt_income_total (ratio, us
 5. A population rule that mentions the outcome could be read as an instruction to leave the outcome out.
 6. After options are shown, a prose reply is discarded and replaced by a generic limitation.
 7. The capability and ambiguity gates are lexical; some phrasings are missed.
-8. There is no admission control: overload appears as latency, not as rejection.
+8. There is no service-wide admission control: overload appears as latency, not as rejection. A per-engine limiter on database statements exists (default 4 slots, a 30 s wait, then a "busy" error); it does not bound whole consultations, model calls, probe reads, queue depth or other processes, and it was not binding in the recorded tests ([details](PRODUCTION_READINESS.md#21-the-local-concurrency-limiter-exactly)).
 9. The planner receives every authorized table; an earlier version crossed its character budget at 40 to 70 tables (not re-measured here).
 10. Session start performs about 47 bounded value-sampling reads per session, outside the approval gate.
 

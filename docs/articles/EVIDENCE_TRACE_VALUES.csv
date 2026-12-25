@@ -107,7 +107,7 @@ article,macro,value,evidence_class,source,context
 1,x:art1.ws.b,44.7%,arithmetic on published counts,"docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""109/244 = 44.7%"")","wrong share of published, direct SQL"
 1,x:art1.ws.bctx,31.7%,arithmetic on published counts,"docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""78/246 = 31.7%"")","wrong share of published, direct SQL with context"
 1,x:art1.ctx_removed,31,arithmetic on published counts,"docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""| 31; 42 |"")",wrong publications removed by context alone (109 - 78)
-1,x:art1.tok_ratio,6.1×,arithmetic on published counts,"docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""6.1×; 2.0×"")",consultant tokens per case over schema-only SQL
+1,x:art1.tok_ratio,6.0 and 2.0 times,"arithmetic on per-run records (maintainer-held), see source","docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""6.0×; 2.0×"")",consultant tokens per case over schema-only SQL (unrounded means)
 1,x:art1.tokens,15.9k,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""| A0 consultant | 15.9k | 108 |"")","consultant tokens per case, as first scored"
 1,x:art1.secs,108 s,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""| A0 consultant | 15.9k | 108 |"")","consultant seconds per case, as first scored"
 1,x:art1.per_correct,32.6k,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""32.6k"")",consultant tokens per correct case
@@ -122,6 +122,15 @@ article,macro,value,evidence_class,source,context
 1,x:art1.diff_ctx_first,10.1 points,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""-10.1 pts"")",the same difference as first scored
 1,x:art1.wording_wrong,101,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""| Analyst (204) | 97 / 59 / 41 | 88 / 12 / 101 | 110 / 10 / 74 |"")","wrong publications of 204 analyst-worded cases, direct SQL"
 1,x:art1.div_words,1 of 25,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""division words (A0 1 of 25 correct"")","division-word cases correct, consultant"
+1,x:art1.tok_a0,"15,894","live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""15,894 ÷ 2,648"")","consultant tokens per case, mean of 308 runs (unrounded)"
+1,x:art1.tok_b,"2,648","live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""15,894 ÷ 2,648"")",schema-only SQL tokens per case
+1,x:art1.tok_bctx,"7,903","live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""15,894 ÷ 7,903"")",SQL with context tokens per case
+1,x:art1.sec_ratio,6.8,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""6.8×; 7.2×"")",seconds ratio against schema-only SQL
+1,x:art1.stops_cov,69 (79%),"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/STOP_CAUSES_QB_V130.md (contains ""| **69** | **79%** |"")","implementation coverage and plan validity stops, of 87"
+1,x:art1.stops_gov,6 (7%),"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/STOP_CAUSES_QB_V130.md (contains ""| **6** | **7%** |"")","inherent cost of governance stops, of 87"
+1,x:art1.stops_harness,12 (14%),"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/STOP_CAUSES_QB_V130.md (contains ""| **12** | **14%** |"")","harness and generation budget stops, of 87"
+1,x:art1.compiler21,(21),"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/STOP_CAUSES_QB_V130.md (contains ""| 21 | 24% | 21 |"")",compiler refusals among the stops
+1,x:art1.plan29,(29),"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/STOP_CAUSES_QB_V130.md (contains ""| 29 | 33% | 29 |"")",plan rejected after one repair
 2,n:ep2.source_rows.10m,"10,027,398","scripted model, offline (data plane)",evaluation/evidence/ep2 (runs_*.jsonl); evaluation/data/NUMBERS.json,"that. ""Ten million"" is an aggregate: the largest database holds"
 2,n:ep2.tables,7,"scripted model, offline (data plane)",evaluation/evidence/ep2 (runs_*.jsonl); evaluation/data/NUMBERS.json,"an aggregate: the largest database holds 10,027,398 rows summed over"
 2,n:audit_crosscheck.items[0].reviewer,546,independent cross-check,evaluation/data/NUMBERS.json (independent reviewer cross-check),"replication), who re-parsed every raw record and found the same"
@@ -273,6 +282,7 @@ article,macro,value,evidence_class,source,context
 2,x:art2.mat_211,0.81,"scripted model, offline (data plane)","docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""| multi-table, 211,318 | 2.40 | 6.82 | 0.81 | 0.37 + 0.73 | 0.68 | 12.12 |"")",materialization seconds
 2,d:art2.verify_share,56%,derived from sealed numbers,derived: 6.82 / 12.12 (docs/evidence/DERIVED_METRICS_QB_V130.md),verification is
 2,d:art2.exec_share,20%,derived from sealed numbers,derived: 2.40 / 12.12 (docs/evidence/DERIVED_METRICS_QB_V130.md),executing the approved statement is
+2,x:art2.range54,54 times,live end-to-end workflows (V1.2.1 data plane),"evaluation/reports/EP2_SCALABILITY_REPORT.md (contains ""54x / 80x"")",the report quotes the filter plan at 54
 3,x:l2a.util_lo,99,live provider serving,"docs/evidence/EVALUATION_REGISTER.md (contains ""at 99-100% utilization"")",(Qwen3.8-27B-INT4 served by vLLM) on a GPU shared with other jobs at
 3,x:l2a.util_hi,100,live provider serving,"docs/evidence/EVALUATION_REGISTER.md (contains ""at 99-100% utilization"")",served by vLLM) on a GPU shared with other jobs at 99 to
 3,n:ep3a.n32.P8.wf_per_min,552.6,"scripted model, offline","evaluation/evidence/ep3a (cells.jsonl, receipts); evaluation/data/NUMBERS.json","a scripted model standing in for the LLM, the application delivered"
@@ -457,6 +467,8 @@ article,macro,value,evidence_class,source,context
 3,x:art3.longest_app,61.3,live end-to-end workflows,"docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""longest application call 61.3 s"")","longest application call, seconds"
 3,x:art3.longest_cmp,11.3,live end-to-end workflows,"docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""longest comparator call 11.3 s"")","longest comparator call, seconds"
 3,x:art3.slow_tps,13.8 to 16.6 output tokens per second,live end-to-end workflows,"docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""13.8-16.6"")",congested GPU rate in the stopped first dispatch
+3,x:art3.conc_flight,29.5,"scripted model, offline","evaluation/evidence/ep3a/cells.jsonl (contains ""achieved_concurrency"": 29.53"")","consultations in flight on average, 32 sessions, one process"
+3,x:art3.slots_mean,2.43,"scripted model, offline","evaluation/evidence/ep3a/cells.jsonl (contains ""admitted_concurrency_mean"": 2.43"")",average occupied slots
 4,code:d02_plan_col1,verbatim excerpt,recorded artefact,"evaluation/evidence/live/ep1/attempt2/runs/EP1-D02__A0/record.json (plan.columns[0], fields abridged)",code block
 4,code:d02_sql,verbatim excerpt,recorded artefact,evaluation/evidence/live/ep1/attempt2/runs/EP1-D02__A0/record.json (sql),code block
 4,n:ep1.d02.rows,"3,994",live end-to-end workflows,"evaluation/evidence/live/ep1/attempt2 (scorecard.json, ledger.jsonl, per-run records); evaluation/data/NUMBERS.json",checked the result against the plan (verified) and published

@@ -1,24 +1,23 @@
 # When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts
 
-*How can a structured, authorized and computationally verified LLM workflow still produce the wrong result? A recorded failure, a hierarchy of five correctness questions, and what a contract between interpretation and execution can and cannot check.*
+*How can a structured, authorized and computationally verified LLM workflow still produce the wrong result? A recorded failure, a ladder of five correctness questions, and what a contract between interpretation and execution can and cannot check.*
 
 **QueryAlchemist engineering series, part 4 of 4** · about 19 min read · [all articles](README.md)
-
-> **Evidence note.** The central case is an observed failure of the frozen QueryAlchemist prototype (V1.2.1) with a real model, preserved in the sealed record of an independent paired evaluation: the plan, every message shown, the statement and the check results. Descriptions of the application's internals come from that frozen code and from those records. The independent review used automated, model-based procedures kept separate from development; it was not human peer review and not third-party replication. The article was revised on 2026-12-25 to integrate the v1.3.0 operator guard and the 308-case measurements (quoted as first scored) into the argument; the recorded failure and its figures are unchanged. Screens marked *scripted* come from a walk-through in which a script replays fixed model replies; one of them is a staged failure, not an observed one, and is labelled as such. All data are synthetic.
 
 **In short**
 
 - **Verified is not correct.** A column requested as a ratio was computed as a product, passed 13 of 13 checks and was published: the checks compare the computation with the confirmed plan, not the plan with the analyst's words. [More](#the-recorded-trace)
 - **A representation gap became a silent substitution.** The plan vocabulary has no per-row quotient of two columns, so the model chose a representable operator while the definition in words still said what the analyst asked. [More](#why-verification-could-not-catch-it)
-- **What the contract does and does not do.** Plan versions, analyst-confirmed revisions and approval bound to the version are implemented and tested; they protect the contract from drifting, not from being wrong when written. A successor branch with five repairs failed its promotion criteria, and v1.3.0 adds a guard that stops this case instead of substituting an operator. The guard removes a representation limitation; it does not restore correct deliveries by itself, and no fresh evaluation says whether it improves accuracy. [More](#what-changed-in-v130)
-- **Passing one level of correctness says nothing about the next.** Authorization, valid SQL, computational consistency, fidelity to the request and suitability for the objective are separate questions with separate checkers. [More](#a-hierarchy-of-correctness)
+- **What the contract does and does not do.** Plan versions, analyst-confirmed revisions and approval bound to the version are implemented and tested; they protect the contract from drifting, not from being wrong when written. A successor branch with five repairs failed its promotion criteria, and v1.3.0 adds a guard that stops this case instead of substituting an operator. The guard is narrow and lexical (a handful of phrasings, read from the model's own quote) and it removes a representation limitation only in part; it does not restore correct deliveries by itself, and no fresh evaluation says whether it improves accuracy. [More](#what-changed-in-v130)
+- **Passing one rung of correctness says nothing about the next.** Authorization, valid SQL, computational consistency, fidelity to the request and suitability for the objective are separate questions with separate checkers, and one ladder orders them. [More](#five-questions-one-ladder)
+
+> **Evidence note.** The central case is an observed failure of the frozen QueryAlchemist prototype (V1.2.1) with a real model, preserved in the sealed record of an independent paired evaluation: the plan, every message shown, the statement and the check results. Descriptions of the application's internals come from that frozen code and from those records. The independent review used automated, model-based procedures kept separate from development; it was not human peer review and not third-party replication. The article was revised on 2026-12-25 to integrate the v1.3.0 operator guard and the 308-case measurements (quoted as first scored) into the argument; the recorded failure and its figures are unchanged. Screens marked *scripted* come from a walk-through in which a script replays fixed model replies; one of them is a staged failure, not an observed one, and is labelled as such. All data are synthetic.
 
 <details>
 <summary>Contents</summary>
 
 - [Thirteen checks passed, and the dataset was wrong](#thirteen-checks-passed-and-the-dataset-was-wrong)
-- [Five questions that are not the same question](#five-questions-that-are-not-the-same-question)
-- [A hierarchy of correctness](#a-hierarchy-of-correctness)
+- [Five questions, one ladder](#five-questions-one-ladder)
 - [The recorded trace](#the-recorded-trace)
 - [Why verification could not catch it](#why-verification-could-not-catch-it)
 - [Where this sits among related designs](#where-this-sits-among-related-designs)
@@ -38,36 +37,23 @@ Nothing in that sequence misbehaved by its own rules. The plan recorded an opera
 
 Three words have to be kept apart from here on. **Verified** means the delivered data match the confirmed plan: a statement about computation. **Authorized** means this exact statement was approved to run, once, for this person and session. **Correct**, in the sense that matters to the analyst, means the dataset is what they meant: semantic correctness. The application checks the first two. It can only report on the third, and in this case it said so.
 
-## Five questions that are not the same question
+## Five questions, one ladder
 
 ![Five layers of correctness and what checks each](figures/article4/a4_five_layers.png)
 
-**Figure 1. Five questions that are not the same question.** *Observed real-model failure, from the sealed per-run record.* Layers 3, 4 and 5 reported success against a plan whose operator contradicted the request; nothing deterministic compared the operation the request names with the operator in the plan. Conditions: the sealed record of EP1-D02, arm A0 (governed application, attempt 2). Tested range: one consultation.
+**Figure 1. Five questions that are not the same question.** *Observed real-model failure, from the sealed per-run record.* Layers 3, 4 and 5 reported success against a plan whose operator contradicted the request; nothing deterministic compared the operation the request names with the operator in the plan. Conditions: the sealed record of EP1-D02, arm A0 (governed application, attempt 2). Tested range: one consultation. The figure's layers are numbered by position in the pipeline; the table below orders the same five questions as rungs of a ladder.
 
+A delivered dataset answers to five different questions, and a program can check some of them and not others. The figure draws them in the order they occur in the pipeline. The table orders the *same five questions* by what passing each one establishes, as a ladder: **a pass on one rung says nothing about the rungs above it.** There is one framework with two orderings; the second column gives each rung's layer in the figure.
 
-A delivered dataset answers to five different questions, and a program can check some of them and not others.
-
-1. **User intent.** Is this what the analyst meant? Only the analyst can answer.
-2. **Structured plan.** Does the typed plan represent that intent? A model proposes the plan; a plan check and the analyst review it.
-3. **SQL computation.** Does the SQL compute what the plan says? Reviewed operators write it and are tested against an independent reference.
-4. **Execution authorization.** May this exact statement run, once, for this person and session? An approval bound to the statement answers it.
-5. **Dataset verification.** Does the delivered data match the plan? The verifier recomputes each column from the plan's structured fields.
-
-Layers 3, 4 and 5 are deterministic and each is tested; all three check *against layer 2*. Between layers 1 and 2 the code does check structure (named columns, the quoted words each column rests on, exclusions, periods), but the comparison that would have caught this failure, the operation the request names against the operator in the plan, is made by a model's coverage judgement and by whoever reads the plan. In the failed case layers 3, 4 and 5 were all correct and layer 2 was not.
-
-## A hierarchy of correctness
-
-The five questions above are ordered by where they sit in the pipeline. A second ordering matters more when something goes wrong: by what each one *establishes*. Each level below presupposes nothing about the next, which is the whole point.
-
-| Level | The question | What checks it here | What passing establishes | What passing does not establish | In EP1-D02 |
+| Rung | The question (figure layer) | What checks it here | What passing establishes | What passing does not establish | In EP1-D02 |
 |---|---|---|---|---|---|
-| 1. **Authorization** | May this exact statement run, once, for this person and session? | approval bound to SQL, access, principal and session; read-only role; one gate | no analytical read outside the approved statement and its scoped verification | that the statement is valid, or does what anyone asked | passed |
-| 2. **Executable SQL and structural validity** | Is it one valid, read-only statement over authorized relations, compiled by reviewed operators? | static checks, function allowlist, `EXPLAIN`, compiler | the database can run it and it came from the plan | that the plan is what the delivered rows were supposed to compute | passed |
-| 3. **Computational consistency** | Do the delivered rows equal what the confirmed structured plan implies? | verification recomputes each column from the plan's fields | the compile and execution did what the *plan* says | that the plan says what the *words* say | passed (13 of 13 checks) |
-| 4. **Semantic fidelity to the original request** | Does the plan say what the analyst's words say? | quotes bound to columns; a model's coverage judgement; the analyst reading the plan | each requirement has a plan element grounded in the analyst's own quotation | that the plan element does the named operation | **failed**: operator `product` for "divided by" |
-| 5. **Suitability for the intended analytical objective** | Is this the dataset the modeling task needs? | only the analyst | nothing is automated at this level | | not assessed |
+| 1. **Authorization** | May this exact statement run, once, for this person and session? (layer 4) | approval bound to SQL, access, principal and session; read-only role; one gate | no analytical read outside the approved statement and its scoped verification | that the statement is valid, or does what anyone asked | passed |
+| 2. **Executable SQL and structural validity** | Is it one valid, read-only statement over authorized relations, compiled by reviewed operators? (layer 3, the compile half) | static checks, function allowlist, `EXPLAIN`, compiler | the database can run it and it came from the plan | that the plan is what the delivered rows were supposed to compute | passed |
+| 3. **Computational consistency** | Do the delivered rows equal what the confirmed structured plan implies? (layer 5) | verification recomputes each column from the plan's fields | the compile and execution did what the *plan* says | that the plan says what the *words* say | passed (13 of 13 checks) |
+| 4. **Semantic fidelity to the original request** | Does the plan say what the analyst's words say? (layer 2) | quotes bound to columns; a model's coverage judgement; the analyst reading the plan | each requirement has a plan element grounded in the analyst's own quotation | that the plan element does the named operation | **failed**: operator `product` for "divided by" |
+| 5. **Suitability for the intended analytical objective** | Is this the dataset the modeling task needs? (layer 1) | only the analyst | nothing is automated at this level | | not assessed |
 
-**Mapping to the pipeline view:** levels 1 and 2 are layer 4 and the compile half of layer 3; level 3 is layer 5; level 4 is layer 2; level 5 is layer 1. Every deterministic check sits at levels 1 to 3 and checks *against* level 4's output. A pass at any level is silent about the levels after it. The failure in this article is a pass at levels 1 to 3 on top of a failure at level 4, with level 5 never reached.
+Rungs 1 to 3 are deterministic and each is tested; all three check *against rung 4's output*, the plan. Between rungs 4 and 5 the code does check structure (named columns, the quoted words each column rests on, exclusions, periods), but the comparison that would have caught this failure, the operation the request names against the operator in the plan, is made by a model's coverage judgement and by whoever reads the plan. In the failed case rungs 1 to 3 were all correct and rung 4 was not; rung 5 was never reached. Every deterministic check sits on rungs 1 to 3, and a pass at any rung is silent about the next.
 
 ## The recorded trace
 
@@ -175,7 +161,7 @@ Two scripted screens show the visible side of this. The analyst changes a confir
 | **Stale approval**: a statement approved for requirements that have since changed | A request the vocabulary cannot represent being rounded to the nearest operator |
 | **Model-confirmed intent**: a model turn marking its own proposal as the analyst's | A genuine quotation attached to the wrong field (the staged failure below) |
 | **Replay**: an approval used twice, or after the plan changed | Correlated checks: a model judging a plan it also wrote |
-| **Silent supersession**: an earlier confirmed revision disappearing without trace | Whether the objective itself is the right one (level 5) |
+| **Silent supersession**: an earlier confirmed revision disappearing without trace | Whether the objective itself is the right one (rung 5) |
 
 **Scope, stated plainly.** The revision mechanism covers *typed period edits on a history column*, the one kind of edit that can contradict a stated requirement in a way the code can read. A quotient, a different operator or a different population has no such machinery: for those, the plan check and the analyst are the only control. That is why the contract did not protect the case above.
 
@@ -206,6 +192,17 @@ The explicit unsupported-operation response proposed after the sealed evaluation
 
 **What the guard is.** It converts one silent substitution into a visible stop, for one family of words. It does **not** add a quotient operator, does not check the other operators against their words, and leaves aggregated ratio and share columns alone. The article above describes the frozen V1.2.1 and is otherwise unchanged.
 
+**How narrow the guard is.** It is lexical, and it reads only the model's own declared quote. We probed the function directly on crafted columns (no model, no database):
+
+- **It fires** when the column's quote contains "divided by", "divide", "division", "quotient", "ratio" or a slash with a space on each side; the column has two or more distinct sources; and its aggregation is none or other. "Divided by" followed by a digit is exempt as a constant divisor.
+- **It does not fire** on other ways of asking for a quotient: "per", "over", "relative to", "as a share or percentage of", "how many times", "divided into", "rate", the sign "÷", or a slash without spaces (`annuity/income`).
+- **It does not read the column's definition or name**, only the quote. A quote with no division word beside a definition that says "divided by" passes, and so does a column with no quote (one the model marks as its own addition) or no basis.
+- **A mixed phrase can slip through:** "divided by 12 and by income" was not stopped.
+- **It can fire when the word is only mentioned:** a quote such as "not their ratio" was stopped.
+- **It guards the reviewed-operator plan route only.** `division_request` is called from `check_plan` and nowhere else, so the opt-in model-written-SQL route has no equivalent, and aggregated ratio and share columns are excluded by design.
+
+So the guard turns the recorded failure and its near variants into a stop. It is not a general check that operators match their words, and its coverage of the phrasings a real analyst might use has not been measured.
+
 **What it does not show.** In the 308-case run on v1.3.0 (as first scored) the consultant was correct in 1 of 25 division-word cases and stopped on 20; direct SQL was correct in 15 and 17. Per-row quotients: 0 of 11 correct, against 8 and 8. Most of those stops came from the compiler, which cannot express a row-level quotient, and from the plan check; the guard's own message appears in only one sealed case. The guard therefore turns the failure mode of EP1-D02 into a stop, not into a delivery.
 
 **A quotient operator is not an accuracy claim.** Adding one would remove a representation limitation: a request the vocabulary could not express would become expressible. Whether that restores correct end-to-end deliveries is a separate, untested question. The model still has to choose the operator, the plan check still has to accept the plan, the verifier has to recompute the column, and a new operator carries its own failure modes (a zero divisor, NULL semantics, sign conventions). The improvement, if any, needs a fresh evaluation on a bank that has not been used for iteration; the 308-case sealed split is used up.
@@ -217,7 +214,7 @@ Items 1 to 4 and 6 are lessons about design; 5 and 7 are about checking. The tab
 1. **Give "verified" a subject, and say it in the message.** Ours said what it verified. The line that kept the system from overclaiming was the line most likely to be skimmed after thirteen green checks.
 2. **Prefer typed representations, and make their edges visible.** A typed plan is what lets code read, version and compile a definition. Its edge is the vocabulary: a request outside it must stop or ask, not round to the nearest operator. A representation gap becomes a silent substitution unless the system has an explicit "unsupported operation" response. Ours exists now for division words only.
 3. **Redundant representations need a consistency check.** A definition in words and an operator in a field will eventually disagree. Derive one from the other, or compare them. The v1.3.0 guard does this for one family of arithmetic words; the general check is proposed.
-4. **Show the words and the operation side by side.** Putting the analyst's quotation next to the compiled operation is cheaper than any model check and reaches level 5 of the hierarchy. Proposed.
+4. **Show the words and the operation side by side.** Putting the analyst's quotation next to the compiled operation is cheaper than any model check and reaches rung 5 of the ladder. Proposed.
 5. **Do not count correlated checks as independent.** A model-judged check inherits the blind spot of what it judges when the judge and the author are the same model reading the same artefact. Use it as a signal, not a second opinion.
 6. **Version the contract and bind approval to the version.** Implemented and tested; it protects against drift and stale approvals, which are different problems from a plan that was wrong when written.
 7. **Keep recorded failures as regression tests, and do not mistake them for a measure of the system.** The EP1-D02 column is replayed in a test and cannot silently regress. But scripted tests built from known failures prove the repair, not the system: our successor branch passed its own scenarios and still repeated the failure that mattered, and the V2F-02 test is a reconstruction. What detects the next, unseen failure is a fresh evaluation.

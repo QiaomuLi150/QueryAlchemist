@@ -4,14 +4,26 @@
 
 **QueryAlchemist engineering series, part 2 of 4** · about 15 min read · [all articles](README.md)
 
-> **Evidence note.** This article measures the data plane of QueryAlchemist, a research prototype, on synthetic consumer-credit-style data, with a scripted model and fixed, preapproved plans. It says nothing about how long a consultation takes or how many a system can serve; [Article 3](03_high_concurrency_llm_analytics.md) covers that. "Ten million" is an aggregate: the largest database holds 10,027,398 rows summed over 7 tables. The measurements were checked by an independent reviewer using automated, model-based procedures (not human peer review, not third-party replication), who re-parsed every raw record and found the same 546 runs.
-
 **In short**
 
 - **Correct first, then timed.** 546 of 546 runs delivered a dataset equal to an independent oracle, on synthetic databases of up to 10,027,398 rows summed over 7 tables, with a scripted model and no model latency. [More](#results)
 - **The ratio hides the floor.** The governed path cost 51 to 83 times direct execution at the smallest tier and 5.1 to 10.8 times at the largest, because it has a floor of fixed work; the absolute gap still grew. [More](#the-ratio-hides-the-floor)
 - **One check reads source data.** For the multi-table and temporal plans verification is the largest stage at the largest delivered size, and the timing counterfactual grows with source volume; pinning numeric-library threads cut CPU 2.5 to 5.6 times. [More](#from-measurement-to-priorities)
 - **Optimizing the query alone would miss most of the cost.** Executing the approved statement was 22% of the approval step for the multi-table plan. The priority list separates measured improvements, hypotheses the evidence supports and untested proposals, and does not trade away verification to buy latency. [More](#from-measurement-to-priorities)
+
+**Priorities at a glance** (details and evidence in [From measurement to priorities](#from-measurement-to-priorities)):
+
+| # | Candidate | Status |
+|---|---|---|
+| 1 | Pin numeric-library threads | **measured** improvement: 2.5 to 5.6 times less CPU at equal or shorter wall time |
+| 2 | Rework the timing counterfactual check (reuse the executed snapshot, or one scan in the database) | **hypothesis** the evidence supports: 73% of verification for the multi-table plan, and the only stage that grows with source volume |
+| 3 | Batch or cache the catalogue and gateway statements (173 per approval, 10 reading source data) | **untested** |
+| 4 | The profile, guidance, save and gateway stage at large delivered sizes | **evidence-supported**; remedies untested |
+| 5 | Export and materialization | **measured cost**, small beside verification at these sizes |
+
+Rule throughout: no optimization may weaken what verification establishes (no sampling of rows as a quiet default).
+
+> **Evidence note.** This article measures the data plane of QueryAlchemist, a research prototype, on synthetic consumer-credit-style data, with a scripted model and fixed, preapproved plans. It says nothing about how long a consultation takes or how many a system can serve; [Article 3](03_high_concurrency_llm_analytics.md) covers that. "Ten million" is an aggregate: the largest database holds 10,027,398 rows summed over 7 tables. The measurements were checked by an independent reviewer using automated, model-based procedures (not human peer review, not third-party replication), who re-parsed every raw record and found the same 546 runs.
 
 <details>
 <summary>Contents</summary>
@@ -28,7 +40,7 @@
 
 ## The ratio hides the floor
 
-At the smallest database we built, the governed path delivered a dataset in 0.30 to 0.86 seconds. The same statement, run directly by the same read-only role, took 6 to 11 milliseconds. The governed path was 51 to 83 times slower. At the largest database the factor was 5.1 to 10.8, and a reader who stops there concludes that governance gets cheaper as data grows. It does not: the absolute gap grew from a fraction of a second to nearly ten. The multi-table plan delivering every eligible applicant took 12.1 s governed against 2.3 s direct. The ratio fell because the governed path has a floor of fixed work, and the direct run is almost free at the small end.
+At the smallest database we built, the governed path delivered a dataset in 0.30 to 0.86 seconds. The same statement, run directly by the same read-only role, took 6 to 11 milliseconds. The governed path was 51 to 83 times slower. (The evaluation report quotes 54 to 80 times for this tier; it tabulates only the filter plan, 54 times, and the multi-table plan, 80 times. The 51 to 83 here covers all four plans: grouped aggregation 51, filter 54, multi-table 80, temporal 83. All four recompute from the raw records.) At the largest database the factor was 5.1 to 10.8, and a reader who stops there concludes that governance gets cheaper as data grows. It does not: the absolute gap grew from a fraction of a second to nearly ten. The multi-table plan delivering every eligible applicant took 12.1 s governed against 2.3 s direct. The ratio fell because the governed path has a floor of fixed work, and the direct run is almost free at the small end.
 
 This article is about that floor and about what sits on top of it. The question is narrow: **when an application compiles a statement, makes you approve exactly that statement and then verifies the result before handing it over, how do the cost and the correctness of that path change with the amount of data read and the amount delivered?** It is a data-plane question. We answer it with a fixed plan and no model in the loop, so the numbers contain no model latency.
 
