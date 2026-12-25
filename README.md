@@ -11,7 +11,7 @@ QueryAlchemist helps data scientists in enterprise data teams turn a modeling ob
 
 A modeling objective is not one SQL query, so this is not single-turn Text-to-SQL ([why](#the-problem)). It is a research prototype evaluated on synthetic consumer-credit-style data and is not production-qualified. **In brief (v1.3.0, 308 cases, live model):** it delivered fewer correct datasets than the same model writing SQL directly (99 against 132 and 158), at two to six times the tokens, and published fewer wrong datasets than schema-only SQL but not than context-enriched SQL ([evaluation](#evaluation)).
 
-[See a consultation](#application-demonstration) · [Requirements](#how-the-requirements-are-met) · [Architecture and trade-offs](#architecture) · [Evaluation](#evaluation) · [Production considerations](#from-prototype-to-production) · [Engineering articles](#engineering-articles)  
+[See a consultation](#application-demonstration) · [Requirements](#how-the-requirements-are-met) · [Architecture and trade-offs](#architecture) · [Evaluation](#evaluation) · [Production considerations](#from-prototype-to-production) · [Engineering articles](#engineering-articles) · **[Engineering blog](https://qiaomuli150.github.io/QueryAlchemist/)**  
 [Repository map](#repository-map) · [Decision records](docs/adr/README.md) · [Evidence register](docs/evidence/EVALUATION_REGISTER.md) · [Production-readiness analysis](docs/PRODUCTION_READINESS.md) · [Run locally](#quick-start-and-reproduction)
 
 ## The problem
@@ -120,6 +120,8 @@ The results motivate narrower orchestration and broader operator coverage; they 
 **Implemented and measured within the stated envelopes; not qualified for production.** Main blockers: no authentication or TLS (the principal is configured); sessions, plans and approvals in process memory (no restart recovery or multi-tenant state); no atomic revocation; no service-wide admission control (a per-engine limiter bounds concurrent database statements only, with no rate limiting or backpressure); no query-cost control; a non-tamper-evident audit log; no tail-latency objectives; no productivity claim. The [production-readiness document](docs/PRODUCTION_READINESS.md) gives the deployment architecture, readiness matrix, proposed objectives and roadmap; none of it is built.
 
 ## Engineering articles
+
+Read them on the **[QueryAlchemist engineering blog](https://qiaomuli150.github.io/QueryAlchemist/)**, or as markdown below.
 
 | Article | Engineering question |
 | --- | --- |

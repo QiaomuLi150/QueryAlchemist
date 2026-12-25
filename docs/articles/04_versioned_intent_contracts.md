@@ -4,7 +4,7 @@
 
 *How can a structured, authorized and computationally verified LLM workflow still produce the wrong result? A recorded failure, a ladder of five correctness questions, and what a contract between interpretation and execution can and cannot check.*
 
-<sub>About 19 min read · [All articles](README.md) · [Evidence trace](EVIDENCE_TRACE.md) · [Figure notes](FIGURES.md)</sub>
+<sub>**[Read on the web](https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html)** · About 19 min read · [All articles](README.md) · [Evidence trace](EVIDENCE_TRACE.md) · [Figure notes](FIGURES.md)</sub>
 
 <table><tr><td>
 

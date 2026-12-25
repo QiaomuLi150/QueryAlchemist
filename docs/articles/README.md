@@ -1,6 +1,6 @@
 # Engineering articles
 
-Four articles, each answering one technical question about QueryAlchemist. Read them in this order; every number in them is traced to a shipped receipt in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md).
+Four articles, each answering one technical question about QueryAlchemist. They are also published as web pages on the **[QueryAlchemist engineering blog](https://qiaomuli150.github.io/QueryAlchemist/)**. Read them in this order; every number in them is traced to a shipped receipt in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md).
 
 <table>
 <tr>
