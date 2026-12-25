@@ -98,6 +98,30 @@ article,macro,value,evidence_class,source,context
 1,n:ep1.paired.n_A0_only,1,live end-to-end workflows,"evaluation/evidence/live/ep1/attempt2 (scorecard.json, ledger.jsonl, per-run records); evaluation/data/NUMBERS.json",caption of figure a1_paired
 1,n:ep1.paired.n_A1_only,6,live end-to-end workflows,"evaluation/evidence/live/ep1/attempt2 (scorecard.json, ledger.jsonl, per-run records); evaluation/data/NUMBERS.json",caption of figure a1_paired
 1,n:ep1.paired.exact_two_sided_p,0.125,live end-to-end workflows,"evaluation/evidence/live/ep1/attempt2 (scorecard.json, ledger.jsonl, per-run records); evaluation/data/NUMBERS.json",caption of figure a1_paired
+1,x:art1.cov.a0c,56.5%,arithmetic on published counts,"docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""174 = 56.5%"")","published datasets / 308, consultant corrected"
+1,x:art1.cov.a0f,49.0%,arithmetic on published counts,"docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""151 = 49.0%"")","published datasets / 308, consultant first scored"
+1,x:art1.cov.b,79.2%,arithmetic on published counts,"docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""244 = 79.2%"")","published datasets / 308, direct SQL"
+1,x:art1.cov.bctx,79.9%,arithmetic on published counts,"docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""246 = 79.9%"")","published datasets / 308, direct SQL with context"
+1,x:art1.ws.a0c,38.5%,arithmetic on published counts,"docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""67/174 = 38.5%"")","wrong share of published, consultant corrected"
+1,x:art1.ws.a0f,31.1%,arithmetic on published counts,"docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""47/151 = 31.1%"")","wrong share of published, consultant first scored"
+1,x:art1.ws.b,44.7%,arithmetic on published counts,"docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""109/244 = 44.7%"")","wrong share of published, direct SQL"
+1,x:art1.ws.bctx,31.7%,arithmetic on published counts,"docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""78/246 = 31.7%"")","wrong share of published, direct SQL with context"
+1,x:art1.ctx_removed,31,arithmetic on published counts,"docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""| 31; 42 |"")",wrong publications removed by context alone (109 - 78)
+1,x:art1.tok_ratio,6.1×,arithmetic on published counts,"docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""6.1×; 2.0×"")",consultant tokens per case over schema-only SQL
+1,x:art1.tokens,15.9k,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""| A0 consultant | 15.9k | 108 |"")","consultant tokens per case, as first scored"
+1,x:art1.secs,108 s,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""| A0 consultant | 15.9k | 108 |"")","consultant seconds per case, as first scored"
+1,x:art1.per_correct,32.6k,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""32.6k"")",consultant tokens per correct case
+1,d:art1.stop_share,29%,arithmetic on published counts,derived: 89 unsuccessful stops / 308 cases = 28.9% (docs/evidence/DERIVED_METRICS_QB_V130.md),stops are
+1,d:art1.stops_given_up,56%,arithmetic on published counts,"derived: 49 / 87 and 56 / 87 on the 87 deliver cases the consultant stopped on, as first scored (QUESTION_BANK_EVALUATION_V130.md)",of the consultant's stops gave up an answer a direct arm got right
+1,d:art1.stops_avoided,34%,arithmetic on published counts,derived: 30 / 87 and 37 / 87 on the same 87 cases (QUESTION_BANK_EVALUATION_V130.md),avoided a wrong publication
+1,x:art1.deliver_stops,87,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""As first scored, A0 stopped without delivering on 87 deliver cases"")","as first scored, it stopped on"
+1,x:art1.b_wrong_on_stops,37,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""B was correct in 49 and published a wrong dataset in 37"")",schema-only SQL on those cases
+1,x:art1.p_sealed_b,0.023,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""| Sealed, 148 paired deliver cases | A0 vs B | 22 | 41 | 0.023 |"")","sealed paired deliver cases, exact p"
+1,x:art1.diff_b,13.6 points,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""13.6 points below schema-only SQL"")",paired wrong-publication difference against schema-only SQL
+1,x:art1.diff_ctx,3.6 points,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""3.6 points below SQL with context"")",paired wrong-publication difference against SQL with context
+1,x:art1.diff_ctx_first,10.1 points,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""-10.1 pts"")",the same difference as first scored
+1,x:art1.wording_wrong,101,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""| Analyst (204) | 97 / 59 / 41 | 88 / 12 / 101 | 110 / 10 / 74 |"")","wrong publications of 204 analyst-worded cases, direct SQL"
+1,x:art1.div_words,1 of 25,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""division words (A0 1 of 25 correct"")","division-word cases correct, consultant"
 2,n:ep2.source_rows.10m,"10,027,398","scripted model, offline (data plane)",evaluation/evidence/ep2 (runs_*.jsonl); evaluation/data/NUMBERS.json,"that. ""Ten million"" is an aggregate: the largest database holds"
 2,n:ep2.tables,7,"scripted model, offline (data plane)",evaluation/evidence/ep2 (runs_*.jsonl); evaluation/data/NUMBERS.json,"an aggregate: the largest database holds 10,027,398 rows summed over"
 2,n:audit_crosscheck.items[0].reviewer,546,independent cross-check,evaluation/data/NUMBERS.json (independent reviewer cross-check),"replication), who re-parsed every raw record and found the same"
@@ -243,6 +267,12 @@ article,macro,value,evidence_class,source,context
 2,n:ep2.cpu_ratio_min,2.5,"scripted model, offline (data plane)",evaluation/evidence/ep2 (runs_*.jsonl); evaluation/data/NUMBERS.json,caption of figure a2_cpu
 2,n:ep2.cpu_ratio_max,5.6,"scripted model, offline (data plane)",evaluation/evidence/ep2 (runs_*.jsonl); evaluation/data/NUMBERS.json,caption of figure a2_cpu
 2,n:ep2.max_app_rss_mb,353,"scripted model, offline (data plane)",evaluation/evidence/ep2 (runs_*.jsonl); evaluation/data/NUMBERS.json,caption of figure a2_mem
+2,x:art2.verify_211,6.82,"scripted model, offline (data plane)","docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""| multi-table, 211,318 | 2.40 | 6.82 |"")","verification seconds, multi-table, 211,318 delivered rows"
+2,x:art2.exec_211,2.40,"scripted model, offline (data plane)","docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""| multi-table, 211,318 | 2.40 | 6.82 |"")",execute and fetch seconds
+2,x:art2.total_211,12.12,"scripted model, offline (data plane)","docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""| J:all | 211,318 | 2.323 | 12.12 | 5.2 |"")",governed total seconds
+2,x:art2.mat_211,0.81,"scripted model, offline (data plane)","docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""| multi-table, 211,318 | 2.40 | 6.82 | 0.81 | 0.37 + 0.73 | 0.68 | 12.12 |"")",materialization seconds
+2,d:art2.verify_share,56%,derived from sealed numbers,derived: 6.82 / 12.12 (docs/evidence/DERIVED_METRICS_QB_V130.md),verification is
+2,d:art2.exec_share,20%,derived from sealed numbers,derived: 2.40 / 12.12 (docs/evidence/DERIVED_METRICS_QB_V130.md),executing the approved statement is
 3,x:l2a.util_lo,99,live provider serving,"docs/evidence/EVALUATION_REGISTER.md (contains ""at 99-100% utilization"")",(Qwen3.8-27B-INT4 served by vLLM) on a GPU shared with other jobs at
 3,x:l2a.util_hi,100,live provider serving,"docs/evidence/EVALUATION_REGISTER.md (contains ""at 99-100% utilization"")",served by vLLM) on a GPU shared with other jobs at 99 to
 3,n:ep3a.n32.P8.wf_per_min,552.6,"scripted model, offline","evaluation/evidence/ep3a (cells.jsonl, receipts); evaluation/data/NUMBERS.json","a scripted model standing in for the LLM, the application delivered"
@@ -415,6 +445,18 @@ article,macro,value,evidence_class,source,context
 3,d:ep3c_speed8,3.71,derived from sealed numbers,derived: correct-dataset throughput speed-up at C=8 (unrounded rates),caption of figure a3_wf
 3,d:ep3c_p50_c1,31.0,derived from sealed numbers,derived: median call latency at C=1,caption of figure a3_wf
 3,d:ep3c_p50_c8,46.0,derived from sealed numbers,derived: median call latency at C=8,caption of figure a3_wf
+3,d:art3.eff4,70%,derived from sealed numbers,derived: 2.80 / 4 (docs/evidence/DERIVED_METRICS_QB_V130.md),efficiency at 4 in flight
+3,d:art3.eff8,46%,derived from sealed numbers,derived: 3.71 / 8 (docs/evidence/DERIVED_METRICS_QB_V130.md),efficiency at 8 in flight
+3,d:art3.gain48,1.33,derived from sealed numbers,derived: 1.2763 / 0.9624 (docs/evidence/DERIVED_METRICS_QB_V130.md),throughput rose by a factor of
+3,d:art3.p50slow,14%,derived from sealed numbers,derived: 46.0 / 40.4 (docs/evidence/DERIVED_METRICS_QB_V130.md),median call slowed by
+3,d:art3.p95slow,31%,derived from sealed numbers,derived: 85.8 / 65.3 (docs/evidence/DERIVED_METRICS_QB_V130.md),95th percentile slowed by
+3,x:art3.wave8a,213,live end-to-end workflows,"docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""| C = 8 | 1 | 8 | 7 | 212.82 |"")","first full wave of eight, seconds"
+3,x:art3.wave8b,270,live end-to-end workflows,"docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""| C = 8 | 2 | 8 | 5 | 269.56 |"")","second full wave of eight, seconds"
+3,x:art3.timeout_old,180 s,live end-to-end workflows,"docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""exceeded the 180 s client timeout"")",first dispatch stopped when a comparator call exceeded a
+3,x:art3.timeout_new,360 s,live end-to-end workflows,"docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""timeout 180 s to 360 s"")",the second used
+3,x:art3.longest_app,61.3,live end-to-end workflows,"docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""longest application call 61.3 s"")","longest application call, seconds"
+3,x:art3.longest_cmp,11.3,live end-to-end workflows,"docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""longest comparator call 11.3 s"")","longest comparator call, seconds"
+3,x:art3.slow_tps,13.8 to 16.6 output tokens per second,live end-to-end workflows,"docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""13.8-16.6"")",congested GPU rate in the stopped first dispatch
 4,code:d02_plan_col1,verbatim excerpt,recorded artefact,"evaluation/evidence/live/ep1/attempt2/runs/EP1-D02__A0/record.json (plan.columns[0], fields abridged)",code block
 4,code:d02_sql,verbatim excerpt,recorded artefact,evaluation/evidence/live/ep1/attempt2/runs/EP1-D02__A0/record.json (sql),code block
 4,n:ep1.d02.rows,"3,994",live end-to-end workflows,"evaluation/evidence/live/ep1/attempt2 (scorecard.json, ledger.jsonl, per-run records); evaluation/data/NUMBERS.json",checked the result against the plan (verified) and published
@@ -435,3 +477,5 @@ article,macro,value,evidence_class,source,context
 4,x:walk.c03_checks,12,"scripted model, synthetic data (screen capture)","docs/demo/APPLICATION_WALKTHROUGH.md (contains ""reports ""12 of 12 checks passed"""")",caption of figure a4_shot_c03
 4,x:walk.c03_differ,"3,299","scripted model, synthetic data (screen capture)","docs/demo/APPLICATION_WALKTHROUGH.md (contains ""3,299 of 3,300 rows differ"")",caption of figure a4_shot_c03
 4,x:walk.c03_rows,"3,300","scripted model, synthetic data (screen capture)","docs/demo/APPLICATION_WALKTHROUGH.md (contains ""3,299 of 3,300 rows differ"")",caption of figure a4_shot_c03
+4,x:art4.div25,1 of 25,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""division words (A0 1 of 25 correct"")","division-word cases correct, consultant, as first scored"
+4,x:art4.quot11,0 of 11,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""per-row quotients (0 of 11"")","per-row quotient cases correct, consultant"

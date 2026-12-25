@@ -7,111 +7,127 @@
 
 **A conversational AI data consultant for governed dataset engineering.**
 
-QueryAlchemist helps data scientists turn a high-level modeling objective into a structured, model-ready dataset through conversation. Instead of translating a single question into SQL, it helps the analyst discover relevant data, clarify requirements, define features and historical windows, and agree on an extraction plan. The analyst reviews the generated SQL before execution and receives the dataset together with its specification and verification results.
+QueryAlchemist helps a data scientist turn a modeling objective into a model-ready dataset through conversation. It helps the analyst discover relevant data, clarify requirements, define features and historical windows, and agree an extraction plan. The analyst reviews the exact SQL before execution and receives the dataset with its specification and verification results.
 
-The project explores how to combine LLM-driven interpretation with deterministic data engineering. It is a domain-specific research prototype evaluated on synthetic consumer-credit-style relational data, not a general-purpose or production-qualified system.
+It is a research prototype evaluated on synthetic consumer-credit-style relational data. It is not production-qualified, and on several measures reported below it did not beat simpler baselines.
 
-[See a consultation](#application-demonstration) · [Architecture](#architecture) · [Evaluation](#evaluation-highlights) · [Engineering articles](#engineering-articles) · [Run locally](#quick-start-and-reproduction)
+[See a consultation](#application-demonstration) · [Requirements](#requirements-and-what-is-met) · [Architecture and trade-offs](#architecture) · [Evaluation](#evaluation) · [Production considerations](#from-prototype-to-production) · [Engineering articles](#engineering-articles) · [Run locally](#quick-start-and-reproduction)
 
 ## The problem
 
-Before training a model, data scientists need to decide which observations belong in the dataset, what each row represents, how features are calculated, which historical records are eligible, and how missing values should be interpreted. These decisions evolve as analysts learn more about the data.
+A data scientist receives an objective such as "which customers might struggle to repay?" and must then find the relevant tables, learn their definitions, decide the population and the grain of one row, construct and aggregate features, set historical windows that do not leak the future, decide what a missing value means, and revise all of this as the data becomes clearer. The result must be a reproducible dataset.
 
-A syntactically valid SQL statement can silently violate those requirements. QueryAlchemist makes the **dataset specification**, rather than a single SQL statement, the object of the conversation. Changes to that specification can invalidate earlier work; approval and verification are tied to the resulting plan.
+The hard part is not producing executable SQL. A valid query can silently choose the wrong grain, reach past the prediction date, or turn a zero into a NULL. A single-turn Text-to-SQL interface answers one question; it has nowhere to keep an evolving definition, ask what is ambiguous, or invalidate earlier work when a requirement changes. QueryAlchemist makes the **dataset specification**, not one statement, the object of the conversation, and ties approval and verification to it.
+
+**Intended value:** fewer silent definition errors and a traceable dataset. **Demonstrated value:** an evaluation of correctness, cost, scale and authorization on synthetic data (below). No analyst productivity, adoption or production impact has been measured.
 
 ## Application demonstration
 
 > **Analyst:** Which of our customers might struggle to repay? Give me each applicant's income and the number of bureau credits opened more than 365 days before their application.
 
-| Dataset requirement | Proposed specification |
-| --- | --- |
-| Population and grain | One row per applicant |
-| Features | Income and historical bureau credit count |
-| Time boundary | Credits opened strictly more than 365 days before application (`days_credit < -365`) |
-
-The analyst reviews the specification, confirms the plan, and approves the exact SQL. The governed path then executes the query read-only and checks the resulting dataset.
+**Modeling objective → dataset specification → SQL review → governed execution → dataset and provenance.** One row per applicant; income and a historical credit count; credits counted only if opened strictly more than 365 days before the application (`days_credit < -365`). The analyst confirms the plan and approves the exact SQL; the governed path runs it read-only and checks the result.
 
 ![QueryAlchemist displaying the objective, feasibility assessment and structured dataset specification](docs/demo/screenshots/panels/demo_1_define_the_dataset.png)
 
-*Actual Streamlit application, scripted model, synthetic data. This demonstration shows the workflow, not live-model accuracy.*
+*Actual Streamlit application, scripted model, synthetic data. This shows the workflow, not live-model accuracy; live-model results are in the [evaluation](#evaluation).*
 
-The recorded journey delivers **3,300 rows and 3 columns**, with three downloadable artifacts: `dataset.csv`, `query.sql` and `specification.json`. The exported dataset is compared with a reference query in the demonstration harness.
+The recorded journey delivers **3,300 rows × 3 columns** with `dataset.csv`, `query.sql` and `specification.json`, compared with a reference query in the demonstration harness.
 
-[Full application walkthrough](docs/demo/APPLICATION_WALKTHROUGH.md) · [Review SQL](docs/demo/screenshots/panels/demo_2_review_the_sql.png) · [Receive dataset](docs/demo/screenshots/panels/demo_3_receive_the_dataset.png)
+[Full walkthrough](docs/demo/APPLICATION_WALKTHROUGH.md) · [Review SQL](docs/demo/screenshots/panels/demo_2_review_the_sql.png) · [Receive dataset](docs/demo/screenshots/panels/demo_3_receive_the_dataset.png)
+
+## Requirements and what is met
+
+| Requirement | Status |
+| --- | --- |
+| **Functional:** domain-aware discovery; iterative clarification; structured feature and population definitions; revision with dependency invalidation; SQL generation, review and approval; governed execution with computational verification; reproducible delivery | **Implemented and tested.** Confirmed revision covers typed period edits only; the operator vocabulary is limited (no row-level quotient) |
+| **Semantic reliability** | **Measured, not met:** 99 of 308 cases delivered a correct dataset; a verified plan can still be wrong |
+| **Authorization and execution integrity** | **Implemented and audited, with stated limits:** configured (not authenticated) principal, no TLS, in-memory state |
+| **Traceability and reproducibility** | **Implemented:** exact-statement approval; exported plan and checks |
+| **Resource efficiency** | **Measured, unfavourable:** several times the tokens and seconds of direct SQL |
+| **Data-volume scalability, concurrency, failure containment** | **Measured within a tested envelope** (10.0 M aggregate rows; 8 live consultations; fail-closed under injected database faults). Admission control, restart recovery and tail-latency objectives are **aspirational** |
 
 ## Architecture
 
-![QueryAlchemist architecture: conversational interpretation, versioned intent, SQL compilation, approval, execution, verification and delivery](figures/fig0b_architecture_overview.png)
+![QueryAlchemist architecture: conversational interpretation, versioned intent, SQL compilation, approval, execution, verification and delivery](docs/articles/figures/article1/a1_architecture_article.png)
 
-*Design diagram of the frozen V1.2.1 runtime; it reports no measurement. Colour shows who acts (analyst, model, deterministic code); only the confirmed contract crosses from interpretation to execution. [SVG](figures/fig0b_architecture_overview.svg) · [PDF](figures/fig0b_architecture_overview.pdf) · [all captions](figures/CAPTIONS.md)*
+The system separates **interpretation** from **execution**. The LLM proposes typed actions and plans. Application code manages state and compiles the default SQL with reviewed operators; no model writes the delivery SQL. Approval binds to the exact statement and execution context, a read-only gateway runs it, and verification decides whether the dataset is delivered. Verification checks the confirmed plan, not whether the plan captures the analyst's intent.
 
-The system separates **interpretation** from **execution**. The LLM proposes typed actions and plans; application code manages state and compiles the default governed SQL. Human approval binds to the exact statement and execution context. A read-only database gateway executes it, and verification determines whether the dataset can be delivered. Verification checks the confirmed plan, not whether that plan fully captures the analyst's intent.
+**Active in the released path:** typed plans, versioned intent, deterministic compilation, approval-bound execution, plan-derived verification, full-catalogue context with a reviewed semantic layer. **Historical experiments, not in the default path:** schema retrieval, verified-experience reuse, an automatic semantic repair loop ([project history](docs/PROJECT_HISTORY.md)).
 
-**Stack:** Python · PostgreSQL · Streamlit · OpenAI-compatible LLM endpoint · vLLM · SQLGlot · Pydantic · pytest.
+**Stack:** Python · PostgreSQL · Streamlit · OpenAI-compatible endpoint · vLLM · SQLGlot · Pydantic · pytest. [Component diagram](figures/fig0_architecture.png) · [Consultant internals](docs/CONSULTANT.md) · [Decision records](docs/adr/README.md)
 
-[Component-level architecture](figures/fig0_architecture.png) · [Consultant internals](docs/CONSULTANT.md) · [Architecture decision records](docs/adr/README.md)
+### Design decisions and trade-offs
 
-## Engineering contributions
+None is claimed to be universally better; each row says when the alternative wins.
 
-| Area | Implemented mechanisms |
-| --- | --- |
-| Agentic AI | Multi-turn consultation, typed model actions, clarification, deterministic state transitions and human-in-the-loop decisions. |
-| Context engineering | Authorized schema discovery, relational semantics, observation grain, temporal constraints and missing-value conventions. |
-| Governed data engineering | Versioned plans, confirmed period revisions, deterministic SQL compilation, single-use approval, read-only execution and verification against the plan. |
-| LLM evaluation | Paired model comparisons, reference datasets, statistical tests, failure taxonomy, regression controls and documented unsuccessful experiments. |
-| ML systems and LLMOps | Context budgeting, concurrent sessions, resource accounting, audit records, access control and separate data-plane, control-plane and inference benchmarks. |
+| Chosen (over) | Benefit | Cost, and when the alternative is better | Evidence |
+| --- | --- | --- | --- |
+| Conversational planning (over single-turn SQL) | Ambiguity surfaces; definitions persist | Stops and extra calls; single-turn wins when the request is already precise | 308 cases: fewer correct datasets than direct SQL |
+| Typed plans (over free SQL) | A defect locates to a stage; the analyst edits a structure | Limited operator coverage; free SQL wins outside the operators | [ADR-0001](docs/adr/0001-separate-planning-from-computation.md); 1 of 25 division-word cases correct |
+| Semantic context (over schema-only prompts) | Large gain for any arm | Needs a maintained catalogue | Direct SQL: 184 → 210 correct outcomes |
+| Full authorized catalogue (over adaptive retrieval) | No retrieval error | Prompt size; retrieval for much larger schemas | [ADR-0007](docs/adr/0007-context-full-schema-default.md): recall rose, accuracy did not |
+| Human approval (over autonomous execution) | The approved statement is the one that runs | Analyst time (unmeasured); autonomy for low-risk reads | [ADR-0002](docs/adr/0002-approval-bound-gateway.md), [0009](docs/adr/0009-release-scope-analyst-assisted.md) |
+| Deterministic verification (over model-only checks) | Not subject to the generator's blind spot | Checks the plan, not intent | [ADR-0006](docs/adr/0006-narrow-checking-no-repair-loop.md); [Article 4](docs/articles/04_versioned_intent_contracts.md) |
+| Fail closed (over best effort) | No unchecked data delivered | Lower coverage: 89 unsuccessful stops | 0 wrong publications under injected database kills |
+| Concurrent inference (over sequential) | More completed work per minute | Slower individual calls | 3.71× at 8 in flight; median call 31.0 → 46.0 s |
 
-The [project history](docs/PROJECT_HISTORY.md) also documents earlier experiments on deterministic orchestration, schema retrieval, analytical intent contracts and verified-experience reuse. Those component-level results are not measurements of the current application; the retrieval and reuse mechanisms are not part of the released default path.
+## Evaluation
 
-## Evaluation highlights
+Each result names its version and workload; V1.2.1 and v1.3.0 numbers are never pooled.
 
-### Scale and engineering reliability
-
-| Evidence | Measured result | Scope |
+| Question | Result | Scope |
 | --- | --- | --- |
-| Database volume | **10,027,398** aggregate source rows; **546/546** datasets matched a reference oracle | V1.2.1, synthetic data, scripted plans, 7 tables |
-| Application concurrency | **552.6** correct workflows/min at the peak; **5,663/5,663** workflows correct across all 69 measured cells | V1.2.1, scripted model; peak at 32 sessions and 8 processes |
-| Complete workflows | **3.71×** correct-dataset throughput | V1.2.1, live model, 8 concurrent vs sequential consultations |
-| Authorization | **96/96** runs with three simultaneous approvers executed the statement exactly once | V1.2.1, scripted model |
-| Regression suite | **1,887 passed**, 3 documented skips | V1.3.0, offline CI |
+| Does it complete analytical tasks? | 144/308 correct outcomes, 99 correct datasets; direct SQL 184 and 210 | v1.3.0, live model |
+| Does governed computation implement confirmed plans? | **546/546** datasets matched an oracle; **5,663/5,663** workflows correct across all 69 measured cells | V1.2.1, scripted plans |
+| Are approval boundaries preserved? | **96/96** runs with three simultaneous approvers executed once; no unauthorized analytical read after session start in audited runs | V1.2.1; pooled reconciliation |
+| How do source and delivered volume matter? | **10,027,398** aggregate rows, 7 tables; governed cost 5.1–10.8× direct at the largest tier | V1.2.1, scripted |
+| How do concurrent workloads behave? | Peak **552.6** correct workflows/min; **3.71×** correct datasets/min at 8 live consultations | V1.2.1; scripted peak; live, 20 consultations per level |
+| What does extra orchestration cost? | 2.71× the calls and 19.80× the completion tokens of direct SQL | V1.2.1 E-P1; v1.3.0: 15.9k tokens per case against 2.6k and 7.9k |
+| Evidence for the business objective? | None measured | Intended value only |
 
-The scripted control-plane result excludes real-model inference. The live concurrency experiment ran on a shared GPU, with one replay per concurrency level; nothing above eight concurrent live consultations was measured. In audited runs, no unauthorized analytical read after session start was found; reconciliation was aggregate, not per principal, and bounded catalogue sampling at session start is a separate class of read.
+Regression suite: **1,887 passed**, 3 documented skips (v1.3.0, offline CI).
 
-[Comprehensive evaluation report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md) · [Evidence register](docs/evidence/EVALUATION_REGISTER.md) · [Authorization boundary](docs/authorization/BOUNDARY.md)
+### Quality, coverage and cost: the 308-case comparison
 
-### Comparative LLM evaluation
+**308 cases × 3 arms = 924 initial live-model runs** (Qwen3.8-27B BF16, synthetic data): the consultant; direct SQL from the schema alone; direct SQL with the consultant's semantic context.
 
-**308 cases × 3 arms = 924 initial live-model runs** using Qwen3.8-27B BF16 and synthetic relational data. The experiment compares the V1.3.0 consultant with the same model generating SQL from the schema alone or with the consultant's semantic context.
+| 308 cases per arm | Consultant, first scored | Consultant, corrected | Direct SQL | Direct SQL + context |
+| --- | ---: | ---: | ---: | ---: |
+| Correct outcomes | 150 | 144 | 184 | 210 |
+| ↳ Correct datasets delivered | 97 | 99 | 132 | 158 |
+| ↳ Correctly stopped | 53 | 45 | 52 | 52 |
+| Stopped where delivery was expected | 104 | 89 | 12 | 10 |
+| Wrong datasets published | 47 | 67 | 109 | 78 |
+| Right data, required question missed | 7 | 8 | 3 | 10 |
+| Publication coverage | 49.0% | 56.5% | 79.2% | 79.9% |
+| Wrong share of published | 31.1% | 38.5% | 44.7% | 31.7% |
 
-| Outcome (308 cases per arm) | Consultant | Direct SQL | Direct SQL + context |
-| --- | ---: | ---: | ---: |
-| Correct task outcomes | 144 | 184 | 210 |
-| ↳ Correct datasets delivered | 99 | 132 | 158 |
-| ↳ Correctly stopped | 45 | 52 | 52 |
-| Stopped where delivery was expected | 89 | 12 | 10 |
-| Wrong datasets published | 67 | 109 | 78 |
-| Right data, required clarification missed | 8 | 3 | 10 |
+![Publication coverage, correct deliveries and wrong share of published datasets, by arm](figures/editorial/fig11_quality_coverage_cost.svg)
 
-![Comparative outcomes for the three architectures, including original and harness-corrected consultant scores](figures/fig10_question_bank_outcomes.png)
+*First scored* is the pre-registered result. *Corrected* completes 33 flows the scripted analyst had left unfinished: a harness correction, not a new held-out result. Formulas: [derived metrics](docs/evidence/DERIVED_METRICS_QB_V130.md).
 
-*The table uses the harness-corrected consultant scores. The original pre-registered score was 150 correct outcomes and 47 wrong publications; 33 unfinished flows were subsequently completed and scored. The correction is not a new held-out result. Panel (b) shows each arm's wrong-publication share with a 95% Wilson interval from the same counts; the paired tests between arms are in the full evaluation.*
+- **Unfavourable:** the consultant delivered fewer correct datasets than both direct arms. A wrong-publication advantage over context-enriched SQL was not established (−3.6 points, exact p = 0.27), and some of its reduction in wrong publications accompanies lower coverage.
+- **Conditional rates are descriptive.** The arms published different subsets, so the wrong share compares different cases. After correction the consultant's share (38.5%) exceeds that of SQL with context (31.7%).
+- **Favourable:** it published fewer wrong datasets than schema-only SQL (−13.6 points).
+- **Context mattered most:** adding semantic context to direct SQL raised correct outcomes 184 → 210 and cut wrong publications 109 → 78. The experiment does not separate the effect of context from that of orchestration.
+- **Cost (first scored):** 15.9k tokens and 108 s per case, against 2.6k and 16 s, and 7.9k and 15 s.
 
-**What we learned:** adding semantic context to direct SQL increased correct outcomes from 184 to 210 (+14.1% relative) and reduced wrong publications from 109 to 78 (−28.4% relative). The consultant published fewer wrong datasets than schema-only SQL, but delivered fewer correct datasets, consumed more inference resources, and had no statistically established wrong-publication advantage over context-enriched SQL. The experiments motivate narrower orchestration and broader operator coverage, rather than establishing superiority.
+The results motivate narrower orchestration and broader operator coverage; they do not establish superiority. Detail: [308-case report](docs/evaluation/QUESTION_BANK_EVALUATION_V130.md) · [V1.2.1 report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md) · [register](docs/evidence/EVALUATION_REGISTER.md) · [claim matrix](docs/evidence/CLAIM_MATRIX.md)
 
-[Full 308-case evaluation](docs/evaluation/QUESTION_BANK_EVALUATION_V130.md) · [Published aggregate results](evaluation/data/question_bank_v130.json) · [Harness correction cases](evaluation/data/question_bank_v130_harness_correction_cases.csv)
+## From prototype to production
+
+**Implemented and measured:** the mechanisms above, within the stated envelopes. **Not qualified for production:** authentication and TLS, durable and multi-tenant state, atomic revocation, admission control, query-cost control, tamper-evident audit, tail-latency objectives, and any productivity claim. The [production-readiness document](docs/PRODUCTION_READINESS.md) gives a deployment architecture, readiness matrix, proposed metrics and objectives, acceptance criteria and a roadmap. Nothing in it is built.
 
 ## Engineering articles
 
-Four technical deep dives covering the design, measurements and failure analysis:
-
 | Article | Engineering question |
 | --- | --- |
-| [Beyond Text-to-SQL: Building a Conversational AI Data Consultant](docs/articles/01_inside_queryalchemist.md) | Why separate intent interpretation from computation? |
-| [Scaling Governed Analytics to Ten Million Records](docs/articles/02_scaling_the_data_plane.md) | How do source volume, delivered volume and verification affect cost? |
-| [Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](docs/articles/03_high_concurrency_llm_analytics.md) | Where does concurrency help, and what limits useful throughput? |
-| [When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](docs/articles/04_versioned_intent_contracts.md) | Why can an authorized, verified result still be semantically incorrect? |
+| [Beyond Text-to-SQL: Building a Conversational AI Data Consultant](docs/articles/01_inside_queryalchemist.md) | When does a governed conversational system justify its complexity? |
+| [Scaling Governed Analytics to Ten Million Records](docs/articles/02_scaling_the_data_plane.md) | How should data-plane bottlenecks be found and prioritized? |
+| [Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](docs/articles/03_high_concurrency_llm_analytics.md) | Why optimize completed useful work rather than token throughput? |
+| [When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](docs/articles/04_versioned_intent_contracts.md) | How can an authorized, verified workflow still be wrong? |
 
-[Article index](docs/articles/README.md) · [Evidence trace](docs/articles/EVIDENCE_TRACE.md) · [First edition](docs/articles/first_edition/)
+[Article index](docs/articles/README.md) · [Evidence trace](docs/articles/EVIDENCE_TRACE.md) · [Project history](docs/PROJECT_HISTORY.md) · [First edition](docs/articles/first_edition/)
 
 ## Quick start and reproduction
 
@@ -124,7 +140,7 @@ python demo/run_demos.py
 python scripts/release/demo_offline.py A
 ```
 
-The first demo command runs four scripted demonstrations; the second opens the interactive consultant (open the printed URL, Ctrl-C to stop). Run as a non-root user. No GPU or model is required for these demos.
+The first demo command runs four scripted demonstrations; the second opens the interactive consultant (open the printed URL, Ctrl-C to stop). Run as a non-root user. No GPU or model is required.
 
 Run a targeted regression suite with `python -m pytest -q tests/test_v121_corrections.py`. For live use, supply an OpenAI-compatible model endpoint. Reproduce the frozen V1.2.1 experiments from the source archive (ZIP or tarball) of the [V1.2.1 release](https://github.com/QiaomuLi150/QueryAlchemist/releases/tag/v1.2.1-research-prototype), not from current `main` or a git clone; the harnesses check the frozen runtime hashes.
 
@@ -132,25 +148,17 @@ Run a targeted regression suite with `python -m pytest -q tests/test_v121_correc
 
 ## Repository map
 
-| Directory | Purpose |
-| --- | --- |
-| [`app/`](app/) | Streamlit consultant and earlier single-question interface |
-| [`nl2sql/consultant/`](nl2sql/consultant/) | Typed plans, workflow state, compiler, verification and export |
-| [`nl2sql/qa/`](nl2sql/qa/) | Approval-bound SQL execution gateway |
-| [`nl2sql/`](nl2sql/README.md) (other folders) | SQL-writing arms, SQL verification and repair, stage timing: earlier milestones that the default path still uses |
-| [`evaluation/`](evaluation/README.md) | Benchmarks, harnesses, available receipts and scoring summaries |
-| [`tests/`](tests/) | Offline regression and safety tests |
-| [`docs/`](docs/README.md) | Technical guides, design decisions, articles and evidence |
+[`app/`](app/) Streamlit interface · [`nl2sql/consultant/`](nl2sql/consultant/) plans, compiler, verification · [`nl2sql/qa/`](nl2sql/qa/) approval-bound gateway · [`nl2sql/`](nl2sql/README.md) other folders · [`evaluation/`](evaluation/README.md) harnesses and receipts · [`tests/`](tests/) offline tests · [`docs/`](docs/README.md) guides, decisions, articles, evidence
 
 ## Scope and limitations
 
-- **Research scope:** one domain and synthetic data; no production qualification, universal accuracy or measured analyst productivity improvement.
-- **Semantic correctness:** a requested ratio was published as a product in V1.2.1 despite passing 13 of 13 checks. V1.3.0 adds an operator guard for column-by-column division, not a quotient operator. Confirmed intent revisions cover typed period edits only.
-- **Evaluation limits:** the 308-case bank uses one model, one initial run per case, a scripted analyst and two server environments; wording and server are confounded in the sealed split. The workload was authored with access to the semantic files. Its aggregate results and correction-case summaries are public, but the full raw case records and held-out references are not distributed.
-- **Evidence boundaries:** no inference-scale claim beyond the measured envelope. Earlier component experiments are separate from current-release evaluations.
+- **Research scope:** one domain, synthetic data, one model; no production qualification, universal accuracy or measured analyst productivity.
+- **Semantic correctness:** a requested ratio was published as a product in V1.2.1 after 13 of 13 checks passed. V1.3.0 adds a guard for column-by-column division, not a quotient operator; whether a quotient operator improves end-to-end accuracy needs fresh evaluation.
+- **Evaluation limits:** one model, one run per case, a scripted analyst that approves everything, two server environments (wording and server are confounded in the sealed split), and a workload written with access to the semantic files. Aggregates are public; raw case records and held-out references are not.
+- **Evidence boundaries:** no scale claim beyond the measured envelope; component experiments are separate from release evaluations.
 
-The application, its tests and the evaluation harnesses were developed by the maintainer working with AI coding assistants. Separate model-based review and evaluation procedures were used; these are not human peer review or independent third-party replication.
+The application, tests and harnesses were developed by the maintainer working with AI coding assistants. Separate model-based review procedures were used; these are not human peer review or independent third-party replication.
 
-[Known limitations](docs/LIMITATIONS_AND_BOUNDARIES.md) · [Data provenance](docs/release/DATA_PROVENANCE.md) · [Full documentation index](docs/README.md)
+[Known limitations](docs/LIMITATIONS_AND_BOUNDARIES.md) · [Security](docs/guide/SECURITY.md) · [Data provenance](docs/release/DATA_PROVENANCE.md) · [Documentation index](docs/README.md)
 
 Apache-2.0 ([LICENSE](LICENSE)). No original consumer-credit dataset records are distributed.

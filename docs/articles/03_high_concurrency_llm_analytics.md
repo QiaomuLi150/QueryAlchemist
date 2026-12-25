@@ -1,8 +1,8 @@
 # Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery
 
-*Three layers of "throughput", three different denominators, and the one number a data scientist cares about.*
+*Why should LLM application infrastructure optimize useful completed work rather than model token throughput alone? Three layers of "throughput", three denominators, and the one number a data scientist cares about.*
 
-**QueryAlchemist engineering series, part 3 of 4** · about 14 min read · [all articles](README.md)
+**QueryAlchemist engineering series, part 3 of 4** · about 18 min read · [all articles](README.md)
 
 > **Evidence note.** The same application, QueryAlchemist (a research prototype on synthetic data), was measured in three ways. Layer A uses a scripted model and a real PostgreSQL; layers B and C use a real model (Qwen3.8-27B-INT4 served by vLLM) on a GPU shared with other jobs at 99 to 100% utilization, so every live number includes interference and describes that device. Live samples are small and descriptive. The measurements ran on sealed protocols and were checked by automated, model-based procedures kept separate from development (not human peer review, not third-party replication). Nothing is extrapolated beyond the tested ranges.
 
@@ -10,6 +10,7 @@
 
 - **"Throughput" is three measurements.** 552.6 correct workflows per minute for the control plane with a scripted model; 27.6 to 86.4 output tokens per second for the model server alone (plain requests, one to eight clients); 1.28 correct datasets per minute for whole consultations with the real model at eight in flight. They count different things and are not added up. [More](#three-layers-three-denominators)
 - **Scaling is sublinear.** Eight consultations in flight bought 3.71 times the sequential rate, not eight, as each model call slowed; within the tested configuration model inference is the likely dominant bottleneck. [More](#layer-c-complete-workflows)
+- **Concurrency bought throughput and cost latency.** From sequential to 8 in flight, correct datasets per minute rose 3.71 times and the median model call slowed from 31.0 to 46.0 s; from 4 to 8, throughput rose 1.33 times for a 14% slower median call and a 31% slower 95th percentile. For an analyst at a screen that is a worse trade than the headline suggests. [More](#reading-the-results-as-an-operations-problem)
 - **Two measurements were redone.** A serving benchmark whose generation caps cut plans off, and a replay whose database monitor did not advance its read offset; both first runs are kept in the evidence record. [More](#a-measurement-we-had-to-redo)
 
 <details>
@@ -21,6 +22,7 @@
 - [Layer B: serving the model](#layer-b-serving-the-model)
 - [Layer C: complete workflows](#layer-c-complete-workflows)
 - [A measurement we had to redo](#a-measurement-we-had-to-redo)
+- [Reading the results as an operations problem](#reading-the-results-as-an-operations-problem)
 - [What we would do with this](#what-we-would-do-with-this)
 
 </details>
@@ -121,9 +123,66 @@ The authorization audit is a *pooled, wave-level* reconciliation: the database's
 
 The first dispatch of the full replay stopped after one wave, because the database monitor did not advance its read offset and the first harness version did not reset it before each wave; a later wave's audit would have counted earlier statements. Nothing from that run is used. It is preserved beside the corrected run, which repeated every wave. Together with the serving benchmark's first run, that makes two measurement corrections in this layer alone, and both are in the evidence record.
 
+## Reading the results as an operations problem
+
+The three layers answer different questions, and an operator needs all of them. This section turns the measurements into operating decisions, and marks which statements are measured, which are hypotheses the data support, and which are untested.
+
+### The throughput-latency trade, per level
+
+| in flight | correct datasets per minute | efficiency (speed-up ÷ in flight) | median model call (s) | P95 model call (s) |
+|---|---:|---:|---:|---:|
+| 1 | 0.3438 | 100% | 31.0 | 50.2 |
+| 4 | 0.9624 | 70% | 40.4 | 65.3 |
+| 8 | 1.2763 | 46% | 46.0 | 85.8 |
+
+Efficiency is the speed-up in correct datasets per minute divided by the number in flight (2.80 ÷ 4 and 3.71 ÷ 8; [derived](../evidence/DERIVED_METRICS_QB_V130.md)). Going from 4 to 8 in flight raised throughput by a factor of 1.33 while the median call slowed by 14% and the 95th percentile by 31%. The two full closed waves of eight took 213 and 270 s against 123 to 199 s for the waves of four; a consultation run alone took about 122 s on average. These are *call* latencies and *wave* times on a shared GPU, not consultation latencies at a stated load, and each level is 20 consultations, one run each.
+
+**Increasing concurrency does not necessarily improve the user experience.** Throughput is what a queue of work experiences; latency is what each person experiences. A system tuned to the 8-in-flight point gives the most completed datasets per minute and every analyst a longer wait. This is a queueing property, not a defect: a server that batches more requests per step produces more total tokens and gives each request fewer of them. Layer B shows the same shape one level down: aggregate output tokens per second rose 3.1 times from 1 to 8 clients while median time to first token went from 0.293 s to 13.0 s.
+
+### Interactive and batch workloads want different operating points
+
+- **Interactive** consultations (an analyst waiting) should run at the concurrency where call latency still meets a response objective. In these data that favours the lower levels; where exactly is unknown because 2, 3, 5 and 6 in flight were not measured.
+- **Batch** dataset requests (unattended) should run where completed datasets per minute is highest, accepting slower individual calls, subject to the cancellation and timeout budgets below. In these data that is the highest level tested, 8; nothing higher was measured, so the saturation point is unknown.
+- **The two should not share one pool without priorities.** *Hypothesis, untested:* a single queue lets a batch load raise the latency of interactive consultations; separate pools or priority classes in front of the model server would prevent that. It was not measured.
+
+### Queueing, saturation, admission control and backpressure
+
+The scripted control plane gives the only measured saturation: one process saturated between 1.0 and 1.5 arrivals per second (open loop); at 1.0 per second the median workflow took 2.5 s, at 1.5 per second 13.8 s and at 3.0 per second 55.4 s, with 74 PostgreSQL connections. Nothing failed and nothing was dropped, because the application has no admission control across processes (a per-process cap on concurrent execution phases exists, and raising it from 4 to 8 changed nothing). Overload is therefore visible only as waiting. In production this is the dangerous failure mode: an unbounded queue turns a brief overload into a long tail of abandoned consultations that still consume model and database work.
+
+*Proposed, not built:* an admission policy at the front door (bounded queue, per-user limit, reject-with-retry-after), backpressure from the inference queue to that door, and cancellation of abandoned consultations so their model and database work stops.
+
+### Timeout budgets
+
+The first dispatch of the paired evaluation stopped when a comparator call exceeded a 180 s client timeout on a congested GPU (13.8 to 16.6 output tokens per second); the second used 360 s, and its longest calls were 11.3 s (comparator) and 61.3 s (application). A timeout is a budget decision: too tight and slow-but-healthy calls fail on a busy device, too loose and a stuck call holds a slot for minutes. A consultation makes several model calls, statements and verification reads in sequence, so the budgets should be set for the whole consultation and divided among the stages, not set independently per call. *Proposed.*
+
+### Which resource limits first
+
+| Resource | What was measured | Reading |
+|---|---|---|
+| Application CPU (scripted) | one process CPU-bound near 88 workflows/min; near-linear to 8 processes (94% efficiency at 8 sessions) | cheapest lever, and not the limit with a real model |
+| Application CPU (real model) | 0.32 cores at 32 sessions with a simulated 20 s model call; live workflow rate 1.5% of one scripted process | consistent with the application waiting on the model |
+| PostgreSQL connections | at most 74 of 100, about two per session | not the first limit in the tested range; the exhaustion hypothesis was not confirmed |
+| GPU / model server | 8 in flight: 67.1 output tokens/s over the run against 86.4 in the provider-only replay; KV cache peak 37.8% and 40.1% while 4 plain requests waited | the likeliest limit on this configuration; the waiting with a cache not full is unexplained; interference from other jobs on the GPU was not corrected for |
+
+### Capacity planning, and what would be needed
+
+**Do not extrapolate production capacity from these samples.** They are 20 consultations per level, one run each, on a shared device, with closed waves and a sequential baseline run an hour earlier; the provider replay had four to eight requests per cell, so the 95th percentile equals the maximum and no percentile is claimed there. A linear projection of KV use to 16 clients (about 75 to 85%) is an extrapolation, not a result. To establish a deployment operating envelope one would need:
+
+1. an open-loop arrival test on a **dedicated** endpoint (no foreign GPU load), with arrivals matched to expected analyst behaviour;
+2. concurrency levels beyond 8 (the 16-client replay was deferred and never run) and the levels between 1 and 8;
+3. **repeated** runs at each level, so run-to-run variance (batching effects at temperature 0) is measured;
+4. enough consultations per level (hundreds) for a P95 and a P99 of consultation latency, not only of model calls;
+5. a mixed interactive and batch profile with and without priorities;
+6. fault injection under load, including inference-server restarts and a database restart;
+7. cost accounting per accepted dataset (tokens, GPU seconds, database CPU).
+
+### Why the metric is correct datasets per minute
+
+Tokens per second and requests per second are diagnostics. They can rise while the number of useful datasets falls, because wrong and incomplete workflows consume the same tokens as correct ones. Correct datasets per minute counts only workflows that published a dataset equal to a reference, keeps incorrect and incomplete workflows in the elapsed time, and is the number a data scientist experiences. It also exposes what the other metrics hide: in the live replay at four in flight one fewer dataset was correct than sequentially, so the speed-up in correct datasets (2.80) was smaller than the ratio of wall times (3.01). In a deployed service the analogue is *accepted* datasets per minute, which needs the analyst's acceptance, and that has not been measured.
+
 ## What we would do with this
 
-The levers are in a clear order. Add worker processes for the control plane (the measured near-linear scaling from one to eight processes makes it the cheapest capacity lever, and in the tested configuration it was not the limiting layer). Add admission control so overload becomes a bounded queue with a policy and not unbounded waiting. Measure the model layer on a quiet device and at 16 clients, which we could not. Report **correct datasets per minute**, with incorrect and incomplete workflows in the time, as the user-facing number, and keep requests per second and tokens per second as diagnostics.
+The levers are in a clear order, from the measurements above. **Measured:** add worker processes for the control plane (near-linear from one to eight processes, and not the limiting layer in the tested configuration); pin numeric-library threads. **Hypotheses the data support:** model serving is the limit with a real model on this configuration; concurrency beyond a small number mostly trades latency for completed work. **Untested proposals:** admission control with a bounded queue and a stated overload policy; cancellation and a consultation-level timeout budget; separate pools or priorities for interactive and batch work; measuring the model layer on a quiet device and at 16 clients. Report **correct datasets per minute**, with incorrect and incomplete workflows in the time, as the user-facing number, and keep requests per second and tokens per second as diagnostics.
 
 **Limits.** Layer A used a scripted model, and the live layers ran on a shared device. The host of the scripted control-plane experiment was shared too, and its load grew while it ran: the harness read the one-minute load average before and after every cell, and it rose from 31.1 at the first cell to 64.0 near the end. The single-session baseline cells read at most 32.1, the eight-process peak cells 43.9 to 50.1, and this experiment's own processes used at most 6.24 cores and its database 4.08. The high-concurrency cells therefore ran on a busier host than the first ones, no correction was applied, and the direction of the effect on the ratios was not established. The sequential baseline was run about an hour before the concurrent levels and interleaved with another arm, so the speed-ups are descriptive and not a randomized comparison. There were 20 consultations per level and one run each, one journey for the scripted experiments, threads in one process, one host and no web server in the loop. Nothing was measured beyond 32 sessions, eight processes or eight consultations in flight.
 

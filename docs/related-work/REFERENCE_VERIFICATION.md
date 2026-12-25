@@ -25,6 +25,7 @@ Date 2026-12-23. Every sentence in the four articles that cites a source was che
 | R25 | A3 s3 | DistServe assigns prefill and decoding to different GPUs; goodput is in the title; the abstract speaks of the maximum rate served within both latency constraints | abstract (the earlier wording that the abstract DEFINES goodput was PARTLY supported and was corrected) | abstract only |
 | R26 | A3 s3 | temporary high-latency episodes, unimportant in moderate-size systems, can come to dominate overall service performance at large scale | abstract as shown on the page (the earlier 'rare' and 'variability of components' wording was not in the abstract and was removed) | abstract only |
 | R27 | A3 s3 | requests wait in a waiting queue and decode requests in a running queue are prioritized; KV cache is managed in blocks (16 tokens by default); continuous batching | body sections 'LLM Engine & Engine Core', 'Scheduler', 'Generate function', all in the verbatim part of the page | about 40 K of ~63 K characters read verbatim; only statements found there are used |
+| R28 | A1 (revised 2026-12-25) | a production description of a text-to-SQL assistant adds curated table metadata and personalised retrieval ahead of generation, and builds a benchmark tailored to the application with periodic expert review | body: introduction, 'Strategy #1', 'Strategy #5: Ongoing Benchmarking' (read through a fetch tool on 2026-12-25; no figures or numbers from the page are used) | full page |
 
 ## Corrections made after verification
 

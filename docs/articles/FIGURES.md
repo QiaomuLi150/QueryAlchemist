@@ -74,6 +74,18 @@ Every figure of the article, with the statement of what it asks, under what cond
 
 
 
+## Figure 7: Quality, coverage and what was published
+
+- File: `../../figures/editorial/fig11_quality_coverage_cost.svg` (also used in the root README)
+- Question: After the harness correction, how many datasets did each architecture publish, how many of the cases did it deliver correctly, and what share of what it published was wrong?
+- Conditions: v1.3.0, Qwen3.8-27B BF16, one run per case, scripted analyst, synthetic data; the consultant is shown as first scored (hollow bar) and corrected
+- Unit and denominator: share of the 308 cases (published datasets, correct deliveries) or share of published datasets (wrong share)
+- Tested range: 308 cases, three architectures
+- Evidence class: live end-to-end workflows (v1.3.0), arithmetic on published counts; derived, not a new measurement
+- Principal observation: the consultant published the fewest datasets (56.5% after correction); 38.5% of them were wrong, against 44.7% for schema-only SQL and 31.7% for SQL with context; the wrong share compares different published subsets and is descriptive
+- Source: evaluation/data/question_bank_v130.json via evaluation/tools/derive_qb_metrics.py; drawn by evaluation/tools/make_editorial_figures.py; formulas in docs/evidence/DERIVED_METRICS_QB_V130.md
+
+
 ---
 
 # Article 2
@@ -282,3 +294,18 @@ Every figure of the article, with the statement of what it asks, under what cond
 - Evidence class: staged failure illustration (scripted)
 - Principal observation: the page reports {{x:walk.c03_checks}} of {{x:walk.c03_checks}} checks passed and the caveat that the checks do not show the definitions match what was meant; against an independent oracle {{x:walk.c03_differ}} of {{x:walk.c03_rows}} rows differ
 - Source: docs/demo/screenshots/crops/c03_published_but_wrong.png
+
+---
+
+# Figure added with the production-readiness document
+
+## Production architecture: what exists and what is proposed
+
+- File: `../../figures/editorial/fig12_production_architecture.svg` (used in `docs/PRODUCTION_READINESS.md`)
+- Question: Which parts of a deployable service are implemented and evaluated, which are implemented but not fully qualified, and which are only proposed?
+- Conditions: design as implemented in v1.3.0, plus proposed components; no measurement
+- Unit and denominator: not applicable
+- Tested range: not applicable
+- Evidence class: design diagram: no measurement; each box states its status in words as well as by fill and outline (solid fill: evaluated; light fill: partial; dashed outline: proposed)
+- Principal observation: the evaluated components are the approval-bound gateway, read-only execution, verification and the governed database path; identity, admission control, durable state, an inference gateway, secure delivery, tamper-evident audit and observability are proposals that do not exist in this repository
+- Source: evaluation/tools/make_editorial_figures.py; docs/PRODUCTION_READINESS.md section 3

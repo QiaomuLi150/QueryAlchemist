@@ -1,8 +1,8 @@
 # Scaling Governed Analytics to Ten Million Records
 
-*What the governed path from a compiled statement to a delivered file costs as source data and delivered data grow, measured against running the same statement directly.*
+*How should engineers find and rank the bottlenecks of a governed analytical data path? A measurement of what governance costs as source data and delivered data grow, and which of that cost is worth attacking first.*
 
-**QueryAlchemist engineering series, part 2 of 4** · about 13 min read · [all articles](README.md)
+**QueryAlchemist engineering series, part 2 of 4** · about 15 min read · [all articles](README.md)
 
 > **Evidence note.** This article measures the data plane of QueryAlchemist, a research prototype, on synthetic consumer-credit-style data, with a scripted model and fixed, preapproved plans. It says nothing about how long a consultation takes or how many a system can serve; [Article 3](03_high_concurrency_llm_analytics.md) covers that. "Ten million" is an aggregate: the largest database holds 10,027,398 rows summed over 7 tables. The measurements were checked by an independent reviewer using automated, model-based procedures (not human peer review, not third-party replication), who re-parsed every raw record and found the same 546 runs.
 
@@ -10,7 +10,8 @@
 
 - **Correct first, then timed.** 546 of 546 runs delivered a dataset equal to an independent oracle, on synthetic databases of up to 10,027,398 rows summed over 7 tables, with a scripted model and no model latency. [More](#results)
 - **The ratio hides the floor.** The governed path cost 51 to 83 times direct execution at the smallest tier and 5.1 to 10.8 times at the largest, because it has a floor of fixed work; the absolute gap still grew. [More](#the-ratio-hides-the-floor)
-- **One check reads source data.** For the multi-table and temporal plans verification is the largest stage at the largest delivered size, and the timing counterfactual grows with source volume; pinning numeric-library threads cut CPU 2.5 to 5.6 times. [More](#bottlenecks-in-the-order-we-would-attack-them)
+- **One check reads source data.** For the multi-table and temporal plans verification is the largest stage at the largest delivered size, and the timing counterfactual grows with source volume; pinning numeric-library threads cut CPU 2.5 to 5.6 times. [More](#from-measurement-to-priorities)
+- **Optimizing the query alone would miss most of the cost.** Executing the approved statement was 22% of the approval step for the multi-table plan. The priority list separates measured improvements, hypotheses the evidence supports and untested proposals, and does not trade away verification to buy latency. [More](#from-measurement-to-priorities)
 
 <details>
 <summary>Contents</summary>
@@ -19,7 +20,7 @@
 - [From compiled statement to delivered file](#from-compiled-statement-to-delivered-file)
 - [How we measured it](#how-we-measured-it)
 - [Results](#results)
-- [Bottlenecks, in the order we would attack them](#bottlenecks-in-the-order-we-would-attack-them)
+- [From measurement to priorities](#from-measurement-to-priorities)
 - [What this does not show](#what-this-does-not-show)
 - [Lessons](#lessons)
 
@@ -131,22 +132,48 @@ The governed path used several times the CPU of the direct reference, and much o
 
 Memory stayed small. The largest application resident set in the whole evaluation was 353 MB and the largest PostgreSQL proportional memory 244 MB. The PostgreSQL points in the figure are not monotone in delivered rows because a short-lived parallel worker can fall between two samples taken every 0.1 s.
 
-## Bottlenecks, in the order we would attack them
+## From measurement to priorities
 
-1. **Verification on feature plans**, and within it the timing counterfactual, because it is the largest single stage for the multi-table and temporal plans and the only one that grows with source volume at fixed delivered size. Candidate remedies (checking a sample of rows, reusing the executed snapshot, or pushing the check into the database) trade completeness for time and were not tried.
-2. **Numeric-library threading**: the cheapest fix, measured here at 2.5 to 5.6 times less CPU.
-3. **Profile, guidance, save and gateway** for plain filtering at large delivered sizes, where verification is a smaller share and this stage is comparable to it at 100,000 rows and larger at the whole population.
-4. **Export** as delivered size grows: 1.0 s for the whole eligible population of the filter plan.
+A latency number says where time went, not what to do about it. Four questions turn these measurements into a ranking: how large is the stage, does it grow with source volume or delivered volume, is it fixed work or variable work, and can it be reduced without weakening what the stage guarantees. The last question is the one that is easiest to forget.
 
-Executing the approved statement was 22% of the approval step for the multi-table plan, so tuning that query alone would have addressed under a quarter of it on this workload.
+**Fixed work against variable work.** At the largest tier a governed approval of 1,000 filter rows took 0.58 s against 0.054 s direct, a floor of roughly half a second that does not depend on how many rows are delivered. At 211,318 filter rows the gap is 5.08 s against 0.924 s. The floor matters for interactive use, where each consultation delivers one dataset; the variable part matters for batch use, where delivered size dominates. A system that serves both needs both numbers.
+
+**Where the multi-table plan's 12.12 s goes at 211,318 delivered rows** (component medians do not sum exactly to the total): executing and fetching 2.40 s, verification 6.82 s, materialization 0.81 s, profiling and guidance 0.37 s and 0.73 s, export 0.68 s. Verification is 56% of the governed total, and executing the approved statement is 20%. At 100,000 rows the same plan spent 22% of the approval step on execution. Tuning the query alone would have addressed about a fifth to a quarter of it.
+
+**Verification is not overhead to be removed; it is the product.** The timing counterfactual exists to catch a feature built from rows dated after the application. The ranking below changes how the check is computed, never what it establishes. Any change has to keep passing the checker's own negative controls (a moved value, a dropped row, a renamed column, a changed population) and the withholding behaviour on a failed check.
+
+### The priority list
+
+| Priority | Candidate | Basis | Status |
+|---|---|---|---|
+| 1 | **Numeric-library threading**: pin OpenBLAS, OpenMP, MKL and NumExpr threads to one | CPU per delivered dataset fell 2.5 to 5.6 times at equal or shorter wall time (default 1.02 to 1.21 times the pinned wall) | **measured improvement** on this host; the mechanism and the thread count between one and default were not isolated |
+| 2 | **Timing counterfactual**: reuse the executed snapshot's rows instead of a second read, or push the check into the database as one scan | it is 73% of verification for the multi-table plan at 100,000 rows (3.8 s of 5.2 s), and the only stage seen growing with source volume at fixed delivered size (0.18, 0.29, 1.01 s) | **evidence-supported hypothesis** that it dominates and scales with source; no replacement was tried |
+| 3 | **Statement count**: a governed approval issued 173 statements, 10 of which read source data | statement counts from the statement log; per-statement time was not measured | **hypothesis**: batching or caching catalogue and gateway checks may help; **untested** |
+| 4 | **Profile, guidance, save and gateway** for plain filtering at large delivered sizes | comparable to verification at 100,000 rows and larger at the whole population | **evidence-supported**; remedies untested |
+| 5 | **Export and materialization** as delivered size grows | export 1.0 s for the whole eligible population of the filter plan; zip 1.7 MB against a 6.9 MB CSV | **measured cost**; small against verification at these sizes; the 500,000-row export limit was never exercised |
+
+**Not on the list, deliberately:** checking a *sample* of rows instead of all rows. It would cut verification time and weaken exactly the guarantee that makes the dataset deliverable. If a deployment ever needs it, it should be a visible, per-request, analyst-approved mode that is recorded in the specification, not a quiet default.
+
+### What to measure next
+
+Priorities 2 and 3 need per-statement timing; priority 2 needs a skewed fan-out dataset, because a skewed join stresses both the executor and the grain check in a way uniform synthetic data cannot. The data plane also needs a larger tier and a quiet host before any absolute number is quoted as a target.
 
 ## What this does not show
 
-It does not show workflow performance: no model call, no analyst, no plan editing and no approval wait is in these numbers. The model's share of a real consultation is the subject of [Article 3](03_high_concurrency_llm_analytics.md). It does not show behaviour beyond 10,027,398 aggregate rows or 211,318 delivered rows. It does not show real data distributions: the data are synthetic, and a skewed fan-out join, which would stress both the executor and the grain check, was not run. It does not isolate a single database table at ten million rows. And timings come from a shared host, so absolute values describe that host; the shapes (a floor, slow growth with source volume, verification-dominated feature plans) are the findings.
+It does not show workflow performance: no model call, no analyst, no plan editing and no approval wait is in these numbers. The model's share of a real consultation is the subject of [Article 3](03_high_concurrency_llm_analytics.md). It does not show behaviour beyond 10,027,398 aggregate rows or 211,318 delivered rows. It does not show real data distributions: the data are synthetic, so the indexed plans' slow growth with source volume may not hold on real distributions, and a skewed fan-out join, which would stress both the executor and the grain check, was not run. It does not isolate a single database table at ten million rows. And timings come from a shared host, so absolute values describe that host; the shapes (a floor, slow growth with source volume, verification-dominated feature plans) are the findings.
 
 ## Lessons
 
-**Report the floor, not only the ratio.** A ratio against a near-free baseline is dominated by the baseline. **Scale source and delivered volume separately**, or a slow case cannot be explained. **Make correctness a gate on every timed cell**, with negative controls on the checker. **Find the one check that reads source data**: it determines whether verification time follows the data you read or the data you deliver. **Check thread settings before blaming the database**: a configuration change removed more CPU than any change to the data path could have.
+The question was how to identify and prioritize data-plane bottlenecks in a governed analytical system. In order:
+
+1. **Make correctness a gate on every timed cell**, with negative controls on the checker. A fast path that delivers a wrong dataset is not fast.
+2. **Scale source and delivered volume separately**, or a slow case cannot be explained. Which axis a stage follows decides whether it matters for your workload.
+3. **Report the floor, not only the ratio.** A ratio against a near-free baseline is dominated by the baseline, and a falling ratio can hide a growing absolute gap.
+4. **Break the total into stages before choosing what to tune.** Here the query was a fifth of the work; verification was more than half.
+5. **Find the one check that reads source data.** It determines whether verification time follows the data you read or the data you deliver.
+6. **Check configuration before blaming the database.** A thread setting removed more CPU than any change to the data path could have.
+7. **Rank by size, scaling and safety together.** An optimization that weakens the guarantee the stage exists to give is not an optimization of that stage.
+8. **Label each recommendation as measured, hypothesis or untested**, so the list can be audited against the evidence.
 
 The measurements, the oracle and the figure sources are in the [repository](https://github.com/QiaomuLi150/QueryAlchemist/tree/v1.2.1-research-prototype/evaluation/evidence/ep2), and the full evaluation report is [here](https://github.com/QiaomuLi150/QueryAlchemist/blob/v1.2.1-research-prototype/docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md).
 

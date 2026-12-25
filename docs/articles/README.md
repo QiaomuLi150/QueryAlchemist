@@ -15,10 +15,10 @@ Four articles, each answering one technical question about QueryAlchemist. Read 
 
 | # | article | the question it answers | read |
 |---|---|---|---|
-| 1 | [Beyond Text-to-SQL: Building a Conversational AI Data Consultant](01_inside_queryalchemist.md) | What a governed, analyst-in-the-loop pipeline adds to a language model that writes SQL, and what a paired evaluation says it did and did not deliver. | 17 min |
-| 2 | [Scaling Governed Analytics to Ten Million Records](02_scaling_the_data_plane.md) | What the governed path from a compiled statement to a delivered file costs as source data and delivered data grow, against running the same statement directly. | 13 min |
-| 3 | [Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](03_high_concurrency_llm_analytics.md) | Three layers of "throughput", three different denominators, and the one number a data scientist cares about. | 14 min |
-| 4 | [When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](04_versioned_intent_contracts.md) | A recorded failure, five layers of correctness, and what a contract between interpretation and execution can and cannot check. | 16 min |
+| 1 | [Beyond Text-to-SQL: Building a Conversational AI Data Consultant](01_inside_queryalchemist.md) | When does a governed, analyst-in-the-loop system justify its complexity over a model that writes SQL directly? Requirements, alternatives, two evaluations (E-P1 and 308 cases), and a quality-coverage-cost answer. | 21 min |
+| 2 | [Scaling Governed Analytics to Ten Million Records](02_scaling_the_data_plane.md) | How should engineers find and prioritize the bottlenecks of a governed analytical data path? Cost against source and delivered volume, and a priority list that separates measured, hypothesised and untested remedies. | 15 min |
+| 3 | [Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](03_high_concurrency_llm_analytics.md) | Why optimize useful completed work rather than token throughput? Three layers of throughput, the throughput-latency trade at each concurrency level, and what a deployment operating envelope would still need. | 18 min |
+| 4 | [When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](04_versioned_intent_contracts.md) | How can an authorized, structured, computationally verified workflow still produce the wrong result? A recorded failure, a hierarchy of five correctness questions, and what a versioned contract can and cannot check. | 19 min |
 
 ## Supporting files
 
