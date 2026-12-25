@@ -68,9 +68,9 @@ The [project history](docs/PROJECT_HISTORY.md) also documents earlier experiment
 | Evidence | Measured result | Scope |
 | --- | --- | --- |
 | Database volume | **10,027,398** aggregate source rows; **546/546** datasets matched a reference oracle | V1.2.1, synthetic data, scripted plans, 7 tables |
-| Application concurrency | **552.6** correct workflows/min; **5,663/5,663** correct | V1.2.1, scripted model, peak at 32 sessions and 8 processes |
+| Application concurrency | **552.6** correct workflows/min at the peak; **5,663/5,663** workflows correct across all 69 measured cells | V1.2.1, scripted model; peak at 32 sessions and 8 processes |
 | Complete workflows | **3.71×** correct-dataset throughput | V1.2.1, live model, 8 concurrent vs sequential consultations |
-| Authorization | **96/96** duplicate-approval controls executed exactly once | V1.2.1, scripted controls |
+| Authorization | **96/96** runs with three simultaneous approvers executed the statement exactly once | V1.2.1, scripted model |
 | Regression suite | **1,887 passed**, 3 documented skips | V1.3.0, offline CI |
 
 The scripted control-plane result excludes real-model inference. The live concurrency experiment ran on a shared GPU, with one replay per concurrency level; nothing above eight concurrent live consultations was measured. In audited runs, no unauthorized analytical read after session start was found; reconciliation was aggregate, not per principal, and bounded catalogue sampling at session start is a separate class of read.
@@ -135,6 +135,7 @@ Run a targeted regression suite with `python -m pytest -q tests/test_v121_correc
 | [`app/`](app/) | Streamlit consultant and earlier single-question interface |
 | [`nl2sql/consultant/`](nl2sql/consultant/) | Typed plans, workflow state, compiler, verification and export |
 | [`nl2sql/qa/`](nl2sql/qa/) | Approval-bound SQL execution gateway |
+| [`nl2sql/`](nl2sql/README.md) (other folders) | SQL-writing arms, SQL verification and repair, stage timing: earlier milestones that the default path still uses |
 | [`evaluation/`](evaluation/README.md) | Benchmarks, harnesses, available receipts and scoring summaries |
 | [`tests/`](tests/) | Offline regression and safety tests |
 | [`docs/`](docs/README.md) | Technical guides, design decisions, articles and evidence |
