@@ -3,7 +3,7 @@
 [![ci](https://github.com/QiaomuLi150/QueryAlchemist/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/QiaomuLi150/QueryAlchemist/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](.python-version)
-[![Version: 1.3.0](https://img.shields.io/badge/version-1.3.0-lightgrey.svg)](pyproject.toml)
+[![Version: 1.3.0](https://img.shields.io/badge/version-1.3.0-lightgrey.svg)](CHANGELOG.md)
 [![Engineering articles: 4](https://img.shields.io/badge/engineering%20articles-4-orange.svg)](docs/articles/README.md)
 
 **A conversational AI data consultant for governed dataset engineering.**
@@ -115,7 +115,7 @@ The [articles page](docs/articles/README.md) lists all four; every number in the
 | [`docs/`](docs/README.md) | Decision records, articles, evaluation reports, evidence, guides and the [project history](docs/PROJECT_HISTORY.md) |
 | [`figures/`](figures/) | Figures with their verification receipt |
 
-Reproduction by tier is in [`docs/REPRODUCE.md`](docs/REPRODUCE.md), the known limits in [`docs/LIMITATIONS_AND_BOUNDARIES.md`](docs/LIMITATIONS_AND_BOUNDARIES.md), and a full inventory in the [manifest](MANIFEST.md).
+Reproduction by tier is in [`docs/REPRODUCE.md`](docs/REPRODUCE.md), the known limits in [`docs/LIMITATIONS_AND_BOUNDARIES.md`](docs/LIMITATIONS_AND_BOUNDARIES.md), a full inventory in the [manifest](MANIFEST.md), and what changed in each release in the [changelog](CHANGELOG.md).
 
 ## Application demonstration
 
