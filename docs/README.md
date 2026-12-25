@@ -8,9 +8,9 @@ Some pages cite working documents of earlier stages that are not in this reposit
 
 1. The root [README](../README.md): the motivation, example workflow, architecture and headline results.
 2. [Application walkthrough](demo/APPLICATION_WALKTHROUGH.md): see how an analyst defines, reviews and receives a dataset.
-3. [Article 1](articles/01_inside_queryalchemist.md): the design and why interpretation is separated from execution.
+3. [Article 1](https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html): the design and why interpretation is separated from execution.
 4. [308-case head-to-head evaluation](evaluation/QUESTION_BANK_EVALUATION_V130.md): the comparative results, trade-offs and failure modes.
-5. [Article 4](articles/04_versioned_intent_contracts.md): why a verified dataset can still be wrong.
+5. [Article 4](https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html): why a verified dataset can still be wrong.
 6. [Production readiness](PRODUCTION_READINESS.md): what a deployment would still need, the readiness matrix, proposed metrics and acceptance criteria, and a roadmap.
 
 ## Understand the design
@@ -31,10 +31,10 @@ Some pages cite working documents of earlier stages that are not in this reposit
 ## Engineering articles
 
 - [articles/](articles/README.md): four articles, each answering one technical question:
-  1. [Beyond Text-to-SQL: Building a Conversational AI Data Consultant](articles/01_inside_queryalchemist.md)
-  2. [Scaling Governed Analytics to Ten Million Records](articles/02_scaling_the_data_plane.md)
-  3. [Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](articles/03_high_concurrency_llm_analytics.md)
-  4. [When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](articles/04_versioned_intent_contracts.md)
+  1. [Beyond Text-to-SQL: Building a Conversational AI Data Consultant](https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html)
+  2. [Scaling Governed Analytics to Ten Million Records](https://qiaomuli150.github.io/QueryAlchemist/02-scaling-the-data-plane.html)
+  3. [Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html)
+  4. [When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html)
 - [articles/EVIDENCE_TRACE.md](articles/EVIDENCE_TRACE.md): every claim with its evidence class and source. [articles/FIGURES.md](articles/FIGURES.md): what each figure shows and under what conditions. [articles/EDITORIAL_WORKFLOW.md](articles/EDITORIAL_WORKFLOW.md): how the articles are maintained. [articles/first_edition/](articles/first_edition/README.md): the first edition, kept with its generator.
 
 ## Evidence and methodology

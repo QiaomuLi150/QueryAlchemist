@@ -30,7 +30,7 @@
 Rule throughout: no optimization may weaken what verification establishes (no sampling of rows as a quiet default).
 
 > [!NOTE]
-> **Evidence note.** This article measures the data plane of QueryAlchemist, a research prototype, on synthetic consumer-credit-style data, with a scripted model and fixed, preapproved plans. It says nothing about how long a consultation takes or how many a system can serve; [Article 3](03_high_concurrency_llm_analytics.md) covers that. "Ten million" is an aggregate: the largest database holds 10,027,398 rows summed over 7 tables. The measurements were checked by an independent reviewer using automated, model-based procedures (not human peer review, not third-party replication), who re-parsed every raw record and found the same 546 runs.
+> **Evidence note.** This article measures the data plane of QueryAlchemist, a research prototype, on synthetic consumer-credit-style data, with a scripted model and fixed, preapproved plans. It says nothing about how long a consultation takes or how many a system can serve; [Article 3](https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html) covers that. "Ten million" is an aggregate: the largest database holds 10,027,398 rows summed over 7 tables. The measurements were checked by an independent reviewer using automated, model-based procedures (not human peer review, not third-party replication), who re-parsed every raw record and found the same 546 runs.
 
 <details>
 <summary>Contents</summary>
@@ -179,7 +179,7 @@ Priorities 2 and 3 need per-statement timing; priority 2 needs a skewed fan-out 
 
 ## What this does not show
 
-It does not show workflow performance: no model call, no analyst, no plan editing and no approval wait is in these numbers. The model's share of a real consultation is the subject of [Article 3](03_high_concurrency_llm_analytics.md). It does not show behaviour beyond 10,027,398 aggregate rows or 211,318 delivered rows. It does not show real data distributions: the data are synthetic, so the indexed plans' slow growth with source volume may not hold on real distributions, and a skewed fan-out join, which would stress both the executor and the grain check, was not run. It does not isolate a single database table at ten million rows. And timings come from a shared host, so absolute values describe that host; the shapes (a floor, slow growth with source volume, verification-dominated feature plans) are the findings.
+It does not show workflow performance: no model call, no analyst, no plan editing and no approval wait is in these numbers. The model's share of a real consultation is the subject of [Article 3](https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html). It does not show behaviour beyond 10,027,398 aggregate rows or 211,318 delivered rows. It does not show real data distributions: the data are synthetic, so the indexed plans' slow growth with source volume may not hold on real distributions, and a skewed fan-out join, which would stress both the executor and the grain check, was not run. It does not isolate a single database table at ten million rows. And timings come from a shared host, so absolute values describe that host; the shapes (a floor, slow growth with source volume, verification-dominated feature plans) are the findings.
 
 ## Lessons
 
@@ -206,8 +206,8 @@ The measurements, the oracle and the figure sources are in the [repository](http
 
 <table>
 <tr>
-<td width="50%" valign="top"><sub>← PREVIOUS</sub><br><a href="01_inside_queryalchemist.md"><img src="figures/covers/article1_card_1200x627.png" alt="Part 1: Beyond Text-to-SQL: Building a Conversational AI Data Consultant" width="100%"></a></td>
-<td width="50%" valign="top" align="right"><sub>NEXT →</sub><br><a href="03_high_concurrency_llm_analytics.md"><img src="figures/covers/article3_card_1200x627.png" alt="Part 3: Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery" width="100%"></a></td>
+<td width="50%" valign="top"><sub>← PREVIOUS</sub><br><a href="https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html"><img src="figures/covers/article1_card_1200x627.png" alt="Part 1: Beyond Text-to-SQL: Building a Conversational AI Data Consultant" width="100%"></a></td>
+<td width="50%" valign="top" align="right"><sub>NEXT →</sub><br><a href="https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html"><img src="figures/covers/article3_card_1200x627.png" alt="Part 3: Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery" width="100%"></a></td>
 </tr>
 </table>
 

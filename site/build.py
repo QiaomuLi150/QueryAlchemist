@@ -69,6 +69,10 @@ def split_header(text):
 def localise(body_html, copied):
     def fix(m):
         attr, url = m.group(1), m.group(2)
+        if url.startswith(SITE):   # an article page on this site: keep it relative
+            page, _, frag = url[len(SITE):].partition("#")
+            if page in PAGE.values():
+                return f'{attr}="{page}{"#" + frag if frag else ""}"'
         if url.startswith(("http://", "https://", "mailto:", "#", "data:")):
             return m.group(0)
         path, _, frag = url.partition("#")
