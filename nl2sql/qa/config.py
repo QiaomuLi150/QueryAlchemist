@@ -22,6 +22,7 @@ QA_LOCK_TIMEOUT_MS  5000                        V1.1: how long any read-only con
 QA_PREFLIGHT_TIMEOUT_MS 15000                   V1.1: statement timeout of the catalog/authorization preflight read of every step; 0 = no limit
 QA_CONNECT_TIMEOUT_S 10                         V1.1: connection timeout of the read-only connections; 0 = driver default
 NL2SQL_LLM_URL / NL2SQL_LLM_MODEL / NL2SQL_LLM_TIMEOUT   OpenAI-compatible endpoint (see engine.LLMChat)
+NL2SQL_LLM_RETRIES  2                           retries of a model request after a transient failure (connection error, 429, 5xx; never after a timeout); 0 = one attempt
 """
 from __future__ import annotations
 
