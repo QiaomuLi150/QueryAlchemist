@@ -7,7 +7,8 @@ The four revised articles in docs/articles/ are edited Markdown (see docs/articl
   3. every value traced to evaluation/data/NUMBERS.json is still what that file holds (the value must be a rendering of the file's value in one of the formats the first-edition generator used: raw, int, fN, ms0, pctN);
   4. every value traced to a file and a string (the sealed result documents, the raw cell records and ledgers) still has that string in that file;
   5. every verbatim code excerpt still has its source file;
-  6. docs/articles/FIGURES.md contains no unresolved template placeholder ({{...}}).
+  6. docs/articles/FIGURES.md contains no unresolved template placeholder ({{...}});
+  7. docs/articles/EVIDENCE_TRACE.md states the number of claims and of traced values it holds, and its value table has as many rows as the CSV.
 It does NOT recompute values derived by formula in the editorial tooling (kind 'd' rows are only checked for presence in the article), and it is not an independent re-measurement: it catches drift between the articles, the trace and the shipped data, not an error in the data. Exit status 1 on any failure."""
 import csv, json, re, sys
 from pathlib import Path
@@ -59,6 +60,13 @@ for r in rows:
         f = ROOT / re.sub(r" \(.*$", "", r["source"]); ok(f.exists(), f"article {n}: code excerpt source missing: {f}")
 figs = (ART / "FIGURES.md").read_text()                                       # 6. the figure notes carry resolved text, never template placeholders
 ok("{{" not in figs, "FIGURES.md contains unresolved template placeholders: " + ", ".join(sorted(set(re.findall(r"\{\{[^}]*\}\}", figs)))[:5]))
+trace = (ART / "EVIDENCE_TRACE.md").read_text()                               # 7. the readable record states the counts of the tables it holds, and its value table is the CSV
+part1, part2 = trace.split("## Part 2.", 1)
+claims = [x for x in part1.split("## Part 1.", 1)[1].splitlines() if x.startswith("|")][2:]
+values = [x for x in part2.splitlines() if x.startswith("|")][2:]
+for label, stated, held in (("Part 1 (claims)", re.search(r"Claims \((\d+)\)", part1), len(claims)), ("Part 2 (values)", re.search(r"^\s*Every number in the articles \((\d+)\)", part2, re.M), len(values))):
+    ok(stated is not None and int(stated.group(1)) == held, f"EVIDENCE_TRACE.md {label}: heading states {stated.group(1) if stated else 'no count'}, the table holds {held}")
+ok(len(values) == len(rows), f"EVIDENCE_TRACE.md Part 2 holds {len(values)} rows, EVIDENCE_TRACE_VALUES.csv holds {len(rows)}")
 print(f"{len(rows)} traced values, {res['pass']} checks passed, {len(res['fail'])} failed")
 for x in res["fail"][:40]: print("FAIL", x)
 sys.exit(1 if res["fail"] else 0)
