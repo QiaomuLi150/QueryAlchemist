@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="511" viewBox="35 9 930 511" font-family="Inter,'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="Two version counters: only the analyst moves intent">
+<title>Two version counters: only the analyst moves intent</title><desc>The plan version records every change to the plan; the confirmed intent version moves only when the analyst confirms a revision of what they wrote. An approval is valid for one intent version and one exact statement. Evidence class: DESIGN DIAGRAM: NO MEASUREMENT. Scope in V1.2.1: the revision mechanism covers typed period (window) edits on a history column, the one kind of edit that can contradict a stated requirement in a way the code can read. A quotient, a different operator or a different population has no such machinery: for those, the plan check and the analyst are the only control. Code: workspace.set_plan and invalidate; service._record_revisions, confirm_revision and _approve.</desc>
+<rect x="35" y="9" width="930" height="511" fill="#ffffff"/>
+<g transform="translate(30,0)">
+<defs><marker id="ah" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7.2" refY="4" orient="auto-start-reverse"><path d="M0,0.6 L7.6,4 L0,7.4 Z" fill="#4d4d4d"/></marker></defs>
+<text x="20.0" y="35.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Plan version (workspace)</text>
+<rect x="20.0" y="48.0" width="270.7" height="46.0" rx="4" fill="#ffffff" stroke="#00a37f" stroke-width="1.5"/>
+<text x="32.0" y="73.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">v1 objective stated</text>
+<path d="M294.7,71.0 L330.7,71.0" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="334.7" y="48.0" width="270.7" height="46.0" rx="4" fill="#ffffff" stroke="#00a37f" stroke-width="1.5"/>
+<text x="346.7" y="73.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">v2 plan proposed</text>
+<path d="M609.3,71.0 L645.3,71.0" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="649.3" y="48.0" width="270.7" height="46.0" rx="4" fill="#ffffff" stroke="#00a37f" stroke-width="1.5"/>
+<text x="661.3" y="73.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">v3 plan edited: core changed</text>
+<text x="20.0" y="114.5" font-size="12.5" fill="#4a4a4a" font-weight="400">A change to the plan&#x27;s core increments the version, keeps the earlier plan in history, marks the artifacts built from it stale and clears the plan</text>
+<text x="20.0" y="132.0" font-size="12.5" fill="#4a4a4a" font-weight="400">confirmation. An edit that changes nothing in the core leaves the version alone.</text>
+<text x="20.0" y="172.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Confirmed intent version (requirements)</text>
+<rect x="20.0" y="185.0" width="270.7" height="118.5" rx="4" fill="#ffffff" stroke="#e0681f" stroke-width="1.5"/>
+<text x="32.0" y="210.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">i1 the analyst&#x27;s own words</text>
+<text x="32.0" y="231.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">Each requirement keeps the quote it</text>
+<text x="32.0" y="248.0" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">came from.</text>
+<path d="M294.7,244.2 L330.7,244.2" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="334.7" y="185.0" width="270.7" height="118.5" rx="4" fill="#ffffff" stroke="#c8312b" stroke-width="1.5"/>
+<text x="346.7" y="210.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">A typed period edit disagrees with</text>
+<text x="346.7" y="229.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">the words</text>
+<text x="346.7" y="250.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">Recorded as a proposed revision. The</text>
+<text x="346.7" y="267.0" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">original requirement stays in force and</text>
+<text x="346.7" y="283.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">the build is held.</text>
+<path d="M609.3,244.2 L645.3,244.2" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="649.3" y="185.0" width="270.7" height="118.5" rx="4" fill="#ffffff" stroke="#e0681f" stroke-width="1.5"/>
+<text x="661.3" y="210.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Analyst confirms → i2</text>
+<text x="661.3" y="231.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">An earlier confirmed revision of the same</text>
+<text x="661.3" y="248.0" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">requirement and column becomes</text>
+<text x="661.3" y="264.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">superseded, unconfirmed ones void;</text>
+<text x="661.3" y="281.0" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">pending approvals are invalidated.</text>
+<text x="20.0" y="324.0" font-size="12.5" fill="#4a4a4a" font-weight="400">A model turn can propose a revision but never confirm one: confirming is refused while a model turn is running.</text>
+<text x="20.0" y="364.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Approval</text>
+<rect x="20.0" y="377.0" width="435.0" height="99.5" rx="4" fill="#ffffff" stroke="#00a37f" stroke-width="1.5"/>
+<text x="32.0" y="402.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Bound to</text>
+<text x="32.0" y="423.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">the exact SQL, the schema fingerprint, the principal and the session</text>
+<text x="32.0" y="440.0" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">(and the context hash and, for statements not written by reviewed</text>
+<text x="32.0" y="456.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">operators, the origin).</text>
+<rect x="485.0" y="377.0" width="435.0" height="99.5" rx="4" fill="#ffffff" stroke="#00a37f" stroke-width="1.5"/>
+<text x="497.0" y="402.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Refused when</text>
+<text x="497.0" y="423.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">its artifact belongs to an earlier intent version (“that query belongs to</text>
+<text x="497.0" y="440.0" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">an earlier version of the plan and can no longer be approved”), or the</text>
+<text x="497.0" y="456.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">approval was already used (a replay changes nothing).</text>
+<rect x="20" y="492.5" width="3" height="13" fill="#00a37f"/>
+<text x="31.0" y="502.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">deterministic code</text>
+<rect x="155.67578125" y="492.5" width="3" height="13" fill="#e0681f"/>
+<text x="166.7" y="502.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">analyst</text>
+<rect x="229.51953125" y="492.5" width="3" height="13" fill="#c8312b"/>
+<text x="240.5" y="502.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">held: contradicts the stated words</text>
+</g>
+</svg>

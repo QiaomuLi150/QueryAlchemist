@@ -1,128 +1,38 @@
 {
- "schema": "qa-readme-figure-excerpts-v1",
- "rule": "pixel-exact rectangular crops of the verified 2x figure PNGs; nothing resampled; no metadata; text is added only in bands around the crops",
- "sources": {
-  "fig1_source_volume_latency": {
-   "png_sha256": "a9ed963bc2b169a8dac27c560364fd12cf98ade12a6677654a8700bf94efa975",
-   "svg_sha256": "613e95a0c1d034e540f0a432447b04fd664ee116d130994a25ea856d57d20e28"
-  },
-  "fig9_ep3c_workflow_scaling": {
-   "png_sha256": "45f2137cee1289fd761b114f0d08d198a097e93d95bc85d706bbf0324a4799f2",
-   "svg_sha256": "b8d4e83b0c4315d42fd025a244886fd825f6fa51eea27a098cb4c9e12e568684"
-  }
- },
- "crops": {
-  "fig1_filter": {
-   "source_figure": "figures/fig1_source_volume_latency.png",
-   "box_px": [
-    60,
-    284,
-    668,
-    780
-   ],
-   "size": [
-    608,
-    496
-   ],
-   "sha256": "ff11a2b909b8e6408446e1eacd1c3e97d6eaf6fbd23aa606afea6baf03f1ed5c"
-  },
-  "fig1_multi": {
-   "source_figure": "figures/fig1_source_volume_latency.png",
-   "box_px": [
-    648,
-    284,
-    1256,
-    780
-   ],
-   "size": [
-    608,
-    496
-   ],
-   "sha256": "6a4f870a0fc157e6f7717bb0cb934e4fddce3d8ddbb2e852e3957fd59f4b3881"
-  },
-  "fig1_temporal": {
-   "source_figure": "figures/fig1_source_volume_latency.png",
-   "box_px": [
-    1236,
-    284,
-    1844,
-    780
-   ],
-   "size": [
-    608,
-    496
-   ],
-   "sha256": "e673129e3710a4813ff1f8921d6ebf68d19041a4bb64628aecb73441a5f71585"
-  },
-  "fig1_grouped": {
-   "source_figure": "figures/fig1_source_volume_latency.png",
-   "box_px": [
-    1824,
-    284,
-    2432,
-    780
-   ],
-   "size": [
-    608,
-    496
-   ],
-   "sha256": "925795e03e2e256188d6e1a8c4656626ced8a6f5a4e128f314ad27f222ea0fd8"
-  },
-  "fig9_AB": {
-   "source_figure": "figures/fig9_ep3c_workflow_scaling.png",
-   "box_px": [
-    20,
-    248,
-    1400,
-    956
-   ],
-   "size": [
-    1380,
-    708
-   ],
-   "sha256": "4e3d1a763b94391391cf5b0e048f1fc2faafc2999086deb41bea74ae1788a082"
-  }
- },
+ "schema": "qa-figure-excerpts-v2",
+ "generator": "evaluation/tools/make_article_excerpts.py",
+ "rule": "each cell is a clipped vector view of one panel of the source figure; no mark is redrawn or recomputed; the source legend is re-flowed above the cells",
  "excerpts": {
   "readme_fig1_data_plane": {
-   "canvas": [
-    1344,
-    1608
+   "source_figure": "figures/fig1_source_volume_latency.svg",
+   "panels": [
+    "fig1-0-F",
+    "fig1-0-J",
+    "fig1-0-T",
+    "fig1-0-G"
    ],
-   "crops": {
-    "fig1_filter": [
-     44,
-     206
-    ],
-    "fig1_multi": [
-     692,
-     206
-    ],
-    "fig1_temporal": [
-     44,
-     742
-    ],
-    "fig1_grouped": [
-     692,
-     742
-    ]
-   },
-   "source": "fig1_source_volume_latency",
-   "sha256": "2820db59b04498ed7a7e58aea1a420a88eb097492197e0a32dd4004621e5b195"
+   "legend_from_source": [
+    "governed (V1.2.1 default path)",
+    "direct PostgreSQL (overhead reference)",
+    "smallest tier delivers all 211 rows: a different delivered size, not connected"
+   ],
+   "source_svg_sha256": "549f8b78b4060a38b4158bdb8d5f92d5f0e0f60d6e1f50f57ccbb7dc13dd800e",
+   "png_sha256": "3ecddce91d5d3217cf21c578f3de9e485e5072370b0f065017736203fc4e302e"
   },
   "readme_fig9_concurrency": {
-   "canvas": [
-    1468,
-    1184
+   "source_figure": "figures/fig9_ep3c_workflow_scaling.svg",
+   "panels": [
+    "fig9-A",
+    "fig9-B"
    ],
-   "crops": {
-    "fig9_AB": [
-     44,
-     168
-    ]
-   },
-   "source": "fig9_ep3c_workflow_scaling",
-   "sha256": "00e5ea18dcdbfd5ba0fc79b2d2f463c6ff9529d6cdfdfb68009e2aec75d3bc76"
+   "legend_from_source": [
+    "P50 call latency",
+    "P95 call latency",
+    "correct datasets per minute",
+    "linear scaling from C = 1"
+   ],
+   "source_svg_sha256": "d897be9e81a721593e2d5f113e050870239321caca3e6c75aadd88eb59bab7a9",
+   "png_sha256": "75f0fa66a6efb4f2661501baa06b5ddead3a631a45f94175b14690c9f99de33b"
   }
  }
 }

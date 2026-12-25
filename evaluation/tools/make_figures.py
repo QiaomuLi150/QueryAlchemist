@@ -391,6 +391,7 @@ DARK_GLYPH = {YELLOW}
 def matrix(f, x0, y0, rows, cols, cell, panel, colw=64, rh=16, gap=2, group_gap=8, label_w=62, mark=None):
     """rows: [(label, family, {col: outcome})]; draws coloured cells with a glyph, family separators, and records one point per cell (panel, row, col, outcome)."""
     y, prev = y0, None
+    f.__dict__.setdefault("boxes", {})[panel] = (x0, y0 - 40, x0 + label_w + len(cols) * (colw + gap) + 80, None)
     for label, fam, cells in rows:
         if prev is not None and fam != prev:
             y += group_gap
@@ -405,6 +406,8 @@ def matrix(f, x0, y0, rows, cols, cell, panel, colw=64, rh=16, gap=2, group_gap=
             if mark and (label, c) in mark:
                 f.text(cx + colw + 2, y + rh - 4, "*", 12, TEXT)
         y += rh + gap
+    b = f.boxes[panel]
+    f.boxes[panel] = (b[0], b[1], b[2], y + 2)          # panel extent, used by make_article_excerpts.py
     return y
 
 
@@ -432,6 +435,7 @@ def bars(f, x, y, w, h, title, vals, ymax, panel, fmt, unit="", colors=(BLUE, OR
     lines = textwrap_(title, int(w / 6.6))
     for i, ln in enumerate(lines[::-1]):
         f.text(x, y - 10 - 15 * i, ln, 12, TEXT, weight="600")
+    f.__dict__.setdefault("boxes", {})[panel] = (x - 40, y - 24 - 15 * len(lines), x + w + 6, y + h + 24)          # panel extent, used by make_article_excerpts.py
 
 
 def textwrap_(s, n):
@@ -506,6 +510,8 @@ def fig9():
     for j, k in enumerate(("C1", "C4", "C8")):
         f.text(760 + 62 + j * 66 + 32, y0 + 72, f"C={k[1:]}", 11.5, TEXT2, "middle", "600")
     yend = matrix(f, 760, y0 + 78, rows, ["C1", "C4", "C8"], None, "fig9-C", colw=64, mark=None)
+    f.legend([("correct", AQUA, "box"), ("incomplete", YELLOW, "box"), ("incorrect, published", RED, "box")], 760 + 8, yend + 22, 11)
+    yend += 24
     ny = yend + 16
     for note in (f"{N9['identical_classification_cases']} of 20 consultations have the same outcome class at all three levels; the one that differs is G04 (incomplete at C=4 only).", "D02 is an incorrect publication at every level (same operator defect)."):
         f.notes = list(getattr(f, "notes", [])) + [note]          # caption, not image

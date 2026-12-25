@@ -15,7 +15,7 @@ Maps each public figure and number to its register entry, raw receipt, generator
 | Figure 9 E-P3-C workflow scaling | F-EP3C | `evaluation/evidence/live/ep3c/attempt2/{scorecard.json,ep3c_results.json,ledger.jsonl}` | `fig9` |
 | Figure 0 (D1) architecture | design | `nl2sql/m22 (frozen runtime; nl2sql/consultant since 1.3.0)` | `fig0` |
 | Figure 0b architecture overview | design | `nl2sql/m22 and nl2sql/qa (frozen runtime; nl2sql/m22 is nl2sql/consultant since 1.3.0); every box names code anchors that tools/verify_figures.py checks` | `fig0b` |
-| README excerpts of Figures 1 and 9 | SCRIPTED / LIVE | `figures/readme_excerpts/EXCERPTS_MANIFEST.json (crop boxes and hashes); sources figures/fig1_source_volume_latency.png and figures/fig9_ep3c_workflow_scaling.png` | `pixel-exact crops of the verified PNGs; text bands added around them` |
+| README excerpts of Figures 1 and 9 | SCRIPTED / LIVE | `figures/readme_excerpts/EXCERPTS_MANIFEST.json (panels and hashes); sources figures/fig1_source_volume_latency.svg and figures/fig9_ep3c_workflow_scaling.svg` | `clipped vector views of the verified figures' panels (evaluation/tools/make_article_excerpts.py); nothing redrawn` |
 | Application walkthrough screenshots | scripted | `docs/demo/receipts/journey_*.json; docs/demo/screenshots/CROPS_MANIFEST.json` | `scripts/release/journeys.py (originals); crops described in the manifest` |
 | Numbers quoted in the articles | all | `evaluation/data/NUMBERS.json` | `evaluation/tools/build_data.py; evaluation/tools/build_articles.py` |
 

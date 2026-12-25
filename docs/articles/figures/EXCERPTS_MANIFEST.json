@@ -1,0 +1,165 @@
+{
+ "schema": "qa-figure-excerpts-v2",
+ "generator": "evaluation/tools/make_article_excerpts.py",
+ "rule": "each cell is a clipped vector view of one panel of the source figure; no mark is redrawn or recomputed; the source legend is re-flowed above the cells",
+ "excerpts": {
+  "article1/a1_fig8_outcomes": {
+   "source_figure": "figures/fig8_ep1_paired_outcomes.svg",
+   "panels": [
+    "fig8-A",
+    "fig8-B1",
+    "fig8-B2",
+    "fig8-B3",
+    "fig8-B4"
+   ],
+   "legend_from_source": [
+    "correct delivery",
+    "incomplete (nothing published)",
+    "incorrect delivery published",
+    "unsupported: grounded block",
+    "unsupported: scored ungrounded"
+   ],
+   "source_svg_sha256": "7b7bc9fb1ee3eeefd0a999a69e697518c754c3aa5af44f57e94bcf83766cd116",
+   "png_sha256": "5d3d7498d12c7fc78b6ba36db79129462b0b73025ad0242d83b48467da647bac"
+  },
+  "article2/a2_fig1_source_volume": {
+   "source_figure": "figures/fig1_source_volume_latency.svg",
+   "panels": [
+    "fig1-0-F",
+    "fig1-0-J",
+    "fig1-0-T",
+    "fig1-0-G"
+   ],
+   "legend_from_source": [
+    "governed (V1.2.1 default path)",
+    "direct PostgreSQL (overhead reference)",
+    "smallest tier delivers all 211 rows: a different delivered size, not connected"
+   ],
+   "source_svg_sha256": "549f8b78b4060a38b4158bdb8d5f92d5f0e0f60d6e1f50f57ccbb7dc13dd800e",
+   "png_sha256": "3ecddce91d5d3217cf21c578f3de9e485e5072370b0f065017736203fc4e302e"
+  },
+  "article2/a2_fig2_delivered_volume": {
+   "source_figure": "figures/fig2_delivered_volume_costs.svg",
+   "panels": [
+    "fig2-F",
+    "fig2-J",
+    "fig2-T"
+   ],
+   "legend_from_source": [
+    "compile (generate SQL)",
+    "execute approved statement",
+    "verification",
+    "profile, guidance, save, gateway",
+    "export"
+   ],
+   "source_svg_sha256": "39380b93e25f08caa40ee67c710855c3f3ac67a92f708eb8fb75124af852fea1",
+   "png_sha256": "578c33c332fe276627ba39d325acc9327e7e08a6e4e89ed46b6c569beaa59da9"
+  },
+  "article2/a2_fig3_verification": {
+   "source_figure": "figures/fig3_verification_breakdown.svg",
+   "panels": [
+    "fig3-A",
+    "fig3-B",
+    "fig3-C"
+   ],
+   "legend_from_source": [
+    "lineage trace",
+    "timing counterfactual",
+    "all other checks"
+   ],
+   "source_svg_sha256": "72a889605ebc04a40d3f01cf95b4bc8614fba68003cb24d298302e79f7047d42",
+   "png_sha256": "ed00c41e47433153707e42de9b11d4ba9b7daa83f9858b93c77332419dd5514e"
+  },
+  "article2/a2_fig4_cpu": {
+   "source_figure": "figures/fig4_cpu_memory.svg",
+   "panels": [
+    "fig4-cpu-F",
+    "fig4-cpu-J",
+    "fig4-cpu-T"
+   ],
+   "legend_from_source": [
+    "governed, default numeric threads",
+    "governed, numeric threads pinned to 1",
+    "direct PostgreSQL"
+   ],
+   "source_svg_sha256": "a86ca2571c20edffa6503c452c697a81a969e90b8dc7ee254c551c7db2fc3cec",
+   "png_sha256": "1060e4788701a068e6c3977ee803e3fa6911354671dedcd1e69473f554196886"
+  },
+  "article2/a2_fig4_memory": {
+   "source_figure": "figures/fig4_cpu_memory.svg",
+   "panels": [
+    "fig4-mem-F",
+    "fig4-mem-J",
+    "fig4-mem-T"
+   ],
+   "legend_from_source": [
+    "application RSS, governed",
+    "application RSS, direct",
+    "PostgreSQL proportional memory, governed"
+   ],
+   "source_svg_sha256": "a86ca2571c20edffa6503c452c697a81a969e90b8dc7ee254c551c7db2fc3cec",
+   "png_sha256": "d60e0a1b9822b725a3269df870cde3409102f408377d31676f03375b790e7e93"
+  },
+  "article3/a3_fig5_control_plane": {
+   "source_figure": "figures/fig5_throughput_concurrency.svg",
+   "panels": [
+    "fig5-A",
+    "fig5-B",
+    "fig5-C"
+   ],
+   "legend_from_source": [
+    "1 process",
+    "2 processes",
+    "4 processes",
+    "8 processes"
+   ],
+   "source_svg_sha256": "e9a238f1072e40f7d7c06207b0f9bbb007e5ba616d871fe6a2c85b2d4b6bcd8c",
+   "png_sha256": "8fbbdd9856fbe9d77dde253c836540f429a0397ae03bf2202f8d8690b72d2807"
+  },
+  "article3/a3_fig7_serving": {
+   "source_figure": "figures/fig7_live_model_serving.svg",
+   "panels": [
+    "fig7-A",
+    "fig7-B",
+    "fig7-C",
+    "fig7-D"
+   ],
+   "legend_from_source": [
+    "plain requests (L2-A)",
+    "schema-constrained requests (L2-A)",
+    "application workflows (L2-B, one journey)",
+    "linear scaling from C=1"
+   ],
+   "source_svg_sha256": "acd312dd00bb2a05fc3300c75cff806e27f1fad8109ce91040a56f86db47fdee",
+   "png_sha256": "d79f2b4468cb45e7fbee76912643e9c2ab11b62253ddb076fb9c5678cf458591"
+  },
+  "article3/a3_fig9_workflows": {
+   "source_figure": "figures/fig9_ep3c_workflow_scaling.svg",
+   "panels": [
+    "fig9-A",
+    "fig9-B"
+   ],
+   "legend_from_source": [
+    "P50 call latency",
+    "P95 call latency",
+    "correct datasets per minute",
+    "linear scaling from C = 1"
+   ],
+   "source_svg_sha256": "d897be9e81a721593e2d5f113e050870239321caca3e6c75aadd88eb59bab7a9",
+   "png_sha256": "75f0fa66a6efb4f2661501baa06b5ddead3a631a45f94175b14690c9f99de33b"
+  },
+  "article4/a4_fig9_outcomes": {
+   "source_figure": "figures/fig9_ep3c_workflow_scaling.svg",
+   "panels": [
+    "fig9-C"
+   ],
+   "legend_from_source": [
+    "correct",
+    "incomplete",
+    "incorrect, published"
+   ],
+   "source_svg_sha256": "d897be9e81a721593e2d5f113e050870239321caca3e6c75aadd88eb59bab7a9",
+   "png_sha256": "c1b7133358480726a8fa3ffe4420332066137b7da7b6ab79e1482cb9f219ed24"
+  }
+ }
+}

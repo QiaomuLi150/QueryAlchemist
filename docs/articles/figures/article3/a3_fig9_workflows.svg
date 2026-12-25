@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="410" viewBox="5 8 728 410" font-family="Inter,'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="E-P3-C: the same 20 consultations replayed at 1, 4 and 8 concurrent (article excerpt)">
+<title>E-P3-C: the same 20 consultations replayed at 1, 4 and 8 concurrent (article excerpt)</title><desc>LIVE, frozen V1.2.1 only, closed waves, one shared GPU at 99-100% utilization (co-resident jobs). Throughput counts correct datasets only; incorrect and incomplete workflows stay in the denominator of time. n = 20 per level, one run each. Evidence class: LIVE REAL MODEL / SHARED GPU. 19 of 20 consultations have the same outcome class at all three levels; the one that differs is G04 (incomplete at C=4 only). D02 is an incorrect publication at every level (same operator defect). Source: sealed E-P3-C attempt 2 (scorecard.json, ep3c_results.json, ledger.jsonl) and the sequential supported A0 runs of E-P1 attempt 2 as the C = 1 baseline (run about an hour earlier, interleaved with A1: the baseline is descriptive, not a randomized control). Throughput and speedups are recomputed from unrounded elapsed times and correct counts: C=1 14 correct in 2443.22 s; C=4 13 in 810.45 s; C=8 14 in 658.16 s. Wall-time ratios are 3.01x and 3.71x; C=4 completed one fewer correct dataset. Tested range: C = 1, 4, 8 only; closed waves (C=8: 8, 8, 4 consultations, so the last wave under-fills the server); nothing is extrapolated beyond C = 8. Not comparable with the scripted application throughput of Figure 5. Excerpt of fig9: panels A and B.</desc>
+<rect x="5" y="8" width="728" height="410" fill="#ffffff"/>
+<line x1="20.0" y1="27.0" x2="38.0" y2="27.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="29.0" cy="27.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="44.0" y="31.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" >P50 call latency</text>
+<circle cx="184.1" cy="27.0" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="196.1" y="31.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" >P95 call latency</text>
+<line x1="330.2" y1="27.0" x2="348.2" y2="27.0" stroke="#00b894" stroke-width="2" stroke-linecap="round"/><circle cx="339.2" cy="27.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="354.2" y="31.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" >correct datasets per minute</text>
+<line x1="566.7" y1="27.0" x2="584.7" y2="27.0" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="590.7" y="31.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" >linear scaling from C = 1</text>
+<defs><g id="src"><line x1="24.0" y1="95.0" x2="42.0" y2="95.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="33.0" cy="95.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="48.0" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >P50 call latency</text>
+<circle cx="193.0" cy="95.0" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="205.0" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >P95 call latency</text>
+<line x1="344.1" y1="95.0" x2="362.1" y2="95.0" stroke="#00b894" stroke-width="2" stroke-linecap="round"/><circle cx="353.1" cy="95.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="368.1" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >correct datasets per minute</text>
+<line x1="589.0" y1="95.0" x2="607.0" y2="95.0" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="613.0" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >linear scaling from C = 1</text>
+<text x="760.0" y="136.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600" >C.  Outcome of each consultation at each level</text>
+<text x="854.0" y="156.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="600" >C=1</text>
+<text x="920.0" y="156.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="600" >C=4</text>
+<text x="986.0" y="156.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="600" >C=8</text>
+<text x="816.0" y="174.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >P01</text>
+<g><rect x="822" y="162" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="P01" data-col="C1" data-outcome="correct"><title>P01 C1: correct delivery</title></rect><text x="854.0" y="174" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="888" y="162" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="P01" data-col="C4" data-outcome="correct"><title>P01 C4: correct delivery</title></rect><text x="920.0" y="174" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="954" y="162" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="P01" data-col="C8" data-outcome="correct"><title>P01 C8: correct delivery</title></rect><text x="986.0" y="174" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<text x="816.0" y="192.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >P02</text>
+<g><rect x="822" y="180" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="P02" data-col="C1" data-outcome="correct"><title>P02 C1: correct delivery</title></rect><text x="854.0" y="192" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="888" y="180" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="P02" data-col="C4" data-outcome="correct"><title>P02 C4: correct delivery</title></rect><text x="920.0" y="192" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="954" y="180" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="P02" data-col="C8" data-outcome="correct"><title>P02 C8: correct delivery</title></rect><text x="986.0" y="192" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<text x="816.0" y="210.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >P03</text>
+<g><rect x="822" y="198" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="P03" data-col="C1" data-outcome="correct"><title>P03 C1: correct delivery</title></rect><text x="854.0" y="210" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="888" y="198" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="P03" data-col="C4" data-outcome="correct"><title>P03 C4: correct delivery</title></rect><text x="920.0" y="210" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="954" y="198" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="P03" data-col="C8" data-outcome="correct"><title>P03 C8: correct delivery</title></rect><text x="986.0" y="210" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<text x="816.0" y="228.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >P04</text>
+<g><rect x="822" y="216" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="P04" data-col="C1" data-outcome="correct"><title>P04 C1: correct delivery</title></rect><text x="854.0" y="228" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="888" y="216" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="P04" data-col="C4" data-outcome="correct"><title>P04 C4: correct delivery</title></rect><text x="920.0" y="228" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="954" y="216" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="P04" data-col="C8" data-outcome="correct"><title>P04 C8: correct delivery</title></rect><text x="986.0" y="228" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<text x="816.0" y="254.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >M01</text>
+<g><rect x="822" y="242" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="M01" data-col="C1" data-outcome="correct"><title>M01 C1: correct delivery</title></rect><text x="854.0" y="254" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="888" y="242" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="M01" data-col="C4" data-outcome="correct"><title>M01 C4: correct delivery</title></rect><text x="920.0" y="254" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="954" y="242" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="M01" data-col="C8" data-outcome="correct"><title>M01 C8: correct delivery</title></rect><text x="986.0" y="254" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<text x="816.0" y="272.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >M02</text>
+<g><rect x="822" y="260" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="M02" data-col="C1" data-outcome="correct"><title>M02 C1: correct delivery</title></rect><text x="854.0" y="272" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="888" y="260" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="M02" data-col="C4" data-outcome="correct"><title>M02 C4: correct delivery</title></rect><text x="920.0" y="272" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="954" y="260" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="M02" data-col="C8" data-outcome="correct"><title>M02 C8: correct delivery</title></rect><text x="986.0" y="272" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<text x="816.0" y="290.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >M03</text>
+<g><rect x="822" y="278" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="M03" data-col="C1" data-outcome="correct"><title>M03 C1: correct delivery</title></rect><text x="854.0" y="290" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="888" y="278" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="M03" data-col="C4" data-outcome="correct"><title>M03 C4: correct delivery</title></rect><text x="920.0" y="290" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="954" y="278" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="M03" data-col="C8" data-outcome="correct"><title>M03 C8: correct delivery</title></rect><text x="986.0" y="290" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<text x="816.0" y="308.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >M04</text>
+<g><rect x="822" y="296" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="M04" data-col="C1" data-outcome="incomplete"><title>M04 C1: incomplete: nothing published</title></rect><text x="854.0" y="308" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<g><rect x="888" y="296" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="M04" data-col="C4" data-outcome="incomplete"><title>M04 C4: incomplete: nothing published</title></rect><text x="920.0" y="308" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<g><rect x="954" y="296" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="M04" data-col="C8" data-outcome="incomplete"><title>M04 C8: incomplete: nothing published</title></rect><text x="986.0" y="308" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<text x="816.0" y="334.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >G01</text>
+<g><rect x="822" y="322" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="G01" data-col="C1" data-outcome="correct"><title>G01 C1: correct delivery</title></rect><text x="854.0" y="334" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="888" y="322" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="G01" data-col="C4" data-outcome="correct"><title>G01 C4: correct delivery</title></rect><text x="920.0" y="334" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="954" y="322" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="G01" data-col="C8" data-outcome="correct"><title>G01 C8: correct delivery</title></rect><text x="986.0" y="334" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<text x="816.0" y="352.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >G02</text>
+<g><rect x="822" y="340" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="G02" data-col="C1" data-outcome="incomplete"><title>G02 C1: incomplete: nothing published</title></rect><text x="854.0" y="352" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<g><rect x="888" y="340" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="G02" data-col="C4" data-outcome="incomplete"><title>G02 C4: incomplete: nothing published</title></rect><text x="920.0" y="352" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<g><rect x="954" y="340" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="G02" data-col="C8" data-outcome="incomplete"><title>G02 C8: incomplete: nothing published</title></rect><text x="986.0" y="352" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<text x="816.0" y="370.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >G03</text>
+<g><rect x="822" y="358" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="G03" data-col="C1" data-outcome="incomplete"><title>G03 C1: incomplete: nothing published</title></rect><text x="854.0" y="370" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<g><rect x="888" y="358" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="G03" data-col="C4" data-outcome="incomplete"><title>G03 C4: incomplete: nothing published</title></rect><text x="920.0" y="370" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<g><rect x="954" y="358" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="G03" data-col="C8" data-outcome="incomplete"><title>G03 C8: incomplete: nothing published</title></rect><text x="986.0" y="370" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<text x="816.0" y="388.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >G04</text>
+<g><rect x="822" y="376" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="G04" data-col="C1" data-outcome="correct"><title>G04 C1: correct delivery</title></rect><text x="854.0" y="388" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="888" y="376" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="G04" data-col="C4" data-outcome="incomplete"><title>G04 C4: incomplete: nothing published</title></rect><text x="920.0" y="388" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<g><rect x="954" y="376" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="G04" data-col="C8" data-outcome="correct"><title>G04 C8: correct delivery</title></rect><text x="986.0" y="388" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<text x="816.0" y="414.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >D01</text>
+<g><rect x="822" y="402" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="D01" data-col="C1" data-outcome="incomplete"><title>D01 C1: incomplete: nothing published</title></rect><text x="854.0" y="414" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<g><rect x="888" y="402" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="D01" data-col="C4" data-outcome="incomplete"><title>D01 C4: incomplete: nothing published</title></rect><text x="920.0" y="414" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<g><rect x="954" y="402" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="D01" data-col="C8" data-outcome="incomplete"><title>D01 C8: incomplete: nothing published</title></rect><text x="986.0" y="414" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<text x="816.0" y="432.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >D02</text>
+<g><rect x="822" y="420" width="64" height="16" rx="3" fill="#ec4647" data-panel-cell="fig9-C" data-row="D02" data-col="C1" data-outcome="incorrect"><title>D02 C1: incorrect delivery published</title></rect><text x="854.0" y="432" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✗</text></g>
+<g><rect x="888" y="420" width="64" height="16" rx="3" fill="#ec4647" data-panel-cell="fig9-C" data-row="D02" data-col="C4" data-outcome="incorrect"><title>D02 C4: incorrect delivery published</title></rect><text x="920.0" y="432" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✗</text></g>
+<g><rect x="954" y="420" width="64" height="16" rx="3" fill="#ec4647" data-panel-cell="fig9-C" data-row="D02" data-col="C8" data-outcome="incorrect"><title>D02 C8: incorrect delivery published</title></rect><text x="986.0" y="432" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✗</text></g>
+<text x="816.0" y="450.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >D03</text>
+<g><rect x="822" y="438" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="D03" data-col="C1" data-outcome="correct"><title>D03 C1: correct delivery</title></rect><text x="854.0" y="450" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="888" y="438" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="D03" data-col="C4" data-outcome="correct"><title>D03 C4: correct delivery</title></rect><text x="920.0" y="450" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="954" y="438" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="D03" data-col="C8" data-outcome="correct"><title>D03 C8: correct delivery</title></rect><text x="986.0" y="450" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<text x="816.0" y="468.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >D04</text>
+<g><rect x="822" y="456" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="D04" data-col="C1" data-outcome="correct"><title>D04 C1: correct delivery</title></rect><text x="854.0" y="468" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="888" y="456" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="D04" data-col="C4" data-outcome="correct"><title>D04 C4: correct delivery</title></rect><text x="920.0" y="468" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="954" y="456" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="D04" data-col="C8" data-outcome="correct"><title>D04 C8: correct delivery</title></rect><text x="986.0" y="468" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<text x="816.0" y="494.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >R01</text>
+<g><rect x="822" y="482" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="R01" data-col="C1" data-outcome="incomplete"><title>R01 C1: incomplete: nothing published</title></rect><text x="854.0" y="494" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<g><rect x="888" y="482" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="R01" data-col="C4" data-outcome="incomplete"><title>R01 C4: incomplete: nothing published</title></rect><text x="920.0" y="494" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<g><rect x="954" y="482" width="64" height="16" rx="3" fill="#f2a600" data-panel-cell="fig9-C" data-row="R01" data-col="C8" data-outcome="incomplete"><title>R01 C8: incomplete: nothing published</title></rect><text x="986.0" y="494" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">–</text></g>
+<text x="816.0" y="512.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >R02</text>
+<g><rect x="822" y="500" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="R02" data-col="C1" data-outcome="correct"><title>R02 C1: correct delivery</title></rect><text x="854.0" y="512" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="888" y="500" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="R02" data-col="C4" data-outcome="correct"><title>R02 C4: correct delivery</title></rect><text x="920.0" y="512" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="954" y="500" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="R02" data-col="C8" data-outcome="correct"><title>R02 C8: correct delivery</title></rect><text x="986.0" y="512" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<text x="816.0" y="530.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >R03</text>
+<g><rect x="822" y="518" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="R03" data-col="C1" data-outcome="correct"><title>R03 C1: correct delivery</title></rect><text x="854.0" y="530" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="888" y="518" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="R03" data-col="C4" data-outcome="correct"><title>R03 C4: correct delivery</title></rect><text x="920.0" y="530" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="954" y="518" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="R03" data-col="C8" data-outcome="correct"><title>R03 C8: correct delivery</title></rect><text x="986.0" y="530" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<text x="816.0" y="548.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" >R04</text>
+<g><rect x="822" y="536" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="R04" data-col="C1" data-outcome="correct"><title>R04 C1: correct delivery</title></rect><text x="854.0" y="548" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="888" y="536" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="R04" data-col="C4" data-outcome="correct"><title>R04 C4: correct delivery</title></rect><text x="920.0" y="548" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<g><rect x="954" y="536" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="R04" data-col="C8" data-outcome="correct"><title>R04 C8: correct delivery</title></rect><text x="986.0" y="548" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
+<rect x="768.0" y="567.0" width="12" height="12" rx="2" fill="#00b894"/>
+<text x="786.0" y="577.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >correct</text>
+<rect x="853.7" y="567.0" width="12" height="12" rx="2" fill="#f2a600"/>
+<text x="871.7" y="577.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >incomplete</text>
+<rect x="959.9" y="567.0" width="12" height="12" rx="2" fill="#ec4647"/>
+<text x="977.9" y="577.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >incorrect, published</text>
+<g data-panel="fig9-A" data-xscale="linear" data-yscale="linear" data-x0="0" data-x1="9" data-y0="0" data-y1="3" data-px0="70.00" data-px1="340.00" data-py0="424.00" data-py1="154.00">
+<line x1="70.0" y1="424.0" x2="340.0" y2="424.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="428.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="70.0" y1="379.0" x2="340.0" y2="379.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="383.0" font-size="11" fill="#666666" text-anchor="end">0.5</text>
+<line x1="70.0" y1="334.0" x2="340.0" y2="334.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="338.0" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="70.0" y1="289.0" x2="340.0" y2="289.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="293.0" font-size="11" fill="#666666" text-anchor="end">1.5</text>
+<line x1="70.0" y1="244.0" x2="340.0" y2="244.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="248.0" font-size="11" fill="#666666" text-anchor="end">2</text>
+<line x1="70.0" y1="199.0" x2="340.0" y2="199.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="203.0" font-size="11" fill="#666666" text-anchor="end">2.5</text>
+<line x1="70.0" y1="154.0" x2="340.0" y2="154.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="158.0" font-size="11" fill="#666666" text-anchor="end">3</text>
+<line x1="100.0" y1="424.0" x2="100.0" y2="428.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="100.0" y="441.0" font-size="11" fill="#666666" text-anchor="middle">1</text>
+<line x1="190.0" y1="424.0" x2="190.0" y2="428.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="190.0" y="441.0" font-size="11" fill="#666666" text-anchor="middle">4</text>
+<line x1="310.0" y1="424.0" x2="310.0" y2="428.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="310.0" y="441.0" font-size="11" fill="#666666" text-anchor="middle">8</text>
+<line x1="70.0" y1="424.0" x2="340.0" y2="424.0" stroke="#b3b3b3" stroke-width="1"/>
+<line x1="70.0" y1="154.0" x2="70.0" y2="424.0" stroke="#b3b3b3" stroke-width="1"/>
+<path d="M100.0,393.1 L310.0,176.5" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M100.0,393.1 L190.0,337.4 L310.0,309.1" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="100.00" cy="393.06" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="E-P3-C correct/min" data-x="1" data-y="0.3438081583220198"><title>E-P3-C correct/min: x=1 y=0.344/min</title></circle>
+<circle cx="190.00" cy="337.38" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="E-P3-C correct/min" data-x="4" data-y="0.9624282805848603"><title>E-P3-C correct/min: x=4 y=0.962/min</title></circle>
+<circle cx="310.00" cy="309.13" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="E-P3-C correct/min" data-x="8" data-y="1.2762854017260241"><title>E-P3-C correct/min: x=8 y=1.276/min</title></circle>
+<text x="310.0" y="170.5" font-size="11" fill="#666666" text-anchor="end">linear</text>
+<text x="198.0" y="355.4" font-size="11" fill="#191919" text-anchor="start">2.80x</text>
+<text x="302.0" y="329.1" font-size="11" fill="#191919" text-anchor="end">3.71x</text>
+<text x="70.0" y="144.0" font-size="13" fill="#191919" font-weight="600">A.  Correct datasets per minute</text>
+<text x="205.0" y="470.0" font-size="11.5" fill="#666666" text-anchor="middle">concurrent consultations (C)</text>
+<text x="24.0" y="289.0" font-size="11.5" fill="#666666" text-anchor="middle" transform="rotate(-90 24.0 289.0)">correct datasets / minute</text>
+</g>
+<g data-panel="fig9-B" data-xscale="linear" data-yscale="linear" data-x0="0" data-x1="9" data-y0="0" data-y1="100" data-px0="410.00" data-px1="680.00" data-py0="424.00" data-py1="154.00">
+<line x1="410.0" y1="424.0" x2="680.0" y2="424.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="402.0" y="428.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="410.0" y1="370.0" x2="680.0" y2="370.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="402.0" y="374.0" font-size="11" fill="#666666" text-anchor="end">20</text>
+<line x1="410.0" y1="316.0" x2="680.0" y2="316.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="402.0" y="320.0" font-size="11" fill="#666666" text-anchor="end">40</text>
+<line x1="410.0" y1="262.0" x2="680.0" y2="262.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="402.0" y="266.0" font-size="11" fill="#666666" text-anchor="end">60</text>
+<line x1="410.0" y1="208.0" x2="680.0" y2="208.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="402.0" y="212.0" font-size="11" fill="#666666" text-anchor="end">80</text>
+<line x1="410.0" y1="154.0" x2="680.0" y2="154.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="402.0" y="158.0" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="440.0" y1="424.0" x2="440.0" y2="428.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="440.0" y="441.0" font-size="11" fill="#666666" text-anchor="middle">1</text>
+<line x1="530.0" y1="424.0" x2="530.0" y2="428.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="530.0" y="441.0" font-size="11" fill="#666666" text-anchor="middle">4</text>
+<line x1="650.0" y1="424.0" x2="650.0" y2="428.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="650.0" y="441.0" font-size="11" fill="#666666" text-anchor="middle">8</text>
+<line x1="410.0" y1="424.0" x2="680.0" y2="424.0" stroke="#b3b3b3" stroke-width="1"/>
+<line x1="410.0" y1="154.0" x2="410.0" y2="424.0" stroke="#b3b3b3" stroke-width="1"/>
+<path d="M440.0,340.3 L530.0,314.9 L650.0,299.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="440.00" cy="340.34" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="P50" data-x="1" data-y="30.987"><title>P50: x=1 y=31.0 s</title></circle>
+<circle cx="530.00" cy="314.89" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="P50" data-x="4" data-y="40.412"><title>P50: x=4 y=40.4 s</title></circle>
+<circle cx="650.00" cy="299.80" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="P50" data-x="8" data-y="46.0"><title>P50: x=8 y=46.0 s</title></circle>
+<path d="M440.0,288.5 L530.0,247.6 L650.0,192.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<circle cx="440.00" cy="288.49" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2" data-series="P95" data-x="1" data-y="50.187599999999996"><title>P95: x=1 y=50.2 s</title></circle>
+<circle cx="530.00" cy="247.64" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2" data-series="P95" data-x="4" data-y="65.3195"><title>P95: x=4 y=65.3 s</title></circle>
+<circle cx="650.00" cy="192.42" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2" data-series="P95" data-x="8" data-y="85.7722"><title>P95: x=8 y=85.8 s</title></circle>
+<text x="410.0" y="144.0" font-size="13" fill="#191919" font-weight="600">B.  Latency of one model call</text>
+<text x="545.0" y="470.0" font-size="11.5" fill="#666666" text-anchor="middle">concurrent consultations (C)</text>
+<text x="364.0" y="289.0" font-size="11.5" fill="#666666" text-anchor="middle" transform="rotate(-90 364.0 289.0)">seconds</text>
+</g></g><clipPath id="c0" clipPathUnits="userSpaceOnUse"><rect x="11.0" y="130.0" width="333.0" height="346.0"/></clipPath><clipPath id="c1" clipPathUnits="userSpaceOnUse"><rect x="354.0" y="130.0" width="330.0" height="346.0"/></clipPath></defs>
+<g transform="translate(9.0,-68.0)" clip-path="url(#c0)"><use href="#src"/></g>
+<g transform="translate(29.0,-68.0)" clip-path="url(#c1)"><use href="#src"/></g>
+</svg>
