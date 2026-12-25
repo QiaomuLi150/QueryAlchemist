@@ -1,8 +1,12 @@
+<sub>QUERYALCHEMIST ENGINEERING SERIES · PART 3 OF 4</sub>
+
 # Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery
 
 *Why should LLM application infrastructure optimize useful completed work rather than model token throughput alone? Three layers of "throughput", three denominators, and the one number a data scientist cares about.*
 
-**QueryAlchemist engineering series, part 3 of 4** · about 18 min read · [all articles](README.md)
+<sub>About 19 min read · [All articles](README.md) · [Evidence trace](EVIDENCE_TRACE.md) · [Figure notes](FIGURES.md)</sub>
+
+<table><tr><td>
 
 **In short**
 
@@ -10,6 +14,9 @@
 - **Scaling is sublinear, and concurrency trades latency for throughput.** Eight consultations in flight bought 3.71 times the sequential rate, not eight, while the median model call slowed from 31.0 to 46.0 s; from 4 to 8, throughput rose 1.33 times for a 14% slower median call and a 31% slower 95th percentile. For an analyst at a screen that is a worse trade than the headline suggests, and within the tested configuration model inference is the likely dominant bottleneck. [More](#reading-the-results-as-an-operations-problem)
 - **Two measurements were redone.** A serving benchmark whose generation caps cut plans off, and a replay whose database monitor did not advance its read offset; both first runs are kept in the evidence record, each beside the experiment it belongs to. [More](#the-first-run-failed-and-the-failure-was-in-the-benchmark)
 
+</td></tr></table>
+
+> [!NOTE]
 > **Evidence note.** The same application, QueryAlchemist (a research prototype on synthetic data), was measured in three ways. Layer A uses a scripted model and a real PostgreSQL; layers B and C use a real model (Qwen3.8-27B-INT4 served by vLLM) on a GPU shared with other jobs at 99 to 100% utilization, so every live number includes interference and describes that device. Live samples are small and descriptive. The measurements ran on sealed protocols and were checked by automated, model-based procedures kept separate from development (not human peer review, not third-party replication). Nothing is extrapolated beyond the tested ranges.
 
 <details>
@@ -33,7 +40,7 @@ This article asks one question: **when you scale an LLM analytics system, what i
 
 ## Three layers, three denominators
 
-![Three throughput layers with their units and evidence classes](figures/article3/a3_three_layers.png)
+<p align="center"><img src="figures/article3/a3_three_layers.png" alt="Three throughput layers with their units and evidence classes"></p>
 
 **Figure 1. Three layers, three different denominators.** *Mixed: design diagram carrying measured headlines.* The unit, evidence class and tested range differ by layer, so the three numbers cannot be compared or multiplied. Conditions: headline numbers restated from the sealed receipts of each layer. Unit: workflow, model request, correct dataset. Tested range: control plane 1 to 32 sessions; serving 1 to 8 concurrent; workflows 1, 4 and 8 in flight.
 
@@ -44,7 +51,7 @@ A *request* is one call to the model. A *workflow* is one consultation, from obj
 
 Take the model out and what remains is the application, the database and the approval path. With a scripted model the control plane was measured on a real PostgreSQL (connection limit 100), a source database of 84,464 rows, in 69 cells of the grid of sessions (threads in one engine per process) by worker processes, each cell the median of three repetitions. Every workflow's delivered dataset is compared with an independent oracle.
 
-![Control-plane throughput against sessions and processes](figures/article3/a3_fig5_control_plane.png)
+<p align="center"><img src="figures/article3/a3_fig5_control_plane.png" alt="Control-plane throughput against sessions and processes" width="635"></p>
 
 **Figure 2. Control-plane throughput with a scripted model.** *Scripted model, offline.* 5,663 of 5,663 workflows were correct; throughput peaked at 552.6 per minute with 8 processes and 32 sessions, and 8 processes with 8 sessions delivered 94% of ideal scaling. Conditions: scripted model, real PostgreSQL (max_connections 100), 84,464 source rows, 30 pinned cores on a shared host, median of 3 repetitions. Unit: correct workflows per minute; each delivered dataset equal to an independent oracle. Tested range: 1 to 32 sessions, 1 to 8 worker processes.
 
@@ -67,7 +74,7 @@ Layer B removes the application and replays the application's own request payloa
 
 The first version of this replay capped generation at 256 and 512 tokens. It stopped after 5 calls, at the plain one-client cell, because 2 of the 5 responses stopped at the cap (finish reason "length", exactly as many completion tokens as the cap allowed) in the middle of a plan. A plan cut off at the cap is not a complete structured response, and the harness correctly counted them as failures; each began as a plan and nothing after the cut was produced. The caps were wrong for this workload, and the finding was about the benchmark, not the model. We preserved that run unchanged and versioned the correction: the second version uses a ceiling of 3,000 tokens, and across its 42 requests completions had a median of 586 tokens and a maximum of 728, with no truncation. The lesson is cheap and easy to skip: size generation limits from the real response distribution before measuring anything else, and keep the failed run.
 
-![Provider-only replay and application workflows against concurrency](figures/article3/a3_fig7_serving.png)
+<p align="center"><img src="figures/article3/a3_fig7_serving.png" alt="Provider-only replay and application workflows against concurrency" width="718"></p>
 
 **Figure 3. Serving a real model at 1 to 8 concurrent requests.** *Live provider serving.* Aggregate output tokens per second rose about 3 to 4 times from 1 to 8 concurrent requests while the plain shape queued four requests at concurrency 8. Conditions: Qwen3.8-27B-INT4 on vLLM, one GPU shared with other jobs at 99 to 100% utilization, 4 to 8 requests per cell. Unit: tokens per second; seconds; percent of KV cache; correct workflows per minute. Tested range: concurrency 1 to 8 (provider-only) and 1 to 4 (workflows).
 
@@ -86,7 +93,7 @@ First, one compact application journey at 1, 2 and 4 concurrent consultations: 1
 
 Then the full replay. The 20 supported consultations of the paired evaluation ([Article 1](01_inside_queryalchemist.md)) ran with 1, 4 and 8 in flight, in closed waves (five waves of four; waves of eight, eight and four); the sequential level is the application arm's own run in that evaluation, made about an hour earlier. The measure is **correct datasets delivered per minute**: correct deliveries divided by elapsed wall time, with incorrect and incomplete workflows left in the time.
 
-![Correct datasets per minute and call latency against concurrency](figures/article3/a3_fig9_workflows.png)
+<p align="center"><img src="figures/article3/a3_fig9_workflows.png" alt="Correct datasets per minute and call latency against concurrency" width="728"></p>
 
 **Figure 4. Complete workflows: correct datasets per minute and call latency.** *Live end-to-end workflows.* 0.3438, 0.9624 and 1.2763 correct datasets per minute (1.00, 2.80 and 3.71 times) while the median model-call latency rose from 31.0 to 46.0 s. Conditions: same 20 consultations at each level, closed waves, one run per level, shared GPU, frozen V1.2.1. Unit: correct datasets per minute (time includes incorrect and incomplete workflows); seconds per model call. Tested range: 1, 4 and 8 consultations in flight.
 
@@ -205,5 +212,12 @@ The levers are in a clear order, from the measurements above. **Measured:** add 
 
 ---
 
-**QueryAlchemist engineering series** · ← [Part 2: Scaling Governed Analytics to Ten Million Records](02_scaling_the_data_plane.md) · [All articles](README.md) · [Part 4: When Verified SQL Is Still Wrong](04_versioned_intent_contracts.md) →  
-Every result in this article is traced to a shipped record in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md); figure conditions are in [FIGURES.md](FIGURES.md).
+
+<table>
+<tr>
+<td width="50%" valign="top"><sub>← PREVIOUS</sub><br><a href="02_scaling_the_data_plane.md"><img src="figures/covers/article2_card_1200x627.png" alt="Part 2: Scaling Governed Analytics to Ten Million Records" width="100%"></a></td>
+<td width="50%" valign="top" align="right"><sub>NEXT →</sub><br><a href="04_versioned_intent_contracts.md"><img src="figures/covers/article4_card_1200x627.png" alt="Part 4: When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts" width="100%"></a></td>
+</tr>
+</table>
+
+<sub>QueryAlchemist engineering series · [All articles](README.md) · Every result in this article is traced to a shipped record in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md); figure conditions are in [FIGURES.md](FIGURES.md).</sub>

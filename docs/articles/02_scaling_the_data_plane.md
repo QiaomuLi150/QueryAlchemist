@@ -1,8 +1,12 @@
+<sub>QUERYALCHEMIST ENGINEERING SERIES · PART 2 OF 4</sub>
+
 # Scaling Governed Analytics to Ten Million Records
 
 *How should engineers find and rank the bottlenecks of a governed analytical data path? A measurement of what governance costs as source data and delivered data grow, and which of that cost is worth attacking first.*
 
-**QueryAlchemist engineering series, part 2 of 4** · about 15 min read · [all articles](README.md)
+<sub>About 16 min read · [All articles](README.md) · [Evidence trace](EVIDENCE_TRACE.md) · [Figure notes](FIGURES.md)</sub>
+
+<table><tr><td>
 
 **In short**
 
@@ -10,6 +14,8 @@
 - **The ratio hides the floor.** The governed path cost 51 to 83 times direct execution at the smallest tier and 5.1 to 10.8 times at the largest, because it has a floor of fixed work; the absolute gap still grew. [More](#the-ratio-hides-the-floor)
 - **One check reads source data.** For the multi-table and temporal plans verification is the largest stage at the largest delivered size, and the timing counterfactual grows with source volume; pinning numeric-library threads cut CPU 2.5 to 5.6 times. [More](#from-measurement-to-priorities)
 - **Optimizing the query alone would miss most of the cost.** Executing the approved statement was 22% of the approval step for the multi-table plan. The priority list separates measured improvements, hypotheses the evidence supports and untested proposals, and does not trade away verification to buy latency. [More](#from-measurement-to-priorities)
+
+</td></tr></table>
 
 **Priorities at a glance** (details and evidence in [From measurement to priorities](#from-measurement-to-priorities)):
 
@@ -23,6 +29,7 @@
 
 Rule throughout: no optimization may weaken what verification establishes (no sampling of rows as a quiet default).
 
+> [!NOTE]
 > **Evidence note.** This article measures the data plane of QueryAlchemist, a research prototype, on synthetic consumer-credit-style data, with a scripted model and fixed, preapproved plans. It says nothing about how long a consultation takes or how many a system can serve; [Article 3](03_high_concurrency_llm_analytics.md) covers that. "Ten million" is an aggregate: the largest database holds 10,027,398 rows summed over 7 tables. The measurements were checked by an independent reviewer using automated, model-based procedures (not human peer review, not third-party replication), who re-parsed every raw record and found the same 546 runs.
 
 <details>
@@ -50,7 +57,7 @@ The four database tiers hold 9,761, 98,616, 1,002,315 and 10,027,398 rows *in to
 
 ## From compiled statement to delivered file
 
-![From compiled statement to delivered file, with the stage timers](figures/article2/a2_data_path.png)
+<p align="center"><img src="figures/article2/a2_data_path.png" alt="From compiled statement to delivered file, with the stage timers"></p>
 
 **Figure 1. From compiled statement to delivered file, and what is timed.** *Design diagram: no measurement.* Compilation comes before approval; after approval the governed path adds verification, profiling, a workspace record and an export to the one statement the direct reference runs. Conditions: design as implemented in V1.2.1; in the study the approval is scripted and costs no waiting; the direct reference runs the same statement as the same read-only role.
 
@@ -83,7 +90,7 @@ Five qualifiers travel with every number below. (a) The row counts are aggregate
 
 ### Source volume: latency grows far more slowly than the data
 
-![Latency versus source volume for four plan families](figures/article2/a2_fig1_source_volume.png)
+<p align="center"><img src="figures/article2/a2_fig1_source_volume.png" alt="Latency versus source volume for four plan families" width="619"></p>
 
 **Figure 2. Latency versus source volume.** *Scripted model, offline.* The governed path costs 5.1 to 10.8 times the direct reference at the largest tier and 51 to 83 times at the smallest, where fixed costs dominate. Conditions: scripted deterministic plans, synthetic data, 30 pinned cores on a shared host, medians of 5 repetitions; about 1,000 delivered rows, except the filter, multi-table and temporal points at the smallest tier (hollow: all 211 eligible rows) and the grouped aggregation (2 rows at every tier). Unit: seconds per delivered dataset. Tested range: 9,761 to 10,027,398 aggregate source rows over 7 tables.
 
@@ -92,7 +99,7 @@ Hold the delivered size near 1,000 rows and grow the database tenfold, from 1,00
 
 ### Delivered volume: where the seconds go
 
-![Execution, verification and export cost against delivered volume](figures/article2/a2_fig2_delivered_volume.png)
+<p align="center"><img src="figures/article2/a2_fig2_delivered_volume.png" alt="Execution, verification and export cost against delivered volume" width="527"></p>
 
 **Figure 3. Delivered volume: where the time goes.** *Scripted model, offline.* For the multi-table and temporal plans verification is the largest stage at the largest delivered size; for plain filtering the largest part is profile, guidance, save and gateway. Conditions: scripted deterministic plans, synthetic data, 10.0 M aggregate source rows, medians of 5 repetitions. Unit: seconds per delivered dataset, by stage. Tested range: 1,000 to 211,318 delivered rows.
 
@@ -121,7 +128,7 @@ Serialization is a minor but visible part. The governed export is a zip (1.7 MB 
 
 ### Verification: one check dominates, and it reads source data
 
-![Where verification time goes](figures/article2/a2_fig3_verification.png)
+<p align="center"><img src="figures/article2/a2_fig3_verification.png" alt="Where verification time goes" width="452"></p>
 
 **Figure 4. Where verification time goes.** *Scripted model, offline.* One check, the timing counterfactual, is most of verification for the multi-table plan, and it grows with source volume because it re-reads history. Conditions: scripted deterministic plans, synthetic data, medians of 5 repetitions. Unit: seconds; share of the approval step. Tested range: source volume 98.6 K to 10.0 M rows; delivered 1,000 to 211,318 rows.
 
@@ -130,14 +137,14 @@ For the multi-table plan delivering 100,000 rows, one check accounts for 73% of 
 
 ### CPU, memory and numeric threads
 
-![CPU per delivered dataset](figures/article2/a2_fig4_cpu.png)
+<p align="center"><img src="figures/article2/a2_fig4_cpu.png" alt="CPU per delivered dataset" width="544"></p>
 
 **Figure 5. CPU per delivered dataset.** *Scripted model, offline.* Pinning numeric-library threads to one cut application CPU by 2.5 to 5.6 times for equal or shorter wall time. Conditions: process-tree CPU including exited parallel workers; scripted plans; 10.0 M source rows. Unit: CPU-seconds per delivered dataset. Tested range: 1,000 to 211,318 delivered rows.
 
 
 The governed path used several times the CPU of the direct reference, and much of the excess was avoidable. Pinning the numeric-library thread variables (OpenBLAS, OpenMP, MKL and NumExpr set to one) cut the application's CPU by 2.5 to 5.6 times, while the wall time was equal or shorter: with default settings it was 1.02 to 1.21 times the pinned wall time. We did not isolate the mechanism; the usual explanation is that numerical libraries start a thread per core even for short operations, which burns CPU on coordination. This is a configuration finding on this host, and we did not vary the thread count between one and the default.
 
-![Peak memory per delivered dataset](figures/article2/a2_fig4_memory.png)
+<p align="center"><img src="figures/article2/a2_fig4_memory.png" alt="Peak memory per delivered dataset" width="433"></p>
 
 **Figure 6. Peak memory per delivered dataset.** *Scripted model, offline.* Peak application memory stayed at or below 353 MB in the whole data-plane evaluation. Conditions: child-process RSS and PostgreSQL process-tree PSS sampled every 0.1 s; scripted plans; 10.0 M source rows. Unit: MB. Tested range: 1,000 to 211,318 delivered rows.
 
@@ -196,5 +203,12 @@ The measurements, the oracle and the figure sources are in the [repository](http
 
 ---
 
-**QueryAlchemist engineering series** · ← [Part 1: Beyond Text-to-SQL](01_inside_queryalchemist.md) · [All articles](README.md) · [Part 3: Scaling an LLM Analytics System](03_high_concurrency_llm_analytics.md) →  
-Every result in this article is traced to a shipped record in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md); figure conditions are in [FIGURES.md](FIGURES.md).
+
+<table>
+<tr>
+<td width="50%" valign="top"><sub>← PREVIOUS</sub><br><a href="01_inside_queryalchemist.md"><img src="figures/covers/article1_card_1200x627.png" alt="Part 1: Beyond Text-to-SQL: Building a Conversational AI Data Consultant" width="100%"></a></td>
+<td width="50%" valign="top" align="right"><sub>NEXT →</sub><br><a href="03_high_concurrency_llm_analytics.md"><img src="figures/covers/article3_card_1200x627.png" alt="Part 3: Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery" width="100%"></a></td>
+</tr>
+</table>
+
+<sub>QueryAlchemist engineering series · [All articles](README.md) · Every result in this article is traced to a shipped record in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md); figure conditions are in [FIGURES.md](FIGURES.md).</sub>
