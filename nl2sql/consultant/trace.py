@@ -13,27 +13,21 @@ import importlib
 import threading
 from collections import Counter
 
-# component -> entry points (module, attribute path). Grouped as in the M22.1 inventory.
+# component -> entry points (module, attribute path). Only components whose code is in this repository are listed; the M22.1 inventory also counted
+# earlier components (the original Qdrant schema retrieval, GraphRAG join paths, the 100-table SML, story-case memory, the M8-B experience repository and
+# the original table index) that live in the research archive, not here (docs/PROJECT_HISTORY.md). tests/test_trace.py checks that every entry point exists.
 COMPONENTS: dict[str, list[tuple[str, str]]] = {
     "schema_rag.sparse.bm25 (M19 table ranking)": [("nl2sql.diag.arms", "bm25_rank")],
-    "schema_rag.sparse.bm25 (original Qdrant-era index)": [("nl2sql.retrieval", "sparse_search")],
-    "schema_rag.dense (original Qdrant + embedding server)": [("nl2sql.retrieval", "dense_search")],
-    "schema_rag.hybrid (original RRF fusion / rerank)": [("nl2sql.retrieval", "rrf_fuse"), ("nl2sql.retrieval", "rerank"), ("nl2sql.retrieval", "retrieve")],
     "schema_rag.dense/hybrid (M21 context arms)": [("nl2sql.m21.context_arms", "dense_scores"), ("nl2sql.m21.context_arms", "hybrid_rank"),
                                                    ("nl2sql.m21.context_arms", "EmbeddingCache.vectors")],
-    "graphrag.join_paths (original KG traversal)": [("nl2sql.retrieval", "find_join_paths"), ("nl2sql.graph", "find_join_path"), ("nl2sql.kg", "neighborhood"), ("nl2sql.kg", "subgraph_edges")],
     "graph.declared_relationships (M22 FK list)": [("nl2sql.consultant.discovery", "Discovery.relationships")],
     "semantic_layer.catalog (M22 semantics.json in consultant prompt)": [("nl2sql.consultant.discovery", "Discovery.catalog_text")],
     "semantic_layer.definitions (M22 semantics.json to the SQL engine)": [("nl2sql.consultant.discovery", "Discovery.definitions")],
-    "semantic_layer.sml (original 100-table SML)": [("nl2sql.sml", "generate"), ("nl2sql.sml", "make_context")],
     "probes.consultant (feasibility, profile, population)": [("nl2sql.consultant.discovery", "Discovery._probe")],
     "probes.read_only_executor (all M21 probes)": [("nl2sql.qa.engine", "ProbeExecutor.__call__")],
     "sql.generator (D5 governed, A9C5X)": [("nl2sql.diag.d4", "d4")],
     "sql.evidence_verifier (M20/M21 verifier 2.0)": [("nl2sql.m20.verify", "Verifier.verify")],
     "sql.evidence_repair_revalidation": [("nl2sql.m20.verify", "Verifier.revalidate")],
-    "storycase/sqlcore (original case memory)": [("nl2sql.rag", "retrieve_story_cases"), ("nl2sql.rag", "retrieve_sql_cores"), ("nl2sql.rag", "search_story_cases")],
-    "experience_repo (M8-B reuse)": [("nl2sql.xrepo", "lookup_exact"), ("nl2sql.xrepo", "retrieve")],
-    "schema_rag.table_index (original hybrid table search)": [("nl2sql.table_index", "search_tables")],
 }
 
 COUNTS: Counter = Counter()
