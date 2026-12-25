@@ -467,8 +467,11 @@ article,macro,value,evidence_class,source,context
 3,x:art3.longest_app,61.3,live end-to-end workflows,"docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""longest application call 61.3 s"")","longest application call, seconds"
 3,x:art3.longest_cmp,11.3,live end-to-end workflows,"docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""longest comparator call 11.3 s"")","longest comparator call, seconds"
 3,x:art3.slow_tps,13.8 to 16.6 output tokens per second,live end-to-end workflows,"docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md (contains ""13.8-16.6"")",congested GPU rate in the stopped first dispatch
-3,x:art3.conc_flight,29.5,"scripted model, offline","evaluation/evidence/ep3a/cells.jsonl (contains ""achieved_concurrency"": 29.53"")","consultations in flight on average, 32 sessions, one process"
+3,x:art3.conc_flight,29.3,"scripted model, offline","evaluation/evidence/ep3a/cells.jsonl (contains ""achieved_concurrency"": 29.3,"")","consultations in flight on average, 32 sessions, one process, cap 4: lowest of three repetitions"
 3,x:art3.slots_mean,2.43,"scripted model, offline","evaluation/evidence/ep3a/cells.jsonl (contains ""admitted_concurrency_mean"": 2.43"")",average occupied slots
+3,x:art3.conc_flight_hi,29.5,"scripted model, offline","evaluation/evidence/ep3a/cells.jsonl (contains ""achieved_concurrency"": 29.54"")",highest of the three repetitions (29.54)
+3,x:art3.slots_mean_lo,2.31,"scripted model, offline","evaluation/evidence/ep3a/cells.jsonl (contains ""admitted_concurrency_mean"": 2.31"")","average occupied slots, lowest of three repetitions"
+3,x:art3.cap4_n16,76.2,"scripted model, offline","evaluation/reports/EP3A_CONCURRENCY_REPORT.md (contains ""73.6 versus 76.2 at N = 16"")",workflows per minute at 16 sessions with the default cap of 4
 4,code:d02_plan_col1,verbatim excerpt,recorded artefact,"evaluation/evidence/live/ep1/attempt2/runs/EP1-D02__A0/record.json (plan.columns[0], fields abridged)",code block
 4,code:d02_sql,verbatim excerpt,recorded artefact,evaluation/evidence/live/ep1/attempt2/runs/EP1-D02__A0/record.json (sql),code block
 4,n:ep1.d02.rows,"3,994",live end-to-end workflows,"evaluation/evidence/live/ep1/attempt2 (scorecard.json, ledger.jsonl, per-run records); evaluation/data/NUMBERS.json",checked the result against the plan (verified) and published

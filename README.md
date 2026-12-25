@@ -186,7 +186,7 @@ The results motivate narrower orchestration and broader operator coverage; they 
 
 ## From prototype to production
 
-**Implemented and measured:** the mechanisms above, within the stated envelopes. **Not qualified for production:** authentication and TLS, durable and multi-tenant state, atomic revocation, admission control, query-cost control, tamper-evident audit, tail-latency objectives, and any productivity claim. A per-engine limiter bounds concurrent database statements (default 4, 30 s wait, then a "busy" error); it does not bound whole consultations, model calls, queue depth or concurrency across processes, and it is not service-wide admission control. The [production-readiness document](docs/PRODUCTION_READINESS.md) gives a deployment architecture, readiness matrix, proposed metrics and objectives, acceptance criteria and a roadmap. Nothing in it is built.
+**Implemented and measured:** the mechanisms above, within the stated envelopes. **Not qualified for production:** authentication and TLS, durable and multi-tenant state, atomic revocation, admission control, query-cost control, tamper-evident audit, tail-latency objectives, and any productivity claim. A per-engine limiter bounds concurrent database statements (default 4, 30 s wait, then a "busy" error); it does not bound whole consultations, model calls, probe reads, queue depth or concurrency across processes, adds no rate limiting or backpressure, and is not service-wide admission control. The [production-readiness document](docs/PRODUCTION_READINESS.md) gives a deployment architecture, readiness matrix, proposed metrics and objectives, acceptance criteria and a roadmap. Nothing in it is built.
 
 ## Engineering articles
 

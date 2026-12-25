@@ -194,12 +194,12 @@ The explicit unsupported-operation response proposed after the sealed evaluation
 
 **How narrow the guard is.** It is lexical, and it reads only the model's own declared quote. We probed the function directly on crafted columns (no model, no database):
 
-- **It fires** when the column's quote contains "divided by", "divide", "division", "quotient", "ratio" or a slash with a space on each side; the column has two or more distinct sources; and its aggregation is none or other. "Divided by" followed by a digit is exempt as a constant divisor.
+- **It fires** when the column's quote contains "divided by", "divide", "division", "quotient", "ratio" or a slash with a space on each side; the column has two or more distinct sources; and its aggregation is none or other (a column aggregated as a mean, sum, count, share or ratio is never examined).
 - **It does not fire** on other ways of asking for a quotient: "per", "over", "relative to", "as a share or percentage of", "how many times", "divided into", "rate", the sign "÷", or a slash without spaces (`annuity/income`).
 - **It does not read the column's definition or name**, only the quote. A quote with no division word beside a definition that says "divided by" passes, and so does a column with no quote (one the model marks as its own addition) or no basis.
-- **A mixed phrase can slip through:** "divided by 12 and by income" was not stopped.
+- **The constant-divisor exemption is a pattern, not a check.** Before searching for a division word the guard deletes every "divided by" that is followed by a digit, whatever follows the digit: "divided by 12" is rightly allowed, but so are "divided by 12 months of income", "divided by 3 times income" and "divided by 2nd_income", and "divided by 12 and by income" slipped through.
 - **It can fire when the word is only mentioned:** a quote such as "not their ratio" was stopped.
-- **It guards the reviewed-operator plan route only.** `division_request` is called from `check_plan` and nowhere else, so the opt-in model-written-SQL route has no equivalent, and aggregated ratio and share columns are excluded by design.
+- **It is a plan-time check, not a check on the SQL.** `division_request` is called from `check_plan` and nowhere else. Nothing compares the arithmetic of a compiled statement, or of SQL written on the opt-in model-written route, with the analyst's words (`sqlchecks.py` has no such check), and aggregated ratio and share columns are excluded by design.
 
 So the guard turns the recorded failure and its near variants into a stop. It is not a general check that operators match their words, and its coverage of the phrasings a real analyst might use has not been measured.
 
