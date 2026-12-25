@@ -1,121 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="1071" viewBox="0 0 1260 1071" font-family="'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="QueryAlchemist System Architecture">
-<title>QueryAlchemist System Architecture</title><desc>[&#x27;A model proposes; reviewed code compiles, runs and checks; the analyst decides.&#x27;]</desc>
-<rect width="1260" height="1071" fill="#ffffff"/>
-<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#4b5563"/></marker><marker id="ahs" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#4b5563"/></marker></defs>
-<text x="36.0" y="46.0" font-size="28" fill="#1f2430" text-anchor="start" font-weight="700" >QueryAlchemist System Architecture</text>
-<text x="36.0" y="80.0" font-size="19" fill="#4b5563" text-anchor="start" font-weight="normal" >A model proposes; reviewed code compiles, runs and checks; the analyst decides.</text>
-<rect x="887.5" y="60" width="336.5" height="30" rx="4" fill="#4a4a4a"/>
-<text x="1055.8" y="81.0" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" >DESIGN DIAGRAM: NO MEASUREMENT</text>
-<rect x="20" y="126" width="1220" height="376" rx="14" fill="#eef3fb"/>
-<rect x="20" y="568" width="1220" height="379" rx="14" fill="#edf6f2"/>
-<rect x="644.5" y="109" width="571.5" height="34" rx="17" fill="#2a62b8"/>
-<text x="664.5" y="132" font-size="17" font-weight="700" fill="#ffffff" letter-spacing="1.2">INTERPRETATION<tspan font-weight="400" font-size="16" letter-spacing="0">  ·  a model proposes, the analyst decides</tspan></text>
-<rect x="336.2" y="551" width="879.8" height="34" rx="17" fill="#0b7a62"/>
-<text x="356.2" y="574" font-size="17" font-weight="700" fill="#ffffff" letter-spacing="1.2">EXECUTION<tspan font-weight="400" font-size="16" letter-spacing="0">  ·  deterministic application code; the model writes none of the SQL on this path</tspan></text>
-<rect x="44" y="192" width="216" height="158" rx="10" fill="#ffffff" stroke="#9a5b00" stroke-width="2"/>
-<text x="60.0" y="238.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >Data scientist</text>
-<text x="60.0" y="266.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >Sets the</text>
-<text x="60.0" y="288.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >objective;</text>
-<text x="60.0" y="310.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >revises, confirms,</text>
-<text x="60.0" y="332.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >approves.</text>
-<circle cx="68" cy="192" r="14" fill="#9a5b00" stroke="#ffffff" stroke-width="3"/>
-<text x="68.0" y="197.5" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" >1</text>
-<circle cx="236" cy="192" r="14" fill="#9a5b00" stroke="#ffffff" stroke-width="3"/><circle cx="236" cy="188" r="3.8" fill="#ffffff"/><path d="M228.5,200 Q228.5,193.5 236,193.5 Q243.5,193.5 243.5,200 Z" fill="#ffffff"/>
-<rect x="284" y="192" width="216" height="161" rx="10" fill="#ffffff" stroke="#2a62b8" stroke-width="2"/>
-<text x="300.0" y="238.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >Conversational</text>
-<text x="300.0" y="263.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >consultation</text>
-<text x="300.0" y="291.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >One typed model</text>
-<text x="300.0" y="313.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >action per model</text>
-<text x="300.0" y="335.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >call.</text>
-<circle cx="308" cy="192" r="14" fill="#2a62b8" stroke="#ffffff" stroke-width="3"/>
-<text x="308.0" y="197.5" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" >2</text>
-<rect x="524" y="192" width="216" height="284" rx="10" fill="#ffffff" stroke="#2a62b8" stroke-width="2"/>
-<text x="540.0" y="238.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >Versioned</text>
-<text x="540.0" y="263.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >intent</text>
-<text x="540.0" y="288.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >contract</text>
-<rect x="536" y="306" width="192" height="72" rx="8" fill="#e8f0fb" stroke="#2a62b8" stroke-width="1.5"/>
-<text x="546.0" y="327.0" font-size="14.5" fill="#2a62b8" text-anchor="start" font-weight="700" >PLAN VERSION</text>
-<text x="546.0" y="347.0" font-size="14.5" fill="#374151" text-anchor="start" font-weight="normal" >a new one whenever</text>
-<text x="546.0" y="364.0" font-size="14.5" fill="#374151" text-anchor="start" font-weight="normal" >the plan changes</text>
-<rect x="536" y="386" width="192" height="72" rx="8" fill="#fdf1dc" stroke="#9a5b00" stroke-width="1.5"/>
-<text x="546.0" y="407.0" font-size="14.5" fill="#9a5b00" text-anchor="start" font-weight="700" >CONFIRMED INTENT</text>
-<text x="546.0" y="427.0" font-size="14.5" fill="#374151" text-anchor="start" font-weight="normal" >changes only when</text>
-<text x="546.0" y="444.0" font-size="14.5" fill="#374151" text-anchor="start" font-weight="normal" >the analyst confirms</text>
-<circle cx="548" cy="192" r="14" fill="#2a62b8" stroke="#ffffff" stroke-width="3"/>
-<text x="548.0" y="197.5" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" >3</text>
-<rect x="764" y="192" width="216" height="164" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="780.0" y="238.0" font-size="20" fill="#374151" text-anchor="start" font-weight="700" >Authorized</text>
-<text x="780.0" y="263.0" font-size="20" fill="#374151" text-anchor="start" font-weight="700" >catalog</text>
-<text x="780.0" y="288.0" font-size="20" fill="#374151" text-anchor="start" font-weight="700" >discovery</text>
-<text x="780.0" y="316.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >Authorized</text>
-<text x="780.0" y="338.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >relations only.</text>
-<rect x="44" y="383" width="456" height="92" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="60.0" y="429.0" font-size="20" fill="#374151" text-anchor="start" font-weight="700" >Model endpoint</text>
-<text x="60.0" y="457.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >Proposes plans and judgements.</text>
-<rect x="44" y="612" width="216" height="183" rx="10" fill="#ffffff" stroke="#0b7a62" stroke-width="2"/>
-<text x="60.0" y="658.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >Governed SQL</text>
-<text x="60.0" y="683.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >compilation</text>
-<text x="60.0" y="711.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >Reviewed operators</text>
-<text x="60.0" y="733.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >write the SQL.</text>
-<circle cx="68" cy="612" r="14" fill="#0b7a62" stroke="#ffffff" stroke-width="3"/>
-<text x="68.0" y="617.5" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" >4</text>
-<rect x="284" y="612" width="216" height="183" rx="10" fill="#ffffff" stroke="#9a5b00" stroke-width="2"/>
-<text x="300.0" y="658.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >Human approval</text>
-<text x="300.0" y="686.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >Bound to the exact</text>
-<text x="300.0" y="708.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >SQL; single use.</text>
-<circle cx="308" cy="612" r="14" fill="#9a5b00" stroke="#ffffff" stroke-width="3"/>
-<text x="308.0" y="617.5" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" >5</text>
-<circle cx="476" cy="612" r="14" fill="#9a5b00" stroke="#ffffff" stroke-width="3"/><circle cx="476" cy="608" r="3.8" fill="#ffffff"/><path d="M468.5,620 Q468.5,613.5 476,613.5 Q483.5,613.5 483.5,620 Z" fill="#ffffff"/>
-<rect x="524" y="612" width="216" height="183" rx="10" fill="#ffffff" stroke="#0b7a62" stroke-width="2"/>
-<text x="540.0" y="658.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >Read-only</text>
-<text x="540.0" y="683.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >execution</text>
-<text x="540.0" y="711.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >Read-only role,</text>
-<text x="540.0" y="733.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >timeout, row</text>
-<text x="540.0" y="755.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >limit.</text>
-<circle cx="548" cy="612" r="14" fill="#0b7a62" stroke="#ffffff" stroke-width="3"/>
-<text x="548.0" y="617.5" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" >6</text>
-<rect x="764" y="612" width="216" height="183" rx="10" fill="#ffffff" stroke="#0b7a62" stroke-width="2"/>
-<text x="780.0" y="658.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >Dataset</text>
-<text x="780.0" y="683.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >verification</text>
-<text x="780.0" y="711.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >Checked against</text>
-<text x="780.0" y="733.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >the contract; a</text>
-<text x="780.0" y="755.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >pass is not proof</text>
-<text x="780.0" y="777.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >of intent.</text>
-<circle cx="788" cy="612" r="14" fill="#0b7a62" stroke="#ffffff" stroke-width="3"/>
-<text x="788.0" y="617.5" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" >7</text>
-<rect x="1004" y="612" width="216" height="183" rx="10" fill="#ffffff" stroke="#0b7a62" stroke-width="2"/>
-<text x="1020.0" y="658.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >Dataset</text>
-<text x="1020.0" y="683.0" font-size="20" fill="#1f2430" text-anchor="start" font-weight="700" >delivery</text>
-<text x="1020.0" y="711.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >dataset.csv,</text>
-<text x="1020.0" y="733.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >query.sql,</text>
-<text x="1020.0" y="755.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >specification.json</text>
-<circle cx="1028" cy="612" r="14" fill="#0b7a62" stroke="#ffffff" stroke-width="3"/>
-<text x="1028.0" y="617.5" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" >8</text>
-<rect x="284" y="829" width="456" height="92" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="300.0" y="875.0" font-size="20" fill="#374151" text-anchor="start" font-weight="700" >Audit records</text>
-<text x="300.0" y="903.0" font-size="17" fill="#374151" text-anchor="start" font-weight="normal" >One record per statement.</text>
-<path d="M260.0,264.0 L284.0,264.0" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
-<path d="M500.0,264.0 L524.0,264.0" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
-<path d="M260.0,703.5 L284.0,703.5" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
-<path d="M500.0,703.5 L524.0,703.5" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
-<path d="M740.0,703.5 L764.0,703.5" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
-<path d="M980.0,703.5 L1004.0,703.5" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
-<path d="M392.0,383.0 L392.0,353.0" fill="none" stroke="#4b5563" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)" marker-start="url(#ahs)"/>
-<path d="M764.0,264.0 L740.0,264.0" fill="none" stroke="#4b5563" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
-<path d="M632.0,192.0 L632.0,160.0 L152.0,160.0 L152.0,192.0" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
-<text x="392.0" y="152.0" font-size="16.5" fill="#1f2430" text-anchor="middle" font-weight="700" >iterate: review, revise, confirm</text>
-<path d="M632.0,476.0 L632.0,535.0 L152.0,535.0 L152.0,612.0" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
-<text x="392.0" y="526.0" font-size="17" fill="#1f2430" text-anchor="middle" font-weight="700" >confirmed contract</text>
-<path d="M392.0,795.0 L392.0,829.0" fill="none" stroke="#4b5563" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
-<path d="M632.0,795.0 L632.0,829.0" fill="none" stroke="#4b5563" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
-<path d="M992.0,214.0 L1026.0,214.0" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
-<text x="1036.0" y="220.0" font-size="15.5" fill="#374151" text-anchor="start" font-weight="normal" >delivery path</text>
-<path d="M992.0,248.0 L1026.0,248.0" fill="none" stroke="#4b5563" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
-<text x="1036.0" y="254.0" font-size="15.5" fill="#374151" text-anchor="start" font-weight="normal" >supporting component</text>
-<circle cx="1009" cy="284" r="12" fill="#9a5b00" stroke="#ffffff" stroke-width="3"/><circle cx="1009" cy="280" r="3.8" fill="#ffffff"/><path d="M1001.5,292 Q1001.5,285.5 1009,285.5 Q1016.5,285.5 1016.5,292 Z" fill="#ffffff"/>
-<text x="1036.0" y="290.0" font-size="15.5" fill="#374151" text-anchor="start" font-weight="normal" >human decision</text>
-<text x="36.0" y="977.0" font-size="14.5" fill="#4b5563" text-anchor="start" font-weight="normal" >Design intent as implemented in the frozen V1.2.1 runtime (commit fdd33505765e); the diagram reports no measurement. Verification checks a dataset</text>
-<text x="36.0" y="997.0" font-size="14.5" fill="#4b5563" text-anchor="start" font-weight="normal" >against the confirmed contract; it does not show that the contract matches what the analyst meant.</text>
-<text x="36.0" y="1017.0" font-size="14.5" fill="#4b5563" text-anchor="start" font-weight="normal" >A model turn can propose a revision of the analyst&#x27;s stated requirement but never confirm it. The model also writes explanatory guidance after</text>
-<text x="36.0" y="1037.0" font-size="14.5" fill="#4b5563" text-anchor="start" font-weight="normal" >publication; that call is outside the data path. Detail: figures/fig0_architecture.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="710" viewBox="10 10 1220 710" font-family="Inter,'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="QueryAlchemist system architecture">
+<title>QueryAlchemist system architecture</title><desc>A model proposes; reviewed code compiles, runs and checks; the analyst decides. Evidence class: DESIGN DIAGRAM: NO MEASUREMENT. Design intent as implemented in the frozen V1.2.1 runtime (commit fdd33505765e); the diagram reports no measurement. Verification checks a dataset against the confirmed contract; it does not show that the contract matches what the analyst meant. A model turn can propose a revision of the analyst&#x27;s stated requirement but never confirm it. The model also writes explanatory guidance after publication; that call is outside the data path. Detail: figures/fig0_architecture.</desc>
+<rect x="10" y="10" width="1220" height="710" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7.2" refY="4" orient="auto-start-reverse"><path d="M0,0.6 L7.6,4 L0,7.4 Z" fill="#4d4d4d"/></marker></defs>
+<rect x="24.0" y="24.0" width="1192.0" height="317.0" rx="6" fill="#f6f7f9"/>
+<text x="38.0" y="44.0" font-size="11" fill="#6b6b6b" font-weight="600" text-anchor="start" letter-spacing="0.9">INTERPRETATION</text>
+<rect x="44.0" y="88.0" width="206.0" height="102.0" rx="4" fill="#ffffff" stroke="#e0681f" stroke-width="1.5"/>
+<text x="56.0" y="113.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Data scientist</text>
+<text x="56.0" y="134.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">sets the objective; revises and</text>
+<text x="56.0" y="151.0" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">confirms</text>
+<rect x="280.0" y="88.0" width="206.0" height="102.0" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="292.0" y="113.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Conversational</text>
+<text x="292.0" y="132.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">consultation</text>
+<text x="292.0" y="153.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">one typed action per model</text>
+<text x="292.0" y="170.0" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">call</text>
+<rect x="516.0" y="88.0" width="206.0" height="177.0" rx="4" fill="#ffffff" stroke="#00a37f" stroke-width="1.5"/>
+<text x="528.0" y="113.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Versioned intent contract</text>
+<rect x="526.0" y="136.5" width="186.0" height="48.0" rx="3" fill="#eaf7f3" stroke="#00a37f" stroke-width="1"/>
+<text x="536.0" y="157.5" font-size="12.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Plan version</text>
+<text x="536.0" y="173.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">new on every plan change</text>
+<rect x="526.0" y="192.5" width="186.0" height="63.0" rx="3" fill="#fdf2eb" stroke="#e0681f" stroke-width="1"/>
+<text x="536.0" y="213.5" font-size="12.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Confirmed intent</text>
+<text x="536.0" y="229.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">changes only when the</text>
+<text x="536.0" y="244.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">analyst confirms</text>
+<rect x="752.0" y="88.0" width="206.0" height="85.5" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="764.0" y="113.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Authorized catalog</text>
+<text x="764.0" y="132.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">discovery</text>
+<text x="764.0" y="153.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">authorized relations only</text>
+<rect x="280.0" y="234.0" width="206.0" height="83.0" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="292.0" y="259.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Model endpoint</text>
+<text x="292.0" y="280.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">proposes plans and</text>
+<text x="292.0" y="297.0" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">judgements</text>
+<path d="M250.0,118.0 L280.0,118.0" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M486.0,118.0 L516.0,118.0" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M752.0,118.0 L722.0,118.0" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+<path d="M383.0,234.0 L383.0,190.0" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<path d="M619.0,88.0 L619.0,66.0 L147.0,66.0 L147.0,88.0" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="383.0" y="59.0" font-size="12" font-weight="500" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">review, revise, confirm</text>
+<text x="383.0" y="59.0" font-size="12" fill="#4a4a4a" font-weight="500" text-anchor="middle">review, revise, confirm</text>
+<rect x="24.0" y="397.0" width="1192.0" height="272.5" rx="6" fill="#f6f7f9"/>
+<text x="38.0" y="417.0" font-size="11" fill="#6b6b6b" font-weight="600" text-anchor="start" letter-spacing="0.9">EXECUTION</text>
+<rect x="44.0" y="437.0" width="206.0" height="102.0" rx="4" fill="#ffffff" stroke="#00a37f" stroke-width="1.5"/>
+<text x="56.0" y="462.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Governed SQL</text>
+<text x="56.0" y="481.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">compilation</text>
+<text x="56.0" y="502.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">reviewed operators write the</text>
+<text x="56.0" y="519.0" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">SQL</text>
+<rect x="280.0" y="437.0" width="206.0" height="102.0" rx="4" fill="#ffffff" stroke="#e0681f" stroke-width="1.5"/>
+<text x="292.0" y="462.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Human approval</text>
+<text x="292.0" y="483.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">bound to the exact SQL; single</text>
+<text x="292.0" y="500.0" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">use</text>
+<rect x="516.0" y="437.0" width="206.0" height="102.0" rx="4" fill="#ffffff" stroke="#00a37f" stroke-width="1.5"/>
+<text x="528.0" y="462.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Read-only execution</text>
+<text x="528.0" y="483.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">read-only role, timeout, row</text>
+<text x="528.0" y="500.0" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">limit</text>
+<rect x="752.0" y="437.0" width="206.0" height="102.0" rx="4" fill="#ffffff" stroke="#00a37f" stroke-width="1.5"/>
+<text x="764.0" y="462.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Dataset verification</text>
+<text x="764.0" y="483.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">checked against the contract</text>
+<rect x="988.0" y="437.0" width="206.0" height="102.0" rx="4" fill="#ffffff" stroke="#00a37f" stroke-width="1.5"/>
+<text x="1000.0" y="462.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Dataset delivery</text>
+<text x="1000.0" y="483.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">dataset.csv, query.sql,</text>
+<text x="1000.0" y="500.0" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">specification.json</text>
+<rect x="280.0" y="579.0" width="442.0" height="66.5" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="292.0" y="604.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Audit records</text>
+<text x="292.0" y="625.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">one record per statement</text>
+<path d="M250.0,467.0 L280.0,467.0" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M486.0,467.0 L516.0,467.0" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M722.0,467.0 L752.0,467.0" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M958.0,467.0 L988.0,467.0" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M383.0,539.0 L383.0,579.0" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+<path d="M619.0,539.0 L619.0,579.0" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+<path d="M619.0,265.0 L619.0,369.0 L147.0,369.0 L147.0,437.0" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="383.0" y="362.0" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">confirmed contract</text>
+<text x="383.0" y="362.0" font-size="12" fill="#1a1a1a" font-weight="600" text-anchor="middle">confirmed contract</text>
+<rect x="44.0" y="693.5" width="18" height="12" rx="2" fill="#ffffff" stroke="#e0681f" stroke-width="1.5"/>
+<text x="69.0" y="703.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">analyst decision</text>
+<rect x="180.7" y="693.5" width="18" height="12" rx="2" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="205.7" y="703.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">model call</text>
+<rect x="285.2" y="693.5" width="18" height="12" rx="2" fill="#ffffff" stroke="#00a37f" stroke-width="1.5"/>
+<text x="310.2" y="703.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">deterministic code</text>
+<rect x="434.8" y="693.5" width="18" height="12" rx="2" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="459.8" y="703.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">supporting component</text>
+<path d="M607.4,699.5 L637.4,699.5" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="644.4" y="703.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">data path</text>
+<path d="M719.5,699.5 L749.5,699.5" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+<text x="756.5" y="703.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">supporting flow</text>
 </svg>

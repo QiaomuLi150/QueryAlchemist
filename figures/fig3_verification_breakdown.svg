@@ -1,11 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="586" viewBox="0 0 1260 586" font-family="'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="Where verification time goes">
-<title>Where verification time goes</title><desc>[&quot;Verification (the application&#x27;s `validate` stage) split into the lineage trace, the timing counterfactual check and all other checks. Medians of 5 repetitions.&quot;]</desc>
-<rect width="1260" height="586" fill="#ffffff"/>
-<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600" >Where verification time goes</text>
-<text x="24.0" y="52.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >Verification (the application&#x27;s `validate` stage) split into the lineage trace, the timing counterfactual check and all other checks.</text>
-<text x="24.0" y="68.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >Medians of 5 repetitions.</text>
-<rect x="1030.7" y="14" width="205.3" height="22" rx="4" fill="#4a4a4a"/>
-<text x="1133.3" y="29.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600" >SCRIPTED MODEL / OFFLINE</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1238" height="423" viewBox="10 75 1238 423" font-family="Inter,'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="Where verification time goes">
+<title>Where verification time goes</title><desc>Verification (the application&#x27;s `validate` stage) split into the lineage trace, the timing counterfactual check and all other checks. Medians of 5 repetitions. Evidence class: SCRIPTED MODEL / OFFLINE. Source: v1_2_1_ep/evidence/ep2/runs_{100k,1m,10m}.jsonl; stage timers recorded by the application (`dataset.py`). The timing counterfactual re-runs the dataset query for history tables holding later rows; it reads source data, so it grows with source volume. G = grouped plan (2 rows delivered). Panel A medians for the counterfactual: 0.18 s (98,616 rows), 0.29 s (1,002,315), 1.01 s (10,027,398). In panel C the remainder of the approval is execution, profile, guidance, save and gateway work. Scripted deterministic plans, synthetic data; not workflow throughput. Tested range only: no extrapolation beyond 10.0 M source rows or 211,318 delivered rows.</desc>
+<rect x="10" y="75" width="1238" height="423" fill="#ffffff"/>
 <rect x="24.0" y="89.0" width="12" height="12" rx="2" fill="#257de0"/>
 <text x="42.0" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >lineage trace</text>
 <rect x="158.7" y="89.0" width="12" height="12" rx="2" fill="#f47230"/>
@@ -137,9 +132,4 @@
 <text x="1079.0" y="481.0" font-size="11.5" fill="#666666" text-anchor="middle">plan and delivered rows</text>
 <text x="878.0" y="300.0" font-size="11.5" fill="#666666" text-anchor="middle" transform="rotate(-90 878.0 300.0)">% of approve time</text>
 </g>
-<text x="24.0" y="505.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >Source: v1_2_1_ep/evidence/ep2/runs_{100k,1m,10m}.jsonl; stage timers recorded by the application (`dataset.py`). The timing counterfactual re-runs the dataset query for history</text>
-<text x="24.0" y="520.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >tables holding later rows; it reads source data, so it grows with source volume.</text>
-<text x="24.0" y="535.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >G = grouped plan (2 rows delivered). Panel A medians for the counterfactual: 0.18 s (98,616 rows), 0.29 s (1,002,315), 1.01 s (10,027,398). In panel C the remainder of the approval is</text>
-<text x="24.0" y="550.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >execution, profile, guidance, save and gateway work. Scripted deterministic plans, synthetic data; not workflow throughput.</text>
-<text x="24.0" y="565.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >Tested range only: no extrapolation beyond 10.0 M source rows or 211,318 delivered rows.</text>
 </svg>

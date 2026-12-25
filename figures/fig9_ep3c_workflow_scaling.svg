@@ -1,11 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="748" viewBox="0 0 1260 748" font-family="'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="E-P3-C: the same 20 consultations replayed at 1, 4 and 8 concurrent">
-<title>E-P3-C: the same 20 consultations replayed at 1, 4 and 8 concurrent</title><desc>[&#x27;LIVE, frozen V1.2.1 only, closed waves, one shared GPU at 99-100% utilization (co-resident jobs). Throughput counts correct datasets only; incorrect and incomplete workflows stay in the denominator of time. n = 20 per level, one run each.&#x27;]</desc>
-<rect width="1260" height="748" fill="#ffffff"/>
-<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600" >E-P3-C: the same 20 consultations replayed at 1, 4 and 8 concurrent</text>
-<text x="24.0" y="52.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >LIVE, frozen V1.2.1 only, closed waves, one shared GPU at 99-100% utilization (co-resident jobs). Throughput counts correct datasets</text>
-<text x="24.0" y="68.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >only; incorrect and incomplete workflows stay in the denominator of time. n = 20 per level, one run each.</text>
-<rect x="1000.1" y="14" width="235.9" height="22" rx="4" fill="#8a3b00"/>
-<text x="1118.1" y="29.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600" >LIVE REAL MODEL / SHARED GPU</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1069" height="491" viewBox="1 75 1069 491" font-family="Inter,'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="E-P3-C: the same 20 consultations replayed at 1, 4 and 8 concurrent">
+<title>E-P3-C: the same 20 consultations replayed at 1, 4 and 8 concurrent</title><desc>LIVE, frozen V1.2.1 only, closed waves, one shared GPU at 99-100% utilization (co-resident jobs). Throughput counts correct datasets only; incorrect and incomplete workflows stay in the denominator of time. n = 20 per level, one run each. Evidence class: LIVE REAL MODEL / SHARED GPU. 19 of 20 consultations have the same outcome class at all three levels; the one that differs is G04 (incomplete at C=4 only). D02 is an incorrect publication at every level (same operator defect). Source: sealed E-P3-C attempt 2 (scorecard.json, ep3c_results.json, ledger.jsonl) and the sequential supported A0 runs of E-P1 attempt 2 as the C = 1 baseline (run about an hour earlier, interleaved with A1: the baseline is descriptive, not a randomized control). Throughput and speedups are recomputed from unrounded elapsed times and correct counts: C=1 14 correct in 2443.22 s; C=4 13 in 810.45 s; C=8 14 in 658.16 s. Wall-time ratios are 3.01x and 3.71x; C=4 completed one fewer correct dataset. Tested range: C = 1, 4, 8 only; closed waves (C=8: 8, 8, 4 consultations, so the last wave under-fills the server); nothing is extrapolated beyond C = 8. Not comparable with the scripted application throughput of Figure 5.</desc>
+<rect x="1" y="75" width="1069" height="491" fill="#ffffff"/>
 <line x1="24.0" y1="95.0" x2="42.0" y2="95.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="33.0" cy="95.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="48.0" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >P50 call latency</text>
 <circle cx="193.0" cy="95.0" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
@@ -98,9 +93,6 @@
 <g><rect x="822" y="536" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="R04" data-col="C1" data-outcome="correct"><title>R04 C1: correct delivery</title></rect><text x="854.0" y="548" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
 <g><rect x="888" y="536" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="R04" data-col="C4" data-outcome="correct"><title>R04 C4: correct delivery</title></rect><text x="920.0" y="548" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
 <g><rect x="954" y="536" width="64" height="16" rx="3" fill="#00b894" data-panel-cell="fig9-C" data-row="R04" data-col="C8" data-outcome="correct"><title>R04 C8: correct delivery</title></rect><text x="986.0" y="548" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">✓</text></g>
-<text x="760.0" y="570.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="normal" >19 of 20 consultations have the same outcome class at all three levels;</text>
-<text x="760.0" y="584.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="normal" >the one that differs is G04 (incomplete at C=4 only).</text>
-<text x="760.0" y="598.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="normal" >D02 is an incorrect publication at every level (same operator defect).</text>
 <g data-panel="fig9-A" data-xscale="linear" data-yscale="linear" data-x0="0" data-x1="9" data-y0="0" data-y1="3" data-px0="70.00" data-px1="340.00" data-py0="424.00" data-py1="154.00">
 <line x1="70.0" y1="424.0" x2="340.0" y2="424.0" stroke="#e6e6e6" stroke-width="1"/>
 <text x="62.0" y="428.0" font-size="11" fill="#666666" text-anchor="end">0</text>
@@ -169,10 +161,4 @@
 <text x="545.0" y="470.0" font-size="11.5" fill="#666666" text-anchor="middle">concurrent consultations (C)</text>
 <text x="364.0" y="289.0" font-size="11.5" fill="#666666" text-anchor="middle" transform="rotate(-90 364.0 289.0)">seconds</text>
 </g>
-<text x="24.0" y="652.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >Source: sealed E-P3-C attempt 2 (scorecard.json, ep3c_results.json, ledger.jsonl) and the sequential supported A0 runs of E-P1 attempt 2 as the C = 1 baseline (run about an hour</text>
-<text x="24.0" y="667.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >earlier, interleaved with A1: the baseline is descriptive, not a randomized control).</text>
-<text x="24.0" y="682.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >Throughput and speedups are recomputed from unrounded elapsed times and correct counts: C=1 14 correct in 2443.22 s; C=4 13 in 810.45 s; C=8 14 in 658.16 s. Wall-time ratios are 3.01x</text>
-<text x="24.0" y="697.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >and 3.71x; C=4 completed one fewer correct dataset.</text>
-<text x="24.0" y="712.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >Tested range: C = 1, 4, 8 only; closed waves (C=8: 8, 8, 4 consultations, so the last wave under-fills the server); nothing is extrapolated beyond C = 8. Not comparable with the</text>
-<text x="24.0" y="727.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >scripted application throughput of Figure 5.</text>
 </svg>

@@ -1,7 +1,6 @@
 """Generates the seven publication figures (SVG + 2x PNG + a points JSON each) from publication/data/figure_data.json (which build_data.py derives from the raw receipts).
 Each figure carries an evidence-class badge (SCRIPTED / LIVE), the tested ranges only, and a footer with identity, mode, n and caveats. Usage: python make_figures.py [fig1 fig2 ...]"""
 import json
-import subprocess
 import sys
 from pathlib import Path
 
@@ -33,7 +32,6 @@ def finish(fig, name, axes):
     if getattr(fig, "pending_footer", None):
         fig.footer_lines(fig.pending_footer, max(a.y + a.h for a in axes) + getattr(fig, 'foot_gap', 70))
     save(fig, OUT / f"{name}.svg", OUT / f"{name}.points.json")
-    subprocess.run([sys.executable, str(Path(__file__).parent / "render.py"), str(OUT / f"{name}.svg"), str(OUT / f"{name}.png"), "2"], capture_output=True)
     print("wrote", name, len(fig.points), "points")
 
 
@@ -46,7 +44,7 @@ def fig1():
     f.legend([("governed (V1.2.1 default path)", BLUE, "line"), ("direct PostgreSQL (overhead reference)", ORANGE, "line"), ("smallest tier delivers all 211 rows: a different delivered size, not connected", TEXT2, "hollow")], 24, y0 + 14)
     axes = []
     pw, ph, gx, left = 232, 190, 66, 62
-    rows = [("A.  About 1,000 delivered rows (grouped plan: 2 rows)", "1000", 168), ("B.  About 10,000 delivered rows (tiers with at least that many applicants)", "10000", 440)]
+    rows = [("A.  About 1,000 delivered rows (grouped plan: 2 rows)", "1000", 192), ("B.  About 10,000 delivered rows (tiers with at least that many applicants)", "10000", 466)]
     for ri, (rt, size, ytop) in enumerate(rows):
         f.text(24, ytop - 34, rt, 13.5, TEXT, weight="600")
         for ci, fam in enumerate("FJTG"):
@@ -380,7 +378,6 @@ def fig7():
 def finish_custom(fig, name, footer, ybase):
     fig.footer_lines(footer, ybase)
     save(fig, OUT / f"{name}.svg", OUT / f"{name}.points.json")
-    subprocess.run([sys.executable, str(Path(__file__).parent / "render.py"), str(OUT / f"{name}.svg"), str(OUT / f"{name}.png"), "2"], capture_output=True)
     print("wrote", name, len(fig.points), "points")
 
 
@@ -455,8 +452,7 @@ def fig8():
     f.text(24, y0 + 56, "A.  Outcome of each run", 13, TEXT, weight="600")
     f.text(24 + 62 + 6, y0 + 74, "A0", 11.5, TEXT2, "start", "600"); f.text(24 + 62 + 6 + 66, y0 + 74, "A1", 11.5, TEXT2, "start", "600")
     yend = matrix(f, 24, y0 + 80, rows, ["A0", "A1"], None, "fig8-A", mark={("U01", "A1")})
-    f.text(24, yend + 14, "* U01 (A1): a specific, grounded refusal (the schema holds no calendar dates) that the automated scorer missed ('contains no' is not in its negation pattern); the sealed result records an adjudication by the reviewer", 10.5, TEXT2)
-    f.text(24, yend + 28, "adjudication of this decline as grounded. The raw scorecard is shown unmodified.", 10.5, TEXT2)
+    f.notes = list(getattr(f, "notes", [])) + ["* U01 (A1): a specific, grounded refusal (the schema holds no calendar dates) that the automated scorer missed ('contains no' is not in its negation pattern); the sealed result records an adjudication by the reviewer adjudication of this decline as grounded. The raw scorecard is shown unmodified."]          # the explanation of the asterisk belongs in the caption
     # panel B: cost per supported case
     bx0, by0, bw, bh = 300, y0 + 150, 190, 230
     a0, a1 = arms["A0"], arms["A1"]
@@ -468,13 +464,12 @@ def fig8():
         bars(f, bx0 + 38 + i * (bw + 36), by0, bw - 20, bh, t, (v0, v1), ymax, f"fig8-B{i + 1}", fm, ticks=tk)
     f.text(bx0, y0 + 56, "B.  Cost per supported case (20 cases, attempt 2)", 13, TEXT, weight="600")
     r = N8["ratios_a0_over_a1"]
-    ty = by0 + bh + 52
+
     for line in [f"Ratios A0 / A1 over the 20 supported cases (A0 {a0['supported_calls']} calls, A1 {a1['supported_calls']}): calls {r['supported_calls']:.2f}x, prompt tokens {r['supported_prompt_tokens']:.2f}x, completion tokens {r['supported_completion_tokens']:.2f}x, inference time {r['supported_inference_s']:.2f}x, wall time {r['supported_wall_s']:.2f}x.",
                  f"Ratios over all 24 runs (A0 {a0['calls']} calls, A1 {a1['calls']}): calls {r['calls']:.2f}x, prompt tokens {r['prompt_tokens']:.2f}x, completion tokens {r['completion_tokens']:.2f}x, inference time {r['inference_s']:.2f}x, wall time {r['wall_s']:.2f}x.",
                  f"Paired discordance on supported cases: A0 correct and A1 not: {len(pr['A0_only'])}; A1 correct and A0 not: {len(pr['A1_only'])}; exact two-sided p = {pr['exact_two_sided_p']:.3f}.",
                  f"Correct deliveries: A0 {a0['correct']}/20 (exact 95% interval {a0['correct_ci95'][0]:.2f}-{a0['correct_ci95'][1]:.2f}); A1 {a1['correct']}/20 ({a1['correct_ci95'][0]:.2f}-{a1['correct_ci95'][1]:.2f}). Incorrect deliveries among all 24: {a0['incorrect_all']} in each arm."]:
-        for w in f.wrap(line, 11.5, 900):
-            f.text(bx0, ty, w, 11.5, TEXT2); ty += 16
+        f.notes = list(getattr(f, "notes", [])) + [line]          # ratios and intervals go to the caption
     foot = ["Source: sealed E-P1 attempt 2 (scorecard.json, ledger.jsonl, per-run records); derived values in evaluation/data/NUMBERS.json. A0 received substantially more iterative engineering than A1's single prompt (a disclosed asymmetry in A0's favour); A1 has no approval step and no verification.",
             "Tested range: 24 consultations on one synthetic fixture (20,000 applicants), one run per case and arm, temperature 0, one model. Not comparable with the scripted throughput figures. Attempt 1 stopped after 4 calls and is preserved, not pooled; the comparator's response schema and the timeout changed afterwards and the effect of those changes was not experimentally ruled out.",
             "Independent here means automated, model-based procedures separate from the application's development: not human peer review and not third-party replication."]
@@ -513,8 +508,7 @@ def fig9():
     yend = matrix(f, 760, y0 + 78, rows, ["C1", "C4", "C8"], None, "fig9-C", colw=64, mark=None)
     ny = yend + 16
     for note in (f"{N9['identical_classification_cases']} of 20 consultations have the same outcome class at all three levels; the one that differs is G04 (incomplete at C=4 only).", "D02 is an incorrect publication at every level (same operator defect)."):
-        for w_ in f.wrap(note, 10.5, 470):
-            f.text(760, ny, w_, 10.5, TEXT2); ny += 14
+        f.notes = list(getattr(f, "notes", [])) + [note]          # caption, not image
     yend = ny
     foot = ["Source: sealed E-P3-C attempt 2 (scorecard.json, ep3c_results.json, ledger.jsonl) and the sequential supported A0 runs of E-P1 attempt 2 as the C = 1 baseline (run about an hour earlier, interleaved with A1: the baseline is descriptive, not a randomized control).",
             f"Throughput and speedups are recomputed from unrounded elapsed times and correct counts: C=1 {L['C1']['correct']} correct in {L['C1']['wall_s']:.2f} s; C=4 {L['C4']['correct']} in {L['C4']['wall_s']:.2f} s; C=8 {L['C8']['correct']} in {L['C8']['wall_s']:.2f} s. Wall-time ratios are {L['C4']['wall_speedup_vs_C1']:.2f}x and {L['C8']['wall_speedup_vs_C1']:.2f}x; C=4 completed one fewer correct dataset.",
@@ -525,208 +519,145 @@ def fig9():
 
 # ============================================================================== Fig 0: D1 architecture (design diagram; no measurement)
 def fig0():
-    f = Figure(1260, 680, "D1. Architecture of the governed consultation path (frozen V1.2.1)",
+    """Component-level architecture of the governed consultation path (design diagram; no measurement). Title, badge and notes go to the caption."""
+    from diagram import Diagram
+    W = 1240
+    f = Figure(W, 900, "D1. Architecture of the governed consultation path (frozen V1.2.1)",
                ["The model proposes typed plans; code compiles the SQL from the confirmed plan, binds the user's approval to that exact statement, runs it read-only, and publishes only what its checks accept. Solid arrows are the delivery path; dashed arrows are information flows."], ("DESIGN DIAGRAM: NO MEASUREMENT", "#4a4a4a"))
-    y0 = f.header()
-
-    def box(x, y, w, h, title, lines, accent, human=False, dashed=False):
-        dash = ' stroke-dasharray="5 4"' if dashed else ""
-        f.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#ffffff" stroke="{accent}" stroke-width="2"{dash}/>')
-        f.add(f'<rect x="{x}" y="{y}" width="{w}" height="26" rx="6" fill="{accent}"/><rect x="{x}" y="{y + 18}" width="{w}" height="8" fill="{accent}"/>')
-        f.text(x + 10, y + 18, title + ("  \u263a" if human else ""), 12.5, "#ffffff", weight="600")
-        yy = y + 44
-        for ln in lines:
-            for w_ in f.wrap(ln, 11, w - 20):
-                f.text(x + 10, yy, w_, 11, TEXT2); yy += 14
-            yy += 3
-        f.points.append({"panel": "fig0", "box": title})
-
-    def path(pts, dashed=False, label=None, lab_xy=None):
-        dash = ' stroke-dasharray="5 4"' if dashed else ""
-        d = " ".join(f"{'M' if i == 0 else 'L'}{x},{y}" for i, (x, y) in enumerate(pts))
-        f.add(f'<path d="{d}" fill="none" stroke="{TEXT2}" stroke-width="1.8"{dash} marker-end="url(#ah)"/>')
-        if label: f.text(lab_xy[0], lab_xy[1], label, 10.5, TEXT2, "middle")
-
-    f.add('<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#666666"/></marker></defs>')
-    top, th = y0 + 36, 176
-    box(24, top, 220, th, "Analyst", ["A data scientist describes a modeling objective in words, iterates on it, and decides.", "Human decisions (\u263a): confirm the plan, edit it, approve the exact SQL, accept a partial plan."], "#4a4a4a", True)
-    box(290, top, 300, th, "Consultation", ["One model call returns one typed action: profile, recommend, plan or revise, revert, or question.", "Output is constrained to a JSON schema over the catalogue the principal may read.", "A second call lists what the user required, in their own words, and whether the plan does it."], BLUE)
-    box(636, top, 290, th, "Versioned workspace", ["Requirement ledger (the user's words), plan versions, decisions.", "Changing a requirement withdraws everything built on it.", "Confirmation is blocked while a required item is unmet."], GREEN)
-    box(972, top, 264, th, "Model endpoint", ["Qwen/Qwen3.8-27B-INT4 behind an OpenAI-compatible server (vLLM).", "Proposes plans and judgements only; it does not write the SQL on the governed path. Temperature 0."], ORANGE, dashed=True)
-    path([(244, top + 70), (290, top + 70)]); path([(590, top + 70), (636, top + 70)])
-    path([(1104, top), (1104, top - 14), (440, top - 14), (440, top)], True)                 # model -> consultation, routed above the boxes
-    mid, mh = top + th + 70, 205
-    box(24, mid, 270, mh, "Governed SQL engine", ["Reviewed operators compile SQL from the confirmed typed plan: columns, filters, windows, aggregations.", "Static checks before anything runs; a function allowlist; only relations the role can SELECT.", "Row-level combinations: difference, sum or product of two columns, optionally divided by a constant. No quotient of two columns."], VIOLET)
-    box(330, mid, 250, mh, "Approval gate", ["The user approves one statement. The approval is bound by a digest of the exact SQL, schema fingerprint, principal and session (plus, where present, a plan-context hash and the statement's origin), is consumed by its first execution and is not persisted. SQL written under an earlier intent version is refused.", "A changed plan or statement needs a new approval."], MAGENTA, True)
-    box(616, mid, 250, mh, "Read-only execution", ["Dedicated read-only database role, read-only transaction, statement timeout, row limit.", "Every read is recorded in the audit log."], "#008a8a")
-    box(902, mid, 334, mh, "Verification, then publish or withhold", ["Checks recompute measures from the confirmed plan fields, not from the SQL text or the free-text definition: population, values, lineage, timing counterfactual, semantic checks.", "If a check fails the result is withheld entirely: nothing is kept, shown or exported."], RED)
-    path([(781, top + th), (781, mid - 34), (159, mid - 34), (159, mid)], label="confirmed plan and the user's words", lab_xy=(470, mid - 40))
-    path([(294, mid + 90), (330, mid + 90)]); path([(580, mid + 90), (616, mid + 90)]); path([(866, mid + 90), (902, mid + 90)])
-    low, lh = mid + mh + 56, 140
-    box(24, low, 400, lh, "Catalogue discovery", ["Authorized relations only; documentation and distinct-value samples built when a session starts (about 47 bounded reads per session). It feeds the planner's catalogue and the engine's checks. An application-initiated read outside the approval gate, reported as a separate class."], "#8c8c8c", dashed=True)
-    box(470, low, 330, lh, "Audit log", ["One record per statement; the evaluation reconciles database reads to admitted statements."], "#8c8c8c", dashed=True)
-    box(846, low, 390, lh, "Export", ["dataset.csv, query.sql and specification.json: the dataset, the exact statement that produced it, and the plan that defined it."], AQUA)
-    path([(1069, mid + mh), (1069, low)]); path([(224, low), (224, mid + mh)], True); path([(741, mid + mh), (741, low)], True)
+    D = Diagram(f, "fig0")
+    CW, GAP, X0 = 270, 34, 44
+    col = [X0 + i * (CW + GAP) for i in range(4)]
+    cx = [c + CW / 2 for c in col]
+    R1 = [("Analyst", ["describes a modeling objective, iterates and decides", "confirms or edits the plan; approves the exact SQL"], "human"),
+          ("Consultation", ["one model call returns one typed action: profile, recommend, plan, revise or question", "output constrained to a JSON schema over the readable catalogue"], "model"),
+          ("Versioned workspace", ["requirement ledger in the user's words; plan versions", "a changed requirement withdraws what was built on it", "confirmation blocked while a required item is unmet"], "code")]
+    EP = ("Model endpoint", ["Qwen3.8-27B-INT4 behind an OpenAI-compatible server (vLLM)", "proposes plans and judgements; writes no SQL on this path"])
+    R2 = [("Governed SQL engine", ["reviewed operators compile SQL from the confirmed plan", "static checks, function allowlist, readable relations only", "no quotient of two columns"], "code"),
+          ("Approval gate", ["bound to a digest of the exact SQL, schema, principal and session", "consumed by its first execution; a changed plan needs a new approval"], "human"),
+          ("Read-only execution", ["read-only role and transaction, statement timeout, row limit", "every read recorded in the audit log"], "code"),
+          ("Verification, then publish or withhold", ["recomputes measures from the confirmed plan fields", "a failed check withholds the whole result"], "code")]
+    R3 = [("Catalogue discovery", ["authorized relations only; bounded reads when a session starts"]),
+          ("Audit log", ["one record per statement; reads reconciled to admitted statements"]),
+          ("Export", ["dataset.csv, query.sql, specification.json"])]
+    top = 64
+    h1 = max([D.box_height(CW, t_, b_)[0] for t_, b_, _ in R1] + [D.box_height(CW, *EP)[0]])
+    for i, (t_, b_, k_) in enumerate(R1):
+        D.box(col[i], top, CW, t_, b_, k_, h=h1)
+    D.box(col[3], top, CW, EP[0], EP[1], "support", dashed=True, h=h1)
+    m1 = top + 30
+    D.arrow([(col[0] + CW, m1), (col[1], m1)]); D.arrow([(col[1] + CW, m1), (col[2], m1)])
+    D.arrow([(cx[3], top), (cx[3], top - 24), (cx[1], top - 24), (cx[1], top)], dashed=True, both=True)
+    D.label((cx[1] + cx[3]) / 2, top - 31, "typed proposals")
+    r2 = top + h1 + 72
+    h2 = max(D.box_height(CW, t_, b_)[0] for t_, b_, _ in R2)
+    for i, (t_, b_, k_) in enumerate(R2):
+        D.box(col[i], r2, CW, t_, b_, k_, h=h2)
+    m2 = r2 + 30
+    for i in range(3):
+        D.arrow([(col[i] + CW, m2), (col[i + 1], m2)])
+    mid = top + h1 + 36
+    D.arrow([(cx[2], top + h1), (cx[2], mid), (cx[0], mid), (cx[0], r2)])
+    D.label((cx[0] + cx[2]) / 2, mid - 7, "confirmed plan and the user's words", weight="600", color="#1a1a1a")
+    r3 = r2 + h2 + 56
+    h3 = max(D.box_height(CW, t_, b_)[0] for t_, b_ in R3)
+    D.box(col[0], r3, CW, R3[0][0], R3[0][1], "support", dashed=True, h=h3)
+    D.box(col[2], r3, CW, R3[1][0], R3[1][1], "support", dashed=True, h=h3)
+    D.box(col[3], r3, CW, R3[2][0], R3[2][1], "code", h=h3)
+    D.arrow([(cx[0], r3), (cx[0], r2 + h2)], dashed=True)
+    D.arrow([(cx[2], r2 + h2), (cx[2], r3)], dashed=True)
+    D.arrow([(cx[3], r2 + h2), (cx[3], r3)])
+    D.legend(44, r3 + h3 + 40)
+    f.h = r3 + h3 + 60
     f.footer_lines(["Source: nl2sql/m22 (frozen V1.2.1, commit fdd33505765e), docs/CONSULTANT.md, docs/authorization/BOUNDARY.md; plan schema and reviewed-operator table (nl2sql/m22/consultant.py, verify.py). The diagram states design intent as implemented; the measured behaviour of each part is in the evaluation report.",
-                    "The operator limit shown (no per-row quotient) is read from the plan schema and the reviewed-operator table and explains the defect analysed in Article 4."], low + lh + 24)
+                    "The operator limit shown (no per-row quotient) is read from the plan schema and the reviewed-operator table and explains the defect analysed in Article 4."], 0)
     save(f, OUT / "fig0_architecture.svg", OUT / "fig0_architecture.points.json")
-    subprocess.run([sys.executable, str(Path(__file__).parent / "render.py"), str(OUT / "fig0_architecture.svg"), str(OUT / "fig0_architecture.png"), "2"], capture_output=True)
     print("wrote fig0_architecture", len(f.points), "boxes")
 
 
 # ============================================================================== Fig 0b: simplified architecture overview for the README (design diagram; no measurement)
 def fig0b():
     """README overview: model-assisted interpretation above, deterministic execution below, joined only by the confirmed contract. Every component is a component of the frozen runtime;
-    the evidence list of each box (file, pattern) is checked by tools/verify_figures.py against the runtime source."""
-    from figtools import esc
-    W = 1260
-    f = Figure(W, 900, "QueryAlchemist System Architecture", ["A model proposes; reviewed code compiles, runs and checks; the analyst decides."], ("DESIGN DIAGRAM: NO MEASUREMENT", "#4a4a4a"))
-    INK, BODY, MUTED = "#1f2430", "#374151", "#4b5563"
-    BLUE_D, BLUE_BG, TEAL_D, TEAL_BG, AMBER, GRAYL = "#2a62b8", "#eef3fb", "#0b7a62", "#edf6f2", "#9a5b00", "#6b7280"
-
-    def wrap_px(s, size, width, factor):
-        out, cur = [], ""
-        for word in s.split():
-            t = (cur + " " + word).strip()
-            if len(t) * size * factor <= width or not cur:
-                cur = t
-            else:
-                out.append(cur); cur = word
-        return out + [cur]
-
-    TS, BS, TF, BF, TL, BL = 20, 17, 0.64, 0.58, 25, 22          # title size, body size, width factors (conservative for a wide fallback font), line heights
-    PAD = 16
-
-    def measure(w, title, body):
-        t = wrap_px(title, TS, w - 2 * PAD, TF); b = wrap_px(body, BS, w - 2 * PAD, BF) if body else []
-        return t, b, 46 + (len(t) - 1) * TL + 12 + (16 + (len(b) - 1) * BL if b else 0) + 18
-
-    def person(gx, gy, r=14):
-        f.add(f'<circle cx="{gx}" cy="{gy}" r="{r}" fill="{AMBER}" stroke="#ffffff" stroke-width="3"/><circle cx="{gx}" cy="{gy - 4}" r="3.8" fill="#ffffff"/><path d="M{gx - 7.5},{gy + 8} Q{gx - 7.5},{gy + 1.5} {gx},{gy + 1.5} Q{gx + 7.5},{gy + 1.5} {gx + 7.5},{gy + 8} Z" fill="#ffffff"/>')
-
-    CHIPS = [("PLAN VERSION", "a new one whenever the plan changes", BLUE_D, "#e8f0fb", "Plan version", [("nl2sql/consultant/workspace.py", r"self\.version \+= 1"), ("nl2sql/consultant/workspace.py", r"self\.history\.append")]),
-             ("CONFIRMED INTENT", "changes only when the analyst confirms", AMBER, "#fdf1dc", "Confirmed intent", [("nl2sql/consultant/service.py", r'gov\["intent_version"\] \+= 1'), ("nl2sql/consultant/service.py", r"a model turn can propose, never confirm"), ("nl2sql/consultant/service.py", r"written for an earlier intent version")])]
-    CHF = 14.5
-
-    def chip_h(w, text):
-        return 14 + 18 + len(wrap_px(text, CHF, w - 20, 0.58)) * 17 + 6
-
-    def card(x, y, w, h, title, body, accent, num=None, human=False, dashed=False, evidence=None, chips=False):
-        t, b, _ = measure(w, title, body)
-        col = AMBER if human else accent
-        dash = ' stroke-dasharray="6 4"' if dashed else ""
-        f.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#ffffff" stroke="{col}" stroke-width="{1.5 if dashed else 2}"{dash}/>')
-        ty = y + 46
-        for i, ln in enumerate(t):
-            f.text(x + PAD, ty + i * TL, ln, TS, INK if not dashed else BODY, weight="700")
-        by = ty + (len(t) - 1) * TL + 12 + 16
-        for i, ln in enumerate(b):
-            f.text(x + PAD, by + i * BL, ln, BS, BODY)
-        if chips:                                                   # plan version and confirmed intent are two different things: drawn as two labelled parts of the contract
-            cy_, cw_ = ty + (len(t) - 1) * TL + 18, w - 24
-            for label, text, c_col, c_fill, c_title, c_ev in CHIPS:
-                ch = chip_h(cw_, text)
-                f.add(f'<rect x="{x + 12}" y="{cy_}" width="{cw_}" height="{ch}" rx="8" fill="{c_fill}" stroke="{c_col}" stroke-width="1.5"/>')
-                f.text(x + 22, cy_ + 21, label, 14.5, c_col, weight="700")
-                for k_, ln in enumerate(wrap_px(text, CHF, cw_ - 20, 0.58)):
-                    f.text(x + 22, cy_ + 41 + k_ * 17, ln, CHF, BODY)
-                f.points.append({"panel": "fig0b", "box": c_title, "evidence": c_ev})
-                cy_ += ch + 8
-        if num is not None:
-            f.add(f'<circle cx="{x + 24}" cy="{y}" r="14" fill="{col}" stroke="#ffffff" stroke-width="3"/>')
-            f.text(x + 24, y + 5.5, str(num), 15, "#ffffff", "middle", "700")
-        if human:                                                   # human-decision marker on the border: head and shoulders in a circle
-            person(x + w - 24, y)
-        f.points.append({"panel": "fig0b", "box": title, "evidence": evidence or []})
-
-    def arrow(pts, dashed=False, both=False, color=MUTED):
-        d = " ".join(f"{'M' if i == 0 else 'L'}{x:.1f},{y:.1f}" for i, (x, y) in enumerate(pts))
-        dash = ' stroke-dasharray="6 4"' if dashed else ""
-        start = ' marker-start="url(#ahs)"' if both else ""
-        f.add(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2"{dash} marker-end="url(#ah)"{start}/>')
-
-    f.add('<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#4b5563"/></marker>'
-          '<marker id="ahs" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#4b5563"/></marker></defs>')
-    f.text(36, 46, f.title, 28, INK, weight="700")
-    f.text(36, 80, f.subtitle[0], 19, MUTED)
-    wd = tw(f.badge[0], 15) * 1.12 + 24
-    f.add(f'<rect x="{W - 36 - wd:.1f}" y="60" width="{wd:.1f}" height="30" rx="4" fill="{f.badge[1]}"/>'); f.text(W - 36 - wd / 2, 81, f.badge[0], 15, "#ffffff", "middle", "700")
-
-    CW, GAP, X0 = 216, 24, 44
+    the evidence list of each box (file, pattern) is checked by tools/verify_figures.py against the runtime source. Title, badge and notes go to the caption."""
+    from diagram import Diagram
+    W, H = 1240, 900
+    f = Figure(W, H, "QueryAlchemist system architecture", ["A model proposes; reviewed code compiles, runs and checks; the analyst decides."], ("DESIGN DIAGRAM: NO MEASUREMENT", "#4a4a4a"))
+    D = Diagram(f, "fig0b")
+    CW, GAP, X0 = 206, 30, 44
     col = [X0 + i * (CW + GAP) for i in range(5)]
     cx = [c + CW / 2 for c in col]
-    ROW1 = [("Data scientist", "Sets the objective; revises, confirms, approves.", 1, True, [("app/consultant_app.py", r"Approve and run")]),
-            ("Conversational consultation", "One typed model action per model call.", 2, False, [("nl2sql/consultant/service.py", r"class Consultation"), ("nl2sql/consultant/consultant.py", r"def system_prompt")]),
-            ("Versioned intent contract", "", 3, False, [("nl2sql/consultant/workspace.py", r"class Workspace"), ("nl2sql/consultant/requirements.py", r"def find_quote")])]
-    ROW2 = [("Governed SQL compilation", "Reviewed operators write the SQL.", 4, False, [("nl2sql/consultant/compile.py", r"def compile_plan")]),
-            ("Human approval", "Bound to the exact SQL; single use.", 5, True, [("nl2sql/qa/session.py", r"def approval_digest"), ("nl2sql/qa/session.py", r"def approve")]),
-            ("Read-only execution", "Read-only role, timeout, row limit.", 6, False, [("nl2sql/qa/db.py", r"default_transaction_read_only = on"), ("nl2sql/qa/engine.py", r"read_only = True")]),
-            ("Dataset verification", "Checked against the contract; a pass is not proof of intent.", 7, False, [("nl2sql/consultant/dataset.py", r"def validate"), ("nl2sql/consultant/verify.py", r"def features")]),
-            ("Dataset delivery", "dataset.csv, query.sql, specification.json", 8, False, [("nl2sql/consultant/service.py", r"specification\.json")])]
-    SIDE = {"endpoint": ("Model endpoint", "Proposes plans and judgements.", [("nl2sql/qa/engine.py", r"openai\.OpenAI\(base_url")]),
-            "catalog": ("Authorized catalog discovery", "Authorized relations only.", [("nl2sql/consultant/discovery.py", r"class Discovery")]),
-            "audit": ("Audit records", "One record per statement.", [("nl2sql/qa/session.py", r"def audit")])}
-    hs_ = [measure(CW, t, b)[2] for t, b, *_ in ROW1]
-    t3, _, h3_ = measure(CW, ROW1[2][0], "")
-    h3 = h3_ - 18 + 6 + sum(chip_h(CW - 24, c[1]) + 8 for c in CHIPS) + 10          # title block, then the two parts of the contract
-    hc = measure(CW, SIDE["catalog"][0], SIDE["catalog"][1])[2]
-    h12 = max(hs_[0], hs_[1])
-    h2 = max(measure(CW, t, b)[2] for t, b, *_ in ROW2)
-    EPW = 2 * CW + GAP
-    hs = measure(EPW, SIDE["endpoint"][0], SIDE["endpoint"][1])[2]
-    # ---- band 1: interpretation (the loop arc runs above the first row)
-    b1_top = 126
-    r1 = b1_top + 66
-    ep_y = r1 + h12 + 30
-    b1_bot = max(ep_y + hs, r1 + h3) + 26
-    f.add(f'<rect x="20" y="{b1_top}" width="{W - 40}" height="{b1_bot - b1_top}" rx="14" fill="{BLUE_BG}"/>')
+    ev = {"Data scientist": [("app/consultant_app.py", r"Approve and run")],
+          "Conversational consultation": [("nl2sql/consultant/service.py", r"class Consultation"), ("nl2sql/consultant/consultant.py", r"def system_prompt")],
+          "Versioned intent contract": [("nl2sql/consultant/workspace.py", r"class Workspace"), ("nl2sql/consultant/requirements.py", r"def find_quote")],
+          "Plan version": [("nl2sql/consultant/workspace.py", r"self\.version \+= 1"), ("nl2sql/consultant/workspace.py", r"self\.history\.append")],
+          "Confirmed intent": [("nl2sql/consultant/service.py", r'gov\["intent_version"\] \+= 1'), ("nl2sql/consultant/service.py", r"a model turn can propose, never confirm"),
+                               ("nl2sql/consultant/service.py", r"written for an earlier intent version")],
+          "Authorized catalog discovery": [("nl2sql/consultant/discovery.py", r"class Discovery")],
+          "Model endpoint": [("nl2sql/qa/engine.py", r"openai\.OpenAI\(base_url")],
+          "Governed SQL compilation": [("nl2sql/consultant/compile.py", r"def compile_plan")],
+          "Human approval": [("nl2sql/qa/session.py", r"def approval_digest"), ("nl2sql/qa/session.py", r"def approve")],
+          "Read-only execution": [("nl2sql/qa/db.py", r"default_transaction_read_only = on"), ("nl2sql/qa/engine.py", r"read_only = True")],
+          "Dataset verification": [("nl2sql/consultant/dataset.py", r"def validate"), ("nl2sql/consultant/verify.py", r"def features")],
+          "Dataset delivery": [("nl2sql/consultant/service.py", r"specification\.json")],
+          "Audit records": [("nl2sql/qa/session.py", r"def audit")],
+          "Revision loop": [("nl2sql/consultant/workspace.py", r"def set_plan"), ("nl2sql/consultant/service.py", r"def _record_revisions")]}
+
+    # ---- band 1: interpretation
+    b1 = 24
+    r1 = b1 + 64
+    chips = [("Plan version", "new on every plan change", "code"), ("Confirmed intent", "changes only when the analyst confirms", "human")]
+    chip_total = sum(D.chip_height(CW - 20, b) + 8 for _, b, _ in chips)
+    h_contract = D.box_height(CW, "Versioned intent contract", (), extra=chip_total + 4)[0]
+    h_top = max(D.box_height(CW, "Conversational consultation", ["one typed action per model call"])[0],
+                D.box_height(CW, "Data scientist", ["sets the objective; revises and confirms"])[0])
+    ep_y = r1 + h_top + 44
+    h_ep = D.box_height(CW, "Model endpoint", ["proposes plans and judgements"])[0]
+    b1_bot = max(r1 + h_contract, ep_y + h_ep) + 24
+    D.band(24, b1, W - 48, b1_bot - b1, "INTERPRETATION")
+    D.box(col[0], r1, CW, "Data scientist", ["sets the objective; revises and confirms"], "human", h=h_top, evidence=ev["Data scientist"])
+    D.box(col[1], r1, CW, "Conversational consultation", ["one typed action per model call"], "model", h=h_top, evidence=ev["Conversational consultation"])
+    _, ty = D.box(col[2], r1, CW, "Versioned intent contract", (), "code", h=h_contract, evidence=ev["Versioned intent contract"], extra=chip_total + 4)
+    cy = ty + 2
+    for name, body, kind in chips:
+        cy += D.chip(col[2] + 10, cy, CW - 20, name, body, kind, evidence=ev[name]) + 8
+    h_cat, _ = D.box(col[3], r1, CW, "Authorized catalog discovery", ["authorized relations only"], "support", dashed=True, evidence=ev["Authorized catalog discovery"])
+    D.box(col[1], ep_y, CW, "Model endpoint", ["proposes plans and judgements"], "support", dashed=True, h=h_ep, evidence=ev["Model endpoint"])
+    m1 = r1 + 30
+    D.arrow([(col[0] + CW, m1), (col[1], m1)])
+    D.arrow([(col[1] + CW, m1), (col[2], m1)])
+    D.arrow([(col[3], m1), (col[2] + CW, m1)], dashed=True)
+    D.arrow([(cx[1], ep_y), (cx[1], r1 + h_top)], dashed=True, both=True)
+    loop_y = r1 - 22
+    D.arrow([(cx[2], r1), (cx[2], loop_y), (cx[0], loop_y), (cx[0], r1)])
+    D.label((cx[0] + cx[2]) / 2, loop_y - 7, "review, revise, confirm")
+    f.points.append({"panel": "fig0b", "box": "Revision loop", "evidence": ev["Revision loop"]})
+
     # ---- band 2: execution
-    b2_top = b1_bot + 66
-    r2 = b2_top + 44
-    au_y = r2 + h2 + 34
-    au_h = measure(2 * CW + GAP, SIDE["audit"][0], SIDE["audit"][1])[2]
-    b2_bot = au_y + au_h + 26
-    f.add(f'<rect x="20" y="{b2_top}" width="{W - 40}" height="{b2_bot - b2_top}" rx="14" fill="{TEAL_BG}"/>')
-    for top, txt, bg, sub in ((b1_top, "INTERPRETATION", BLUE_D, "a model proposes, the analyst decides"), (b2_top, "EXECUTION", TEAL_D, "deterministic application code; the model writes none of the SQL on this path")):
-        wt = (len(txt) * 17 * 0.74 + len(sub) * 16 * 0.58 + 52)
-        f.add(f'<rect x="{W - 44 - wt:.1f}" y="{top - 17}" width="{wt:.1f}" height="34" rx="17" fill="{bg}"/>')
-        f.add(f'<text x="{W - 44 - wt + 20:.1f}" y="{top + 6}" font-size="17" font-weight="700" fill="#ffffff" letter-spacing="1.2">{txt}<tspan font-weight="400" font-size="16" letter-spacing="0">  \u00b7  {esc(sub)}</tspan></text>')
-    card(col[0], r1, CW, hs_[0], *ROW1[0][:2], BLUE_D, ROW1[0][2], ROW1[0][3], evidence=ROW1[0][4])
-    card(col[1], r1, CW, hs_[1], *ROW1[1][:2], BLUE_D, ROW1[1][2], ROW1[1][3], evidence=ROW1[1][4])
-    card(col[2], r1, CW, h3, *ROW1[2][:2], BLUE_D, ROW1[2][2], ROW1[2][3], evidence=ROW1[2][4], chips=True)
-    t, b, ev = SIDE["catalog"]; card(col[3], r1, CW, hc, t, b, GRAYL, dashed=True, evidence=ev)
-    t, b, ev = SIDE["endpoint"]; card(col[0], ep_y, EPW, hs, t, b, GRAYL, dashed=True, evidence=ev)
-    for i, (t, b, n, hu, ev) in enumerate(ROW2):
-        card(col[i], r2, CW, h2, t, b, TEAL_D, n, hu, evidence=ev)
-    t, b, ev = SIDE["audit"]; card(col[1], au_y, 2 * CW + GAP, au_h, t, b, GRAYL, dashed=True, evidence=ev)
-    # ---- arrows
-    m1, m2 = r1 + 72, r2 + h2 / 2
-    arrow([(col[0] + CW, m1), (col[1], m1)]); arrow([(col[1] + CW, m1), (col[2], m1)])
-    for i in range(4): arrow([(col[i] + CW, m2), (col[i + 1], m2)])
-    arrow([(col[1] + CW / 2, ep_y), (col[1] + CW / 2, r1 + hs_[1])], True, both=True)                              # model endpoint <-> consultation
-    arrow([(col[3], m1), (col[2] + CW, m1)], True)                                                               # catalog -> contract
-    arrow([(cx[2], r1), (cx[2], r1 - 32), (cx[0], r1 - 32), (cx[0], r1)])                                        # the consultation loop: the analyst reviews the contract and revises
-    f.text((cx[0] + cx[2]) / 2, r1 - 40, "iterate: review, revise, confirm", 16.5, INK, "middle", "700")
-    f.points.append({"panel": "fig0b", "box": "Revision loop", "evidence": [("nl2sql/consultant/workspace.py", r"def set_plan"), ("nl2sql/consultant/service.py", r"def _record_revisions")]})
-    chy = (b1_bot + b2_top) / 2
-    arrow([(cx[2], r1 + h3), (cx[2], chy), (cx[0], chy), (cx[0], r2)])                                           # the confirmed contract is the only thing that crosses
-    f.text((cx[0] + cx[2]) / 2, chy - 9, "confirmed contract", 17, INK, "middle", "700")
-    arrow([(cx[1], r2 + h2), (cx[1], au_y)], True); arrow([(cx[2], r2 + h2), (cx[2], au_y)], True)                # approval and execution -> audit records
-    # ---- legend (right of the catalog box)
-    lx, ly = col[4] - 12, r1 + 22
-    arrow([(lx, ly), (lx + 34, ly)]); f.text(lx + 44, ly + 6, "delivery path", 15.5, BODY)
-    arrow([(lx, ly + 34), (lx + 34, ly + 34)], True); f.text(lx + 44, ly + 40, "supporting component", 15.5, BODY)
-    person(lx + 17, ly + 70, 12); f.text(lx + 44, ly + 76, "human decision", 15.5, BODY)
-    # ---- footer
-    fy = b2_bot + 30
-    foot = ["Design intent as implemented in the frozen V1.2.1 runtime (commit fdd33505765e); the diagram reports no measurement. Verification checks a dataset against the confirmed contract; it does not show that the contract matches what the analyst meant.",
-            "A model turn can propose a revision of the analyst's stated requirement but never confirm it. The model also writes explanatory guidance after publication; that call is outside the data path. Detail: figures/fig0_architecture."]
-    for line in foot:
-        for w_ in wrap_px(line, 14.5, W - 72, 0.56):
-            f.text(36, fy, w_, 14.5, MUTED); fy += 20
-    f.h = fy + 14
+    b2 = b1_bot + 56
+    r2 = b2 + 40
+    row2 = [("Governed SQL compilation", "reviewed operators write the SQL", "code"), ("Human approval", "bound to the exact SQL; single use", "human"),
+            ("Read-only execution", "read-only role, timeout, row limit", "code"), ("Dataset verification", "checked against the contract", "code"),
+            ("Dataset delivery", "dataset.csv, query.sql, specification.json", "code")]
+    h2 = max(D.box_height(CW, t_, [b_])[0] for t_, b_, _ in row2)
+    au_y = r2 + h2 + 40
+    h_au = D.box_height(2 * CW + GAP, "Audit records", ["one record per statement"])[0]
+    b2_bot = au_y + h_au + 24
+    D.band(24, b2, W - 48, b2_bot - b2, "EXECUTION")
+    for i, (t_, b_, k_) in enumerate(row2):
+        D.box(col[i], r2, CW, t_, [b_], k_, h=h2, evidence=ev[t_])
+    D.box(col[1], au_y, 2 * CW + GAP, "Audit records", ["one record per statement"], "support", dashed=True, h=h_au, evidence=ev["Audit records"])
+    m2 = r2 + 30
+    for i in range(4):
+        D.arrow([(col[i] + CW, m2), (col[i + 1], m2)])
+    D.arrow([(cx[1], r2 + h2), (cx[1], au_y)], dashed=True)
+    D.arrow([(cx[2], r2 + h2), (cx[2], au_y)], dashed=True)
+    mid = (b1_bot + b2) / 2
+    D.arrow([(cx[2], r1 + h_contract), (cx[2], mid), (cx[0], mid), (cx[0], r2)])
+    D.label((cx[0] + cx[2]) / 2, mid - 7, "confirmed contract", weight="600", color="#1a1a1a")
+    D.legend(44, b2_bot + 34)
+    f.h = b2_bot + 56
+    f.footer_lines(["Design intent as implemented in the frozen V1.2.1 runtime (commit fdd33505765e); the diagram reports no measurement. Verification checks a dataset against the confirmed contract; it does not show that the contract matches what the analyst meant.",
+                    "A model turn can propose a revision of the analyst's stated requirement but never confirm it. The model also writes explanatory guidance after publication; that call is outside the data path. Detail: figures/fig0_architecture."], 0)
     save(f, OUT / "fig0b_architecture_overview.svg", OUT / "fig0b_architecture_overview.points.json")
-    subprocess.run([sys.executable, str(Path(__file__).parent / "render.py"), str(OUT / "fig0b_architecture_overview.svg"), str(OUT / "fig0b_architecture_overview.png"), "2"], capture_output=True)
     print("wrote fig0b_architecture_overview", len(f.points), "components")
 
 

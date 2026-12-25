@@ -25,6 +25,20 @@
 },
 {
 "panel": "fig0b",
+"box": "Versioned intent contract",
+"evidence": [
+[
+"nl2sql/consultant/workspace.py",
+"class Workspace"
+],
+[
+"nl2sql/consultant/requirements.py",
+"def find_quote"
+]
+]
+},
+{
+"panel": "fig0b",
 "box": "Plan version",
 "evidence": [
 [
@@ -57,20 +71,6 @@
 },
 {
 "panel": "fig0b",
-"box": "Versioned intent contract",
-"evidence": [
-[
-"nl2sql/consultant/workspace.py",
-"class Workspace"
-],
-[
-"nl2sql/consultant/requirements.py",
-"def find_quote"
-]
-]
-},
-{
-"panel": "fig0b",
 "box": "Authorized catalog discovery",
 "evidence": [
 [
@@ -86,6 +86,20 @@
 [
 "nl2sql/qa/engine.py",
 "openai\\.OpenAI\\(base_url"
+]
+]
+},
+{
+"panel": "fig0b",
+"box": "Revision loop",
+"evidence": [
+[
+"nl2sql/consultant/workspace.py",
+"def set_plan"
+],
+[
+"nl2sql/consultant/service.py",
+"def _record_revisions"
 ]
 ]
 },
@@ -158,20 +172,6 @@
 [
 "nl2sql/qa/session.py",
 "def audit"
-]
-]
-},
-{
-"panel": "fig0b",
-"box": "Revision loop",
-"evidence": [
-[
-"nl2sql/consultant/workspace.py",
-"def set_plan"
-],
-[
-"nl2sql/consultant/service.py",
-"def _record_revisions"
 ]
 ]
 }

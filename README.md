@@ -41,7 +41,9 @@ The recorded journey delivers **3,300 rows and 3 columns**, with three downloada
 
 ## Architecture
 
-![QueryAlchemist architecture: conversational interpretation, versioned intent, SQL compilation, approval, execution, verification and delivery](docs/articles/figures/article1/a1_architecture_article.png)
+![QueryAlchemist architecture: conversational interpretation, versioned intent, SQL compilation, approval, execution, verification and delivery](figures/fig0b_architecture_overview.png)
+
+*Design diagram of the frozen V1.2.1 runtime; it reports no measurement. Colour shows who acts (analyst, model, deterministic code); only the confirmed contract crosses from interpretation to execution. [SVG](figures/fig0b_architecture_overview.svg) · [PDF](figures/fig0b_architecture_overview.pdf) · [all captions](figures/CAPTIONS.md)*
 
 The system separates **interpretation** from **execution**. The LLM proposes typed actions and plans; application code manages state and compiles the default governed SQL. Human approval binds to the exact statement and execution context. A read-only database gateway executes it, and verification determines whether the dataset can be delivered. Verification checks the confirmed plan, not whether that plan fully captures the analyst's intent.
 
@@ -90,9 +92,9 @@ The scripted control-plane result excludes real-model inference. The live concur
 | Wrong datasets published | 67 | 109 | 78 |
 | Right data, required clarification missed | 8 | 3 | 10 |
 
-![Comparative outcomes for the three architectures, including original and harness-corrected consultant scores](figures/fig10_question_bank_outcomes.svg)
+![Comparative outcomes for the three architectures, including original and harness-corrected consultant scores](figures/fig10_question_bank_outcomes.png)
 
-*The table uses the harness-corrected consultant scores. The original pre-registered score was 150 correct outcomes and 47 wrong publications; 33 unfinished flows were subsequently completed and scored. The correction is not a new held-out result.*
+*The table uses the harness-corrected consultant scores. The original pre-registered score was 150 correct outcomes and 47 wrong publications; 33 unfinished flows were subsequently completed and scored. The correction is not a new held-out result. Panel (b) shows each arm's wrong-publication share with a 95% Wilson interval from the same counts; the paired tests between arms are in the full evaluation.*
 
 **What we learned:** adding semantic context to direct SQL increased correct outcomes from 184 to 210 (+14.1% relative) and reduced wrong publications from 109 to 78 (−28.4% relative). The consultant published fewer wrong datasets than schema-only SQL, but delivered fewer correct datasets, consumed more inference resources, and had no statistically established wrong-publication advantage over context-enriched SQL. The experiments motivate narrower orchestration and broader operator coverage, rather than establishing superiority.
 
