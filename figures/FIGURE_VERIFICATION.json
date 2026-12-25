@@ -11,6 +11,11 @@
    "detail": "0 marks off by > 0.6 px or outside the plotted range"
   },
   {
+   "check": "pixel-to-data fig10_question_bank_outcomes.svg",
+   "ok": true,
+   "detail": "0 marks off by > 0.6 px or outside the plotted range"
+  },
+  {
    "check": "pixel-to-data fig1_source_volume_latency.svg",
    "ok": true,
    "detail": "0 marks off by > 0.6 px or outside the plotted range"
