@@ -6,7 +6,8 @@ The four revised articles in docs/articles/ are edited Markdown (see docs/articl
   2. every traced value occurs in its article;
   3. every value traced to evaluation/data/NUMBERS.json is still what that file holds (the value must be a rendering of the file's value in one of the formats the first-edition generator used: raw, int, fN, ms0, pctN);
   4. every value traced to a file and a string (the sealed result documents, the raw cell records and ledgers) still has that string in that file;
-  5. every verbatim code excerpt still has its source file.
+  5. every verbatim code excerpt still has its source file;
+  6. docs/articles/FIGURES.md contains no unresolved template placeholder ({{...}}).
 It does NOT recompute values derived by formula in the editorial tooling (kind 'd' rows are only checked for presence in the article), and it is not an independent re-measurement: it catches drift between the articles, the trace and the shipped data, not an error in the data. Exit status 1 on any failure."""
 import csv, json, re, sys
 from pathlib import Path
@@ -56,6 +57,8 @@ for r in rows:
         f = ROOT / m.group(1); ok(f.exists() and m.group(2) in f.read_text(errors="replace"), f"article {n}: {r['macro']}: {m.group(2)!r} not found in {m.group(1)}")
     elif kind == "code":                                                      # 5
         f = ROOT / re.sub(r" \(.*$", "", r["source"]); ok(f.exists(), f"article {n}: code excerpt source missing: {f}")
+figs = (ART / "FIGURES.md").read_text()                                       # 6. the figure notes carry resolved text, never template placeholders
+ok("{{" not in figs, "FIGURES.md contains unresolved template placeholders: " + ", ".join(sorted(set(re.findall(r"\{\{[^}]*\}\}", figs)))[:5]))
 print(f"{len(rows)} traced values, {res['pass']} checks passed, {len(res['fail'])} failed")
 for x in res["fail"][:40]: print("FAIL", x)
 sys.exit(1 if res["fail"] else 0)

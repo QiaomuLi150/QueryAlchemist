@@ -58,7 +58,7 @@ Every figure of the article, with the statement of what it asks, under what cond
 - Unit and denominator: 3,300 rows, 3 columns
 - Tested range: one screen
 - Evidence class: scripted model, synthetic data, real application screen (unaltered crop)
-- Principal observation: {{x:walk.checks}} of {{x:walk.checks}} checks passed, and the application states that the checks do not show that the definitions match what the analyst meant
+- Principal observation: 12 of 12 checks passed, and the application states that the checks do not show that the definitions match what the analyst meant
 - Source: docs/demo/screenshots/crops/a04_dataset_and_verification.png
 
 ## Figure 6: Paired evaluation: outcome of every run and cost per supported case
@@ -69,7 +69,7 @@ Every figure of the article, with the statement of what it asks, under what cond
 - Unit and denominator: outcome per run; cost per supported case
 - Tested range: 24 consultations (20 supported, 4 unsupported)
 - Evidence class: live end-to-end workflows (real model, shared GPU)
-- Principal observation: {{n:ep1.arms.A0.correct}} of {{n:ep1.workload.supported}} against {{n:ep1.arms.A1.correct}} of {{n:ep1.workload.supported}} correct deliveries, {{n:ep1.arms.A0.incorrect_all}} incorrect publication in each arm, discordant consultations {{n:ep1.paired.n_A0_only}} against {{n:ep1.paired.n_A1_only}} (exact p = {{n:ep1.paired.exact_two_sided_p|f3}}); the application used more calls, tokens and time per case
+- Principal observation: 14 of 20 against 19 of 20 correct deliveries, 1 incorrect publication in each arm, discordant consultations 1 against 6 (exact p = 0.125); the application used more calls, tokens and time per case
 - Source: evaluation/evidence/live/ep1/attempt2 (scorecard.json, ledger.jsonl); figures/article1/fig8_ep1_paired_outcomes.png
 
 
@@ -107,11 +107,11 @@ Every figure of the article, with the statement of what it asks, under what cond
 
 - File: `figures/article2/a2_fig1_source_volume.png`
 - Question: Holding the delivered size at about 1,000 rows, how does latency change as the source data grows?
-- Conditions: scripted deterministic plans, synthetic data, 30 pinned cores on a shared host, medians of 5 repetitions; about 1,000 delivered rows, except the filter, multi-table and temporal points at the smallest tier (hollow: all {{x:ep2.eligible_smallest}} eligible rows) and the grouped aggregation (2 rows at every tier)
+- Conditions: scripted deterministic plans, synthetic data, 30 pinned cores on a shared host, medians of 5 repetitions; about 1,000 delivered rows, except the filter, multi-table and temporal points at the smallest tier (hollow: all 211 eligible rows) and the grouped aggregation (2 rows at every tier)
 - Unit and denominator: seconds per delivered dataset
 - Tested range: 9,761 to 10,027,398 aggregate source rows over 7 tables
 - Evidence class: scripted model, offline (deterministic plans, synthetic data)
-- Principal observation: the governed path costs {{d:ratio10m_min|f1}} to {{d:ratio10m_max|f1}} times the direct reference at the largest tier and {{d:ratio10k_min|f0}} to {{d:ratio10k_max|f0}} times at the smallest, where fixed costs dominate
+- Principal observation: the governed path costs 5.1 to 10.8 times the direct reference at the largest tier and 51 to 83 times at the smallest, where fixed costs dominate
 - Source: evaluation/evidence/ep2/runs_*.jsonl; figures/article2/fig1_source_volume_latency.png
 
 ## Figure 3: Delivered volume: where the time goes
@@ -144,7 +144,7 @@ Every figure of the article, with the statement of what it asks, under what cond
 - Unit and denominator: CPU-seconds per delivered dataset
 - Tested range: 1,000 to 211,318 delivered rows
 - Evidence class: scripted model, offline (deterministic plans, synthetic data)
-- Principal observation: pinning numeric-library threads to one cut application CPU by {{n:ep2.cpu_ratio_min|f1}} to {{n:ep2.cpu_ratio_max|f1}} times for equal or shorter wall time
+- Principal observation: pinning numeric-library threads to one cut application CPU by 2.5 to 5.6 times for equal or shorter wall time
 - Source: evaluation/evidence/ep2/runs_10m.jsonl; figures/article2/fig4_cpu_memory.png
 
 ## Figure 6: Peak memory per delivered dataset
@@ -155,7 +155,7 @@ Every figure of the article, with the statement of what it asks, under what cond
 - Unit and denominator: MB
 - Tested range: 1,000 to 211,318 delivered rows
 - Evidence class: scripted model, offline (deterministic plans, synthetic data)
-- Principal observation: peak application memory stayed at or below {{n:ep2.max_app_rss_mb|f0}} MB in the whole data-plane evaluation
+- Principal observation: peak application memory stayed at or below 353 MB in the whole data-plane evaluation
 - Source: evaluation/evidence/ep2/runs_10m.jsonl; figures/article2/fig4_cpu_memory.png
 
 
@@ -185,7 +185,7 @@ Every figure of the article, with the statement of what it asks, under what cond
 - Unit and denominator: correct workflows per minute; each delivered dataset equal to an independent oracle
 - Tested range: 1 to 32 sessions, 1 to 8 worker processes
 - Evidence class: scripted model, offline (deterministic plans, synthetic data)
-- Principal observation: {{n:ep3a.correct|int}} of {{n:ep3a.workflows|int}} workflows were correct; throughput peaked at {{n:ep3a.n32.P8.wf_per_min|f1}} per minute with 8 processes and 32 sessions, and 8 processes with 8 sessions delivered {{n:ep3a.eff.P8N8_eff|pct0}} of ideal scaling
+- Principal observation: 5,663 of 5,663 workflows were correct; throughput peaked at 552.6 per minute with 8 processes and 32 sessions, and 8 processes with 8 sessions delivered 94% of ideal scaling
 - Source: evaluation/evidence/ep3a/cells.jsonl; figures/article3/fig5_throughput_concurrency.png
 
 ## Figure 3: Serving a real model at 1 to 8 concurrent requests
@@ -207,7 +207,7 @@ Every figure of the article, with the statement of what it asks, under what cond
 - Unit and denominator: correct datasets per minute (time includes incorrect and incomplete workflows); seconds per model call
 - Tested range: 1, 4 and 8 consultations in flight
 - Evidence class: live end-to-end workflows (real model, shared GPU)
-- Principal observation: {{n:ep3c.levels.C1.correct_per_min|f4}}, {{n:ep3c.levels.C4.correct_per_min|f4}} and {{n:ep3c.levels.C8.correct_per_min|f4}} correct datasets per minute ({{n:ep3c.levels.C1.correct_throughput_speedup_vs_C1|f2}}, {{d:ep3c_speed4|f2}} and {{d:ep3c_speed8|f2}} times) while the median model-call latency rose from {{d:ep3c_p50_c1|f1}} to {{d:ep3c_p50_c8|f1}} s
+- Principal observation: 0.3438, 0.9624 and 1.2763 correct datasets per minute (1.00, 2.80 and 3.71 times) while the median model-call latency rose from 31.0 to 46.0 s
 - Source: evaluation/evidence/live/ep3c/attempt2; figures/article3/fig9_ep3c_workflow_scaling.png
 
 
@@ -237,7 +237,7 @@ Every figure of the article, with the statement of what it asks, under what cond
 - Unit and denominator: one consultation
 - Tested range: one consultation (observed failure)
 - Evidence class: observed real-model failure, from the sealed per-run record
-- Principal observation: the plan recorded combine: product beside a definition saying 'divided by'; the plan text shown said 'times'; the SQL multiplied; 13 of 13 checks passed; {{n:ep1.d02.rows|int}} rows were published
+- Principal observation: the plan recorded combine: product beside a definition saying 'divided by'; the plan text shown said 'times'; the SQL multiplied; 13 of 13 checks passed; 3,994 rows were published
 - Source: evaluation/evidence/live/ep1/attempt2/runs/EP1-D02__A0/record.json
 
 ## Figure 3: One consultation fails at every concurrency level
@@ -292,7 +292,7 @@ Every figure of the article, with the statement of what it asks, under what cond
 - Unit and denominator: 3,300 rows
 - Tested range: one screen
 - Evidence class: staged failure illustration (scripted)
-- Principal observation: the page reports {{x:walk.c03_checks}} of {{x:walk.c03_checks}} checks passed and the caveat that the checks do not show the definitions match what was meant; against an independent oracle {{x:walk.c03_differ}} of {{x:walk.c03_rows}} rows differ
+- Principal observation: the page reports 12 of 12 checks passed and the caveat that the checks do not show the definitions match what was meant; against an independent oracle 3,299 of 3,300 rows differ
 - Source: docs/demo/screenshots/crops/c03_published_but_wrong.png
 
 ---

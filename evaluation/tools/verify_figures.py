@@ -1,4 +1,5 @@
-"""Independent accuracy checks for the publication figures. Writes publication/figures/FIGURE_VERIFICATION.json and exits non-zero on any failure.
+"""Independent accuracy checks for the publication figures. Read-only by default: it prints its result and exits non-zero on any failure. With --write it also
+refreshes figures/FIGURE_VERIFICATION.json (the shipped record of the last verified run); nothing else is ever written.
 1. Pixel -> data: every plotted marker is inverted through its panel's recorded axis transform and must equal its data-x / data-y within 0.6 px.
 2. Data -> raw receipts: >= 40 spot values are recomputed from the RAW jsonl/json receipts with separate code (statistics.median over the raw records) and compared with the plotted values.
 3. Stacks: each stacked bar's segment sum must be within 3% of the median total it is labelled with (figure 2) / of the validate median (figure 3).
@@ -208,8 +209,8 @@ for svg in sorted(FIG.glob("fig*.svg")):
     ok(f"badge {svg.name}", ("LIVE REAL MODEL" in t) if live else ("SCRIPTED MODEL / OFFLINE" in t))
     ok(f"scope statement {svg.name}", ("not comparable" in tl) if live else (("not workflow throughput" in tl) or ("not live" in tl) or ("data plane" in tl)))
     ok(f"tested-range statement {svg.name}", ("tested range" in tl) or ("c is tested" in tl))
-out = FIG / "FIGURE_VERIFICATION.json"
-json.dump(res, open(out, "w"), indent=1)
+if "--write" in sys.argv:
+    json.dump(res, open(FIG / "FIGURE_VERIFICATION.json", "w"), indent=1)
 print(f"{len(res['checks'])} checks, {len(res['failures'])} failures")
 for f in res["failures"][:20]:
     print(" FAIL", f)

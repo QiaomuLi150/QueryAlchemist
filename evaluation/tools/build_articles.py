@@ -1,6 +1,8 @@
 """Historical generator. Builds the first edition of the four articles (docs/articles/first_edition; superseded as reader-facing text since 2026-12-23 by the revised, hand-edited articles in docs/articles, see docs/articles/EDITORIAL_WORKFLOW.md) and the comprehensive evaluation report from their sources by substituting {{dotted.path|format}} placeholders with values from NUMBERS.json and {{table:name}} macros with tables
 generated from the receipts-derived data. Fails (exit 1) on any unresolved placeholder or unknown table. The same script runs unchanged in the working tree (publication/...) and in the release layout (docs/...).
-Usage: python build_articles.py"""
+Usage: python build_articles.py            (regenerates the outputs; byte-identical to the shipped files when nothing changed)
+       python build_articles.py --check    (writes nothing; exits 1 if any shipped output differs from what the sources generate)
+The evaluation report's source (docs/evaluation/src/) also holds two literal passages that name the v1.3.0 run (the note at the top and the closing sentence of the E-P1 interpretation); they are text, not values derived from receipts."""
 import json, re, sys
 from pathlib import Path
 
@@ -61,6 +63,8 @@ def table(name):
 
 
 bad = []
+CHECK = "--check" in sys.argv
+diffs = []
 for src_dir, out_dir in JOBS:
     for src in sorted(src_dir.glob("*.md")):
         n = 0
@@ -82,8 +86,15 @@ for src_dir, out_dir in JOBS:
                 bad.append((src.name, "table:" + m.group(1))); return "??"
         text = re.sub(r"\{\{table:(\w+)\}\}", tab, src.read_text())
         out = re.sub(r"\{\{([^}]+)\}\}", sub, text)
-        out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / src.name).write_text(out)
+        if CHECK:
+            if not (out_dir / src.name).exists() or (out_dir / src.name).read_text() != out:
+                diffs.append(str((out_dir / src.name).relative_to(BASE)))
+        else:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / src.name).write_text(out)
         print(f"{src.name}: {n} numbers resolved from receipts")
 if bad:
     print("UNRESOLVED:", bad); sys.exit(1)
+if CHECK:
+    print("differs from its source:", diffs) if diffs else print("all generated outputs are byte-identical to the shipped files")
+    sys.exit(1 if diffs else 0)
