@@ -1,0 +1,46 @@
+name: blog
+# Builds the engineering blog (site/build.py) from docs/articles on every pull request, and publishes it to GitHub Pages from main.
+# Publishing needs Settings > Pages > Build and deployment > Source: "GitHub Actions" (a one-time repository setting).
+on:
+  push:
+    branches: [main]
+    paths: ["docs/articles/**", "figures/editorial/**", "site/**", ".github/workflows/pages.yml"]
+  pull_request:
+    paths: ["docs/articles/**", "figures/editorial/**", "site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0            # the "Updated" date of each article comes from its last commit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build (fails on any broken link, image or anchor)
+        run: |
+          pip install markdown-it-py==4.4.0
+          python site/build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
