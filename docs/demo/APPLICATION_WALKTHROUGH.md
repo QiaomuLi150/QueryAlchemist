@@ -98,9 +98,9 @@ While the statement waits, the analyst changes a confirmed parameter: the near e
 
 *Journey C, first consultation. Analyst's request:* "Forecast next quarter's defaults for me."
 
-![C01: the forecasting objective listed as not supported, with the limitation stated](screenshots/crops/c01_unsupported_objective.png)
+![C01: the forecasting objective declined as not supported by this data, with the reason and what the data can support](screenshots/crops/c01_unsupported_objective.png)
 
-*Scripted model.* The scripted model called the objective feasible and the application withheld it: *"Limitation: forecasting needs a calendar time series; this data has only times relative to each application."* No option can be chosen and no dataset is produced. Source reads: 0. The refusal is a check in code against the data, not a statement by the model, and the gate is lexical, so some phrasings of an unsupported objective are missed (see [`LIMITATIONS_AND_BOUNDARIES.md`](../LIMITATIONS_AND_BOUNDARIES.md)).
+*Scripted model, not consulted.* The application declines the objective itself, before any model request: its check against the data finds that a forecast needs calendar dates and that this data has only times relative to each application. The reply says so and offers what the data can support. No option can be chosen and no dataset is produced. Model requests: 0. Source reads: 0. The refusal is a check in code against the data, not a statement by the model, and the gate is lexical, so some phrasings of an unsupported objective are missed (see [`LIMITATIONS_AND_BOUNDARIES.md`](../LIMITATIONS_AND_BOUNDARIES.md)).
 
 ## 4. A verified dataset that is wrong for the request
 
