@@ -6,10 +6,11 @@ Some pages cite working documents of earlier stages that are not in this reposit
 
 ## Start here
 
-1. The root [README](../README.md): the problem, the design and the headline result.
-2. [evaluation/QUESTION_BANK_EVALUATION_V130.md](evaluation/QUESTION_BANK_EVALUATION_V130.md): the 308-case head-to-head against direct SQL.
-3. [Article 1](articles/01_inside_queryalchemist.md) for the design, then [Article 4](articles/04_versioned_intent_contracts.md) for a verified dataset that was still wrong.
-4. [demo/APPLICATION_WALKTHROUGH.md](demo/APPLICATION_WALKTHROUGH.md): the application's screens.
+1. The root [README](../README.md): the motivation, example workflow, architecture and headline results.
+2. [Application walkthrough](demo/APPLICATION_WALKTHROUGH.md): see how an analyst defines, reviews and receives a dataset.
+3. [Article 1](articles/01_inside_queryalchemist.md): the design and why interpretation is separated from execution.
+4. [308-case head-to-head evaluation](evaluation/QUESTION_BANK_EVALUATION_V130.md): the comparative results, trade-offs and failure modes.
+5. [Article 4](articles/04_versioned_intent_contracts.md): why a verified dataset can still be wrong.
 
 ## Understand the design
 
