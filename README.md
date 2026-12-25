@@ -64,12 +64,16 @@ Each item follows one chain: the problem a data scientist meets, the engineering
 
 ## Architecture
 
-![Interpretation and execution are separate: a model proposes a structured plan; the analyst confirms a contract; deterministic code compiles, approves, executes, verifies and delivers](figures/editorial/fig13_architecture_overview.svg)
+![Interpretation and execution are separate: a model proposes a structured plan; the analyst confirms a contract; deterministic code compiles, approves, executes, verifies and delivers](figures/editorial/fig13_architecture_overview.png)
+
+*Overview (design diagram, no measurement). Colour shows who acts: the analyst, a model, deterministic code. [SVG](figures/editorial/fig13_architecture_overview.svg) · [PDF](figures/editorial/fig13_architecture_overview.pdf)*
 
 <details>
 <summary>Detailed architecture diagram (wide figure; best on a desktop screen)</summary>
 
-![QueryAlchemist architecture: conversational interpretation, versioned intent, SQL compilation, approval, execution, verification and delivery](docs/articles/figures/article1/a1_architecture_article.png)
+![QueryAlchemist architecture: conversational interpretation, versioned intent, SQL compilation, approval, execution, verification and delivery](figures/fig0b_architecture_overview.png)
+
+*Design diagram of the frozen V1.2.1 runtime; it reports no measurement. Only the confirmed contract crosses from interpretation to execution. [SVG](figures/fig0b_architecture_overview.svg) · [PDF](figures/fig0b_architecture_overview.pdf)*
 
 </details>
 
@@ -162,7 +166,9 @@ Regression suite: **1,887 passed**, 3 documented skips (v1.3.0, offline CI).
 | Direct SQL | 44.7% | 244 (79.2%) | 109 (35.4%) | 3 |
 | Direct SQL + context | 31.7% | 246 (79.9%) | 78 (25.3%) | 10 |
 
-![Datasets published, correct datasets delivered and wrong share of published datasets, by arm](figures/editorial/fig11_quality_coverage_cost.svg)
+![Datasets published, correct datasets delivered and wrong share of published datasets, by arm](figures/editorial/fig11_quality_coverage_cost.png)
+
+*Hollow bar: the consultant as first scored (the pre-registered result). The wrong share compares different published subsets, so it describes and does not explain. [SVG](figures/editorial/fig11_quality_coverage_cost.svg) · [PDF](figures/editorial/fig11_quality_coverage_cost.pdf) · [outcome of every case, with intervals (wide figure)](figures/fig10_question_bank_outcomes.png)*
 
 Formulas and intervals: [derived metrics](docs/evidence/DERIVED_METRICS_QB_V130.md).
 

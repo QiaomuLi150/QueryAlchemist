@@ -19,9 +19,9 @@ The unit of work is a consultation that ends in an approved, verified dataset or
 
 ## 2. Current architecture against the proposed deployment architecture
 
-![Design diagram: implemented and evaluated components, implemented but incompletely qualified components, and proposed production infrastructure](../figures/editorial/fig12_production_architecture.svg)
+![Design diagram: implemented and evaluated components, implemented but incompletely qualified components, and proposed production infrastructure](../figures/editorial/fig12_production_architecture.png)
 
-*Design diagram, no measurement. Solid dark boxes: implemented and evaluated. Light boxes with a solid border: implemented but not fully qualified. Dashed boxes: proposed, not built.* Source: `evaluation/tools/make_editorial_figures.py`.
+*Design diagram, no measurement. Solid dark boxes: implemented and evaluated. Light boxes with a solid border: implemented but not fully qualified. Dashed boxes: proposed, not built. Status uses fill and outline only, no hue. [SVG](../figures/editorial/fig12_production_architecture.svg) · [PDF](../figures/editorial/fig12_production_architecture.pdf)* Source: `evaluation/tools/make_editorial_figures.py`.
 
 What the diagram says in words:
 

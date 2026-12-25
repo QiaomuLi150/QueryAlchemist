@@ -1,120 +1,131 @@
-"""Draws the explanatory figures added with the production-oriented documentation (standard library only; run from the repository root):
+"""Draws the explanatory figures added with the production-oriented documentation (run from the repository root):
 
     python evaluation/tools/make_editorial_figures.py
 
-    figures/editorial/fig11_quality_coverage_cost.svg      from evaluation/data/question_bank_v130.json (the 308-case counts), via the rates
-                                                           defined in evaluation/tools/derive_qb_metrics.py. Vertical, about 430 px wide, so it
-                                                           stays legible on a phone
-    figures/editorial/fig12_production_architecture.svg    a design diagram: implemented components against proposed infrastructure (no
-                                                           measurement; every box states its evidence status in words, not only in colour)
-    figures/editorial/fig13_architecture_overview.svg      a compact vertical overview of the architecture (design diagram, no measurement);
-                                                           the detailed component figure stays in docs/articles/figures/article1/
+    figures/editorial/fig11_quality_coverage_cost.{svg,png,pdf}     from evaluation/data/question_bank_v130.json (the 308-case counts), via the rates
+                                                                    defined in evaluation/tools/derive_qb_metrics.py. Three stacked panels about 430 px
+                                                                    wide, so that it stays legible on a phone
+    figures/editorial/fig12_production_architecture.{svg,png,pdf}   a design diagram: implemented components against proposed infrastructure (no
+                                                                    measurement). Status is carried by fill and outline, and every box also says it in words
+    figures/editorial/fig13_architecture_overview.{svg,png,pdf}     a compact vertical overview of the architecture (design diagram, no measurement);
+                                                                    the detailed component figures are fig0 and fig0b
 
-They live in figures/editorial/, apart from the measurement figures that evaluation/tools/verify_figures.py inverts pixel by pixel (that check applies to
-figures/fig*.svg). None replaces or alters a historical figure. Fig. 11 plots arithmetic on published counts; Figs. 12 and 13 plot nothing.
+Same conventions as the other figures (figures/README.md): one font stack, the concept colours of the architecture diagrams (analyst, model, deterministic
+code) in fig13, the series palette in fig11, thin strokes, and no title, badge or footnote drawn in the image: the caption (evidence class, scope, notes) is
+the SVG's <desc>, and figures/CAPTIONS.md is generated from it. fig12 uses no hue at all (the hues mean actors elsewhere), only fill and outline.
+
+They live in figures/editorial/, apart from the measurement figures that verify_figures.py inverts pixel by pixel (that check applies to figures/fig*.svg).
+None replaces or alters a historical figure. PNG and PDF need cairosvg (requirements-optional.txt); without it only the SVG is written. Two runs give byte-identical SVG and PNG
+files; the PDFs carry a creation timestamp and differ in those bytes only.
 """
 import importlib.util
 import json
+import sys
 from pathlib import Path
-from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from diagram import BODY, INK, KIND, LINE, MUTED  # noqa: E402
+from figtools import FONT, GRID, SLOT, SURFACE, TEXT, TEXT2, esc  # noqa: E402
+
 OUT = ROOT / "figures" / "editorial"
 spec = importlib.util.spec_from_file_location("derive_qb_metrics", ROOT / "evaluation" / "tools" / "derive_qb_metrics.py")
 dq = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(dq)
 
-FONT = 'font-family="Helvetica, Arial, sans-serif"'
-INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
+
+def write(name, w, h, title, desc, body):
+    """One figure: SVG with the caption in <title>/<desc>, then PNG (2.5x) and PDF when cairosvg is installed."""
+    OUT.mkdir(exist_ok=True)
+    svg = "\n".join([f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" {FONT} role="img" aria-label="{esc(title)}">',
+                     f'<title>{esc(title)}</title><desc>{esc(desc)}</desc>', f'<rect width="{w}" height="{h}" fill="{SURFACE}"/>'] + body + ["</svg>"]) + "\n"
+    path = OUT / f"{name}.svg"
+    path.write_text(svg)
+    try:
+        import cairosvg
+    except ImportError:
+        print(f"wrote {path.relative_to(ROOT)} (no cairosvg: PNG and PDF not written)")
+        return
+    cairosvg.svg2png(url=str(path), write_to=str(OUT / f"{name}.png"), scale=2.5)
+    cairosvg.svg2pdf(url=str(path), write_to=str(OUT / f"{name}.pdf"))
+    print(f"wrote {path.relative_to(ROOT)}, .png and .pdf")
 
 
 def fig11():
-    """Three small panels stacked vertically, same four rows in each, labels left, values at the bar ends."""
-    OUT.mkdir(exist_ok=True)
     d = json.load(open(dq.DATA))
     n = d["cases"]
     res = {r["label"]: r for r in (dq.derive(a, n) for a in d["arms"])}
     rows = [  # label, source label, colour, hollow
-        ("Consultant, corrected", "A0 consultant, corrected", "#257de0", False),
-        ("Consultant, first scored", "A0 consultant, first scored", "#257de0", True),
-        ("Direct SQL", "B direct SQL", "#f47230", False),
-        ("Direct SQL + context", "B+ctx direct SQL + context", "#00b894", False),
+        ("Consultant, corrected", "A0 consultant, corrected", SLOT[0], False),
+        ("Consultant, first scored", "A0 consultant, first scored", SLOT[0], True),
+        ("Direct SQL", "B direct SQL", SLOT[1], False),
+        ("Direct SQL + context", "B+ctx direct SQL + context", SLOT[2], False),
     ]
     panels = [
         ("Datasets published", f"share of the {n} cases", lambda r: r["publication_coverage"], lambda r: f"{r['counts']['published_datasets']}"),
         ("Correct datasets delivered", f"share of the {n} cases", lambda r: r["rates"]["correct_delivery"], lambda r: f"{r['counts']['correct_delivery']}"),
-        ("Wrong datasets", "share of the datasets published (descriptive)", lambda r: r["wrong_share_of_published"], lambda r: f"{r['counts']['wrong_publication']}/{r['counts']['published_datasets']}"),
+        ("Wrong datasets", "share of the datasets published", lambda r: r["wrong_share_of_published"], lambda r: f"{r['counts']['wrong_publication']}/{r['counts']['published_datasets']}"),
     ]
-    W, LEFT, BAR_W, BH, RG, PH = 430, 142, 190, 20, 8, 176
-    TOP = 92
-    H = TOP + len(panels) * PH + 112
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" {FONT} role="img" aria-label="Datasets published, correct datasets delivered and wrong share of published datasets, by architecture, 308 cases">',
-         f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-         f'<text x="14" y="24" font-size="15" font-weight="bold" fill="{INK}">Published, correct and wrong datasets</text>',
-         f'<text x="14" y="43" font-size="11" fill="{MUTED}">v1.3.0 live model (Qwen3.8-27B BF16), {n} cases per arm,</text>',
-         f'<text x="14" y="57" font-size="11" fill="{MUTED}">one run per case, scripted analyst, synthetic data.</text>',
-         f'<text x="14" y="75" font-size="11" fill="{MUTED}">Hollow bar: consultant as first scored (pre-registered).</text>']
+    W, LEFT, BAR_W, BH, RG, PH = 430, 154, 176, 20, 8, 176
+    H = len(panels) * PH + 12
+    o = []
     for p, (title, sub, f, lab) in enumerate(panels):
-        y0 = TOP + p * PH
-        o.append(f'<text x="14" y="{y0 + 14}" font-size="13" font-weight="bold" fill="{INK}">{escape(title)}</text>')
-        o.append(f'<text x="14" y="{y0 + 28}" font-size="11" fill="{MUTED}">{escape(sub)}</text>')
+        y0 = 6 + p * PH
+        o.append(f'<text x="14" y="{y0 + 14}" font-size="13" font-weight="600" fill="{TEXT}">{esc(title)}</text>')
+        o.append(f'<text x="14" y="{y0 + 28}" font-size="11" fill="{TEXT2}">{esc(sub)}</text>')
         ry0 = y0 + 40
         bottom = ry0 + len(rows) * (BH + RG) - RG + 6
         for t in (0, 50, 100):
             gx = LEFT + BAR_W * t / 100
             o.append(f'<line x1="{gx:.1f}" y1="{ry0 - 4}" x2="{gx:.1f}" y2="{bottom}" stroke="{GRID}" stroke-width="1"/>')
-            o.append(f'<text x="{gx:.1f}" y="{bottom + 12}" font-size="10" text-anchor="middle" fill="{MUTED}">{t}%</text>')
+            o.append(f'<text x="{gx:.1f}" y="{bottom + 12}" font-size="10" text-anchor="middle" fill="{TEXT2}">{t}%</text>')
         for i, (name, key, colour, hollow) in enumerate(rows):
             r = res[key]
             y = ry0 + i * (BH + RG)
             v = f(r)
             w = BAR_W * v
-            o.append(f'<text x="{LEFT - 8}" y="{y + BH / 2 + 4}" font-size="11.5" text-anchor="end" fill="{INK}">{escape(name)}</text>')
+            o.append(f'<text x="{LEFT - 8}" y="{y + BH / 2 + 4}" font-size="11.5" text-anchor="end" fill="{TEXT}">{esc(name)}</text>')
             if hollow:
-                o.append(f'<rect x="{LEFT + 1}" y="{y + 1}" width="{max(w - 2, 1):.1f}" height="{BH - 2}" fill="#ffffff" stroke="{colour}" stroke-width="2"/>')
+                o.append(f'<rect x="{LEFT + 1}" y="{y + 1}" width="{max(w - 2, 1):.1f}" height="{BH - 2}" fill="{SURFACE}" stroke="{colour}" stroke-width="2"><title>{esc(name)}: {100 * v:.1f}% ({lab(r)})</title></rect>')
             else:
-                o.append(f'<rect x="{LEFT}" y="{y}" width="{w:.1f}" height="{BH}" fill="{colour}"/>')
-            o.append(f'<text x="{LEFT + w + 5:.1f}" y="{y + BH / 2 + 4}" font-size="11" fill="{INK}">{100 * v:.1f}% ({lab(r)})</text>')
-    fy = TOP + len(panels) * PH + 6
+                o.append(f'<rect x="{LEFT}" y="{y}" width="{w:.1f}" height="{BH}" fill="{colour}"><title>{esc(name)}: {100 * v:.1f}% ({lab(r)})</title></rect>')
+            o.append(f'<text x="{LEFT + w + 5:.1f}" y="{y + BH / 2 + 4}" font-size="11" fill="{TEXT}">{100 * v:.1f}% ({lab(r)})</text>')
     a, b, c = res["A0 consultant, corrected"], res["B direct SQL"], res["B+ctx direct SQL + context"]
-    o += [f'<text x="14" y="{fy + 8}" font-size="10.5" fill="{MUTED}">Arms publish different subsets of the cases, so the wrong share</text>',
-          f'<text x="14" y="{fy + 22}" font-size="10.5" fill="{MUTED}">compares different cases: it describes, it does not explain.</text>',
-          f'<text x="14" y="{fy + 40}" font-size="10.5" fill="{MUTED}">After correction: coverage {100 * a["publication_coverage"]:.1f}%, wrong share {100 * a["wrong_share_of_published"]:.1f}%</text>',
-          f'<text x="14" y="{fy + 54}" font-size="10.5" fill="{MUTED}">(direct SQL {100 * b["wrong_share_of_published"]:.1f}%, with context {100 * c["wrong_share_of_published"]:.1f}%).</text>',
-          f'<text x="14" y="{fy + 68}" font-size="10.5" fill="{MUTED}">Formulas: DERIVED_METRICS_QB_V130.md</text>',
-          "</svg>"]
-    (OUT / "fig11_quality_coverage_cost.svg").write_text("\n".join(o) + "\n")
+    desc = (f"Datasets published, correct datasets delivered and wrong share of published datasets, by architecture. v1.3.0, live model (Qwen3.8-27B BF16), {n} cases per arm, one run per "
+            "case, scripted analyst, synthetic data. The consultant is shown as first scored (hollow bar, the pre-registered result) and after the harness correction. The wrong share "
+            "compares different published subsets: it describes, it does not explain. After correction the consultant published "
+            f"{100 * a['publication_coverage']:.1f}% of the cases and {100 * a['wrong_share_of_published']:.1f}% of what it published was wrong, against {100 * b['wrong_share_of_published']:.1f}% "
+            f"for schema-only SQL and {100 * c['wrong_share_of_published']:.1f}% for SQL with context. Evidence class: LIVE REAL MODEL (v1.3.0); arithmetic on published counts, not a new measurement. "
+            "Source: evaluation/data/question_bank_v130.json via evaluation/tools/derive_qb_metrics.py; formulas in docs/evidence/DERIVED_METRICS_QB_V130.md.")
+    write("fig11_quality_coverage_cost", W, H, "Datasets published, correct datasets delivered and wrong share of published datasets (308 cases)", desc, o)
 
 
+# ---------------------------------------------------------------- fig12: status by fill and outline only
 def box_shape(x, y, w, h, kind):
     if kind == "solid":
-        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#1f6f8b" stroke="#1f6f8b" stroke-width="2"/>'
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#3d3d3d" stroke="#3d3d3d" stroke-width="2"/>'
     if kind == "partial":
-        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#e8f1f4" stroke="#1f6f8b" stroke-width="2"/>'
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#ffffff" stroke="#666666" stroke-width="2" stroke-dasharray="6 4"/>'
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#e9ebee" stroke="#4d4d4d" stroke-width="2"/>'
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{SURFACE}" stroke="#6b6b6b" stroke-width="2" stroke-dasharray="6 4"/>'
 
 
 def fig12():
-    W, H = 1120, 760
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" {FONT} role="img" aria-label="Design diagram: implemented and evaluated components, implemented but incompletely qualified components, and proposed production infrastructure">',
-         '<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>',
-         f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-         f'<text x="20" y="28" font-size="17" font-weight="bold" fill="{INK}">From research prototype to a deployable service: what exists and what is proposed</text>',
-         f'<text x="20" y="48" font-size="12" fill="{MUTED}">Design diagram, no measurement. Dashed boxes are proposals: they do not exist in this repository and have not been built, tested or evaluated.</text>']
-    leg = [("EVALUATED", "Implemented and evaluated", "solid"), ("PARTIAL", "Implemented, not fully qualified", "partial"), ("PROPOSED", "Proposed, not built", "proposed")]
-    for i, (tag, text, kind) in enumerate(leg):
+    W, H = 1120, 700
+    o = ['<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>']
+    leg = [("Implemented and evaluated", "solid"), ("Implemented, not fully qualified", "partial"), ("Proposed, not built", "proposed")]
+    for i, (text, kind) in enumerate(leg):
         lx = 20 + i * 300
-        o.append(box_shape(lx, 62, 28, 16, kind))
-        o.append(f'<text x="{lx + 38}" y="75" font-size="12" fill="{INK}">{escape(text)}</text>')
+        o.append(box_shape(lx, 14, 28, 16, kind))
+        o.append(f'<text x="{lx + 38}" y="27" font-size="12" fill="{TEXT}">{esc(text)}</text>')
 
     def B(x, y, w, h, title, sub, kind, tag=None):
         s = [box_shape(x, y, w, h, kind)]
         col = "#ffffff" if kind == "solid" else INK
-        s.append(f'<text x="{x + 10}" y="{y + 20}" font-size="12.5" font-weight="bold" fill="{col}">{escape(title)}</text>')
+        s.append(f'<text x="{x + 10}" y="{y + 20}" font-size="12.5" font-weight="600" fill="{col}">{esc(title)}</text>')
         for j, line in enumerate(sub):
-            s.append(f'<text x="{x + 10}" y="{y + 37 + j * 14}" font-size="11" fill="{col}">{escape(line)}</text>')
+            s.append(f'<text x="{x + 10}" y="{y + 37 + j * 14}" font-size="11" fill="{col}">{esc(line)}</text>')
         label = {"solid": "EVALUATED", "partial": "PARTIAL", "proposed": "PROPOSED"}[kind] if tag is None else tag
-        s.append(f'<text x="{x + w - 8}" y="{y + h - 8}" font-size="9.5" font-weight="bold" text-anchor="end" fill="{col}" opacity="0.85">{label}</text>')
+        s.append(f'<text x="{x + w - 8}" y="{y + h - 8}" font-size="9.5" font-weight="600" text-anchor="end" fill="{col}" opacity="0.85">{label}</text>')
         return "\n".join(s)
 
     def arrow(x1, y1, x2, y2, dashed=False, both=False):
@@ -122,89 +133,84 @@ def fig12():
         ms = ' marker-start="url(#a)"' if both else ""
         return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#444" stroke-width="1.5"{dash} marker-end="url(#a)"{ms}/>'
 
-    # row 1: edge. Observability is cross-cutting, drawn top right
-    o.append(B(20, 100, 190, 74, "Analyst browser", ["Streamlit UI; driven only by", "scripted journeys so far"], "partial"))
-    o.append(B(260, 100, 220, 74, "Identity, TLS ingress", ["Authenticated principal, TLS,", "identity passed to every layer"], "proposed"))
-    o.append(B(530, 100, 250, 74, "API gateway", ["Admission control, rate limits,", "per-principal quotas, load shedding"], "proposed"))
-    o.append(B(830, 100, 270, 74, "Observability and alerting", ["P50/P95/P99, queue depth, wrong-publication", "and approval-integrity monitors"], "proposed"))
-    o.append(arrow(210, 137, 258, 137)); o.append(arrow(480, 137, 528, 137)); o.append(arrow(780, 137, 828, 137, True))
-    # row 2: orchestration with its state store (left) and the model endpoint (right)
-    o.append(B(20, 230, 190, 108, "Durable state store", ["Sessions, plans, single-use", "approvals; survives restart;", "shared by replicas. Today:", "process memory"], "proposed"))
-    o.append(B(260, 230, 520, 108, "Consultation orchestration (one process today)", ["Typed plan, versioned intent, deterministic compile, approval binding,", "plan-derived verification scope. State, approvals and sessions are in memory;", "the principal is configured, not authenticated. Local limiter on database statements only."], "partial"))
-    o.append(arrow(210, 284, 258, 284, True, True))
-    o.append(arrow(655, 174, 655, 228))
-    o.append(B(830, 230, 270, 108, "LLM inference endpoint", ["vLLM, one shared GPU. Measured live", "at 1 to 8 consultations in flight.", "Called directly by the orchestration;", "endpoint trust and data policy: owner's."], "partial"))
-    o.append(arrow(780, 284, 828, 284, False, True))
-    o.append(B(830, 362, 270, 74, "Inference gateway", ["Would sit in front of the endpoint:", "queue, timeout budgets, cancellation"], "proposed"))
-    o.append(arrow(965, 338, 965, 360, True))
-    # row 3: execution
-    o.append(B(20, 400, 220, 108, "Approval-bound gateway", ["One door to source data;", "exact-statement approval,", "single use; refuses without a grant"], "solid"))
-    o.append(B(280, 400, 220, 108, "Read-only execution", ["Dedicated read-only role,", "statement timeout, row cap,", "function allowlist"], "solid"))
-    o.append(B(540, 400, 240, 108, "Verification", ["Plan-derived scope; checks the rows", "against the confirmed plan; withholds", "on failure. Not a semantic check."], "solid"))
-    o.append(arrow(290, 338, 130, 398)); o.append(arrow(240, 454, 278, 454)); o.append(arrow(500, 454, 538, 454))
-    o.append(B(20, 548, 220, 74, "PostgreSQL (governed)", ["Synthetic data in every evaluation;", "10.0 M aggregate rows tested"], "solid"))
-    o.append(arrow(390, 508, 150, 546, False, True))
-    o.append(B(280, 548, 220, 74, "Query cost control", ["Plan cost limits, per-role", "resource groups, replica routing"], "proposed"))
-    o.append(B(540, 548, 240, 74, "Secure artifact delivery", ["Signed, expiring downloads;", "dataset.csv, query.sql, specification.json"], "proposed"))
-    o.append(arrow(660, 508, 660, 546, True))
-    o.append(B(830, 470, 270, 74, "Tamper-evident audit sink", ["Today: local JSONL, not tamper-evident;", "identity, approval and read records"], "proposed"))
-    o.append(arrow(780, 454, 828, 494, True))
-    o.append(B(20, 662, 520, 74, "Semantic catalog and regression pipeline", ["Reviewed semantic layer, schema-change detection, semantic regression suite,", "canary comparison against a fixed question bank before a catalog or model change ships"], "proposed"))
-    o.append(B(580, 662, 520, 74, "Offline evaluation harnesses (this repository)", ["Question-bank, data-plane, control-plane and live-workflow harnesses; the", "evidence a release gate would reuse. Evaluated on V1.2.1 and v1.3.0 only."], "solid", "EVALUATED"))
-    o.append("</svg>")
-    (OUT / "fig12_production_architecture.svg").write_text("\n".join(o) + "\n")
+    dy = -48                                   # the title block of the earlier layout is gone: shift everything up
+    def Y(v):
+        return v + dy
+    o.append(B(20, Y(100), 190, 74, "Analyst browser", ["Streamlit UI; driven only by", "scripted journeys so far"], "partial"))
+    o.append(B(260, Y(100), 220, 74, "Identity, TLS ingress", ["Authenticated principal, TLS,", "identity passed to every layer"], "proposed"))
+    o.append(B(530, Y(100), 250, 74, "API gateway", ["Admission control, rate limits,", "per-principal quotas, load shedding"], "proposed"))
+    o.append(B(830, Y(100), 270, 74, "Observability and alerting", ["P50/P95/P99, queue depth, wrong-publication", "and approval-integrity monitors"], "proposed"))
+    o.append(arrow(210, Y(137), 258, Y(137))); o.append(arrow(480, Y(137), 528, Y(137))); o.append(arrow(780, Y(137), 828, Y(137), True))
+    o.append(B(20, Y(230), 190, 108, "Durable state store", ["Sessions, plans, single-use", "approvals; survives restart;", "shared by replicas. Today:", "process memory"], "proposed"))
+    o.append(B(260, Y(230), 520, 108, "Consultation orchestration (one process today)", ["Typed plan, versioned intent, deterministic compile, approval binding,", "plan-derived verification scope. State, approvals and sessions are in memory;", "the principal is configured, not authenticated. Local limiter on database statements only."], "partial"))
+    o.append(arrow(210, Y(284), 258, Y(284), True, True))
+    o.append(arrow(655, Y(174), 655, Y(228)))
+    o.append(B(830, Y(230), 270, 108, "LLM inference endpoint", ["vLLM, one shared GPU. Measured live", "at 1 to 8 consultations in flight.", "Called directly by the orchestration;", "endpoint trust and data policy: owner's."], "partial"))
+    o.append(arrow(780, Y(284), 828, Y(284), False, True))
+    o.append(B(830, Y(362), 270, 74, "Inference gateway", ["Would sit in front of the endpoint:", "queue, timeout budgets, cancellation"], "proposed"))
+    o.append(arrow(965, Y(338), 965, Y(360), True))
+    o.append(B(20, Y(400), 220, 108, "Approval-bound gateway", ["One door to source data;", "exact-statement approval,", "single use; refuses without a grant"], "solid"))
+    o.append(B(280, Y(400), 220, 108, "Read-only execution", ["Dedicated read-only role,", "statement timeout, row cap,", "function allowlist"], "solid"))
+    o.append(B(540, Y(400), 240, 108, "Verification", ["Plan-derived scope; checks the rows", "against the confirmed plan; withholds", "on failure. Not a semantic check."], "solid"))
+    o.append(arrow(290, Y(338), 130, Y(398))); o.append(arrow(240, Y(454), 278, Y(454))); o.append(arrow(500, Y(454), 538, Y(454)))
+    o.append(B(20, Y(548), 220, 74, "PostgreSQL (governed)", ["Synthetic data in every evaluation;", "10.0 M aggregate rows tested"], "solid"))
+    o.append(arrow(390, Y(508), 150, Y(546), False, True))
+    o.append(B(280, Y(548), 220, 74, "Query cost control", ["Plan cost limits, per-role", "resource groups, replica routing"], "proposed"))
+    o.append(B(540, Y(548), 240, 74, "Secure artifact delivery", ["Signed, expiring downloads;", "dataset.csv, query.sql, specification.json"], "proposed"))
+    o.append(arrow(660, Y(508), 660, Y(546), True))
+    o.append(B(830, Y(470), 270, 74, "Tamper-evident audit sink", ["Today: local JSONL, not tamper-evident;", "identity, approval and read records"], "proposed"))
+    o.append(arrow(780, Y(454), 828, Y(494), True))
+    o.append(B(20, Y(662), 520, 74, "Semantic catalog and regression pipeline", ["Reviewed semantic layer, schema-change detection, semantic regression suite,", "canary comparison against a fixed question bank before a catalog or model change ships"], "proposed"))
+    o.append(B(580, Y(662), 520, 74, "Offline evaluation harnesses (this repository)", ["Question-bank, data-plane, control-plane and live-workflow harnesses; the", "evidence a release gate would reuse. Evaluated on V1.2.1 and v1.3.0 only."], "solid", "EVALUATED"))
+    desc = ("From research prototype to a deployable service: what exists and what is proposed. Dashed boxes are proposals: they do not exist in this repository and have not been built, "
+            "tested or evaluated. Status is shown by fill and outline and stated in each box. Today the orchestration holds sessions, plans and approvals in process memory, the principal is "
+            "configured, and the only limiter bounds database statements per process (docs/PRODUCTION_READINESS.md section 2.1). Evidence class: DESIGN DIAGRAM: NO MEASUREMENT. "
+            "Source: docs/PRODUCTION_READINESS.md, docs/guide/SECURITY.md, nl2sql/qa/engine.py.")
+    write("fig12_production_architecture", W, H, "Implemented and evaluated, implemented but not fully qualified, and proposed components of a deployable service", desc, o)
 
 
+# ---------------------------------------------------------------- fig13: concept colours of the architecture diagrams
 def fig13():
-    """A narrow, vertical architecture overview: readable at phone width. The detailed component figure remains available."""
-    W, H = 430, 500
-    IB, IS = "#2370cd", "#eaf1fb"
-    EB, ES = "#1b7f4b", "#e8f4ee"
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" {FONT} role="img" aria-label="Architecture overview: a model interprets, a confirmed contract crosses, deterministic code executes and verifies">',
-         '<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>',
-         f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-         f'<text x="14" y="24" font-size="15" font-weight="bold" fill="{INK}">Interpretation and execution are separate</text>',
-         f'<text x="14" y="42" font-size="11" fill="{MUTED}">Design diagram, no measurement.</text>']
+    W, H = 430, 356
+    o = ['<defs><marker id="ah" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7.2" refY="4" orient="auto-start-reverse"><path d="M0,0.6 L7.6,4 L0,7.4 Z" fill="' + LINE + '"/></marker></defs>']
 
-    def box(y, h, fill, stroke, head, lines, head_fill):
-        s = [f'<rect x="14" y="{y}" width="402" height="{h}" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="2"/>',
-             f'<rect x="14" y="{y}" width="402" height="26" rx="8" fill="{head_fill}"/>',
-             f'<text x="26" y="{y + 18}" font-size="12.5" font-weight="bold" fill="#ffffff">{escape(head)}</text>']
+    def box(y, h, kind, head, lines):
+        stroke, fill = KIND[kind]
+        s = [f'<rect x="14" y="{y}" width="402" height="{h}" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>',
+             f'<text x="26" y="{y + 22}" font-size="13" font-weight="600" fill="{INK}">{esc(head)}</text>']
         for i, ln in enumerate(lines):
-            s.append(f'<text x="26" y="{y + 46 + i * 18}" font-size="12" fill="{INK}">{escape(ln)}</text>')
+            s.append(f'<text x="26" y="{y + 44 + i * 18}" font-size="12" fill="{BODY}">{esc(ln)}</text>')
         return "\n".join(s)
 
-    def arrow(x, y1, y2, label=None):
-        s = [f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>']
+    def arrow(y1, y2, label=None):
+        s = [f'<line x1="215" y1="{y1}" x2="215" y2="{y2}" stroke="{LINE}" stroke-width="1.5" marker-end="url(#ah)"/>']
         if label:
-            s.append(f'<text x="{x + 8}" y="{(y1 + y2) / 2 + 4}" font-size="11" fill="{MUTED}">{escape(label)}</text>')
+            s.append(f'<text x="223" y="{(y1 + y2) / 2 + 4}" font-size="11" fill="{MUTED}">{esc(label)}</text>')
         return "\n".join(s)
 
-    o.append(f'<rect x="14" y="56" width="402" height="40" rx="8" fill="#ffffff" stroke="#999" stroke-width="1.5"/>')
-    o.append(f'<text x="26" y="73" font-size="12.5" font-weight="bold" fill="{INK}">Analyst</text>')
-    o.append(f'<text x="26" y="89" font-size="11.5" fill="{INK}">states an objective, reviews the plan, confirms, approves</text>')
-    o.append(arrow(215, 96, 112))
-    o.append(box(112, 112, IS, IB, "INTERPRETATION: a model proposes", [
+    o.append(box(8, 52, "human", "Analyst", ["states an objective, reviews the plan, confirms, approves"]))
+    o.append(arrow(60, 76))
+    o.append(box(76, 112, "model", "Interpretation: a model proposes", [
         "Conversation: questions, options, revisions",
         "Structured plan: population, grain, columns,",
         "   each tied to the analyst's own words",
-        "Versioned intent: only the analyst confirms"], IB))
-    o.append(arrow(215, 224, 252, "confirmed contract"))
-    o.append(box(252, 170, ES, EB, "EXECUTION: deterministic code", [
+        "Versioned intent: only the analyst confirms"]))
+    o.append(arrow(188, 216, "confirmed contract"))
+    o.append(box(216, 132, "code", "Execution: deterministic code", [
         "1  Compile the SQL with reviewed operators (no model SQL)",
         "2  Approve the exact statement (single use)",
         "3  Run read-only (timeout, row limit)",
         "4  Verify the rows against the confirmed plan",
-        "5  Deliver dataset.csv, query.sql, specification.json"], EB))
-    o.append(f'<text x="14" y="{440}" font-size="11" fill="{MUTED}">One audit record per statement. Verification checks the plan, not</text>')
-    o.append(f'<text x="14" y="{455}" font-size="11" fill="{MUTED}">whether the plan captures the analyst\'s intent. Model-written SQL</text>')
-    o.append(f'<text x="14" y="{470}" font-size="11" fill="{MUTED}">exists only as an opt-in, approval-gated experimental route.</text>')
-    o.append("</svg>")
-    (OUT / "fig13_architecture_overview.svg").write_text("\n".join(o) + "\n")
+        "5  Deliver dataset.csv, query.sql, specification.json"]))
+    desc = ("Architecture overview: interpretation and execution are separate. A model proposes a structured plan from the conversation; the analyst confirms a versioned contract; deterministic "
+            "code compiles the SQL with reviewed operators, the analyst approves the exact statement (single use), it runs read-only with a timeout and row limit, the delivered rows are verified "
+            "against the confirmed plan, and the dataset, the SQL and the specification are delivered. One audit record per statement. Verification checks the plan, not whether the plan captures "
+            "the analyst's intent. Model-written SQL exists only as an opt-in, approval-gated experimental route. Colour shows who acts (analyst, model, deterministic code), as in fig0 and fig0b. "
+            "Evidence class: DESIGN DIAGRAM: NO MEASUREMENT. Design as in the frozen V1.2.1 runtime and v1.3.0; detailed component diagrams: fig0 and fig0b.")
+    write("fig13_architecture_overview", W, H, "Interpretation and execution are separate", desc, o)
 
 
 if __name__ == "__main__":
     fig11()
     fig12()
     fig13()
-    print("wrote figures/editorial/fig11_quality_coverage_cost.svg, fig12_production_architecture.svg and fig13_architecture_overview.svg")

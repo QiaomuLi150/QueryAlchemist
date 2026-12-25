@@ -76,7 +76,7 @@ Every figure of the article, with the statement of what it asks, under what cond
 
 ## Figure 7: Quality, coverage and what was published
 
-- File: `../../figures/editorial/fig11_quality_coverage_cost.svg` (also used in the root README)
+- File: `../../figures/editorial/fig11_quality_coverage_cost.png` (also `.svg` and `.pdf`; also used in the root README)
 - Question: After the harness correction, how many datasets did each architecture publish, how many of the cases did it deliver correctly, and what share of what it published was wrong?
 - Conditions: v1.3.0, Qwen3.8-27B BF16, one run per case, scripted analyst, synthetic data; the consultant is shown as first scored (hollow bar) and corrected. Drawn as three stacked panels about 430 px wide so that it stays legible on a phone
 - Unit and denominator: share of the 308 cases (published datasets, correct deliveries) or share of published datasets (wrong share)
@@ -301,22 +301,22 @@ Every figure of the article, with the statement of what it asks, under what cond
 
 ## Production architecture: what exists and what is proposed
 
-- File: `../../figures/editorial/fig12_production_architecture.svg` (used in `docs/PRODUCTION_READINESS.md`)
+- File: `../../figures/editorial/fig12_production_architecture.png` (also `.svg` and `.pdf`; used in `docs/PRODUCTION_READINESS.md`)
 - Question: Which parts of a deployable service are implemented and evaluated, which are implemented but not fully qualified, and which are only proposed?
 - Conditions: design as implemented in v1.3.0, plus proposed components; no measurement
 - Unit and denominator: not applicable
 - Tested range: not applicable
-- Evidence class: design diagram: no measurement; each box states its status in words as well as by fill and outline (solid fill: evaluated; light fill: partial; dashed outline: proposed)
+- Evidence class: design diagram: no measurement; each box states its status in words as well as by fill and outline (dark fill: evaluated; light grey fill with a solid outline: partial; dashed outline: proposed; no hue, because hue means an actor in the architecture diagrams)
 - Principal observation: the evaluated components are the approval-bound gateway, read-only execution, verification and the governed database path; identity, admission control, durable state, an inference gateway, secure delivery, tamper-evident audit and observability are proposals that do not exist in this repository
 - Source: evaluation/tools/make_editorial_figures.py; docs/PRODUCTION_READINESS.md section 3
 
 ## Architecture overview (root README)
 
-- File: `../../figures/editorial/fig13_architecture_overview.svg`
+- File: `../../figures/editorial/fig13_architecture_overview.png` (also `.svg` and `.pdf`; used in the root README)
 - Question: What is the architecture in one glance, readable on a phone?
 - Conditions: design as implemented in the frozen V1.2.1 runtime and v1.3.0; no measurement
 - Unit and denominator: not applicable
 - Tested range: not applicable
 - Evidence class: design diagram: no measurement
 - Principal observation: a model proposes a structured plan; the analyst confirms a versioned contract; deterministic code compiles the SQL, the analyst approves the exact statement, it runs read-only, the rows are verified against the confirmed plan and delivered; verification checks the plan, not the analyst's intent. The detailed component figure (`figures/article1/a1_architecture_article.png`, Article 1 Figure 1) is kept and linked from the README
-- Source: evaluation/tools/make_editorial_figures.py; content as the detailed figure and docs/guide/ARCHITECTURE_GUIDE.md
+- Source: evaluation/tools/make_editorial_figures.py; content as the detailed figures (fig0, fig0b; `figures/CAPTIONS.md`) and docs/guide/ARCHITECTURE_GUIDE.md. Colour shows who acts (analyst, model, deterministic code), as in those figures

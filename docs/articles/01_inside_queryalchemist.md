@@ -230,7 +230,7 @@ Three arms answered a 308-case question bank (a sealed split of 222 cases was ru
 
 *Correct outcomes* and *correct dataset deliveries* are different counts: a correct stop is a correct outcome and delivers nothing. Coverage and the wrong share are arithmetic on these counts (formulas in the [derived-metrics note](../evidence/DERIVED_METRICS_QB_V130.md)); a published dataset is a delivery, a clarification miss or a wrong publication.
 
-![Publication coverage, correct deliveries and wrong share of published datasets, by arm](../../figures/editorial/fig11_quality_coverage_cost.svg)
+![Publication coverage, correct deliveries and wrong share of published datasets, by arm](../../figures/editorial/fig11_quality_coverage_cost.png)
 
 **Figure 7. Quality, coverage and what was published.** *Live end-to-end, v1.3.0, 308 cases.* After correction the consultant published the fewest datasets (56.5% of cases); 38.5% of what it published was wrong, against 44.7% for schema-only SQL and 31.7% for SQL with context. Conditions: one model, one run per case, scripted analyst, synthetic data. Unit: share of cases, or share of published datasets. The wrong share compares different published subsets and is descriptive.
 
