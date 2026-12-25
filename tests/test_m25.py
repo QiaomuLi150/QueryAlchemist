@@ -1,5 +1,5 @@
 """M25: the exact analytical output contract (P0), typed interval and strictness semantics with clarification handling (P1), and authorization recovery after a failed
-refresh (P2). The controls live in eval/m25/ (one implementation, also run against the frozen candidate for the before receipts); these tests assert on them.
+refresh (P2). The controls live in evaluation/experiments/m25/ (one implementation, also run against the frozen candidate for the before receipts); these tests assert on them.
 
 P0: when the user LISTS the fields they want, the dataset has those fields, the row key and the target, and nothing else: in the plan before anything is built, in the
 published dataset, its export and its follow-up surface, and verification refuses a result that has another column. Open or unestablished requests keep the plan as shown.
@@ -11,14 +11,14 @@ from decimal import Decimal
 import psycopg
 import pytest
 
-from eval.m25 import clarification as CL
-from eval.m25 import intervals as IV
-from eval.m25 import projection as PJ
-from eval.m25 import recovery as RC
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import requirements as R
-from nl2sql.m22.data import LendingDB
-from nl2sql.m22.service import Consultation, default_engine
+from evaluation.experiments.m25 import clarification as CL
+from evaluation.experiments.m25 import intervals as IV
+from evaluation.experiments.m25 import projection as PJ
+from evaluation.experiments.m25 import recovery as RC
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import requirements as R
+from nl2sql.consultant.data import LendingDB
+from nl2sql.consultant.service import Consultation, default_engine
 from tests.test_m22 import Script, changes, col, make, need
 
 

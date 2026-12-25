@@ -2,7 +2,7 @@
  "source_commit": "fdd33505765ec67db6b374878a905a2c0ecc652a",
  "source_tree": "2c4ffc4ef22ca88314dc1454cf1036a87e164197",
  "source_nl2sql_tree": "0a085e218747e17550e14f427d3ad5328d79f666",
- "note": "The hashes are those of nl2sql/ and app/ at the frozen commit; the release tag is byte-identical to it (verified at build time). main (version 1.3.0) no longer is: 19 of these files differ by a lint-only cleanup (unused imports and variables removed, no behaviour change) and nl2sql/m22/consultant.py also carries the operator guard; the files list is their SHA-256 at the frozen commit",
+ "note": "The hashes are those of nl2sql/ and app/ at the frozen commit; the release tag is byte-identical to it (verified at build time). main (version 1.3.0) no longer is: 19 of these files differ by a lint-only cleanup (unused imports and variables removed, no behaviour change) and nl2sql/m22/consultant.py also carries the operator guard; the files list is their SHA-256 at the frozen commit. After version 1.3.0 the consultant package nl2sql/m22 was renamed nl2sql/consultant and the eval/ modules moved to evaluation/experiments/; the paths below are as they were at the frozen commit.",
  "files": {
   "app/consultant_app.py": "4c3bef8f40089a1a2959f03c2ed54b6bdd3ba2a419556a5e397ecb68e90bfd34",
   "app/qa_app.py": "a1084dbf6534eaff50ce62ccbfcd1aa814cbf88e0844b4ec403df2a27b778fbe",

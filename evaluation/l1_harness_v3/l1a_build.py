@@ -3,13 +3,13 @@ messages = c._messages(text); schema = C.schema_for(allowed, versions, has_datas
 PYTHONPATH = <runtime>:<acceptance>:<overlay>; QA_TOKENIZER_DIR set. Writes l1a_request.json (the exact payload the live probe would send) and l1a_build.json (measurements)."""
 import hashlib, json, os, random, sys, tempfile, time
 from pathlib import Path
-import nl2sql, nl2sql.m22.service, tests.test_m22  # noqa: F401  (bind the arm first)
+import nl2sql, nl2sql.consultant.service, tests.test_m22  # noqa: F401  (bind the arm first)
 ACC = str(__import__("pathlib").Path(__file__).resolve().parents[2] / "evaluation" / "acceptance_not_included"); sys.path.append(ACC)
 from acceptance.e1_catalog import generate_catalog, public
 from acceptance.e1_default_path import create_tables
-from nl2sql.m22 import budget as BG, consultant as C
-from nl2sql.m22.data import LendingDB
-from nl2sql.m22.service import Consultation, default_engine
+from nl2sql.consultant import budget as BG, consultant as C
+from nl2sql.consultant.data import LendingDB
+from nl2sql.consultant.service import Consultation, default_engine
 from tests.test_m22 import Script
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 TEXT = "I want a dataset of cash loan applicants with their age in years, their income and how many credit bureau records each has (0 if none), only applicants whose repayment outcome is known."

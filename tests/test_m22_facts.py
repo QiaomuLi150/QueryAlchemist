@@ -9,10 +9,10 @@ import pandas as pd
 import psycopg
 import pytest
 
-from nl2sql.m22 import dataset as D
-from nl2sql.m22 import facts as F
-from nl2sql.m22 import service as S
-from nl2sql.m22.data import READER, LendingDB
+from nl2sql.consultant import dataset as D
+from nl2sql.consultant import facts as F
+from nl2sql.consultant import service as S
+from nl2sql.consultant.data import READER, LendingDB
 from tests.test_m22 import GOOD_SQL, ask, col, make, plan
 from tests.test_m22_restore import deliver, revise
 

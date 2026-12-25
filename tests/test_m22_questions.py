@@ -1,10 +1,10 @@
 """P1 through the consultation: scope, approval, what every answer says about itself, stale and truncated data, doubtful and hostile queries.
 Real PostgreSQL (synthetic data), scripted model."""
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import dataset as D
-from nl2sql.m22 import questions
-from nl2sql.m22.workspace import Workspace
-from nl2sql.m22.service import Consultation, default_engine
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import dataset as D
+from nl2sql.consultant import questions
+from nl2sql.consultant.workspace import Workspace
+from nl2sql.consultant.service import Consultation, default_engine
 from nl2sql.qa.session import AWAITING
 from tests.test_m22 import GOOD_SQL, Script, ask, changes, db, extracted, planned  # noqa: F401  (db is a fixture)
 

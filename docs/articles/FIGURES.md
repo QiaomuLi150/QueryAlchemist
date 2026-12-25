@@ -89,7 +89,7 @@ Every figure of the article, with the statement of what it asks, under what cond
 - Tested range: not applicable
 - Evidence class: design diagram: no measurement
 - Principal observation: compilation comes before approval; after approval the governed path adds verification, profiling, a workspace record and an export to the one statement the direct reference runs
-- Source: nl2sql/m22/dataset.py and service.py stage timers; evaluation/evidence/ep2 (statement counts)
+- Source: nl2sql/consultant/dataset.py and service.py stage timers; evaluation/evidence/ep2 (statement counts)
 
 ## Figure 2: Latency versus source volume
 
@@ -248,7 +248,7 @@ Every figure of the article, with the statement of what it asks, under what cond
 - Tested range: not applicable
 - Evidence class: design diagram: no measurement
 - Principal observation: a model turn can propose a revision but never confirm one; an approval is valid for one intent version and one exact statement
-- Source: nl2sql/m22/workspace.py, nl2sql/m22/service.py
+- Source: nl2sql/consultant/workspace.py, nl2sql/consultant/service.py
 
 ## Figure 5: A changed parameter: the plan is rebuilt and the item is held
 

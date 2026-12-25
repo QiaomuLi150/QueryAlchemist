@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 out = Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, TREE)
-from eval.m26f import matrix as MX  # noqa: E402
+from evaluation.experiments.m26f import matrix as MX  # noqa: E402
 from tests.test_m22 import need  # noqa: E402
 
 CORRECT = ("SELECT a.sk_id_curr, a.amt_income_total AS income, COUNT(b.sk_id_bureau) AS n_credits FROM hc.application a "

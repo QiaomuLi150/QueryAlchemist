@@ -20,19 +20,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd
 import streamlit as st
 
-from nl2sql.m22.access import ACCESS_UNAVAILABLE, AccessUnavailable
-from nl2sql.m22 import compile as K
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import context as CX
-from nl2sql.m22 import editing as E
-from nl2sql.m22 import dataset as D
-from nl2sql.m22 import faults
-from nl2sql.m22 import intent as I
-from nl2sql.m22 import requirements as R
-from nl2sql.m22 import wording as P
-from nl2sql.m22.data import LendingDB
-from nl2sql.m22.service import Consultation, default_engine
-from nl2sql.m22.workspace import Workspace
+from nl2sql.consultant.access import ACCESS_UNAVAILABLE, AccessUnavailable
+from nl2sql.consultant import compile as K
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import context as CX
+from nl2sql.consultant import editing as E
+from nl2sql.consultant import dataset as D
+from nl2sql.consultant import faults
+from nl2sql.consultant import intent as I
+from nl2sql.consultant import requirements as R
+from nl2sql.consultant import wording as P
+from nl2sql.consultant.data import LendingDB
+from nl2sql.consultant.service import Consultation, default_engine
+from nl2sql.consultant.workspace import Workspace
 from nl2sql.qa.config import QAConfig, configure_logging
 from nl2sql.qa.engine import LLMChat
 from nl2sql.qa.session import AWAITING, CLARIFY, DECLINED, EXPIRED, FAILED, INVALIDATED, REJECTED
@@ -45,7 +45,7 @@ st.set_page_config(page_title="QueryAlchemist - AI Data Consultant", page_icon="
                                         f"Code, evaluation and engineering articles: {REPO}"})
 CFG = QAConfig.from_env()
 configure_logging(CFG.log_level)
-_m22_log = logging.getLogger("nl2sql.m22")                    # stage timings after each approval
+_m22_log = logging.getLogger("nl2sql.consultant")                    # stage timings after each approval
 if not any(getattr(h, "_m22", False) for h in _m22_log.handlers):
     _handler = logging.StreamHandler()
     _handler._m22 = True
@@ -65,7 +65,7 @@ def _build_engine():
         dsn = db.reader_dsn
     chat = faults.wrap_chat(LLMChat(max_tokens=3000, timeout=float(os.environ.get("NL2SQL_LLM_TIMEOUT", "180"))))
     if os.environ.get("QA_LEDGER"):
-        from nl2sql.m22.ledger import MeteredChat
+        from nl2sql.consultant.ledger import MeteredChat
         chat = MeteredChat(chat, os.environ["QA_LEDGER"], "app-" + uuid.uuid4().hex[:8], os.environ.get("QA_LEDGER_PHASE", "m22.1-development"), per_trajectory=False)
     engine = faults.wrap_engine(default_engine(dsn, chat))
     engine.lending_db = db                                    # keeps the embedded server alive

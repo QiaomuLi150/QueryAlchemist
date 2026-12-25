@@ -11,9 +11,9 @@ import zipfile
 import psycopg
 import pytest
 
-from nl2sql.m22 import dataset as D
-from nl2sql.m22 import service as S
-from nl2sql.m22.data import READER, LendingDB
+from nl2sql.consultant import dataset as D
+from nl2sql.consultant import service as S
+from nl2sql.consultant.data import READER, LendingDB
 from nl2sql.qa.session import AWAITING
 from tests.pg_monitor import Monitor
 from tests.test_m22 import GOOD_SQL, ask, make, plan

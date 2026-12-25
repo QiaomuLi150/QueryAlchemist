@@ -3,7 +3,7 @@ import json, sys, time
 sys.path.insert(0, sys.argv[1])
 import common as CM
 import psycopg
-from nl2sql.m22.data import LendingDB
+from nl2sql.consultant.data import LendingDB
 tier = sys.argv[2]
 db = LendingDB(f"/tmp/qa_ep/pg_{tier}", applicants=1, unlabeled=0).start()
 pid = CM.pg_pid(db.pgdata)

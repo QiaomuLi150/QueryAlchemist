@@ -9,12 +9,12 @@ import pandas as pd
 import psycopg
 import pytest
 
-from eval.m22_4 import f2_compute as O
-from nl2sql.m22 import compile as K
-from nl2sql.m22 import dataset as D
-from nl2sql.m22 import requirements as R
-from nl2sql.m22 import scope as S
-from nl2sql.m22.data import LendingDB
+from evaluation.experiments.m22_4 import f2_compute as O
+from nl2sql.consultant import compile as K
+from nl2sql.consultant import dataset as D
+from nl2sql.consultant import requirements as R
+from nl2sql.consultant import scope as S
+from nl2sql.consultant.data import LendingDB
 from nl2sql.qa import authorization as AUTH
 from nl2sql.qa.engine import ProbeExecutor, ProbeRefused
 from tests.pg_monitor import Monitor
@@ -131,7 +131,7 @@ def test_a_relation_linked_through_a_key_brings_its_parent_into_the_scope_and_th
 def test_each_applicant_operator_equals_the_independent_oracle(db, tmp_path, case):
     column, oracle, _, _ = O.APPLICANT[case]
     c, _ = make(db, tmp_path)
-    checked, problems = __import__("nl2sql.m22.consultant", fromlist=["check_plan"]).check_plan(plan(columns=[copy.deepcopy(column)]), c.disc)
+    checked, problems = __import__("nl2sql.consultant.consultant", fromlist=["check_plan"]).check_plan(plan(columns=[copy.deepcopy(column)]), c.disc)
     assert not problems and K.unsupported(checked, c.disc) == []
     with psycopg.connect(db.reader_dsn) as pg:
         cur = pg.execute(K.compile_plan(checked, c.disc))
@@ -144,7 +144,7 @@ def test_each_applicant_operator_equals_the_independent_oracle(db, tmp_path, cas
 def test_each_grouped_operator_equals_the_independent_oracle(db, tmp_path, case):
     column, measure, _, _ = O.GROUPED[case]
     c, _ = make(db, tmp_path)
-    checked, problems = __import__("nl2sql.m22.consultant", fromlist=["check_plan"]).check_plan(plan(**O.GROUPED_PLAN, columns=[O.GKEY, copy.deepcopy(column)]), c.disc)
+    checked, problems = __import__("nl2sql.consultant.consultant", fromlist=["check_plan"]).check_plan(plan(**O.GROUPED_PLAN, columns=[O.GKEY, copy.deepcopy(column)]), c.disc)
     assert not problems and K.unsupported(checked, c.disc) == []
     with psycopg.connect(db.reader_dsn) as pg:
         cur = pg.execute(K.compile_plan(checked, c.disc))

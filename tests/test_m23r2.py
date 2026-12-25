@@ -13,11 +13,11 @@ from decimal import ROUND_DOWN, ROUND_FLOOR, Decimal
 import psycopg
 import pytest
 
-from nl2sql.m22 import canonical as N
-from nl2sql.m22 import compile as K
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import requirements as R
-from nl2sql.m22.data import LendingDB
+from nl2sql.consultant import canonical as N
+from nl2sql.consultant import compile as K
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import requirements as R
+from nl2sql.consultant.data import LendingDB
 from tests.test_m22 import col, make, plan
 from tests.test_m23 import REPLY, item
 

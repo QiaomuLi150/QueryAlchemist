@@ -13,7 +13,7 @@ import psycopg
 from psycopg import sql as pgsql
 
 from ..diag import arms as A
-from ..m22 import budget as BG
+from ..consultant import budget as BG
 from ..diag.arms6 import ARMS
 from . import authorization as AUTH
 from .sqlguard import check_functions

@@ -4,5 +4,5 @@
 transformers==5.25.1
 # playwright: only for scripts/qa_browser_qualification.py (live browser run; version not pinned here, install a current release).
 # playwright
-# tokenizers: exact request-token budget of the V1.1 candidate (nl2sql/m22/budget.py) when QA_TOKENIZER_DIR names the deployed model's tokenizer directory; without it the budget falls back to a named, calibrated estimate. Apache-2.0.
+# tokenizers: exact request-token budget of the V1.1 candidate (nl2sql/consultant/budget.py) when QA_TOKENIZER_DIR names the deployed model's tokenizer directory; without it the budget falls back to a named, calibrated estimate. Apache-2.0.
 tokenizers==0.22.2

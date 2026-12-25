@@ -2,11 +2,11 @@
 import psycopg
 import pytest
 
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import dataset as D
-from nl2sql.m22 import views
-from nl2sql.m22.data import READER, LendingDB
-from nl2sql.m22.service import Consultation, default_engine
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import dataset as D
+from nl2sql.consultant import views
+from nl2sql.consultant.data import READER, LendingDB
+from nl2sql.consultant.service import Consultation, default_engine
 from nl2sql.qa.engine import introspect
 from tests.test_m22 import Script, col, plan
 

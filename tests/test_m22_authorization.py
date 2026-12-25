@@ -5,7 +5,7 @@ import threading
 import psycopg
 import pytest
 
-from nl2sql.m22.data import READER, LendingDB
+from nl2sql.consultant.data import READER, LendingDB
 from nl2sql.qa import authorization as AUTH
 from nl2sql.qa.engine import ProbeExecutor, ProbeRefused, RefusedSQL
 from nl2sql.qa.session import AWAITING, FAILED, PUBLISHED, REVISED, ApprovalError, ProviderError

@@ -156,7 +156,7 @@ def make_ep1_ledger(K, led_path, arm):
 
 
 def run_a0_case(case, db, mon, chat, led, K, S, run_dir, out_dir, run_id, base_t):
-    from nl2sql.m22.service import Consultation, default_engine
+    from nl2sql.consultant.service import Consultation, default_engine
     engine = default_engine(db.reader_dsn, chat)
     mon.mark()
     c = Consultation(engine, principal=f"ep1_a0_{case['id'].lower().replace('-', '_')}", state_dir=run_dir / "state", audit_dir=out_dir / "audit" / run_id, operators=True)
@@ -237,7 +237,7 @@ def run_a0_case(case, db, mon, chat, led, K, S, run_dir, out_dir, run_id, base_t
 
 def run_a1_case(case, db, mon, chat, led, K, run_dir, run_id):
     import psycopg
-    from nl2sql.m22.service import Consultation, default_engine
+    from nl2sql.consultant.service import Consultation, default_engine
     mon.mark()
     disc = Consultation(default_engine(db.reader_dsn, chat), principal=f"ep1_a1_{case['id'].lower().replace('-', '_')}", state_dir=run_dir / "state", operators=True).disc
     sreads = source_reads(mon.statements())
@@ -331,7 +331,7 @@ def run_worker(args):
     sys.path.insert(0, str(V3H))
     import l1_common as K
     import l1_score as S
-    from nl2sql.m22 import budget as BG
+    from nl2sql.consultant import budget as BG
     from nl2sql.qa.engine import LLMChat
     from tests.pg_monitor import Monitor
 

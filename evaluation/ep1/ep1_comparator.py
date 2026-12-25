@@ -56,7 +56,7 @@ def relations(sql):
 
 
 def run_consultation(cons, chat, db, prov, monitor, out, wl_id, authorized, limit):
-    from nl2sql.m22.service import Consultation, default_engine
+    from nl2sql.consultant.service import Consultation, default_engine
     prov.traj, led = cons["id"], prov.led
     before = led.totals()
     led.cons = {**CONS_LIMITS, "base": before}
@@ -170,7 +170,7 @@ def main():
     a = ap.parse_args()
     CONS_LIMITS.update(calls=a.cons_calls, seconds=a.cons_seconds)
     ident = K.bind_arm("V121", a.arm_path)
-    from nl2sql.m22 import budget as BG
+    from nl2sql.consultant import budget as BG
     from nl2sql.qa.engine import LLMChat
     wl = json.load(open(a.workload))
     wl_sha = K.sha(open(a.workload, "rb").read())

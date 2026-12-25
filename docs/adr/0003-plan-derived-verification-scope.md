@@ -6,7 +6,7 @@ Status: accepted (retrospective record; the decision was taken during developmen
 Verification reads (population counts, reference recomputation, timing) are auxiliary yet read the source. If they read more than the approval covers, verification becomes a disclosure channel for derived information.
 
 ## Decision
-The gateway rewrites each verification statement into the **analytical scope of the confirmed plan** (`nl2sql/m22/scope.py`): the approved population; for history relations the rows satisfying at least one confirmed condition; for linking parents only rows that link something in scope; refuse when scope cannot be stated. A direct source question gets no scope: the approved statement runs alone and is not verified.
+The gateway rewrites each verification statement into the **analytical scope of the confirmed plan** (`nl2sql/consultant/scope.py`): the approved population; for history relations the rows satisfying at least one confirmed condition; for linking parents only rows that link something in scope; refuse when scope cannot be stated. A direct source question gets no scope: the approved statement runs alone and is not verified.
 
 ## Alternatives considered
 - *Infer scope from the approved SQL* (statement-derived scope): withdrawn after it failed on joins, relationship membership and PostgreSQL relation modifiers (`ONLY`, `TABLESAMPLE`).

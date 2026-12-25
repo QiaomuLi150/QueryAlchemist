@@ -24,7 +24,7 @@ Through conversation, QueryAlchemist helps a data scientist turn an evolving mod
 
 [Problem](#the-problem) · [Contributions](#engineering-contributions) · [Architecture](#architecture) · [Results](#evaluation-highlights) · [Articles](#engineering-articles) · [Repo map](#repository-map) · [Demo](#application-demonstration) · [Quick start](#quick-start-and-reproduction) · [Limitations](#scope-and-limitations)
 
-**Stack:** Python 3.12 · PostgreSQL 16 (read-only role, embedded via pgserver for tests) · Streamlit · any OpenAI-compatible LLM endpoint (vLLM serving Qwen3.8-27B in the evaluations) · sqlglot · pydantic · pytest (1,889 tests in CI).
+**Stack:** Python 3.12 · PostgreSQL 16 (read-only role, embedded via pgserver for tests) · Streamlit · any OpenAI-compatible LLM endpoint (vLLM serving Qwen3.8-27B in the evaluations) · sqlglot · pydantic · pytest (1,890 tests in CI).
 
 ## The problem
 
@@ -106,12 +106,11 @@ The [articles page](docs/articles/README.md) lists all four; every number in the
 | Where | What it holds |
 |---|---|
 | [`app/`](app/) | The Streamlit interfaces: [`consultant_app.py`](app/consultant_app.py) is the product; `qa_app.py` is the earlier single-question interface |
-| [`nl2sql/m22/`](nl2sql/m22/) | The consultant: typed actions (`consultant.py`, `service.py`), plan versions (`workspace.py`), reviewed SQL operators (`compile.py`), the verifier (`verify.py`). `m22` is a development milestone label |
+| [`nl2sql/consultant/`](nl2sql/consultant/) | The consultant: typed actions (`consultant.py`, `service.py`), plan versions (`workspace.py`), reviewed SQL operators (`compile.py`), the verifier (`verify.py`) |
 | [`nl2sql/qa/`](nl2sql/qa/) | The approval-bound execution gateway beneath it: guarded SQL, approvals bound to the exact statement, authorization |
-| `nl2sql/m15ir.py`, `m20/`, `m21/`, `diag/` | Research code from earlier milestones (context, retrieval and repair studies), behind flags and not used by default |
-| [`tests/`](tests/) | The offline suite: 1,889 tests collected on `main`, 1,886 passing and 3 skipped for documented reasons, on embedded PostgreSQL with no model; it runs in CI |
-| [`evaluation/`](evaluation/) | The evaluation: harnesses, workloads, raw receipts, report generators and the register and claim-matrix tools |
-| [`eval/`](eval/) | Experiment modules from development milestones that the tests import; not the evaluation |
+| `nl2sql/diag/`, `m20/`, `m21/`, `canon.py`, `m15ir.py` | Modules from earlier milestones that the consultant and the gateway still build on: the SQL-writing arms and checks, SQL verification and repair, and stage timing. Some arms in them are opt-in by flag. [`nl2sql/README.md`](nl2sql/README.md) says which is which |
+| [`tests/`](tests/) | The offline suite: 1,890 tests collected on `main`, 1,887 passing and 3 skipped for documented reasons, on embedded PostgreSQL with no model; it runs in CI |
+| [`evaluation/`](evaluation/README.md) | The evaluation: harnesses, workloads, raw receipts, report generators, the register and claim-matrix tools, and in `experiments/` the milestone experiment modules that the tests import |
 | [`demo/`](demo/), [`scripts/`](scripts/) | Scripted demonstrations; helper and release scripts |
 | [`docs/`](docs/README.md) | Decision records, articles, evaluation reports, evidence, guides and the [project history](docs/PROJECT_HISTORY.md) |
 | [`figures/`](figures/) | Figures with their verification receipt |
@@ -148,7 +147,7 @@ python scripts/release/demo_offline.py A   # interactive: the journey shown abov
 python -m pytest -q tests/test_v121_corrections.py
 ```
 
-Run as a non-root user; nothing above needs a GPU or a model (the model-backed configuration needs an OpenAI-compatible endpoint you provide: [`INSTALL.md`](docs/guide/INSTALL.md)). `app/` and `nl2sql/` are no longer byte-identical to the frozen V1.2.1 runtime (commit `fdd33505765ec67db6b374878a905a2c0ecc652a`): version 1.3.0 on `main` adds a lint-only cleanup (19 files, no behaviour change) and an operator guard in `nl2sql/m22/consultant.py` that stops a plan column asking to divide one column by another; the release tag is byte-identical to the frozen commit ([`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json)); held-out references are not distributed. The reproduction guide, by tier, is [`docs/REPRODUCE.md`](docs/REPRODUCE.md). The evaluation harness checks those frozen-runtime hashes, so run it from the source archive of the release tag `v1.2.1-research-prototype`, not from `main`.
+Run as a non-root user; nothing above needs a GPU or a model (the model-backed configuration needs an OpenAI-compatible endpoint you provide: [`INSTALL.md`](docs/guide/INSTALL.md)). `app/` and `nl2sql/` are no longer byte-identical to the frozen V1.2.1 runtime (commit `fdd33505765ec67db6b374878a905a2c0ecc652a`): version 1.3.0 on `main` adds a lint-only cleanup (19 files, no behaviour change) and an operator guard in `nl2sql/consultant/consultant.py` that stops a plan column asking to divide one column by another; the release tag is byte-identical to the frozen commit ([`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json)); held-out references are not distributed. The reproduction guide, by tier, is [`docs/REPRODUCE.md`](docs/REPRODUCE.md). The evaluation harness checks those frozen-runtime hashes, so run it from the source archive of the release tag `v1.2.1-research-prototype`, not from `main`.
 
 ## How this was built and checked
 

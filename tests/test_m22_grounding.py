@@ -9,12 +9,12 @@ import json
 import pytest
 
 from nl2sql.diag import arms as A
-from nl2sql.m22 import claims
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import questions as Q
-from nl2sql.m22 import requirements as R
-from nl2sql.m22 import service as S
-from nl2sql.m22.data import LendingDB
+from nl2sql.consultant import claims
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import questions as Q
+from nl2sql.consultant import requirements as R
+from nl2sql.consultant import service as S
+from nl2sql.consultant.data import LendingDB
 from tests.pg_monitor import Monitor
 from tests.test_m22 import GOOD_SQL, Script, ask, changes, col, make, need, plan
 from tests.test_m22_lifecycle import options
@@ -402,7 +402,7 @@ def string_fields(schema, out):
 
 def test_every_free_text_field_the_model_can_fill_is_classified():
     """A new text field in any schema sent to the model fails here until someone decides what it is. There is no class for 'prose that is shown': the specification fields drive the SQL
-    writer and the checks, and the sentences among them are not displayed (nl2sql.m22.wording)."""
+    writer and the checks, and the sentences among them are not displayed (nl2sql.consultant.wording)."""
     fields: set[str] = set()
     opts = {"methods": ["a"], "validation": ["b"], "metrics": ["c"], "preparation": [{"id": "p", "text": "t"}]}
     for schema in (C.schema_for(list(C.ACTION_SCHEMAS), [1], True, ["D1"]), R.SCHEMA, Q.WRITER_SCHEMA, Q.JUDGE_SCHEMA, S.guidance_schema(opts), A._SQL_SCHEMA):

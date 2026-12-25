@@ -7,7 +7,7 @@ Single-turn text-to-SQL versus an analytical objective: grain, measures, populat
 
 ## 2. Journey A, narrated through the architecture (6 min)
 1. **Options**: the model lists a forecast as feasible; `consultant.py` verifies columns against the live catalogue and overrides feasibility where it is a matter of fact (`NEEDS_CALENDAR`).
-2. **The plan is data**: open the `Edit the plan yourself` panel to show the typed fields. Point to `basis` per column and the quote check (`nl2sql/m22/intent.py`, `requirements.find_quote`).
+2. **The plan is data**: open the `Edit the plan yourself` panel to show the typed fields. Point to `basis` per column and the quote check (`nl2sql/consultant/intent.py`, `requirements.find_quote`).
 3. **Temporal reading**: show "more than 365 days before the application" read by `temporal.py` and compared with `days_credit < -365`; mention the closed grammar and "no opinion" outside it.
 4. **Compile**: `compile.py` selects the operator family from the typed fields; no model call; show the SQL.
 5. **Approval and gateway**: the approval digest; `Engine._authorized` and the grant; `EXPLAIN`-only before approval (show the PostgreSQL log if time: `tests/pg_monitor.py`).

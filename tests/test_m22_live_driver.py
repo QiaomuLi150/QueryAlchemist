@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from nl2sql.m22.data import LendingDB
-from nl2sql.m22.ledger import CeilingReached, _append, totals
+from nl2sql.consultant.data import LendingDB
+from nl2sql.consultant.ledger import CeilingReached, _append, totals
 from tests.test_m22 import GOOD_SQL, Script, ask, changes, col, plan
 
 ROOT = Path(__file__).resolve().parents[1]

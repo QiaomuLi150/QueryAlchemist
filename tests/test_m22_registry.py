@@ -1,6 +1,6 @@
 """M22.3-R2, invariant A: no unavailable or unauthorized delivery can be reached through any route.
 
-The delivery registry (nl2sql/m22/registry.py) is the one source of truth for delivered datasets: identity (run id), chronology (the order the executions happened), retention (the newest
+The delivery registry (nl2sql/consultant/registry.py) is the one source of truth for delivered datasets: identity (run id), chronology (the order the executions happened), retention (the newest
 KEPT) and the artifacts a restoration brings back. The earlier parallel plan-keyed cache is gone; going back through the plan history asks the register for the newest delivery of that
 plan that can still be brought back exactly, exactly as the restore action does.
 
@@ -16,11 +16,11 @@ from threading import Barrier
 import psycopg
 import pytest
 
-from nl2sql.m22 import dataset as D
-from nl2sql.m22 import registry as R
-from nl2sql.m22 import service as S
-from nl2sql.m22.data import READER, LendingDB
-from nl2sql.m22.workspace import _core
+from nl2sql.consultant import dataset as D
+from nl2sql.consultant import registry as R
+from nl2sql.consultant import service as S
+from nl2sql.consultant.data import READER, LendingDB
+from nl2sql.consultant.workspace import _core
 from tests.pg_monitor import Monitor
 from tests.test_m22 import GOOD_SQL, col, make, plan
 from tests.test_m22_restore import ANNUITY, AMOUNT, analytical, deliver, revise

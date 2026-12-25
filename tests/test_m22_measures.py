@@ -5,10 +5,10 @@ import copy
 import psycopg
 import pytest
 
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import dataset as D
-from nl2sql.m22 import wording as W
-from nl2sql.m22.data import LendingDB
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import dataset as D
+from nl2sql.consultant import wording as W
+from nl2sql.consultant.data import LendingDB
 from tests.test_m22 import col, make, plan
 
 CASH = "a.name_contract_type = 'Cash loans' AND a.target IS NOT NULL"
@@ -127,8 +127,8 @@ def test_an_unsupported_or_inapplicable_computation_is_not_certified(db, tmp_pat
 
 
 def test_a_plan_that_names_a_period_in_words_must_declare_it(db):
-    from nl2sql.m22.discovery import Discovery
-    from nl2sql.m22.service import default_engine
+    from nl2sql.consultant.discovery import Discovery
+    from nl2sql.consultant.service import default_engine
     from tests.test_m22 import Script
     disc = Discovery(default_engine(db.reader_dsn, Script()))
     p = plan(columns=[col("n", "bureau credits in the last 90 days", "hc.bureau.sk_id_bureau", aggregation="count", when_no_rows="zero")])
@@ -217,7 +217,7 @@ def test_the_definition_shown_and_given_to_the_writer_is_the_one_verified(db, tm
 
 
 def test_a_preview_says_which_checks_were_not_established_and_takes_no_certified_status(db, tmp_path):
-    from nl2sql.m22.service import Consultation, default_engine
+    from nl2sql.consultant.service import Consultation, default_engine
     from tests.test_m22 import Script
     s = Script()
     c = Consultation(default_engine(db.reader_dsn, s, QA_ROW_CAP="5", QA_EXPORT_ROW_LIMIT="100"), state_dir=tmp_path)

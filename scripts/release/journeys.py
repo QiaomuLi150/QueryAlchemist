@@ -41,7 +41,7 @@ Monitor = use_tree(str(tree))
 import psycopg                                                # noqa: E402
 from playwright.sync_api import sync_playwright              # noqa: E402
 
-from nl2sql.m22.data import LendingDB                        # noqa: E402
+from nl2sql.consultant.data import LendingDB                        # noqa: E402
 from tests.test_m22 import Script, changes, col, need, plan  # noqa: E402
 
 DAYS = "hc.bureau.days_credit"

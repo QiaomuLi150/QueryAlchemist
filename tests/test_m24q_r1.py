@@ -15,10 +15,10 @@ import psycopg
 import pytest
 from psycopg.conninfo import make_conninfo
 
-from nl2sql.m22 import access as AX
-from nl2sql.m22.data import LendingDB
-from nl2sql.m22.service import Consultation, default_engine
-from nl2sql.m22.workspace import Workspace
+from nl2sql.consultant import access as AX
+from nl2sql.consultant.data import LendingDB
+from nl2sql.consultant.service import Consultation, default_engine
+from nl2sql.consultant.workspace import Workspace
 from tests.pg_monitor import Monitor
 from tests.test_m22 import Script, ask, col, plan
 from tests.test_m22_4r2 import data_reads

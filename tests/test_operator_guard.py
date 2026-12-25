@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from nl2sql.m22 import consultant as C
-from nl2sql.m22.data import LendingDB
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant.data import LendingDB
 from tests.test_m22 import col, make, plan
 
 RECORD = Path(__file__).resolve().parents[1] / "evaluation/evidence/live/ep1/attempt2/runs/EP1-D02__A0/record.json"

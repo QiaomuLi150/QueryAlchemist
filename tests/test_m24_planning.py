@@ -11,10 +11,10 @@ import json
 
 import pytest
 
-from nl2sql.m22 import compile as K
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import context as CX
-from nl2sql.m22.data import LendingDB
+from nl2sql.consultant import compile as K
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import context as CX
+from nl2sql.consultant.data import LendingDB
 from tests.test_m22 import make
 from tests.test_m23 import REPLY
 

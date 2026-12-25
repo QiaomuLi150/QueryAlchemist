@@ -19,7 +19,7 @@ This is a measurement of `main` at v1.3.0 (commit `cc1b31b684fe4e3a0b7ae25009d8e
 
 - **Bank:** 308 cases (SHA-256 `628ac2b4…ba19f`), split by intent with seed 20261224 into dev (86 cases) and sealed (222 cases). The sealed split was not opened before the sealed run, the runner and scorer were frozen and hashed before it (runner `b900dd5c76d0…`, scorer `e46cf7442f6d…`), and the sealed run was done once with no case rerun.
 - **Arms:**
-  - **A0, the consultant:** `nl2sql.m22.service.Consultation` as the Streamlit app drives it.
+  - **A0, the consultant:** `nl2sql.consultant.service.Consultation` as the Streamlit app drives it.
   - **B, direct SQL:** the same model writes SQL from the schema alone (tables, columns, types, foreign keys, about 1.4k tokens).
   - **B+ctx, direct SQL with context:** the repository's E-P1 comparator prompt with `Discovery.catalog_text`, including `semantics.json` and `concepts.json` (about 5.3k tokens).
 - **Model:** Qwen3.8-27B, original BF16 weights, served by vLLM. Temperature 0, thinking off, 3,000-token completion cap, 360 s timeout, 16,384-token window, one run per case. 924 runs, none crashed or hit the per-case limits.

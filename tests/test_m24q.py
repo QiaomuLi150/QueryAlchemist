@@ -20,13 +20,13 @@ import pytest
 import sqlglot
 from psycopg.conninfo import make_conninfo
 
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import context as CX
-from nl2sql.m22 import requirements as R
-from nl2sql.m22 import scope as S
-from nl2sql.m22.data import LendingDB, semantics
-from nl2sql.m22.service import Consultation, default_engine
-from nl2sql.m22.workspace import Workspace
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import context as CX
+from nl2sql.consultant import requirements as R
+from nl2sql.consultant import scope as S
+from nl2sql.consultant.data import LendingDB, semantics
+from nl2sql.consultant.service import Consultation, default_engine
+from nl2sql.consultant.workspace import Workspace
 from tests.pg_monitor import Monitor
 from tests.test_m22 import Script, col, make, need, plan
 from tests.test_m22_4r2 import data_reads

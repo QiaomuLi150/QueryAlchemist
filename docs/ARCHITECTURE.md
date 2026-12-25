@@ -73,7 +73,7 @@ With each run the session records, and writes to the audit log as a `profile` ev
 | `scripts/diag_live.py` | Live driver: packet freezing, provider gate with exact usage accounting and per-start ceilings, ledger/resume, scoring |
 | `scripts/track_{a,b,c}_*.py` | Offline Track A calibration, Track B context study, Track C verification study (scripts not distributed here) |
 | `scripts/prepare_*.py`, `scripts/sample_gold.py` | Regeneration of the e2e30 / relationship-critical bundles and the seeded gold sample from the full (not shipped) gold file (scripts not distributed here) |
-| `eval/` | Synthetic assets only: 100-table catalogue, 300-question gold sample, hand retrieval queries, e2e30 and relationship-critical bundles, one stored baseline run, cached embeddings |
+| `eval/` (development tree; not distributed here) | Synthetic assets only: 100-table catalogue, 300-question gold sample, hand retrieval queries, e2e30 and relationship-critical bundles, one stored baseline run, cached embeddings |
 
 ## Run lifecycle (nl2sql/qa/session.py)
 

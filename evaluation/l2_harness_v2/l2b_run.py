@@ -47,7 +47,7 @@ class ProxyChat:
     @property
     def last_usage(self): return getattr(self.tl, "usage", None)
     def __call__(self, messages, schema=None):
-        from nl2sql.m22 import budget as BG
+        from nl2sql.consultant import budget as BG
         slot = self.tl.slot; local = BG.count_messages(messages, schema)[0]; tok = self.R.reserve(slot, local, MODEL_MAX_TOKENS); t0 = time.time(); err = None; out = ""
         try: out = self.tl.backend(messages, schema)
         except Exception as e: err = e                              # noqa: BLE001
@@ -66,7 +66,7 @@ class ProxyChat:
 
 
 def make_consultation(spec, engine, root):
-    from nl2sql.m22.service import Consultation
+    from nl2sql.consultant.service import Consultation
     return Consultation(engine, principal=spec["principal"], state_dir=root / f"state_{spec['slot']}", audit_dir=root / "audit" / spec["slot"], operators=True)
 
 
@@ -170,7 +170,7 @@ def wave_stats(C, wfs, t0, t1, calls, load, resources, pg, iso):
 
 def run(out, mode="scripted", base=None, server_pid=None, server_log=None, gpu=None, ceilings=None, make_backend=None, waves=None, sampler=False, applicants=1500, tables=20, seed=20261221, live=False):
     import l1_common as K
-    from nl2sql.m22.service import default_engine
+    from nl2sql.consultant.service import default_engine
     from tests.pg_monitor import Monitor
     ceilings = ceilings or L.CEILINGS["l2b"]; out = Path(out); out.mkdir(parents=True, exist_ok=True); t_start = time.time(); R = L.Reserver(out / "ledger_l2b.jsonl", ceilings, "l2b", deadline=t_start + ceilings["wall_s"])
     waves = waves or [("warmup", 1, 0), ("measured", 1, 0), ("measured", 2, 1), ("measured", 4, 1)]              # (role, granted slots, zero-grant slots)

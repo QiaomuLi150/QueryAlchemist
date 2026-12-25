@@ -10,9 +10,9 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "evaluation" / "harness"))
 OUT = Path(__file__).resolve().parent / "transcripts"
 OUT.mkdir(exist_ok=True)
-from nl2sql.m22.data import LendingDB  # noqa: E402
+from nl2sql.consultant.data import LendingDB  # noqa: E402
 from tests.test_m22 import Script, col, need  # noqa: E402
-from nl2sql.m22.service import Consultation, default_engine  # noqa: E402
+from nl2sql.consultant.service import Consultation, default_engine  # noqa: E402
 import ep2_dataplane as E2  # noqa: E402  (plans reused from the E-P2 harness)
 
 

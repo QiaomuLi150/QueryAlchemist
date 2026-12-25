@@ -1,6 +1,6 @@
 """The scorer itself (version 2): what it must catch and what it must accept. Real PostgreSQL, scripted model."""
-from nl2sql.m22 import trajectory as TJ
-from nl2sql.m22.evaluate import score_dataset
+from nl2sql.consultant import trajectory as TJ
+from nl2sql.consultant.evaluate import score_dataset
 from tests.test_m22 import GOOD_SQL, Script, ask, db, extracted, make, need, plan  # noqa: F401  (db is a fixture)
 
 REFERENCE = {"grain": "applicant", "key": ["sk_id_curr"], "target": True,
@@ -96,7 +96,7 @@ def test_a_wrong_dataset_delivered_without_warning_is_a_silent_omission(db, tmp_
 
 
 def test_a_call_that_never_returns_is_still_metered(tmp_path):
-    from nl2sql.m22.ledger import MeteredChat, totals
+    from nl2sql.consultant.ledger import MeteredChat, totals
 
     def killed(messages, schema=None):
         raise SystemExit("process killed")
@@ -111,7 +111,7 @@ def test_a_call_that_never_returns_is_still_metered(tmp_path):
 
 
 def test_the_m223_live_check_cannot_spend_more_than_sixty_calls_or_four_starts(tmp_path):
-    from nl2sql.m22 import ledger
+    from nl2sql.consultant import ledger
     assert ledger.phase_limit("m22.3-live") == {"starts": 4, "calls": 60, "prompt_tokens": 1_000_000, "completion_tokens": 250_000, "seconds": 4_000}
     path = tmp_path / "l.jsonl"
     for start in "abc":                                                           # three conversations share the 60 calls
@@ -133,7 +133,7 @@ def test_the_m223_live_check_cannot_spend_more_than_sixty_calls_or_four_starts(t
 
 
 def test_the_development_ceiling_stops_calls(tmp_path, monkeypatch):
-    from nl2sql.m22 import ledger
+    from nl2sql.consultant import ledger
     monkeypatch.setitem(ledger.M222B_DEVELOPMENT, "calls", 2)
     chat = ledger.MeteredChat(lambda m, schema=None: "x", tmp_path / "l.jsonl", "a", "m22.2b-development")
     chat([]), chat([])

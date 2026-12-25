@@ -1,4 +1,4 @@
-"""L1 runner: plays the ANALYST'S side of consultations against the real application object (nl2sql.m22.service.Consultation: the object app/consultant_app.py builds and whose methods its buttons call),
+"""L1 runner: plays the ANALYST'S side of consultations against the real application object (nl2sql.consultant.service.Consultation: the object app/consultant_app.py builds and whose methods its buttons call),
 with the real model client (LLMChat) when --mode real, or a scripted model for the offline selftest (--mode fake). It records everything and judges nothing (scoring is l1_score.py, a separate step).
 Frozen workload only: a workload file must come with a COMMITMENT file (sha256 of each file, written by the scorer owner); the runner refuses otherwise (real mode).
 Ops: say, select, generate_sql, approve(require, on_fail), reject, edit_plan(patch), set_period, resolve_output, clarify, export, restore, go_back, note.  Usage: see L1_PROTOCOL.md."""
@@ -208,7 +208,7 @@ def main():
     ap.add_argument("--server-pid", type=int); ap.add_argument("--server-log"); ap.add_argument("--ledger", required=True); ap.add_argument("--phase", required=True); ap.add_argument("--ceilings", required=True, help="JSON: calls,prompt_tokens,completion_tokens,seconds")
     ap.add_argument("--cons-calls", type=int, default=65); ap.add_argument("--cons-seconds", type=int, default=3000); ap.add_argument("--only"); ap.add_argument("--max-consultations", type=int, default=99); a = ap.parse_args(); CONS_LIMITS.update(calls=a.cons_calls, seconds=a.cons_seconds)
     ident = K.bind_arm(a.arm, a.arm_path)
-    from nl2sql.m22.service import Consultation, default_engine
+    from nl2sql.consultant.service import Consultation, default_engine
     from nl2sql.qa.engine import LLMChat
     wl = json.load(open(a.workload)); wl_sha = K.sha(open(a.workload, "rb").read())
     if a.mode == "real":
@@ -218,7 +218,7 @@ def main():
     led = K.Ledger(a.ledger, json.loads(a.ceilings), a.phase); prov = K.Provider(led, a.server_pid, a.server_log); prov.arm = a.arm
     local_count = None
     if a.arm in ("V11", "V121"):
-        from nl2sql.m22 import budget as BG
+        from nl2sql.consultant import budget as BG
         local_count = lambda m, s: BG.count_messages(m)[0]
     if a.mode == "real": prov.install(LLMChat, local_count)
     with tempfile.TemporaryDirectory(prefix="l1-") as tmp:

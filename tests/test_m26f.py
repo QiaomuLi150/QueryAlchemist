@@ -1,6 +1,6 @@
 """M26-F: the grounded intent contract and structured resolution. Offline: a scripted model, an embedded synthetic PostgreSQL, no inference.
 
-What is asserted (the controls live in eval/m26f/matrix.py, one implementation, also run against the frozen M25 candidate for the before receipt):
+What is asserted (the controls live in evaluation/experiments/m26f/matrix.py, one implementation, also run against the frozen M25 candidate for the before receipt):
   * typed temporal semantics: the user's own words are read in a closed grammar, compared EXACTLY with the plan's interval (the intersection of all its conjuncts), direction and
     the end that counts per end, the time column part of what was said; words outside the grammar give no opinion;
   * the output contract: a column the user asked for stays whatever else it is used for; the assistant's own additions are left out of a listed request; a claim whose words the
@@ -13,13 +13,13 @@ from decimal import Decimal
 
 import pytest
 
-from eval.m25 import intervals as IV
-from eval.m26f import matrix as MX
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import intent as I
-from nl2sql.m22 import requirements as R
-from nl2sql.m22 import temporal as T
-from nl2sql.m22.data import LendingDB
+from evaluation.experiments.m25 import intervals as IV
+from evaluation.experiments.m26f import matrix as MX
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import intent as I
+from nl2sql.consultant import requirements as R
+from nl2sql.consultant import temporal as T
+from nl2sql.consultant.data import LendingDB
 from tests.test_m22 import col, make, need
 
 
@@ -359,7 +359,7 @@ def test_the_export_records_what_each_delivered_column_rests_on(db, tmp_path):
 
 def test_what_the_model_claimed_is_never_shown_or_exported_as_the_users_words(db, tmp_path):
     c, s = _held(db, tmp_path, "claimed")
-    from nl2sql.m22 import wording as P
+    from nl2sql.consultant import wording as P
     shown = P.shown(c.ws.plan)
     assert "claimed" not in json.dumps(shown["output"]["left_out"]) and "the credit figure" not in I.render(c.ws.plan, c.disc)
     assert "the credit figure" not in json.dumps([m["text"] for m in c.ws.messages if m["role"] == "assistant"])

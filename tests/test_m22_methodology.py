@@ -10,8 +10,8 @@ import re
 import pandas as pd
 import pytest
 
-from nl2sql.m22 import claims, consultant as C, dataset as D, methodology as M
-from nl2sql.m22.service import GUIDANCE_SYSTEM, Consultation, default_engine
+from nl2sql.consultant import claims, consultant as C, dataset as D, methodology as M
+from nl2sql.consultant.service import GUIDANCE_SYSTEM, Consultation, default_engine
 from tests.pg_monitor import Monitor
 from tests.test_m22 import GOOD_SQL, Script, checks, col, db, extracted, fill, make, plan, planned  # noqa: F401  (db is a fixture)
 
