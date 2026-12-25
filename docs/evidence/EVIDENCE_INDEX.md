@@ -17,6 +17,13 @@ Maps each public figure and number to its register entry, raw receipt, generator
 | Figure 0b architecture overview | design | `nl2sql/m22 and nl2sql/qa (frozen runtime; nl2sql/m22 is nl2sql/consultant since 1.3.0); every box names code anchors that tools/verify_figures.py checks` | `fig0b` |
 | README excerpts of Figures 1 and 9 | SCRIPTED / LIVE | `figures/readme_excerpts/EXCERPTS_MANIFEST.json (panels and hashes); sources figures/fig1_source_volume_latency.svg and figures/fig9_ep3c_workflow_scaling.svg` | `clipped vector views of the verified figures' panels (evaluation/tools/make_article_excerpts.py); nothing redrawn` |
 | Application walkthrough screenshots | scripted | `docs/demo/receipts/journey_*.json; docs/demo/screenshots/CROPS_MANIFEST.json` | `scripts/release/journeys.py (originals); crops described in the manifest` |
+| Figure 10 outcomes of the 308 cases by arm | O-QB308 | `evaluation/data/question_bank_v130.json` | `evaluation/tools/make_qb_figure.py` |
+| Figure 11 quality, coverage and wrong share of published datasets (308 cases) | O-QB308 (derived, arithmetic) | `evaluation/data/question_bank_v130.json`; formulas in `docs/evidence/DERIVED_METRICS_QB_V130.md` | `evaluation/tools/make_editorial_figures.py`; table checked by `evaluation/tools/derive_qb_metrics.py --check` |
+| Figure 12 production architecture (implemented against proposed) | design | none: a design diagram, no measurement | `evaluation/tools/make_editorial_figures.py` |
+| Figure 13 architecture overview (root README) | design | none: a design diagram, no measurement | `evaluation/tools/make_editorial_figures.py` |
+| What the consultation does on `Busy` (limiter timeout) | scripted, offline | none: an injected-error probe, no model | `evaluation/tools/probe_busy_handling.py` (asserts four outcomes; exit code 1 on a difference) |
+| Recorded triggers of the stops in the 308-case run (87 first-scored deliver-case stops) | O-QB308 | private per-run records (not distributed); rule and counts in `docs/evidence/STOP_CAUSES_QB_V130.md` | classification by recorded trigger by the maintainer, not a causal decomposition; not recomputable from this repository |
+| Derived rates and ratios in the README and articles | O-QB308, F-EP3C, EP-1 (arithmetic) | `docs/evidence/DERIVED_METRICS_QB_V130.md` | `evaluation/tools/derive_qb_metrics.py` |
 | Numbers quoted in the articles | all | `evaluation/data/NUMBERS.json` | `evaluation/tools/build_data.py; evaluation/tools/build_articles.py` |
 
 ## Receipt checksums
