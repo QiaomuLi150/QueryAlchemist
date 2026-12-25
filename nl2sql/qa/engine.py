@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import random
 import re
 import threading
 import time
@@ -107,13 +108,39 @@ def sample_values(dsn: str, tables: list[dict], max_distinct: int = 12) -> dict:
 class LLMChat:
     """chat(messages, json_schema) -> str over an OpenAI-compatible endpoint with strict json_schema output (same request shape as scripts/m18/diag_live.py)."""
 
-    def __init__(self, url: str | None = None, model: str | None = None, timeout: float | None = None, max_tokens: int = 1500, api_key: str = "EMPTY"):
+    RETRY_STATUS = frozenset({429, 500, 502, 503, 504})     # transient server answers worth one more try
+    BACKOFF_S, BACKOFF_CAP_S, RETRY_AFTER_CAP_S = 1.0, 8.0, 30.0
+
+    def __init__(self, url: str | None = None, model: str | None = None, timeout: float | None = None, max_tokens: int = 1500, api_key: str = "EMPTY",
+                 retries: int | None = None):
         self.url = url or os.environ.get("NL2SQL_LLM_URL", "http://localhost:8006/v1")
         self.model = model or os.environ.get("NL2SQL_LLM_MODEL", "Qwen/Qwen3.8-27B-INT4")
         self.timeout = timeout or float(os.environ.get("NL2SQL_LLM_TIMEOUT", "90"))
         self.max_tokens, self.api_key = max_tokens, api_key
+        # Transient failures (connection refused or reset, 429, 5xx) are retried with jittered exponential backoff; a timeout is not, because it has already
+        # waited the whole timeout and a retry would double the wait and the load. NL2SQL_LLM_RETRIES=0 restores the single-attempt behaviour.
+        self.retries = max(0, int(os.environ.get("NL2SQL_LLM_RETRIES", "2")) if retries is None else retries)
+        self.attempts = 0                                       # attempts of the last request (1 when it succeeded first time)
         self.last_usage: dict | None = None
         self._client = None
+        self._sleep = time.sleep
+
+    def _transient(self, e) -> bool:
+        import openai
+        if isinstance(e, openai.APITimeoutError):
+            return False
+        if isinstance(e, openai.APIConnectionError):
+            return True
+        return isinstance(e, openai.APIStatusError) and e.status_code in self.RETRY_STATUS
+
+    def _backoff(self, attempt: int, e) -> float:
+        after = getattr(getattr(e, "response", None), "headers", {}) or {}
+        try:
+            if after.get("retry-after") is not None:
+                return min(float(after["retry-after"]), self.RETRY_AFTER_CAP_S)
+        except (TypeError, ValueError):
+            pass
+        return random.uniform(0, min(self.BACKOFF_CAP_S, self.BACKOFF_S * 2 ** attempt))
 
     def __call__(self, messages, schema=None) -> str:
         import openai
@@ -124,11 +151,19 @@ class LLMChat:
         kw = {}
         if schema is not None:
             kw["response_format"] = {"type": "json_schema", "json_schema": {"name": "out", "schema": schema, "strict": True}}
-        try:
-            r = self._client.chat.completions.create(model=self.model, messages=messages, temperature=0, max_tokens=self.max_tokens,
-                                                     extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **kw)
-        except (openai.APITimeoutError, openai.APIConnectionError, openai.APIStatusError) as e:
-            raise ProviderError(f"{type(e).__name__}: {str(e)[:200]}") from e
+        self.attempts = 0
+        while True:
+            self.attempts += 1
+            try:
+                r = self._client.chat.completions.create(model=self.model, messages=messages, temperature=0, max_tokens=self.max_tokens,
+                                                         extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **kw)
+                break
+            except (openai.APITimeoutError, openai.APIConnectionError, openai.APIStatusError) as e:
+                if self.attempts > self.retries or not self._transient(e):
+                    raise ProviderError(f"{type(e).__name__}: {str(e)[:200]}" + (f" (after {self.attempts} attempts)" if self.attempts > 1 else "")) from e
+                wait = self._backoff(self.attempts - 1, e)
+                log.warning("model request failed (%s), retry %d of %d in %.1f s", type(e).__name__, self.attempts, self.retries, wait)
+                self._sleep(wait)
         u = getattr(r, "usage", None)
         self.last_usage = {"prompt_tokens": getattr(u, "prompt_tokens", 0) or 0, "completion_tokens": getattr(u, "completion_tokens", 0) or 0}
         return r.choices[0].message.content or ""
