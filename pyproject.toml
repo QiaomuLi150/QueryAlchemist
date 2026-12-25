@@ -20,6 +20,11 @@ test = ["pytest"]
 [tool.setuptools.packages.find]
 include = ["nl2sql*"]
 
+# The consultant reads its reviewed semantic layer (semantics.json) and concept rules (concepts.json) from its own package folder,
+# so a built wheel must carry them; without this, a non-editable install fails when Discovery loads the semantics.
+[tool.setuptools.package-data]
+"nl2sql.consultant" = ["*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
