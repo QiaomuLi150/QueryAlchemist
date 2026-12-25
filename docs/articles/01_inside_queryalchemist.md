@@ -1,8 +1,12 @@
+<sub>QUERYALCHEMIST ENGINEERING SERIES · PART 1 OF 4</sub>
+
 # Beyond Text-to-SQL: Building a Conversational AI Data Consultant
 
 *When does a governed, analyst-in-the-loop system justify its complexity over a language model that writes SQL directly? A design, two evaluations, and an honest answer.*
 
-**QueryAlchemist engineering series, part 1 of 4** · about 23 min read · [all articles](README.md)
+<sub>About 26 min read · [All articles](README.md) · [Evidence trace](EVIDENCE_TRACE.md) · [Figure notes](FIGURES.md)</sub>
+
+<table><tr><td>
 
 **In short**
 
@@ -11,8 +15,12 @@
 - **It delivered fewer correct datasets than direct SQL, at several times the cost.** On 308 cases the same model writing SQL directly delivered 132 and 158 correct datasets against 99 for the consultant. The consultant published fewer wrong datasets than schema-only SQL (67 against 109) but not established fewer than SQL given its own context text (78; exact p = 0.27), and part of that protection is lower publication coverage. The recorded trigger of most of its stops was a coverage or plan-validity limit of the prototype; verification withheld 3 of 87. [More](#quality-coverage-and-cost-the-308-case-run)
 - **Where the complexity pays, and where it does not.** The evidence supports a narrower claim than "governance helps": it pays when a wrong dataset is costly and silent and the request is loosely worded, and costs only stops when the request is already precise. A selective design follows from this; it is proposed, not built. [More](#when-is-the-complexity-justified)
 
-**The conclusion, up front.** On this evidence the governed pipeline is not justified by correct-dataset throughput: direct SQL delivered more. Where it stopped, the recorded trigger was mostly a coverage or plan-validity limit of this prototype (69 of the 87 first-scored deliver-case stops, 79%); verification or a clarification exchange ended 6 (7%). That describes where these runs ended, not what governance costs, and it makes broader operator and plan coverage the first thing to try: it might recover correct deliveries without removing a control, or might expose wrong ones that the controls must catch, and neither is established. The semantic context is a separate asset that every route should use. Because precise requests gained little from the full pipeline, a **selective** design, which spends extra process only where a request is loose, complex or costly to get wrong, is worth testing. It is proposed, not built, and nothing here validates it.
+</td></tr></table>
 
+> [!IMPORTANT]
+> **The conclusion, up front.** On this evidence the governed pipeline is not justified by correct-dataset throughput: direct SQL delivered more. Where it stopped, the recorded trigger was mostly a coverage or plan-validity limit of this prototype (69 of the 87 first-scored deliver-case stops, 79%); verification or a clarification exchange ended 6 (7%). That describes where these runs ended, not what governance costs, and it makes broader operator and plan coverage the first thing to try: it might recover correct deliveries without removing a control, or might expose wrong ones that the controls must catch, and neither is established. The semantic context is a separate asset that every route should use. Because precise requests gained little from the full pipeline, a **selective** design, which spends extra process only where a request is loose, complex or costly to get wrong, is worth testing. It is proposed, not built, and nothing here validates it.
+
+> [!NOTE]
 > **Evidence note.** QueryAlchemist is a research prototype that helps a data scientist obtain a model-ready dataset from a governed relational database through conversation. Every dataset here is synthetic (a consumer-credit-style generator); nothing describes production use. Two evaluations are reported and kept apart: **E-P1** (frozen V1.2.1, 24 sealed consultations, 2026-12-22) and a **308-case question-bank run** on v1.3.0 (2026-12-24). Both were sealed and scored by automated, model-based procedures kept separate from development, which is neither human peer review nor third-party replication. This article was revised on 2026-12-25 to integrate the v1.3.0 run into the argument and again to group the consultant's stops by their recorded triggers; no measured value changed, but the token ratio was recomputed from unrounded per-run means (6.0 rather than 6.1 against schema-only SQL). Code and receipts: [repository](https://github.com/QiaomuLi150/QueryAlchemist/blob/v1.2.1-research-prototype/README.md).
 
 <details>
@@ -82,7 +90,7 @@ We chose the last knowing it adds stages and cost. The first two are measured ag
 
 ## The design
 
-![QueryAlchemist system architecture](figures/article1/a1_architecture_article.png)
+<p align="center"><img src="figures/article1/a1_architecture_article.png" alt="QueryAlchemist system architecture"></p>
 
 **Figure 1. Where the model's judgement stops and deterministic code starts.** *Design diagram: no measurement.* Only the confirmed contract passes from interpretation to execution; the model writes none of the SQL on the delivery path. Conditions: design as implemented in the frozen runtime V1.2.1 (commit fdd33505765e).
 
@@ -110,7 +118,7 @@ A person reviews the plan, approves the statement and can edit typed parameters.
 
 ## One consultation, end to end
 
-![One consultation from objective to exported dataset](figures/article1/a1_consultation_trace.png)
+<p align="center"><img src="figures/article1/a1_consultation_trace.png" alt="One consultation from objective to exported dataset"></p>
 
 **Figure 2. One consultation, end to end.** *Scripted model, synthetic data.* Each requested column can be followed from the analyst's words through the plan and the compiled SQL to the delivered file, and the verification message states its own limit. Conditions: the shipped scripted walk-through, synthetic fixture of 3,000 applicants plus 300 held aside, four scripted model requests. Tested range: one consultation (illustration).
 
@@ -153,11 +161,11 @@ SELECT a.sk_id_curr, a.amt_income_total AS income, CASE WHEN f1.present IS NULL 
 <details>
 <summary>Figures 3 and 4: the plan and the SQL review (screens of the same consultation)</summary>
 
-![Screenshot: the dataset plan with the analyst's own words beside each column](figures/article1/shot_a02_structured_specification.png)
+<p align="center"><img src="figures/article1/shot_a02_structured_specification.png" alt="Screenshot: the dataset plan with the analyst's own words beside each column"></p>
 
 **Figure 3. The plan the analyst reviews before any SQL exists.** *Scripted model, synthetic data, real application screen.* Each requested item is listed with the words the analyst wrote and the plan element that implements it.
 
-![Screenshot: the exact SQL statement and the approval bound to it](figures/article1/shot_a03_sql_review_and_approval.png)
+<p align="center"><img src="figures/article1/shot_a03_sql_review_and_approval.png" alt="Screenshot: the exact SQL statement and the approval bound to it"></p>
 
 **Figure 4. The statement and the approval bound to it.** *Scripted model, synthetic data, real application screen.* The conditions the statement applies are listed, no model wrote the SQL, and the approval identifier is bound to this statement, the analyst's data access and the session. Conditions: long statements scroll sideways.
 
@@ -165,7 +173,7 @@ SELECT a.sk_id_curr, a.amt_income_total AS income, CASE WHEN f1.present IS NULL 
 
 The approval is bound to the exact statement. It runs once, read-only, and the page reports 3,300 rows by 3 columns with 12 of 12 checks passed. The application then says something unusual for a software tool: *the checks do not show that the definitions match what you meant.*
 
-![Screenshot: the published dataset and its checks](figures/article1/shot_a04_dataset_and_verification.png)
+<p align="center"><img src="figures/article1/shot_a04_dataset_and_verification.png" alt="Screenshot: the published dataset and its checks"></p>
 
 **Figure 5. The published dataset, its checks and what they do not show.** *Scripted model, synthetic data, real application screen.* 12 of 12 checks passed, and the application states that the checks do not show that the definitions match what the analyst meant. Conditions: the check table scrolls. Unit: 3,300 rows, 3 columns.
 
@@ -191,7 +199,7 @@ In both, a *correct delivery* is a published dataset equal to a held-out referen
 
 On the 20 supported consultations the direct text-to-SQL comparator delivered a dataset equal to the held-out reference in 19. The governed application delivered 14 (exact 95% interval 0.46 to 0.88, against 0.75 to 1.00). Each arm published exactly 1 wrong dataset among its 24 runs. The paired test did not reach significance (exact two-sided p = 0.125: the application alone was correct in 1 consultation and the comparator alone in 6), so **E-P1 establishes neither the superiority nor the equivalence of either arm.**
 
-![Outcome of every run and cost per supported case, governed application versus direct text-to-SQL](figures/article1/a1_fig8_outcomes.png)
+<p align="center"><img src="figures/article1/a1_fig8_outcomes.png" alt="Outcome of every run and cost per supported case, governed application versus direct text-to-SQL" width="683"></p>
 
 **Figure 6. Paired evaluation (E-P1): outcome of every run and cost per supported case.** *Live end-to-end workflows.* 14 of 20 against 19 of 20 correct deliveries, 1 incorrect publication in each arm, discordant consultations 1 against 6 (exact p = 0.125); the application used more calls, tokens and time per case. Conditions: same model, temperature 0, one run per case and arm, synthetic fixture of 20,000 applicants, shared GPU. Unit: outcome per run; cost per supported case. Tested range: 24 consultations (20 supported, 4 unsupported).
 
@@ -230,7 +238,7 @@ Three arms answered a 308-case question bank (a sealed split of 222 cases was ru
 
 *Correct outcomes* and *correct dataset deliveries* are different counts: a correct stop is a correct outcome and delivers nothing. Coverage and the wrong share are arithmetic on these counts (formulas in the [derived-metrics note](../evidence/DERIVED_METRICS_QB_V130.md)); a published dataset is a delivery, a clarification miss or a wrong publication.
 
-![Publication coverage, correct deliveries and wrong share of published datasets, by arm](../../figures/editorial/fig11_quality_coverage_cost.png)
+<p align="center"><img src="../../figures/editorial/fig11_quality_coverage_cost.png" alt="Publication coverage, correct deliveries and wrong share of published datasets, by arm" width="430"></p>
 
 **Figure 7. Quality, coverage and what was published.** *Live end-to-end, v1.3.0, 308 cases.* After correction the consultant published the fewest datasets (56.5% of cases); 38.5% of what it published was wrong, against 44.7% for schema-only SQL and 31.7% for SQL with context. Conditions: one model, one run per case, scripted analyst, synthetic data. Unit: share of cases, or share of published datasets. The wrong share compares different published subsets and is descriptive.
 
@@ -382,5 +390,12 @@ The path from compiled statement to delivered file has its own cost and limits (
 
 ---
 
-**QueryAlchemist engineering series** · [All articles](README.md) · [Part 2: Scaling Governed Analytics to Ten Million Records](02_scaling_the_data_plane.md) →  
-Every result in this article is traced to a shipped record in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md); figure conditions are in [FIGURES.md](FIGURES.md).
+
+<table>
+<tr>
+<td width="50%"></td>
+<td width="50%" valign="top" align="right"><sub>NEXT →</sub><br><a href="02_scaling_the_data_plane.md"><img src="figures/covers/article2_card_1200x627.png" alt="Part 2: Scaling Governed Analytics to Ten Million Records" width="100%"></a></td>
+</tr>
+</table>
+
+<sub>QueryAlchemist engineering series · [All articles](README.md) · Every result in this article is traced to a shipped record in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md); figure conditions are in [FIGURES.md](FIGURES.md).</sub>

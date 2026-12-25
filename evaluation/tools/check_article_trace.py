@@ -42,7 +42,8 @@ def renderings(v):
 
 texts = {n: (ART / f).read_text() for n, f in FILES.items()}
 for n, f in FILES.items():                                                    # 1. links
-    for link in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", texts[n]):
+    links = re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", texts[n]) + re.findall(r'(?:src|href)="([^"#]+)(?:#[^"]*)?"', texts[n])   # markdown and HTML (figures, series cards)
+    for link in links:
         if link.startswith(("http://", "https://", "mailto:")): continue
         ok((ART / link).exists(), f"{f}: relative link does not resolve: {link}")
 rows = list(csv.DictReader(open(ART / "EVIDENCE_TRACE_VALUES.csv", newline="")))
