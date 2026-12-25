@@ -1,6 +1,16 @@
 {
  "schema": "qa-demo-crops-v1",
- "source_repository": "the frozen V1.2.1 repository (commit fdd33505765ec67db6b374878a905a2c0ecc652a), docs/demo/screenshots",
+ "source_repository": "QueryAlchemist main at commit bf000a9ddf8a (the light theme with the teal accent from .streamlit/config.toml). The first set was captured from the frozen V1.2.1 repository (commit fdd33505765ec67db6b374878a905a2c0ecc652a); every image was retaken on 2026-12-25 under the same names, with the same scenarios, crop width and window sizes.",
+ "retake": {
+  "date": "2026-12-25",
+  "app_commit": "bf000a9dd777a5698aacd1a685ea6676150adf93",
+  "window": "1400 x 2000 for journeys A and C, 1400 x 2200 for journey B (as before)",
+  "how": "scripts/release/journeys.py (A and C) and the M26-F browser journey (B), unchanged except as listed in the pull request; crop boxes were re-placed on the same screen regions because the page now scrolls and wraps differently",
+  "differences": [
+   "c01_unsupported_objective shows the screen the application now produces (it declines the objective itself, before any model request); the earlier image showed an option card listed as not supported",
+   "the 'You requested' list is worded in plain words; the earlier images show raw filter text"
+  ]
+ },
  "originals_distributed": false,
  "originals_note": "The full-page originals are not part of this repository; each crop below is identified by the SHA-256 of its original and by its crop box.",
  "crop_rule": "pixel-exact rectangular crop; no resampling, recolouring or retouching; no PNG metadata",
@@ -9,7 +19,7 @@
   "a01_objective_and_feasibility": {
    "journey": "A",
    "original": "docs/demo/screenshots/A/A01_options_with_feasibility.png",
-   "original_sha256": "b06583ea4ec038dfbfb501f30ba7d733cb71e03c09ec37361bbe97721bc01f0b",
+   "original_sha256": "f1c68d9127213a5e0365cc555136ea8c94aba608201c5650f47793a2ca3dd05d",
    "box": [
     370,
     232,
@@ -20,7 +30,7 @@
     960,
     386
    ],
-   "sha256": "aeef8293bebc93a4fdca6f21f99feba2f2d6586e20098a756827df91a45838b7",
+   "sha256": "1b943095e51798317431b7df280cee73d94cbc1630aa771959de9757ead1e29e",
    "shows": "The analyst states an objective; the proposed analyses are listed with feasibility decided against the data (one feasible, one not supported by this data).",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -29,18 +39,18 @@
   "a02_structured_specification": {
    "journey": "A",
    "original": "docs/demo/screenshots/A/A02_grounded_definition_for_review.png",
-   "original_sha256": "9671896544875ef843acdecfa489883e7f3f5947068abe8b5d6b4c36bb3e0acc",
+   "original_sha256": "04bef9d09fe3dfb8f6c21a019e4d6a3e196f7401ebc7361f0e85936531bcf7d7",
    "box": [
     370,
-    352,
+    403,
     1330,
-    968
+    971
    ],
    "size": [
     960,
-    616
+    568
    ],
-   "sha256": "e1cf5340e41f49252696fa6edc6267f2d95b01b9d92748af7e8f4acbe66c3c34",
+   "sha256": "9ccb81e0d0d01e8f627faf521be7545b26326135905d4764e60fb8821f5ca0bd",
    "shows": "The dataset plan: each column with its definition and the exact definition it is computed from, and each requested item tied to the user's own words.",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -49,18 +59,18 @@
   "a03_sql_review_and_approval": {
    "journey": "A",
    "original": "docs/demo/screenshots/A/A03_exact_statement_awaits_approval.png",
-   "original_sha256": "8c6ac12680790f6c4c15f44a7c41ae867ec42d899c5921c87ab2d54db5d4a385",
+   "original_sha256": "f49f9fbabd137ccd2cf9e575aa7eaee1e77e58eecc26fea798be01dc0251d7cb",
    "box": [
     370,
-    1195,
+    1220,
     1330,
     1868
    ],
    "size": [
     960,
-    673
+    648
    ],
-   "sha256": "67d2e20682899c992c03322ba84e6cd31949eb1c3f21fbfce9f9ab835d7e072d",
+   "sha256": "d532696f1451a5526cddd48989fc359098368b8ba37d65381add027b1373b4be",
    "shows": "The exact statement written by reviewed operators, the conditions it applies, and the approval bound to it (Approve and run / Reject). The approved statement has not run, and no analytical read of the source tables has occurred.",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -69,7 +79,7 @@
   "a04_dataset_and_verification": {
    "journey": "A",
    "original": "docs/demo/screenshots/A/A04_verified_dataset_and_checks.png",
-   "original_sha256": "df5a2c7567cfa238570646d59e0176e3cf4c85a871be451385f5d881ad86ce3c",
+   "original_sha256": "e8a9e5a7e21f2297f5e2d49196b86b23d6b954f06df4b0bbfc03cc88242ec980",
    "box": [
     370,
     690,
@@ -80,7 +90,7 @@
     960,
     719
    ],
-   "sha256": "d4f702e717aaa0ba041acdd646470e8b75dafb62f5de62e2eca629b6dce9c295",
+   "sha256": "f88057d45c1f1126d5ff395124935700764c62f60437438330b083efc8b3e7a6",
    "shows": "The published dataset (3,300 rows by 3 columns), the checks that passed, and the application's statement of what the checks do not show.",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -89,7 +99,7 @@
   "a05_sql_tab_and_provenance": {
    "journey": "A",
    "original": "docs/demo/screenshots/A/A05_sql_and_provenance_tab.png",
-   "original_sha256": "24524b232661a3305c062263f0f5b7cb30b2460890c940a3d195725df7cb55e5",
+   "original_sha256": "38bf7a4417ba9a3b8ff23363a6db8ef034c41efe8043b2b800d2bae90890eac0",
    "box": [
     370,
     1598,
@@ -100,7 +110,7 @@
     960,
     264
    ],
-   "sha256": "2a1c34a4770f6bcb175c7b86f932c559cf2825e423b6c7cfd7218c09e5607574",
+   "sha256": "466b6f863e8ad5be8d71c783eb5e79f4ac79d4178b80f0a08b8232bd7574b43a",
    "shows": "The SQL tab: the extraction and the approval that authorized it; the download of dataset, SQL and specification.",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -109,18 +119,18 @@
   "b01_requirements_not_implemented": {
    "journey": "B",
    "original": "docs/demo/screenshots/B/01_contract_rendered_and_the_plan_is_held.png",
-   "original_sha256": "78f5327f7f0e847a26121ac81d31ad62ec1ba00ce5d2625c1f8685de5f98cee7",
+   "original_sha256": "e49f0f2c88b4a4559b2daacd7a931061ca01635693a01f310c2db28a5fdd7124",
    "box": [
     370,
-    575,
+    601,
     1330,
     850
    ],
    "size": [
     960,
-    275
+    249
    ],
-   "sha256": "d5c31e741578c5fef1720d68225c7f92133bb2e55f23cdc3d4fa8e5dedf1e50f",
+   "sha256": "e1d8a21607592040c7e1ea22e8294096a39bf5a0abdf460ceab08f9469628e48",
    "shows": "The requirement ledger after the first proposal: two requests marked not implemented (a period written in the wrong direction; a column resting on words nobody wrote).",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -129,7 +139,7 @@
   "b01_plan_is_incomplete": {
    "journey": "B",
    "original": "docs/demo/screenshots/B/01_contract_rendered_and_the_plan_is_held.png",
-   "original_sha256": "78f5327f7f0e847a26121ac81d31ad62ec1ba00ce5d2625c1f8685de5f98cee7",
+   "original_sha256": "e49f0f2c88b4a4559b2daacd7a931061ca01635693a01f310c2db28a5fdd7124",
    "box": [
     370,
     1893,
@@ -140,7 +150,7 @@
     960,
     155
    ],
-   "sha256": "14f20f73c8dc7be74f3d378fb90440fffaca15ac19bc0478fc366c52dc597b89",
+   "sha256": "16a9634552a2894de7eeed8642d4d29060e43f25949f41effec5c34527894302",
    "shows": "The held plan: the notice that the plan is incomplete and the only offered actions (change, ask the consultant, accept a partial plan). No SQL is written.",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -149,7 +159,7 @@
   "b04_statement_awaits_approval": {
    "journey": "B",
    "original": "docs/demo/screenshots/B/04_the_statement_waits_for_approval.png",
-   "original_sha256": "b9b0e08b2be9645cd773771bfdfabbd22fcf2526e5f8a81e865374fb682522e4",
+   "original_sha256": "e62fe9ac35296d3c979f4fd7e27ae739bb8a42b93c4525385adb58d7caa7cc0a",
    "box": [
     370,
     1740,
@@ -160,7 +170,7 @@
     960,
     322
    ],
-   "sha256": "ca5c28bc938afc6964b9e33bc5e305bc880c7d7785983ffcdf5967ab23c0824b",
+   "sha256": "529e32fbaedfb9c8372a4f7a414a1aae6417c8284174d704f95953a451a734c6",
    "shows": "The statement waiting for approval, with the approval identifier bound to it and the Approve and run button.",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -168,19 +178,19 @@
   },
   "b05_plan_after_parameter_change": {
    "journey": "B",
-   "original": "docs/demo/screenshots/B/05_a_changed_parameter_makes_the_earlier_approval_unusable.png",
-   "original_sha256": "c5416426d957ceb391039df5e920ae424b00adc951e3035c08fc5e244f6153d2",
+   "original": "docs/demo/screenshots/B/05b_plan_heading_in_view.png",
+   "original_sha256": "43b41210caa01a537593340f657edccdd5b7678c5669e9211c35e8fee0b5dbfe",
    "box": [
     370,
-    328,
+    348,
     1330,
-    835
+    836
    ],
    "size": [
     960,
-    507
+    488
    ],
-   "sha256": "3228983276b776518e36df0fb71ab90bf941d27d235b3860ed80694c7cf6a3b2",
+   "sha256": "75e436233c79818a1e58c35e79dc2f74baf65bfe569e16cd1b232c94130d3fc8",
    "shows": "After the analyst changed a confirmed parameter (the near end of the period now counts): the plan is rebuilt and the changed item is marked not implemented because it contradicts the user's words.",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -189,7 +199,7 @@
   "b05_sidebar_status": {
    "journey": "B",
    "original": "docs/demo/screenshots/B/05_a_changed_parameter_makes_the_earlier_approval_unusable.png",
-   "original_sha256": "c5416426d957ceb391039df5e920ae424b00adc951e3035c08fc5e244f6153d2",
+   "original_sha256": "26b2a4993b8df647dfb5f1015e374d78ae9b29a63a43727f5365e226b61ab096",
    "box": [
     0,
     385,
@@ -200,7 +210,7 @@
     300,
     160
    ],
-   "sha256": "fcca733fdb5bdeddf02e742785c67d9a1981607b7a16e2e7606bd9712aa4ff8e",
+   "sha256": "8a6a60da67ea7589cfcc3afddf0b5ecb71001fa5dbc7c0ff5b9ded1975dd9628",
    "shows": "The workspace status after the change: Version 5, 'Query: out of date (the extraction plan changed)'.",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -209,7 +219,7 @@
   "b05_no_approval_offered": {
    "journey": "B",
    "original": "docs/demo/screenshots/B/05_a_changed_parameter_makes_the_earlier_approval_unusable.png",
-   "original_sha256": "c5416426d957ceb391039df5e920ae424b00adc951e3035c08fc5e244f6153d2",
+   "original_sha256": "26b2a4993b8df647dfb5f1015e374d78ae9b29a63a43727f5365e226b61ab096",
    "box": [
     370,
     1893,
@@ -220,7 +230,7 @@
     960,
     159
    ],
-   "sha256": "ff7e013a94876cbbe98374511969cc47338b19045c6f181bd801f8d1e534a479",
+   "sha256": "fe33762f97cbf7590a640c56d41355632f2aa668bda11c2dc24079d895b7a292",
    "shows": "The only actions offered after the change; the earlier statement and its Approve button are gone.",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -229,7 +239,7 @@
   "b06_reapproved_and_published": {
    "journey": "B",
    "original": "docs/demo/screenshots/B/06_confirmed_definition_computed_verified_published.png",
-   "original_sha256": "d4915a4e4d6d8ea6608656fb990d725f5b13f910fc8737aaca6368788d2f8848",
+   "original_sha256": "cd2cdf1b0548a4985aad25da0ca2a6d3287ef7640c94fd0cf97f1187f0c232c0",
    "box": [
     370,
     640,
@@ -240,7 +250,7 @@
     960,
     345
    ],
-   "sha256": "01fc585b968f2a71be88b22adff560d8bb5ccc3ad8d1a1f08929fb82aa3d6714",
+   "sha256": "6c5dd98d7d55a71797cf96d06c20051b5b0f853eee0b390a1703f3c378cc2861",
    "shows": "After the analyst restored the period and approved the new statement: the item to confirm, the choices the user did not state, and the published result with its caveat.",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -249,19 +259,19 @@
   "c01_unsupported_objective": {
    "journey": "C",
    "original": "docs/demo/screenshots/C/C01_unsupported_objective_is_refused.png",
-   "original_sha256": "6666d0eb20cdc5e58a7e415b9e905daeddf18b48211c6b37aed5f2a731ead32c",
+   "original_sha256": "a5bb48f993535f68e5ce9c51ed862b072cd5301e92ebb549eaeeab5a4b025c5e",
    "box": [
     370,
     236,
     1330,
-    845
+    566
    ],
    "size": [
     960,
-    609
+    330
    ],
-   "sha256": "4089d892a479f65e92ab954b8177f5d5b3e613e500c069ff30cfa2e5011a5bd2",
-   "shows": "An objective this data cannot support ('forecast next quarter's defaults'): listed as not supported, with the limitation stated. Nothing can be chosen.",
+   "sha256": "23fb0a3442d2a2a4b3a47b087591d0db91c17c1efba2bb72b51266b98ddcf3c0",
+   "shows": "The analyst asks for a forecast of next quarter's defaults. The application declines it before any model request, says why (the data has no calendar dates or timestamps) and offers what the data can support.",
    "scripted_model": true,
    "live_model_calls": 0,
    "receipt": "docs/demo/receipts/journey_C.json"
@@ -269,18 +279,18 @@
   "c02_plan_with_wrong_source": {
    "journey": "C",
    "original": "docs/demo/screenshots/C/C02_wrong_field_is_not_held.png",
-   "original_sha256": "156a99832817c07b2a09fa39e66a3f37bbdd21f8c392b4c64e8377bd0c18f0b4",
+   "original_sha256": "f6e70c51981e10464df810914d8abab545951c3ea3090ebb975735eca3fb6bb0",
    "box": [
     370,
-    380,
+    405,
     1330,
-    915
+    914
    ],
    "size": [
     960,
-    535
+    509
    ],
-   "sha256": "22f3004c73bd21dfb56a57500933549909530187ac4fb40505132aafc48d93d5",
+   "sha256": "c2749466680529ff50be74c141bcd77c0578b2f3bd71302bb8246fd61e0f5cd8",
    "shows": "A scripted plan in which the requested 'income' column is computed from the credit amount. The quotation is genuine and the plan is not held.",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -289,7 +299,7 @@
   "c03_published_but_wrong": {
    "journey": "C",
    "original": "docs/demo/screenshots/C/C03_verified_and_published_but_wrong_for_the_request.png",
-   "original_sha256": "cbd8048706cfb9ee0f09055c3fa231d78e55f2e92ed93c945a66dd997baa3652",
+   "original_sha256": "5009c6179c2daa0a1a71ddfbe91185434e8e71711415b857c5d189faea34641d",
    "box": [
     370,
     690,
@@ -300,7 +310,7 @@
     960,
     320
    ],
-   "sha256": "9b3ae0efec0fb96ad0fd18e701491d8eca5373f918691ff66de62b88f46ed576",
+   "sha256": "fc982dba6583fc735f188422bd94be0466748e30e3ce0774bc59254992ef1d51",
    "shows": "The page after approval: 3,300 rows published, '12 of 12 checks passed', and the caveat that the checks do not show the definitions match what the user meant.",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -309,7 +319,7 @@
   "c04_what_the_dataset_rests_on": {
    "journey": "C",
    "original": "docs/demo/screenshots/C/C04_the_analyst_asks_for_a_revision.png",
-   "original_sha256": "8a8c5e013b6a6f52e9a8f859687faef0a3e5e2923342ee765704186b2a49e0cf",
+   "original_sha256": "747130fe9ffe57a6b7fb8feb8a231e97b8e9dab149a13a1ebcfe497af878282c",
    "box": [
     370,
     1095,
@@ -320,7 +330,7 @@
     960,
     705
    ],
-   "sha256": "2407e838410de73306635c4a42d16cbae4c435a7d186c6354556646c676441d6",
+   "sha256": "ff0bfe38ab2ab0721c18d6469da41773d83e3178c8e39044e5be1efe1382addc",
    "shows": "The Guidance tab of the later (version 3) dataset: what is verified, what is assumed and what is not established.",
    "scripted_model": true,
    "live_model_calls": 0,
@@ -336,9 +346,9 @@
    ],
    "size": [
     1000,
-    1188
+    1140
    ],
-   "sha256": "b87a1f0c7d99b7333f58499c7800f929d0a2c3b2ce04274bf5e34c3e687cede8",
+   "sha256": "a2218a5c98a15d33646bf8a99347973dd7fe9344af8b145e12e2bd20c3d4d2a1",
    "note": "title band and one-line labels are added; each crop is placed at 1:1; the badge states the mode"
   },
   "demo_2_review_the_sql": {
@@ -348,9 +358,9 @@
    ],
    "size": [
     1000,
-    803
+    778
    ],
-   "sha256": "f95bea4aeee9c437eaaf42c1fbb14c3978b14f15b498cd689f8f88d51ab295a9",
+   "sha256": "5b34b18841a34c974dc0786cb55e4a3a7bb526b26b7828cab00348e05635aaec",
    "note": "title band and one-line labels are added; each crop is placed at 1:1; the badge states the mode"
   },
   "demo_3_receive_the_dataset": {
@@ -362,7 +372,7 @@
     1000,
     849
    ],
-   "sha256": "c37473540151cd6b0aff3d927217420008de9359e9ab2182ab3fd4cb0dc351be",
+   "sha256": "7141abeed927393ab3db4acd5b71b1633156543ba54dd4a355bab827c1038230",
    "note": "title band and one-line labels are added; each crop is placed at 1:1; the badge states the mode"
   }
  }
