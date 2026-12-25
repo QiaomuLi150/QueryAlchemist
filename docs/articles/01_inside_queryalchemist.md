@@ -4,7 +4,7 @@
 
 *When does a governed, analyst-in-the-loop system justify its complexity over a language model that writes SQL directly? A design, two evaluations, and an honest answer.*
 
-<sub>About 26 min read · [All articles](README.md) · [Evidence trace](EVIDENCE_TRACE.md) · [Figure notes](FIGURES.md)</sub>
+<sub>**[Read on the web](https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html)** · About 26 min read · [All articles](README.md) · [Evidence trace](EVIDENCE_TRACE.md) · [Figure notes](FIGURES.md)</sub>
 
 <table><tr><td>
 

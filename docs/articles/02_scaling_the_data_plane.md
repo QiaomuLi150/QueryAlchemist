@@ -4,7 +4,7 @@
 
 *How should engineers find and rank the bottlenecks of a governed analytical data path? A measurement of what governance costs as source data and delivered data grow, and which of that cost is worth attacking first.*
 
-<sub>About 16 min read · [All articles](README.md) · [Evidence trace](EVIDENCE_TRACE.md) · [Figure notes](FIGURES.md)</sub>
+<sub>**[Read on the web](https://qiaomuli150.github.io/QueryAlchemist/02-scaling-the-data-plane.html)** · About 16 min read · [All articles](README.md) · [Evidence trace](EVIDENCE_TRACE.md) · [Figure notes](FIGURES.md)</sub>
 
 <table><tr><td>
 

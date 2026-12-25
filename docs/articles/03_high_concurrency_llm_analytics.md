@@ -4,7 +4,7 @@
 
 *Why should LLM application infrastructure optimize useful completed work rather than model token throughput alone? Three layers of "throughput", three denominators, and the one number a data scientist cares about.*
 
-<sub>About 19 min read · [All articles](README.md) · [Evidence trace](EVIDENCE_TRACE.md) · [Figure notes](FIGURES.md)</sub>
+<sub>**[Read on the web](https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html)** · About 19 min read · [All articles](README.md) · [Evidence trace](EVIDENCE_TRACE.md) · [Figure notes](FIGURES.md)</sub>
 
 <table><tr><td>
 

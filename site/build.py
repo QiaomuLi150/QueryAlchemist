@@ -60,7 +60,7 @@ def split_header(text):
     title = lines[i][2:].strip()
     j = next(k for k in range(i + 1, len(lines)) if lines[k].strip())
     stand = lines[j].strip().strip("*")
-    k = next(k for k in range(j + 1, len(lines)) if lines[k].startswith("<sub>About"))
+    k = next(k for k in range(j + 1, len(lines)) if lines[k].startswith("<sub>") and "min read" in lines[k])   # the byline
     body = "\n".join(lines[k + 1:])
     body = body[:body.rfind("\n---\n")]                                  # the closing series cards; the template draws its own
     return title, stand, body
