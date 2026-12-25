@@ -11,11 +11,11 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from nl2sql.m22 import compile as K
-from nl2sql.m22 import context as CX
-from nl2sql.m22 import editing as E
-from nl2sql.m22.data import LendingDB
-from nl2sql.m22.service import Consultation, default_engine
+from nl2sql.consultant import compile as K
+from nl2sql.consultant import context as CX
+from nl2sql.consultant import editing as E
+from nl2sql.consultant.data import LendingDB
+from nl2sql.consultant.service import Consultation, default_engine
 from tests.test_m22 import Script, ask, need
 
 APP = str(Path(__file__).resolve().parents[1] / "app" / "consultant_app.py")

@@ -11,8 +11,8 @@ import re
 import psycopg
 import pytest
 
-from nl2sql.m22 import scope as S
-from nl2sql.m22.data import LendingDB
+from nl2sql.consultant import scope as S
+from nl2sql.consultant.data import LendingDB
 from nl2sql.qa import authorization as AUTH
 from nl2sql.qa.engine import ProbeExecutor, ProbeRefused
 from tests.pg_monitor import Monitor

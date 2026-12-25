@@ -10,7 +10,7 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         p = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         if self.path == "/tokenize":
-            sys.path.insert(0, os.environ["MOCK_RUNTIME"]); from nl2sql.m22 import budget as BG
+            sys.path.insert(0, os.environ["MOCK_RUNTIME"]); from nl2sql.consultant import budget as BG
             out = json.dumps({"count": BG.count_messages(p["messages"])[0] + int(os.environ.get("MOCK_SKEW", "0")), "max_model_len": 16384, "tokens": []}).encode(); open(LOG, "a").write('INFO:     127.0.0.1:1 - "POST /tokenize HTTP/1.1" 200 OK\n')
             self.send_response(200); self.send_header("Content-Length", str(len(out))); self.end_headers(); self.wfile.write(out); return
         props = ((p.get("response_format") or {}).get("json_schema", {}).get("schema", {}) or {}).get("properties", {})

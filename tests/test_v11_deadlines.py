@@ -5,9 +5,9 @@ import time
 import psycopg
 import pytest
 
-from nl2sql.m22 import access as AX
-from nl2sql.m22.data import READER, LendingDB
-from nl2sql.m22.service import Consultation, default_engine
+from nl2sql.consultant import access as AX
+from nl2sql.consultant.data import READER, LendingDB
+from nl2sql.consultant.service import Consultation, default_engine
 from nl2sql.qa import config as CF
 from nl2sql.qa.session import AWAITING, PUBLISHED
 from tests.test_m22 import GOOD_SQL, Script, make, plan

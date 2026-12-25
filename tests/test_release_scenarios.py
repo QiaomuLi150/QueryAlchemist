@@ -18,8 +18,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "release"))
 import scenarios as S                                   # noqa: E402
-from nl2sql.m22.data import LendingDB                  # noqa: E402
-from nl2sql.m22.service import Consultation, default_engine   # noqa: E402
+from nl2sql.consultant.data import LendingDB                  # noqa: E402
+from nl2sql.consultant.service import Consultation, default_engine   # noqa: E402
 
 
 @pytest.fixture(scope="module")

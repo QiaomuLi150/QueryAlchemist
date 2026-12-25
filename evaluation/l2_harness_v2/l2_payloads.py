@@ -54,7 +54,7 @@ def common_prefix_fraction(a, b):
 
 
 def main(out):
-    from nl2sql.m22 import budget as BG
+    from nl2sql.consultant import budget as BG
     base = json.load(open(BASE)); out = Path(out); out.mkdir(parents=True, exist_ok=True); base_text = base["messages"][0]["content"] + base["messages"][1]["content"]
     plan = []                                                           # (shape, role, C, rep) in execution order
     for shape in SHAPES:

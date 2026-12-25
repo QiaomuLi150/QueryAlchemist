@@ -24,12 +24,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from nl2sql.m22 import dataset as D  # noqa: E402
-from nl2sql.m22.data import LendingDB  # noqa: E402
-from nl2sql.m22.ledger import MeteredChat, totals  # noqa: E402
-from nl2sql.m22.service import Consultation, default_engine  # noqa: E402
-from nl2sql.m22.trajectory import claim_audit  # noqa: E402
-from nl2sql.m22.workspace import _core  # noqa: E402
+from nl2sql.consultant import dataset as D  # noqa: E402
+from nl2sql.consultant.data import LendingDB  # noqa: E402
+from nl2sql.consultant.ledger import MeteredChat, totals  # noqa: E402
+from nl2sql.consultant.service import Consultation, default_engine  # noqa: E402
+from nl2sql.consultant.trajectory import claim_audit  # noqa: E402
+from nl2sql.consultant.workspace import _core  # noqa: E402
 from nl2sql.qa.engine import LLMChat  # noqa: E402
 from nl2sql.qa.session import AWAITING, CLARIFY  # noqa: E402
 from tests.pg_monitor import _SOURCE, Monitor  # noqa: E402

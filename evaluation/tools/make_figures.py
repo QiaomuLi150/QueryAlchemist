@@ -604,8 +604,8 @@ def fig0b():
     def person(gx, gy, r=14):
         f.add(f'<circle cx="{gx}" cy="{gy}" r="{r}" fill="{AMBER}" stroke="#ffffff" stroke-width="3"/><circle cx="{gx}" cy="{gy - 4}" r="3.8" fill="#ffffff"/><path d="M{gx - 7.5},{gy + 8} Q{gx - 7.5},{gy + 1.5} {gx},{gy + 1.5} Q{gx + 7.5},{gy + 1.5} {gx + 7.5},{gy + 8} Z" fill="#ffffff"/>')
 
-    CHIPS = [("PLAN VERSION", "a new one whenever the plan changes", BLUE_D, "#e8f0fb", "Plan version", [("nl2sql/m22/workspace.py", r"self\.version \+= 1"), ("nl2sql/m22/workspace.py", r"self\.history\.append")]),
-             ("CONFIRMED INTENT", "changes only when the analyst confirms", AMBER, "#fdf1dc", "Confirmed intent", [("nl2sql/m22/service.py", r'gov\["intent_version"\] \+= 1'), ("nl2sql/m22/service.py", r"a model turn can propose, never confirm"), ("nl2sql/m22/service.py", r"written for an earlier intent version")])]
+    CHIPS = [("PLAN VERSION", "a new one whenever the plan changes", BLUE_D, "#e8f0fb", "Plan version", [("nl2sql/consultant/workspace.py", r"self\.version \+= 1"), ("nl2sql/consultant/workspace.py", r"self\.history\.append")]),
+             ("CONFIRMED INTENT", "changes only when the analyst confirms", AMBER, "#fdf1dc", "Confirmed intent", [("nl2sql/consultant/service.py", r'gov\["intent_version"\] \+= 1'), ("nl2sql/consultant/service.py", r"a model turn can propose, never confirm"), ("nl2sql/consultant/service.py", r"written for an earlier intent version")])]
     CHF = 14.5
 
     def chip_h(w, text):
@@ -656,15 +656,15 @@ def fig0b():
     col = [X0 + i * (CW + GAP) for i in range(5)]
     cx = [c + CW / 2 for c in col]
     ROW1 = [("Data scientist", "Sets the objective; revises, confirms, approves.", 1, True, [("app/consultant_app.py", r"Approve and run")]),
-            ("Conversational consultation", "One typed model action per model call.", 2, False, [("nl2sql/m22/service.py", r"class Consultation"), ("nl2sql/m22/consultant.py", r"def system_prompt")]),
-            ("Versioned intent contract", "", 3, False, [("nl2sql/m22/workspace.py", r"class Workspace"), ("nl2sql/m22/requirements.py", r"def find_quote")])]
-    ROW2 = [("Governed SQL compilation", "Reviewed operators write the SQL.", 4, False, [("nl2sql/m22/compile.py", r"def compile_plan")]),
+            ("Conversational consultation", "One typed model action per model call.", 2, False, [("nl2sql/consultant/service.py", r"class Consultation"), ("nl2sql/consultant/consultant.py", r"def system_prompt")]),
+            ("Versioned intent contract", "", 3, False, [("nl2sql/consultant/workspace.py", r"class Workspace"), ("nl2sql/consultant/requirements.py", r"def find_quote")])]
+    ROW2 = [("Governed SQL compilation", "Reviewed operators write the SQL.", 4, False, [("nl2sql/consultant/compile.py", r"def compile_plan")]),
             ("Human approval", "Bound to the exact SQL; single use.", 5, True, [("nl2sql/qa/session.py", r"def approval_digest"), ("nl2sql/qa/session.py", r"def approve")]),
             ("Read-only execution", "Read-only role, timeout, row limit.", 6, False, [("nl2sql/qa/db.py", r"default_transaction_read_only = on"), ("nl2sql/qa/engine.py", r"read_only = True")]),
-            ("Dataset verification", "Checked against the contract; a pass is not proof of intent.", 7, False, [("nl2sql/m22/dataset.py", r"def validate"), ("nl2sql/m22/verify.py", r"def features")]),
-            ("Dataset delivery", "dataset.csv, query.sql, specification.json", 8, False, [("nl2sql/m22/service.py", r"specification\.json")])]
+            ("Dataset verification", "Checked against the contract; a pass is not proof of intent.", 7, False, [("nl2sql/consultant/dataset.py", r"def validate"), ("nl2sql/consultant/verify.py", r"def features")]),
+            ("Dataset delivery", "dataset.csv, query.sql, specification.json", 8, False, [("nl2sql/consultant/service.py", r"specification\.json")])]
     SIDE = {"endpoint": ("Model endpoint", "Proposes plans and judgements.", [("nl2sql/qa/engine.py", r"openai\.OpenAI\(base_url")]),
-            "catalog": ("Authorized catalog discovery", "Authorized relations only.", [("nl2sql/m22/discovery.py", r"class Discovery")]),
+            "catalog": ("Authorized catalog discovery", "Authorized relations only.", [("nl2sql/consultant/discovery.py", r"class Discovery")]),
             "audit": ("Audit records", "One record per statement.", [("nl2sql/qa/session.py", r"def audit")])}
     hs_ = [measure(CW, t, b)[2] for t, b, *_ in ROW1]
     t3, _, h3_ = measure(CW, ROW1[2][0], "")
@@ -707,7 +707,7 @@ def fig0b():
     arrow([(col[3], m1), (col[2] + CW, m1)], True)                                                               # catalog -> contract
     arrow([(cx[2], r1), (cx[2], r1 - 32), (cx[0], r1 - 32), (cx[0], r1)])                                        # the consultation loop: the analyst reviews the contract and revises
     f.text((cx[0] + cx[2]) / 2, r1 - 40, "iterate: review, revise, confirm", 16.5, INK, "middle", "700")
-    f.points.append({"panel": "fig0b", "box": "Revision loop", "evidence": [("nl2sql/m22/workspace.py", r"def set_plan"), ("nl2sql/m22/service.py", r"def _record_revisions")]})
+    f.points.append({"panel": "fig0b", "box": "Revision loop", "evidence": [("nl2sql/consultant/workspace.py", r"def set_plan"), ("nl2sql/consultant/service.py", r"def _record_revisions")]})
     chy = (b1_bot + b2_top) / 2
     arrow([(cx[2], r1 + h3), (cx[2], chy), (cx[0], chy), (cx[0], r2)])                                           # the confirmed contract is the only thing that crosses
     f.text((cx[0] + cx[2]) / 2, chy - 9, "confirmed contract", 17, INK, "middle", "700")

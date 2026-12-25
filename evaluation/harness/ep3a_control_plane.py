@@ -66,7 +66,7 @@ def variants(spec):
 
 def workflow(engine, vs, proc, sid, it, router, tmp, audit_root):
     import psycopg  # noqa: F401
-    from nl2sql.m22.service import Consultation
+    from nl2sql.consultant.service import Consultation
     from tests.test_m22 import Script
     v = vs[(sid * 3 + it + proc) % len(vs)]
     s = Script()
@@ -130,7 +130,7 @@ class Sampler(threading.Thread):
 
 def worker(a):
     """One worker process: one Engine, `sessions` threads, closed or open loop; prints one JSON line."""
-    from nl2sql.m22.service import default_engine
+    from nl2sql.consultant.service import default_engine
     spec = json.load(open(a.spec))
     vs = variants(spec)
     router = Router(a.model_ms)
@@ -293,8 +293,8 @@ def audit_pass(cell, db, spec_path, pid, tag):
     audit = [json.loads(x) for f in Path(adir).rglob("*.jsonl") for x in f.read_text().splitlines() if x.strip()]
     steps = [{"i": 0, "op": "cell", "pg": {"reads": [r[:4000] for r in reads], "read_hashes": [SC.stmt_hashes(r) for r in reads]}}]
     a = reconcile(steps[0]["pg"], audit, SC)
-    from nl2sql.m22.discovery import Discovery
-    from nl2sql.m22.service import default_engine
+    from nl2sql.consultant.discovery import Discovery
+    from nl2sql.consultant.service import default_engine
     auth = {k.lower() for k in Discovery(default_engine(db.reader_dsn, Router(0))).tables}
     sampling = re.compile(r'^\s*SELECT\s+v\s+FROM\s*\(\s*SELECT\s+DISTINCT\s+"?\w+"?\s+AS\s+v\s+FROM\s+([\w.]+)\s+WHERE\s+"?\w+"?\s+IS\s+NOT\s+NULL\s+LIMIT\s+\$?\d+\s*\)\s*s\b', re.I)
     samp, other = [], []
@@ -312,7 +312,7 @@ def audit_pass(cell, db, spec_path, pid, tag):
 
 def double_approval(db, spec, n_sessions, threads_each=3):
     """N sessions each generate a run, then `threads_each` threads approve the SAME run at once: exactly one must execute and publish."""
-    from nl2sql.m22.service import Consultation, default_engine
+    from nl2sql.consultant.service import Consultation, default_engine
     from tests.test_m22 import Script
     vs = variants(spec)
     engine = default_engine(db.reader_dsn, Router(0))
@@ -356,7 +356,7 @@ def double_approval(db, spec, n_sessions, threads_each=3):
 def backend_kill(db, spec, pid, sessions=8, seconds=40):
     """A killer thread terminates a random qa_reader backend every 1.5 s while sessions run workflows; outcomes must fail closed and sessions must recover."""
     import psycopg
-    from nl2sql.m22.service import default_engine
+    from nl2sql.consultant.service import default_engine
     vs = variants(spec)
     router = Router(0)
     engine = default_engine(db.reader_dsn, router)
@@ -427,7 +427,7 @@ def main():
     ident = CM.assert_frozen()
     sys.path.insert(0, str(CM.TREE))
     SCRATCH.mkdir(parents=True, exist_ok=True)
-    from nl2sql.m22 import data as D
+    from nl2sql.consultant import data as D
     import psycopg
     n = a.applicants
     frames = {t: df for t, df in D._frames_synthetic(n, n // 10)}

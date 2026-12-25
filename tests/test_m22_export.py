@@ -9,7 +9,7 @@ from collections import Counter
 import psycopg
 import pytest
 
-from nl2sql.m22.service import Consultation, default_engine
+from nl2sql.consultant.service import Consultation, default_engine
 from nl2sql.qa import authorization as AUTH
 from nl2sql.qa.session import AWAITING, FAILED, PUBLISHED
 from tests.pg_monitor import Monitor

@@ -105,4 +105,4 @@ The repaired branch (a single sign authority, a validator that accepts `target =
 
 [R8] Yu et al., *CoSQL* (EMNLP 2019). [R17] Tian et al., *Interactive Text-to-SQL Generation via Editable Step-by-Step Explanations* (EMNLP 2023). [R18] Bhaskar et al., *Benchmarking and Improving Text-to-SQL Generation under Ambiguity* (EMNLP 2023). [R19] OWASP, *LLM06:2025 Excessive Agency*. [R20] Anthropic, *Building effective agents*. [R21] Anthropic, *How we built our multi-agent research system*. All abstract-level or page-level, as listed in `docs/related-work/REFERENCE_VERIFICATION.md`.
 
-*Evidence: register entries F-EP1, F-EP3C, F-L1B, F-L1C, F-L1D, V2F-S, V2F-L; the preserved per-run record of EP1-D02; `nl2sql/m22/verify.py` and `consultant.py` in the frozen runtime.*
+*Evidence: register entries F-EP1, F-EP3C, F-L1B, F-L1C, F-L1D, V2F-S, V2F-L; the preserved per-run record of EP1-D02; `nl2sql/consultant/verify.py` and `consultant.py` in the frozen runtime.*

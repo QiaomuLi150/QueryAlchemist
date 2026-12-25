@@ -11,7 +11,7 @@ sha = lambda b: hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdig
 
 def bind_arm(arm, arm_path):
     sys.path.insert(0, arm_path)
-    import nl2sql, nl2sql.m22.service, nl2sql.qa.engine, tests.test_m22  # noqa: F401
+    import nl2sql, nl2sql.consultant.service, nl2sql.qa.engine, tests.test_m22  # noqa: F401
     sys.path.append(ACC)
     real = os.path.realpath(os.path.dirname(os.path.dirname(nl2sql.__file__)))
     assert real == os.path.realpath(arm_path), f"runtime bound to {real}, expected {arm_path}"
@@ -95,7 +95,7 @@ class Provider:
 def build_db(tmp, applicants, total_tables, seed=20261221):
     from acceptance.e1_catalog import generate_catalog, public
     from acceptance.e1_default_path import create_tables
-    from nl2sql.m22.data import LendingDB
+    from nl2sql.consultant.data import LendingDB
     db = LendingDB(Path(tmp) / "pg", applicants=applicants, unlabeled=applicants // 10).start()
     extra = max(0, total_tables - 10)
     if extra:

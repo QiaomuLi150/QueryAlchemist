@@ -3,11 +3,11 @@ Deterministic completeness-state tests around the vocabulary bound, missing valu
 import psycopg
 import pytest
 
-from nl2sql.m22.data import READER, LendingDB
-from nl2sql.m22.discovery import Discovery
+from nl2sql.consultant.data import READER, LendingDB
+from nl2sql.consultant.discovery import Discovery
 from nl2sql.qa.engine import Engine, introspect, sample_values
 from tests.test_m22 import Script
-from nl2sql.m22.service import default_engine
+from nl2sql.consultant.service import default_engine
 
 N = 5                                                                                  # the vocabulary bound used here
 

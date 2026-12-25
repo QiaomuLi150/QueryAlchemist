@@ -29,7 +29,7 @@ The system's answer to this is not a better prompt. It is a **separation of role
 ```mermaid
 flowchart TB
     U([Analyst]) --> UI["Streamlit app<br/>app/consultant_app.py"]
-    UI --> SVC["Consultation service<br/>nl2sql/m22/service.py<br/>(one model, one typed action per call)"]
+    UI --> SVC["Consultation service<br/>nl2sql/consultant/service.py<br/>(one model, one typed action per call)"]
 
     subgraph PROPOSE["Proposal (model) and its deterministic checks"]
         SVC --> CON["consultant.py<br/>typed actions: recommend / plan / revise / question / guide"]
@@ -51,7 +51,7 @@ flowchart TB
     subgraph EXEC["Execution and verification (the only path to source data)"]
         OPS --> GW["Execution gateway<br/>qa/authorization.py + qa/engine.py<br/>grant from a consumed approval"]
         MSQL --> GW
-        GW --> SCOPE["Scope rewrite for verification<br/>m22/scope.py"]
+        GW --> SCOPE["Scope rewrite for verification<br/>consultant/scope.py"]
         GW --> DB[("PostgreSQL<br/>read-only role<br/>one REPEATABLE READ snapshot")]
         SCOPE --> DB
     end
@@ -132,7 +132,7 @@ fields). A defect is therefore always *located*: in a field of the plan, not in 
 ### 4.4 Grounded intent contracts (M26-F)
 
 Added inside the plan, not beside it. For each delivered column: why it is there (`basis`: requested or added; the user's quote; evidence). Plan-level: `output_scope` (listed or open), `unmet`
-(requested fields no column provides) and `excluded`. Code, in `nl2sql/m22/intent.py`:
+(requested fields no column provides) and `excluded`. Code, in `nl2sql/consultant/intent.py`:
 
 - keeps a quote only if the user actually wrote it (whole words, case- and punctuation-insensitive); an unverified claim is never shown or exported as the user's words;
 - treats *absence* of a quote as "unverified", never as "not requested";
@@ -179,7 +179,7 @@ flowchart LR
     E -- yes --> DB[("read-only transaction<br/>statement timeout")]
     K -- "VERIFICATION" --> F{"names a permitted family<br/>(reference, timing, coverage, review)<br/>and the grant has a scope?"}
     F -- no --> R3["refused (fail closed)"]
-    F -- yes --> W["rewrite every relation into the<br/>approved analytical scope<br/>(m22/scope.py)"]
+    F -- yes --> W["rewrite every relation into the<br/>approved analytical scope<br/>(consultant/scope.py)"]
     W -- "cannot be stated" --> R4["OutOfScope: refused,<br/>check 'not established'"]
     W --> DB
 ```

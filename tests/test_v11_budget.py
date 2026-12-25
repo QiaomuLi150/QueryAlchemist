@@ -5,9 +5,9 @@ import os
 
 import pytest
 
-from nl2sql.m22 import budget as BG
-from nl2sql.m22 import service as SV
-from nl2sql.m22.data import LendingDB
+from nl2sql.consultant import budget as BG
+from nl2sql.consultant import service as SV
+from nl2sql.consultant.data import LendingDB
 from nl2sql.qa.session import PUBLISHED
 from tests.test_m22 import GOOD_SQL, make, plan
 

@@ -11,10 +11,10 @@ import copy
 
 import pytest
 
-from eval.m26f import matrix as MX
-from nl2sql.m22 import governance as G
-from nl2sql.m22 import requirements as R
-from nl2sql.m22.data import LendingDB
+from evaluation.experiments.m26f import matrix as MX
+from nl2sql.consultant import governance as G
+from nl2sql.consultant import requirements as R
+from nl2sql.consultant.data import LendingDB
 from tests.test_m22 import col, make, need
 
 

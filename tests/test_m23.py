@@ -1,6 +1,6 @@
 """M23 product completion: definition construction, operator coverage in practice, and consultation workflows.
 
-Development cases come from the Phase E traces (eval/m22_4/e_run/out). A passing replay of those is NOT evidence of generalization; every numeric claim here is
+Development cases come from the Phase E traces (evaluation/experiments/m22_4/e_run/out). A passing replay of those is NOT evidence of generalization; every numeric claim here is
 checked against an independent pandas oracle written in this file (no code shared with compile.py or verify.py)."""
 import copy
 import json
@@ -11,13 +11,13 @@ import pandas as pd
 import psycopg
 import pytest
 
-from nl2sql.m22 import canonical as N
-from nl2sql.m22 import compile as K
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import requirements as R
-from nl2sql.m22 import routing
-from nl2sql.m22 import verify as V
-from nl2sql.m22.data import LendingDB
+from nl2sql.consultant import canonical as N
+from nl2sql.consultant import compile as K
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import requirements as R
+from nl2sql.consultant import routing
+from nl2sql.consultant import verify as V
+from nl2sql.consultant.data import LendingDB
 from nl2sql.qa.session import CLARIFY, REJECTED
 from tests.test_m22 import ask, col, make, plan
 

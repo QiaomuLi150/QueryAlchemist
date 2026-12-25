@@ -20,8 +20,8 @@ import zipfile
 import psycopg
 import pytest
 
-from nl2sql.m22 import scope as S
-from nl2sql.m22.data import LendingDB
+from nl2sql.consultant import scope as S
+from nl2sql.consultant.data import LendingDB
 from nl2sql.qa import authorization as AUTH
 from nl2sql.qa.engine import ProbeExecutor, ProbeRefused
 from nl2sql.qa.session import ApprovalError
@@ -325,7 +325,7 @@ def test_a_route_changed_after_the_proposal_invalidates_the_approval(db, tmp_pat
     s.actions.append({"action": "plan", "plan": copy.deepcopy(AGE)})
     c.send("build")
     c0, _ = make(db, tmp_path / "k", operators=True)
-    from nl2sql.m22 import compile as K
+    from nl2sql.consultant import compile as K
     s.sql.append(K.compile_plan(copy.deepcopy(AGE), c0.disc))
     c.generate_sql()
     run = c.run()

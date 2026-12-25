@@ -13,11 +13,11 @@ import zipfile
 
 import pytest
 
-from nl2sql.m22 import dataset as D
-from nl2sql.m22 import registry as R
-from nl2sql.m22 import service as S
-from nl2sql.m22.data import LendingDB
-from nl2sql.m22.service import Consultation, default_engine
+from nl2sql.consultant import dataset as D
+from nl2sql.consultant import registry as R
+from nl2sql.consultant import service as S
+from nl2sql.consultant.data import LendingDB
+from nl2sql.consultant.service import Consultation, default_engine
 from nl2sql.qa.session import AWAITING
 from tests.pg_monitor import Monitor
 from tests.test_m22 import GOOD_SQL, Script, ask, col, make, plan

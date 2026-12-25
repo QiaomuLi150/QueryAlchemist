@@ -10,10 +10,10 @@ import psycopg
 import pytest
 import sqlglot
 
-from nl2sql.m22 import canonical as N
-from nl2sql.m22 import compile as K
-from nl2sql.m22 import requirements as R
-from nl2sql.m22.data import LendingDB
+from nl2sql.consultant import canonical as N
+from nl2sql.consultant import compile as K
+from nl2sql.consultant import requirements as R
+from nl2sql.consultant.data import LendingDB
 from tests.test_m22 import col, make, plan
 from tests.test_m23 import REPLY, item
 
@@ -204,7 +204,7 @@ def test_q3_a_compiler_failure_fails_closed_without_a_model_call(db, tmp_path, f
 
 def test_q3_the_model_boundary_refuses_without_opt_in(db, tmp_path):
     c, s = make(db, tmp_path, operators=True)
-    from nl2sql.m22.service import OperatorsUnavailable
+    from nl2sql.consultant.service import OperatorsUnavailable
     with pytest.raises(OperatorsUnavailable):
         c._model_dataset_sql("any request", "", experimental=False)
     assert s.seen == []

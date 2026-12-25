@@ -13,8 +13,8 @@ import re
 import pytest
 
 from nl2sql.diag import arms as A
-from nl2sql.m22.data import LendingDB
-from nl2sql.m22.workspace import _core
+from nl2sql.consultant.data import LendingDB
+from nl2sql.consultant.workspace import _core
 from nl2sql.qa.engine import ProbeExecutor, ProbeRefused, RefusedSQL
 from nl2sql.qa.session import AWAITING, ApprovalError
 from tests.pg_monitor import Monitor

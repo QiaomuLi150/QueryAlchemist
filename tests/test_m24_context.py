@@ -1,4 +1,4 @@
-"""M24 P0-A: the reviewed context layer (nl2sql/m22/concepts.json, nl2sql/m22/context.py).
+"""M24 P0-A: the reviewed context layer (nl2sql/consultant/concepts.json, nl2sql/consultant/context.py).
 
 Each contrasting example is a plan in the plan format. It must be valid against the catalog, be computed by the reviewed operators (no model), and
 deliver exactly what an independently written SQL reference over the RAW tables computes on the synthetic database (the references below were written
@@ -11,10 +11,10 @@ import math
 import psycopg
 import pytest
 
-from nl2sql.m22 import compile as K
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import context as CX
-from nl2sql.m22.data import LendingDB, semantics
+from nl2sql.consultant import compile as K
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import context as CX
+from nl2sql.consultant.data import LendingDB, semantics
 from tests.test_m22 import make
 
 REFERENCES = {
@@ -134,7 +134,7 @@ def test_a_prompt_near_the_window_is_built_compactly(db, tmp_path):
     verbatim history; what the user said earlier is still listed IN FULL (requirements are never dropped to fit), so an extreme conversation can still
     exceed the budget: the guard reduces the prompt, it does not guarantee it (disclosed residual risk)."""
     from tests.test_m22 import Script
-    from nl2sql.m22 import service as SV
+    from nl2sql.consultant import service as SV
     s = Script()
     c = SV.Consultation(SV.default_engine(db.reader_dsn, s), state_dir=tmp_path, operators=True)
     c.ws.say("user", "only cash loans, and keep every applicant with no history " + "please " * 20)

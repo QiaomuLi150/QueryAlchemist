@@ -5,12 +5,12 @@ import copy
 import pandas as pd
 import pytest
 
-from nl2sql.m22 import compare
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import dataset as D
-from nl2sql.m22 import wording as W
-from nl2sql.m22.data import LendingDB
-from nl2sql.m22.service import Consultation, default_engine
+from nl2sql.consultant import compare
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import dataset as D
+from nl2sql.consultant import wording as W
+from nl2sql.consultant.data import LendingDB
+from nl2sql.consultant.service import Consultation, default_engine
 from tests.pg_monitor import Monitor
 from tests.test_m22 import GOOD_SQL, Script, col, make, plan
 from tests.test_m22_restore import analytical, deliver

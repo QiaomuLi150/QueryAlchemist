@@ -6,14 +6,14 @@ import io
 import psycopg
 import pytest
 
-from nl2sql.m22 import claims
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import methodology as M
-from nl2sql.m22 import dataset as D
-from nl2sql.m22 import groups as G
-from nl2sql.m22.data import READER, LendingDB
-from nl2sql.m22.service import Consultation, default_engine, unverified_numbers
-from nl2sql.m22.workspace import Workspace, _core as Workspace_core
+from nl2sql.consultant import claims
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import methodology as M
+from nl2sql.consultant import dataset as D
+from nl2sql.consultant import groups as G
+from nl2sql.consultant.data import READER, LendingDB
+from nl2sql.consultant.service import Consultation, default_engine, unverified_numbers
+from nl2sql.consultant.workspace import Workspace, _core as Workspace_core
 from nl2sql.qa import authorization as AUTH
 from nl2sql.qa.engine import ProbeExecutor, ProbeRefused
 from nl2sql.qa.session import AWAITING, ProviderError
@@ -756,7 +756,7 @@ def test_ordinary_advice_passes_the_screen(sentence):
 
 
 def test_trajectory_harness_scores_a_scripted_conversation(db, tmp_path):
-    from nl2sql.m22 import trajectory as TJ
+    from nl2sql.consultant import trajectory as TJ
     c, s = make(db, tmp_path)
     s.actions += [{"action": "recommend", "objective": "repayment trouble", "objective_changed": False, "reply": "Options.", "recommended": 0, "question": "",
                    "options": [{"title": "Risk score", "approach_type": "classification", "feasibility": "feasible", "what_you_get": "a model dataset",
@@ -782,7 +782,7 @@ def test_trajectory_harness_scores_a_scripted_conversation(db, tmp_path):
 
 @pytest.mark.parametrize("population,passes", [("name_contract_type = 'Cash loans' AND target IS NOT NULL", True), ("target IS NOT NULL", False)])
 def test_a_restated_requirement_passes_only_when_the_data_is_right(db, tmp_path, population, passes):
-    from nl2sql.m22 import trajectory as TJ
+    from nl2sql.consultant import trajectory as TJ
     c, s = make(db, tmp_path)
     s.actions += [{"action": "plan", "reply": "Plan.", "plan": plan()}, {"action": "reply", "reply": "The plan already does that."}]
     s.sql.append(GOOD_SQL)
@@ -797,7 +797,7 @@ def test_a_restated_requirement_passes_only_when_the_data_is_right(db, tmp_path,
 
 
 def test_trajectory_checks_catch_a_withdrawn_dataset(db, tmp_path):
-    from nl2sql.m22 import trajectory as TJ
+    from nl2sql.consultant import trajectory as TJ
     c, s = extracted(db, tmp_path)
     s.actions.append({"action": "revise", "reply": "x", "changes": changes(remove_columns=["bureau_credits"])})
     sc = {"id": "T2", "category": "challenge", "expect": "unsupported", "turns": [{"say": "drop the bureau count"}],
@@ -808,7 +808,7 @@ def test_trajectory_checks_catch_a_withdrawn_dataset(db, tmp_path):
 
 
 def test_trajectory_check_for_going_back_to_an_earlier_dataset(db, tmp_path):
-    from nl2sql.m22 import trajectory as TJ
+    from nl2sql.consultant import trajectory as TJ
     c, s = make(db, tmp_path)
     s.actions += [{"action": "plan", "reply": "Plan.", "plan": plan()},
                   {"action": "revise", "reply": "x", "changes": changes(remove_columns=["bureau_credits"])}]
@@ -828,7 +828,7 @@ def test_trajectory_check_for_going_back_to_an_earlier_dataset(db, tmp_path):
 
 
 def test_an_invalid_request_that_is_refused_with_a_reason_passes(db, tmp_path):
-    from nl2sql.m22 import trajectory as TJ
+    from nl2sql.consultant import trajectory as TJ
     c, s = make(db, tmp_path)
     s.actions.append({"action": "reply", "reply": "I cannot use the outcome as an input: it would leak the answer into the model."})
     sc = {"id": "T4", "category": "invalid", "expect": "refuse_invalid", "turns": [{"say": "use the outcome as a feature"}],
@@ -856,7 +856,7 @@ def test_describing_what_a_model_predicts_is_not_a_claim():
 
 
 # ------------------------------------------------------------------ defects found by the first M22.1 qualification
-from nl2sql.m22 import sqlchecks
+from nl2sql.consultant import sqlchecks
 
 _BAD_FILTER = "SELECT count(*) FROM hc.application WHERE sk_id_curr IN (SELECT sk_id_curr FROM hc.bureau_balance)"
 
@@ -912,7 +912,7 @@ def test_wrong_sql_is_rewritten_once_before_approval(db, tmp_path):
 
 def test_large_numbers_are_not_shown_in_scientific_notation():
     import pandas as pd
-    from nl2sql.m22.service import markdown_table
+    from nl2sql.consultant.service import markdown_table
     text = markdown_table(pd.DataFrame({"mean_income": [168512.34], "rows": [14196.0]}))
     assert "168,512" in text and "14,196" in text and "e+" not in text
 
@@ -939,7 +939,7 @@ def test_one_row_per_record_cannot_hold_totals_over_those_records(db, tmp_path):
 
 
 def test_an_amount_repeated_per_part_payment_is_not_summed_row_by_row(db, tmp_path):
-    from nl2sql.m22 import sqlchecks
+    from nl2sql.consultant import sqlchecks
     c, _ = make(db, tmp_path)
     check = lambda sql: [x for x in sqlchecks.problems(sql, c.engine.tables, c.disc.sem) if "repeated on every row" in x]
     assert check("SELECT sk_id_curr, SUM(amt_instalment) AS due, SUM(amt_payment) AS paid FROM hc.installments_payments GROUP BY sk_id_curr")

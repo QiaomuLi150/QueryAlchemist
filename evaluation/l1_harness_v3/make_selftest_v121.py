@@ -2,7 +2,7 @@
 Run with PYTHONPATH=<V121 runtime>. Writes selftest/SELFTEST_V121_workload.json and selftest/SELFTEST_V121_references.json."""
 import json, sys
 from pathlib import Path
-from eval.m26f import matrix as MX
+from evaluation.experiments.m26f import matrix as MX
 from tests.test_m22 import need
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 def period(days="365"):

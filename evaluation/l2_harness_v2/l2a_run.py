@@ -19,7 +19,7 @@ def load_corpus(d, verify_tokens=False):
         assert hashlib.sha256(json.dumps(e["body"], sort_keys=True).encode()).hexdigest() == m["sha256"] == e["sha256"], f"payload {e['id']} altered"
     for e in entries: assert e["input_tokens"] + L.MODEL_MAX_TOKENS <= L.WINDOW, f"{e['id']}: {e['input_tokens']} input + {L.MODEL_MAX_TOKENS} generation tokens exceed the {L.WINDOW}-token window"
     if verify_tokens:
-        from nl2sql.m22 import budget as BG
+        from nl2sql.consultant import budget as BG
         for e in entries: assert BG.count_messages(e["body"]["messages"])[0] == e["input_tokens"], f"{e['id']}: exact token count differs from the manifest"
     return man, entries
 

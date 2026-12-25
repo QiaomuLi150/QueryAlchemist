@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import pytest
 
-from nl2sql.m22 import sandbox as S
+from nl2sql.consultant import sandbox as S
 
 # sk_id_curr, income, score, balance, credit_limit, status, target
 ROWS = [

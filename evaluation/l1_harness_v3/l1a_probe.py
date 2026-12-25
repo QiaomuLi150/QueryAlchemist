@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import l1_common as K
 ident = K.bind_arm("V121", os.environ.get("L1_ARM_PATH", K.ARM_PATHS["V121"]))
-from nl2sql.m22 import budget as BG, consultant as C
+from nl2sql.consultant import budget as BG, consultant as C
 
 TTFT_LIMIT_S = 120.0          # the existing L1a time-to-first-token ceiling (L1A_RESULT.md: limit 120 s)
 EXIT_PASS, EXIT_STOP, EXIT_INCOMPLETE = 0, 3, 4

@@ -3,11 +3,11 @@ No window parser: nothing here reads the plan's wording for numbers. The checks 
 import psycopg
 import pytest
 
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import sqlchecks as S
-from nl2sql.m22 import windows as W
-from nl2sql.m22.data import LendingDB, semantics
-from nl2sql.m22.service import Consultation, default_engine
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import sqlchecks as S
+from nl2sql.consultant import windows as W
+from nl2sql.consultant.data import LendingDB, semantics
+from nl2sql.consultant.service import Consultation, default_engine
 from tests.test_m22 import Script, col, make, plan
 
 SEM = semantics()

@@ -6,7 +6,7 @@ Status: accepted (retrospective record; the decision was taken during developmen
 A language model that both decides what to compute and writes the SQL gives no way to tell, from the output, whether a failure is a wrong *definition* or a wrong *implementation*, and gives the analyst nothing structured to correct.
 
 ## Decision
-The model proposes a **typed definition** (grain, population, per-column sources, aggregation, filters, window). Deterministic **reviewed operators** (`nl2sql/m22/compile.py`) compile the confirmed definition to SQL. Model-written SQL stays available as an experimental, approval-gated path.
+The model proposes a **typed definition** (grain, population, per-column sources, aggregation, filters, window). Deterministic **reviewed operators** (`nl2sql/consultant/compile.py`) compile the confirmed definition to SQL. Model-written SQL stays available as an experimental, approval-gated path.
 
 ## Alternatives considered
 - *Model writes definition and SQL together* (the governed engine's original design): correct on easy tasks, but a defect is not located, and in the Phase E consultations the model path withheld 4 of 4 results for structural reasons even where the numbers were right.

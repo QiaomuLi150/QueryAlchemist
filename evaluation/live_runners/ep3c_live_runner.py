@@ -108,7 +108,7 @@ class ProxyChat:
         return getattr(self.tl, "usage", None)
 
     def __call__(self, messages, schema=None):
-        from nl2sql.m22 import budget as BG
+        from nl2sql.consultant import budget as BG
         slot = self.tl.slot
         local = BG.count_messages(messages, schema)[0]
         tok = self.R.reserve(slot, local)
@@ -178,7 +178,7 @@ def main():
     sys.path.insert(0, str(V3H))
     import l1_common as K
     import l1_score as S
-    from nl2sql.m22.service import Consultation, default_engine
+    from nl2sql.consultant.service import Consultation, default_engine
     from nl2sql.qa.engine import LLMChat
     from tests.pg_monitor import Monitor
 

@@ -1,6 +1,6 @@
 # Manifest: what is in this repository, and what was left out
 
-The application under `app/` and `nl2sql/` are no longer byte-identical to the frozen V1.2.1 runtime (commit `fdd33505765ec67db6b374878a905a2c0ecc652a`). Version 1.3.0 on `main` adds a lint-only cleanup (unused imports and variables removed in 19 files, no behaviour change) and an operator guard in `nl2sql/m22/consultant.py` (a plan column whose own words ask to divide one column by another is stopped instead of being given another operator). The release tag `v1.2.1-research-prototype` is **byte-identical** to the frozen commit; the file hashes in [`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json) are those of the frozen commit.
+The application under `app/` and `nl2sql/` are no longer byte-identical to the frozen V1.2.1 runtime (commit `fdd33505765ec67db6b374878a905a2c0ecc652a`). Version 1.3.0 on `main` adds a lint-only cleanup (unused imports and variables removed in 19 files, no behaviour change) and an operator guard in `nl2sql/consultant/consultant.py` (a plan column whose own words ask to divide one column by another is stopped instead of being given another operator). The release tag `v1.2.1-research-prototype` is **byte-identical** to the frozen commit; the file hashes in [`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json) are those of the frozen commit. After version 1.3.0 the consultant package `nl2sql/m22/` was renamed `nl2sql/consultant/` and the top-level `eval/` modules moved to `evaluation/experiments/`, with no change to their code beyond import paths.
 
 ## Reading paths
 
@@ -13,7 +13,7 @@ The application under `app/` and `nl2sql/` are no longer byte-identical to the f
 | purpose | where |
 |---|---|
 | essential application code | `app/`, `nl2sql/`, `demo/fixture.json` (synthetic fixture), build configuration |
-| reproducibility infrastructure | `tests/`, the `eval/` modules and `scripts/` that the tests import, and `evaluation/` (`harness`, `ep1`, `live_runners`, `workload`, `l1_harness_v3`, `l2_harness_v2`, `tools`, raw receipts in `evidence` and `receipts`, `data`) |
+| reproducibility infrastructure | `tests/`, the `scripts/` that the tests import, and `evaluation/` (`experiments`, the milestone modules that the tests import; `harness`, `ep1`, `live_runners`, `workload`, `l1_harness_v3`, `l2_harness_v2`, `tools`, raw receipts in `evidence` and `receipts`, `data`) |
 | representative demonstrations | `demo/` (`run_demos.py` and its transcripts), `docs/demo/` (application walkthrough, sanitized screenshot crops and panels, journey receipts), `figures/` (eleven figures with their verification receipt, and two README excerpts of verified figures in `figures/readme_excerpts/`) |
 | documentation and evidence for readers | `docs/` (architecture, decision records, authorization boundary, articles, evaluation report, related work, evidence register, claim matrix) and `evaluation/reports` |
 

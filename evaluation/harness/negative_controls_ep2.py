@@ -4,7 +4,7 @@ import copy, json, sys
 sys.path.insert(0, __import__("os").path.dirname(__file__))
 import common as CM
 import ep2_dataplane as E2
-from nl2sql.m22 import data as D
+from nl2sql.consultant import data as D
 fr = {t: df for t, df in D._frames_synthetic(235, 23)}
 cells = E2.thresholds(fr)
 res = {}

@@ -3,10 +3,10 @@ Nothing changes unless the dataset can be brought back exactly; no query is run 
 import psycopg
 import pytest
 
-from nl2sql.m22 import consultant as C
-from nl2sql.m22.data import READER
-from nl2sql.m22.service import Consultation, default_engine
-from nl2sql.m22.workspace import Workspace, _core
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant.data import READER
+from nl2sql.consultant.service import Consultation, default_engine
+from nl2sql.consultant.workspace import Workspace, _core
 from nl2sql.qa.session import AWAITING
 from tests.pg_monitor import Monitor
 from tests.test_m22 import GOOD_SQL, Script, ask, changes, col, db, make, plan  # noqa: F401  (db is a fixture)
@@ -212,7 +212,7 @@ def test_what_was_kept_must_be_the_dataset_that_was_delivered(db, tmp_path, dama
 
 
 def test_only_the_newest_datasets_are_kept_in_memory_and_the_register_remembers_the_rest(db, tmp_path, monkeypatch):
-    monkeypatch.setattr("nl2sql.m22.service.KEPT", 1)
+    monkeypatch.setattr("nl2sql.consultant.service.KEPT", 1)
     c, s = build(db, tmp_path)
     assert list(c._kept) == ["D2"] and [d["id"] for d in c.ws.deliveries] == ["D1", "D2"]
 

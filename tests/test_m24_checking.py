@@ -13,8 +13,8 @@ import copy
 
 import pytest
 
-from nl2sql.m22 import requirements as R
-from nl2sql.m22.data import LendingDB
+from nl2sql.consultant import requirements as R
+from nl2sql.consultant.data import LendingDB
 from tests.test_m22 import changes, col, make, need, plan
 from tests.test_m23 import REPLY
 

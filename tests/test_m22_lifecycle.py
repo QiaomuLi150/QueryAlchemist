@@ -11,9 +11,9 @@ import zipfile
 
 import pytest
 
-from nl2sql.m22 import dataset as D
-from nl2sql.m22.data import LendingDB
-from nl2sql.m22.workspace import _core
+from nl2sql.consultant import dataset as D
+from nl2sql.consultant.data import LendingDB
+from nl2sql.consultant.workspace import _core
 from nl2sql.qa.session import AWAITING, PUBLISHED, REVISED
 from tests.pg_monitor import Monitor
 from tests.test_m22 import GOOD_SQL, Script, ask, changes, col, make, plan

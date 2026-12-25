@@ -9,10 +9,10 @@ import time
 import psycopg
 import pytest
 
-from nl2sql.m22 import access as AX
-from nl2sql.m22 import budget as BG
-from nl2sql.m22 import service as SV
-from nl2sql.m22.data import READER, LendingDB
+from nl2sql.consultant import access as AX
+from nl2sql.consultant import budget as BG
+from nl2sql.consultant import service as SV
+from nl2sql.consultant.data import READER, LendingDB
 from nl2sql.qa.session import AWAITING, FAILED, PUBLISHED
 from tests.test_m22 import GOOD_SQL, make, plan
 from tests.test_v11_deadlines import Hold, leaked, timed
@@ -79,7 +79,7 @@ def test_planning_requests_pass_the_common_control_at_every_ladder_rung(db, tmp_
         finally:
             SV.LADDER = old
         ctx = msgs[1]["content"]
-        assert LONG in ctx and json.dumps({k: v for k, v in __import__("nl2sql.m22.intent", fromlist=["x"]).model_view(c.ws.plan).items() if k != "population_count"}) in ctx
+        assert LONG in ctx and json.dumps({k: v for k, v in __import__("nl2sql.consultant.intent", fromlist=["x"]).model_view(c.ws.plan).items() if k != "population_count"}) in ctx
         assert all(d["id"] in ctx for d in c.ws.deliveries)
         BG.check(msgs)                                                                                         # the common control accepts what the ladder returns
         c.ws.messages.pop()

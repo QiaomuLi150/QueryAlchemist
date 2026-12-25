@@ -5,8 +5,8 @@ numbers they hold and computes the rate for exactly zero; the prompt routes "doe
 import numpy as np
 import pandas as pd
 
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import dataset as D
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import dataset as D
 
 
 class _Disc:                                                          # profile() only asks which columns are keys

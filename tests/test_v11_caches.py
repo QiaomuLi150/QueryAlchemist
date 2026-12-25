@@ -7,9 +7,9 @@ import threading
 import psycopg
 import pytest
 
-from nl2sql.m22 import context as CX
-from nl2sql.m22.data import READER, LendingDB
-from nl2sql.m22.discovery import Discovery
+from nl2sql.consultant import context as CX
+from nl2sql.consultant.data import READER, LendingDB
+from nl2sql.consultant.discovery import Discovery
 from tests.test_m22 import make
 
 
@@ -182,7 +182,7 @@ def test_a_failed_refresh_clears_the_cached_catalog(db, tmp_path):
 def test_two_principals_interleaved_share_no_cached_name_or_table(db, tmp_path):
     """Principal change: a second login that can read one table only, served by the same process, interleaved with the first. Nothing cached for one may be seen by the other."""
     from psycopg.conninfo import make_conninfo
-    from nl2sql.m22.service import Consultation, default_engine
+    from nl2sql.consultant.service import Consultation, default_engine
     from tests.test_m22 import Script
     with psycopg.connect(db.admin_dsn, autocommit=True) as a:
         a.execute("DROP ROLE IF EXISTS v11_other")

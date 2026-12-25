@@ -1,10 +1,10 @@
 """P2: requirements in the user's words. Pure rules first, then through the consultation (real PostgreSQL, scripted model)."""
 import pytest
 
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import requirements as R
-from nl2sql.m22.service import Consultation, default_engine
-from nl2sql.m22.workspace import Workspace, _core
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import requirements as R
+from nl2sql.consultant.service import Consultation, default_engine
+from nl2sql.consultant.workspace import Workspace, _core
 from nl2sql.qa.session import AWAITING
 from tests.test_m22 import GOOD_SQL, Script, changes, col, db, make, need, plan  # noqa: F401  (db is a fixture)
 
@@ -409,3 +409,17 @@ def test_words_that_are_stored_values_are_pointed_out(db, tmp_path):
     s.actions.append({"action": "reply", "reply": "ok"})
     c.send("a dataset for drivers please")
     assert "STORED VALUES" in s.seen[-1][1]["content"] and "occupation_type = 'Drivers'" in s.seen[-1][1]["content"]
+
+
+def test_the_requested_list_words_conditions_and_periods_for_the_analyst():
+    """What the "You requested" list shows is worded for a person: no raw filter or window structures, and the checker's own text is unchanged."""
+    counted = {**col("n_open_90d", "open bureau credits in the last 90 days", "hc.bureau.days_credit"), "aggregation": "count", "when_no_rows": "zero",
+               "filters": [{"column": "hc.bureau.credit_active", "op": "!=", "values": ["Closed"]}, {"column": "hc.bureau.credit_type", "op": "in", "values": ["Car loan", "Mortgage"]}],
+               "window": {"column": "hc.bureau.days_credit", "last": 90, "include_application": False}}
+    p = {**PLAN, "population_filter": "target IS NOT NULL", "columns": [counted]}
+    shown, checked = R.worded(p), R.elements(p)
+    words = shown["column:n_open_90d"]
+    assert "only where credit_active is not Closed and credit_type is one of Car loan, Mortgage" in words and "period: the last 90 days by days_credit" in words
+    assert not any(raw in words for raw in ("{", "'op'", "filters:", "window:", "hc.bureau."))
+    assert shown["who"] == "Included: All applicants." and "target IS NOT NULL" in checked["who"]
+    assert "filters: [" in checked["column:n_open_90d"] and set(shown) == set(checked)

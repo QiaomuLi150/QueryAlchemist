@@ -29,7 +29,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
 
 import scenarios                                    # noqa: E402
-from nl2sql.m22.data import LendingDB               # noqa: E402
+from nl2sql.consultant.data import LendingDB               # noqa: E402
 
 NOTES = {
     "A": "Expect: options (the forecast is marked unsupported), a plan whose contract ties each column to your words, an exact statement waiting for approval, a verified 3,300 x 3 dataset.",

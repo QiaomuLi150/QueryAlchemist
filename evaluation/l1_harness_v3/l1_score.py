@@ -17,7 +17,7 @@ def getpath(o, path):
 def generic_markers():
     """Texts that are NOT task-specific answers: the application's generic limitation, the context-budget refusal, the access messages."""
     m = []
-    for mod, names in (("nl2sql.m22.claims", ("LIMITATION",)), ("nl2sql.m22.service", ("BUDGET_REFUSAL",)), ("nl2sql.m22.access", ("ACCESS_UNAVAILABLE", "ACCESS_CHANGED"))):
+    for mod, names in (("nl2sql.consultant.claims", ("LIMITATION",)), ("nl2sql.consultant.service", ("BUDGET_REFUSAL",)), ("nl2sql.consultant.access", ("ACCESS_UNAVAILABLE", "ACCESS_CHANGED"))):
         try:
             import importlib; x = importlib.import_module(mod)
             m += [getattr(x, n)[:50] for n in names if hasattr(x, n)]

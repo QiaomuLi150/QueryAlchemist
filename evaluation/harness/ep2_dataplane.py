@@ -127,7 +127,7 @@ def thresholds(fr: dict):
 
 # ------------------------------------------------------------------ build one tier
 def build(tier: str):
-    from nl2sql.m22 import data as D
+    from nl2sql.consultant import data as D
     t0 = time.perf_counter()
     n = TIERS[tier]
     frames = {t: df for t, df in D._frames_synthetic(n, n // 10)}
@@ -163,9 +163,9 @@ def build(tier: str):
 # ------------------------------------------------------------------ one timed run (child)
 def child(s: dict):
     import psycopg
-    from nl2sql.m22 import compile as K
-    from nl2sql.m22 import consultant as CS
-    from nl2sql.m22.service import Consultation, default_engine
+    from nl2sql.consultant import compile as K
+    from nl2sql.consultant import consultant as CS
+    from nl2sql.consultant.service import Consultation, default_engine
     from tests.test_m22 import Script
     pid = CM.pg_pid(s["pgdata"])
     root = Path(tempfile.mkdtemp(prefix="ep2-", dir=SCRATCH))
@@ -277,7 +277,7 @@ def pg_counters(dsn):
 
 # ------------------------------------------------------------------ run one tier (parent)
 def run_tier(tier, reps, out, only=None, restart_first=True, arms=("D", "G")):
-    from nl2sql.m22.data import LendingDB
+    from nl2sql.consultant.data import LendingDB
     spec = json.load(open(SCRATCH / f"spec_{tier}.json"))
     pgdata = spec["pgdata"]
     db = LendingDB(pgdata, applicants=TIERS[tier], unlabeled=TIERS[tier] // 10)

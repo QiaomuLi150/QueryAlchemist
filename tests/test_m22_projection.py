@@ -3,10 +3,10 @@ Rules first (no database, no model), then through the consultation (real Postgre
 import pandas as pd
 import pytest
 
-from nl2sql.m22 import consultant as C
-from nl2sql.m22 import dataset as D
-from nl2sql.m22 import requirements as R
-from nl2sql.m22.service import Consultation, default_engine
+from nl2sql.consultant import consultant as C
+from nl2sql.consultant import dataset as D
+from nl2sql.consultant import requirements as R
+from nl2sql.consultant.service import Consultation, default_engine
 from tests.test_m22 import GOOD_SQL, Script, changes, col, db, make, need, plan  # noqa: F401  (db is a fixture)
 
 HIST = {"grain": "history_record", "unit_table": "hc.instalment", "group_by": [], "population": "All instalments", "population_filter": "", "target": "",
