@@ -70,7 +70,7 @@ The token and second ratios above are **processing overhead**: means over all 30
 - **From published two-decimal values:** the mean wave times (the wave table of the V1.2.1 report gives each wave to two decimals) and the 4-to-8 throughput gain (1.2763 ÷ 0.9624 = 1.326, from four-decimal rates). These are arithmetic on published values, not a recomputation from the raw records.
 - **Where the report's rounded figures give a different result,** it is stated beside the unrounded one (the token ratio against schema-only SQL is 6.0× from the per-run records and 6.1× from the rounded means).
 
-None of these ratios mixes denominators: each divides two numbers measured in the same run or the same table. The first three combine per-case means from one run of one version (v1.3.0); the fourth subtracts counts from the same run; the V1.2.1 rows (all but the first four) are V1.2.1 measurements and are never combined with the 308-case figures.
+No ratio combines the two versions, and most divide two numbers measured in the same run or the same table. The exceptions are the rows that rest on the C = 1 baseline of E-P3-C (the two concurrency efficiencies, the mean-wave comparison and the 1-to-8 call-latency growth): they divide an E-P3-C measurement by one from the sequential E-P1 attempt 2 runs, the baseline the V1.2.1 report itself uses, run about an hour earlier and descriptive rather than a randomized control. The first three combine per-case means from one run of one version (v1.3.0); the fourth subtracts counts from the same run; the V1.2.1 rows (all but the first four) are V1.2.1 measurements and are never combined with the 308-case figures.
 
 ## Terms
 
