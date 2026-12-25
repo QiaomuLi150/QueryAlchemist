@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="635" height="876" viewBox="4 8 635 876" font-family="Inter,'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="Application throughput versus concurrent sessions and worker processes (article excerpt)">
+<title>Application throughput versus concurrent sessions and worker processes (article excerpt)</title><desc>Correct workflows per minute (plan, compile, approve, verify, publish, export; each delivered dataset equal to an independent oracle). Median of 3 repetitions, whiskers min-max. Evidence class: SCRIPTED MODEL / OFFLINE. Source: v1_2_1_ep/evidence/ep3a/cells.jsonl (69 throughput cells, 5,663 workflows, all correct, 0 isolation violations). Scripted model; 84,464 source rows; sessions are threads in one engine per process; PostgreSQL max_connections 100; 30 pinned cores, shared host. Panel C uses a simulated sleep, not a model: it shows the control plane is not the limit when model calls take 20 s. The only LIVE application-workflow measurement (L2-B, 4 concurrent consultations, 8 workflows) was 3.92 correct workflows/minute; it is not comparable to the scripted figures above. These are scripted application throughputs, not LIVE throughput. Eight processes with eight sessions deliver 94% of ideal linear scaling (one session per process). Tested ranges: 1-32 sessions, 1-8 processes; process counts above 8 and sessions above 32 were not tested. Excerpt of fig5: all three panels.</desc>
+<rect x="4" y="8" width="635" height="876" fill="#ffffff"/>
+<line x1="20.0" y1="27.0" x2="38.0" y2="27.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="29.0" cy="27.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="44.0" y="31.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" >1 process</text>
+<line x1="128.2" y1="27.0" x2="146.2" y2="27.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><circle cx="137.2" cy="27.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="152.2" y="31.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" >2 processes</text>
+<line x1="250.6" y1="27.0" x2="268.6" y2="27.0" stroke="#00b894" stroke-width="2" stroke-linecap="round"/><circle cx="259.6" cy="27.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="274.6" y="31.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" >4 processes</text>
+<line x1="373.0" y1="27.0" x2="391.0" y2="27.0" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/><circle cx="382.0" cy="27.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="397.0" y="31.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" >8 processes</text>
+<defs><g id="src"><line x1="24.0" y1="95.0" x2="42.0" y2="95.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="33.0" cy="95.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="48.0" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >1 process</text>
+<line x1="135.0" y1="95.0" x2="153.0" y2="95.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><circle cx="144.0" cy="95.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="159.0" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >2 processes</text>
+<line x1="260.8" y1="95.0" x2="278.8" y2="95.0" stroke="#00b894" stroke-width="2" stroke-linecap="round"/><circle cx="269.8" cy="95.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="284.8" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >4 processes</text>
+<line x1="386.6" y1="95.0" x2="404.6" y2="95.0" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/><circle cx="395.6" cy="95.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="410.6" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >8 processes</text>
+<line x1="640.0" y1="528.0" x2="658.0" y2="528.0" stroke="#008a17" stroke-width="2" stroke-linecap="round"/><circle cx="649.0" cy="528.0" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<text x="664.0" y="532.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >32 sessions</text>
+<line x1="765.8" y1="528.0" x2="783.8" y2="528.0" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/><circle cx="774.8" cy="528.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/>
+<text x="789.8" y="532.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >8 sessions</text>
+<line x1="640.0" y1="546.0" x2="658.0" y2="546.0" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="664.0" y="550.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >ideal: 63.5/min per process</text>
+<rect x="990.0" y="522.0" width="12" height="12" rx="2" fill="#6a4ce2"/>
+<text x="1008.0" y="532.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >no model latency</text>
+<rect x="990.0" y="540.0" width="12" height="12" rx="2" fill="#ec4647"/>
+<text x="1008.0" y="550.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >each model request = 20 s sleep</text>
+<g data-panel="fig5-A" data-xscale="log" data-yscale="linear" data-x0="0.8" data-x1="40" data-y0="0" data-y1="600" data-px0="80.00" data-px1="550.00" data-py0="465.00" data-py1="165.00">
+<line x1="80.0" y1="465.0" x2="550.0" y2="465.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="469.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="80.0" y1="415.0" x2="550.0" y2="415.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="419.0" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="80.0" y1="365.0" x2="550.0" y2="365.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="369.0" font-size="11" fill="#666666" text-anchor="end">200</text>
+<line x1="80.0" y1="315.0" x2="550.0" y2="315.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="319.0" font-size="11" fill="#666666" text-anchor="end">300</text>
+<line x1="80.0" y1="265.0" x2="550.0" y2="265.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="269.0" font-size="11" fill="#666666" text-anchor="end">400</text>
+<line x1="80.0" y1="215.0" x2="550.0" y2="215.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="219.0" font-size="11" fill="#666666" text-anchor="end">500</text>
+<line x1="80.0" y1="165.0" x2="550.0" y2="165.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="169.0" font-size="11" fill="#666666" text-anchor="end">600</text>
+<line x1="106.8" y1="465.0" x2="106.8" y2="469.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="106.8" y="482.0" font-size="11" fill="#666666" text-anchor="middle">1</text>
+<line x1="190.1" y1="465.0" x2="190.1" y2="469.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="190.1" y="482.0" font-size="11" fill="#666666" text-anchor="middle">2</text>
+<line x1="273.4" y1="465.0" x2="273.4" y2="469.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="273.4" y="482.0" font-size="11" fill="#666666" text-anchor="middle">4</text>
+<line x1="356.6" y1="465.0" x2="356.6" y2="469.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="356.6" y="482.0" font-size="11" fill="#666666" text-anchor="middle">8</text>
+<line x1="439.9" y1="465.0" x2="439.9" y2="469.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="439.9" y="482.0" font-size="11" fill="#666666" text-anchor="middle">16</text>
+<line x1="523.2" y1="465.0" x2="523.2" y2="469.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="523.2" y="482.0" font-size="11" fill="#666666" text-anchor="middle">32</text>
+<line x1="80.0" y1="465.0" x2="550.0" y2="465.0" stroke="#b3b3b3" stroke-width="1"/>
+<line x1="80.0" y1="165.0" x2="80.0" y2="465.0" stroke="#b3b3b3" stroke-width="1"/>
+<path d="M106.8,433.3 L190.1,424.6 L273.4,421.2 L356.6,423.8 L439.9,426.9 L523.2,428.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="106.81" cy="433.27" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="1 process(es)" data-x="1" data-y="63.45"><title>1 process(es): x=1 y=63.5/min (min-max 63.1 to 63.8)</title></circle>
+<g stroke="#257de0" stroke-width="1.5"><line x1="190.1" y1="424.9" x2="190.1" y2="423.9"/><line x1="187.1" y1="424.9" x2="193.1" y2="424.9"/><line x1="187.1" y1="423.9" x2="193.1" y2="423.9"/></g>
+<circle cx="190.09" cy="424.63" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="1 process(es)" data-x="2" data-y="80.73"><title>1 process(es): x=2 y=80.7/min (min-max 80.2 to 82.3)</title></circle>
+<g stroke="#257de0" stroke-width="1.5"><line x1="273.4" y1="422.2" x2="273.4" y2="420.9"/><line x1="270.4" y1="422.2" x2="276.4" y2="422.2"/><line x1="270.4" y1="420.9" x2="276.4" y2="420.9"/></g>
+<circle cx="273.36" cy="421.23" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="1 process(es)" data-x="4" data-y="87.55"><title>1 process(es): x=4 y=87.5/min (min-max 85.6 to 88.1)</title></circle>
+<circle cx="356.64" cy="423.76" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="1 process(es)" data-x="8" data-y="82.47"><title>1 process(es): x=8 y=82.5/min (min-max 81.0 to 82.7)</title></circle>
+<circle cx="439.91" cy="426.91" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="1 process(es)" data-x="16" data-y="76.18"><title>1 process(es): x=16 y=76.2/min (min-max 75.2 to 76.2)</title></circle>
+<circle cx="523.19" cy="428.25" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="1 process(es)" data-x="32" data-y="73.51"><title>1 process(es): x=32 y=73.5/min (min-max 72.4 to 73.6)</title></circle>
+<path d="M190.1,401.4 L273.4,387.8 L356.6,379.0 L439.9,385.8 L523.2,389.2" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="190.09" cy="401.44" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="2 process(es)" data-x="2" data-y="127.12"><title>2 process(es): x=2 y=127.1/min (min-max 127.0 to 128.4)</title></circle>
+<g stroke="#f47230" stroke-width="1.5"><line x1="273.4" y1="388.8" x2="273.4" y2="387.5"/><line x1="270.4" y1="388.8" x2="276.4" y2="388.8"/><line x1="270.4" y1="387.5" x2="276.4" y2="387.5"/></g>
+<circle cx="273.36" cy="387.80" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="2 process(es)" data-x="4" data-y="154.41"><title>2 process(es): x=4 y=154.4/min (min-max 152.5 to 154.9)</title></circle>
+<g stroke="#f47230" stroke-width="1.5"><line x1="356.6" y1="379.9" x2="356.6" y2="378.1"/><line x1="353.6" y1="379.9" x2="359.6" y2="379.9"/><line x1="353.6" y1="378.1" x2="359.6" y2="378.1"/></g>
+<circle cx="356.64" cy="379.02" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="2 process(es)" data-x="8" data-y="171.95"><title>2 process(es): x=8 y=171.9/min (min-max 170.2 to 173.9)</title></circle>
+<circle cx="439.91" cy="385.75" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="2 process(es)" data-x="16" data-y="158.49"><title>2 process(es): x=16 y=158.5/min (min-max 157.7 to 159.1)</title></circle>
+<g stroke="#f47230" stroke-width="1.5"><line x1="523.2" y1="390.4" x2="523.2" y2="387.4"/><line x1="520.2" y1="390.4" x2="526.2" y2="390.4"/><line x1="520.2" y1="387.4" x2="526.2" y2="387.4"/></g>
+<circle cx="523.19" cy="389.23" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="2 process(es)" data-x="32" data-y="151.54"><title>2 process(es): x=32 y=151.5/min (min-max 149.3 to 155.2)</title></circle>
+<path d="M273.4,351.0 L356.6,308.1 L439.9,304.4 L523.2,312.3" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke="#00b894" stroke-width="1.5"><line x1="273.4" y1="351.4" x2="273.4" y2="349.3"/><line x1="270.4" y1="351.4" x2="276.4" y2="351.4"/><line x1="270.4" y1="349.3" x2="276.4" y2="349.3"/></g>
+<circle cx="273.36" cy="351.01" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="4 process(es)" data-x="4" data-y="227.98"><title>4 process(es): x=4 y=228.0/min (min-max 227.2 to 231.3)</title></circle>
+<g stroke="#00b894" stroke-width="1.5"><line x1="356.6" y1="309.1" x2="356.6" y2="306.6"/><line x1="353.6" y1="309.1" x2="359.6" y2="309.1"/><line x1="353.6" y1="306.6" x2="359.6" y2="306.6"/></g>
+<circle cx="356.64" cy="308.06" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="4 process(es)" data-x="8" data-y="313.87"><title>4 process(es): x=8 y=313.9/min (min-max 311.9 to 316.8)</title></circle>
+<g stroke="#00b894" stroke-width="1.5"><line x1="439.9" y1="305.9" x2="439.9" y2="301.8"/><line x1="436.9" y1="305.9" x2="442.9" y2="305.9"/><line x1="436.9" y1="301.8" x2="442.9" y2="301.8"/></g>
+<circle cx="439.91" cy="304.35" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="4 process(es)" data-x="16" data-y="321.29"><title>4 process(es): x=16 y=321.3/min (min-max 318.1 to 326.4)</title></circle>
+<g stroke="#00b894" stroke-width="1.5"><line x1="523.2" y1="313.7" x2="523.2" y2="308.9"/><line x1="520.2" y1="313.7" x2="526.2" y2="313.7"/><line x1="520.2" y1="308.9" x2="526.2" y2="308.9"/></g>
+<circle cx="523.19" cy="312.32" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="4 process(es)" data-x="32" data-y="305.36"><title>4 process(es): x=32 y=305.4/min (min-max 302.6 to 312.1)</title></circle>
+<path d="M356.6,226.3 L439.9,197.8 L523.2,188.7" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke="#f2a600" stroke-width="1.5"><line x1="356.6" y1="227.9" x2="356.6" y2="223.3"/><line x1="353.6" y1="227.9" x2="359.6" y2="227.9"/><line x1="353.6" y1="223.3" x2="359.6" y2="223.3"/></g>
+<circle cx="356.64" cy="226.28" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2" data-series="8 process(es)" data-x="8" data-y="477.45"><title>8 process(es): x=8 y=477.4/min (min-max 474.3 to 483.3)</title></circle>
+<g stroke="#f2a600" stroke-width="1.5"><line x1="439.9" y1="198.8" x2="439.9" y2="197.1"/><line x1="436.9" y1="198.8" x2="442.9" y2="198.8"/><line x1="436.9" y1="197.1" x2="442.9" y2="197.1"/></g>
+<circle cx="439.91" cy="197.84" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2" data-series="8 process(es)" data-x="16" data-y="534.32"><title>8 process(es): x=16 y=534.3/min (min-max 532.4 to 535.8)</title></circle>
+<g stroke="#f2a600" stroke-width="1.5"><line x1="523.2" y1="193.4" x2="523.2" y2="183.7"/><line x1="520.2" y1="193.4" x2="526.2" y2="193.4"/><line x1="520.2" y1="183.7" x2="526.2" y2="183.7"/></g>
+<circle cx="523.19" cy="188.69" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2" data-series="8 process(es)" data-x="32" data-y="552.61"><title>8 process(es): x=32 y=552.6/min (min-max 543.2 to 562.7)</title></circle>
+<text x="531.2" y="432.2" font-size="11" fill="#191919" text-anchor="start">74</text>
+<text x="531.2" y="393.2" font-size="11" fill="#191919" text-anchor="start">152</text>
+<text x="531.2" y="316.3" font-size="11" fill="#191919" text-anchor="start">305</text>
+<text x="531.2" y="192.7" font-size="11" fill="#191919" text-anchor="start">553</text>
+<text x="80.0" y="155.0" font-size="13" fill="#191919" font-weight="600">latency)</text>
+<text x="80.0" y="139.0" font-size="13" fill="#191919" font-weight="600">A.  Throughput vs concurrent sessions (no model</text>
+<text x="315.0" y="511.0" font-size="11.5" fill="#666666" text-anchor="middle">concurrent sessions (closed loop)</text>
+<text x="34.0" y="315.0" font-size="11.5" fill="#666666" text-anchor="middle" transform="rotate(-90 34.0 315.0)">correct workflows / minute</text>
+</g>
+<g data-panel="fig5-B" data-xscale="log" data-yscale="linear" data-x0="0.7" data-x1="11" data-y0="0" data-y1="600" data-px0="640.00" data-px1="910.00" data-py0="465.00" data-py1="165.00">
+<line x1="640.0" y1="465.0" x2="910.0" y2="465.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="632.0" y="469.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="640.0" y1="415.0" x2="910.0" y2="415.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="632.0" y="419.0" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="640.0" y1="365.0" x2="910.0" y2="365.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="632.0" y="369.0" font-size="11" fill="#666666" text-anchor="end">200</text>
+<line x1="640.0" y1="315.0" x2="910.0" y2="315.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="632.0" y="319.0" font-size="11" fill="#666666" text-anchor="end">300</text>
+<line x1="640.0" y1="265.0" x2="910.0" y2="265.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="632.0" y="269.0" font-size="11" fill="#666666" text-anchor="end">400</text>
+<line x1="640.0" y1="215.0" x2="910.0" y2="215.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="632.0" y="219.0" font-size="11" fill="#666666" text-anchor="end">500</text>
+<line x1="640.0" y1="165.0" x2="910.0" y2="165.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="632.0" y="169.0" font-size="11" fill="#666666" text-anchor="end">600</text>
+<line x1="675.0" y1="465.0" x2="675.0" y2="469.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="675.0" y="482.0" font-size="11" fill="#666666" text-anchor="middle">1</text>
+<line x1="742.9" y1="465.0" x2="742.9" y2="469.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="742.9" y="482.0" font-size="11" fill="#666666" text-anchor="middle">2</text>
+<line x1="810.8" y1="465.0" x2="810.8" y2="469.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="810.8" y="482.0" font-size="11" fill="#666666" text-anchor="middle">4</text>
+<line x1="878.8" y1="465.0" x2="878.8" y2="469.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="878.8" y="482.0" font-size="11" fill="#666666" text-anchor="middle">8</text>
+<line x1="640.0" y1="465.0" x2="910.0" y2="465.0" stroke="#b3b3b3" stroke-width="1"/>
+<line x1="640.0" y1="165.0" x2="640.0" y2="465.0" stroke="#b3b3b3" stroke-width="1"/>
+<path d="M675.0,433.3 L878.8,211.2" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M675.0,428.2 L742.9,389.2 L810.8,312.3 L878.8,188.7" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="674.96" cy="428.25" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2" data-series="32 sessions" data-x="1" data-y="73.51"><title>32 sessions: x=1 y=73.5/min</title></circle>
+<circle cx="742.90" cy="389.23" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2" data-series="32 sessions" data-x="2" data-y="151.54"><title>32 sessions: x=2 y=151.5/min</title></circle>
+<circle cx="810.84" cy="312.32" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2" data-series="32 sessions" data-x="4" data-y="305.36"><title>32 sessions: x=4 y=305.4/min</title></circle>
+<circle cx="878.79" cy="188.69" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2" data-series="32 sessions" data-x="8" data-y="552.61"><title>32 sessions: x=8 y=552.6/min</title></circle>
+<path d="M675.0,423.8 L742.9,379.0 L810.8,308.1 L878.8,226.3" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="674.96" cy="423.76" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2" data-series="8 sessions" data-x="1" data-y="82.47"><title>8 sessions: x=1 y=82.5/min</title></circle>
+<circle cx="742.90" cy="379.02" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2" data-series="8 sessions" data-x="2" data-y="171.95"><title>8 sessions: x=2 y=171.9/min</title></circle>
+<circle cx="810.84" cy="308.06" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2" data-series="8 sessions" data-x="4" data-y="313.87"><title>8 sessions: x=4 y=313.9/min</title></circle>
+<circle cx="878.79" cy="226.28" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2" data-series="8 sessions" data-x="8" data-y="477.45"><title>8 sessions: x=8 y=477.4/min</title></circle>
+<text x="640.0" y="155.0" font-size="13" fill="#191919" font-weight="600">B.  Throughput vs processes</text>
+<text x="775.0" y="511.0" font-size="11.5" fill="#666666" text-anchor="middle">worker processes</text>
+</g>
+<g data-panel="fig5-C" data-xscale="linear" data-yscale="linear" data-x0="-0.6" data-x1="2.6" data-y0="0" data-y1="100" data-px0="990.00" data-px1="1230.00" data-py0="465.00" data-py1="165.00">
+<line x1="990.0" y1="465.0" x2="1230.0" y2="465.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="982.0" y="469.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="990.0" y1="405.0" x2="1230.0" y2="405.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="982.0" y="409.0" font-size="11" fill="#666666" text-anchor="end">20</text>
+<line x1="990.0" y1="345.0" x2="1230.0" y2="345.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="982.0" y="349.0" font-size="11" fill="#666666" text-anchor="end">40</text>
+<line x1="990.0" y1="285.0" x2="1230.0" y2="285.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="982.0" y="289.0" font-size="11" fill="#666666" text-anchor="end">60</text>
+<line x1="990.0" y1="225.0" x2="1230.0" y2="225.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="982.0" y="229.0" font-size="11" fill="#666666" text-anchor="end">80</text>
+<line x1="990.0" y1="165.0" x2="1230.0" y2="165.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="982.0" y="169.0" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="1035.0" y1="465.0" x2="1035.0" y2="469.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="1035.0" y="482.0" font-size="11" fill="#666666" text-anchor="middle">8</text>
+<line x1="1110.0" y1="465.0" x2="1110.0" y2="469.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="1110.0" y="482.0" font-size="11" fill="#666666" text-anchor="middle">16</text>
+<line x1="1185.0" y1="465.0" x2="1185.0" y2="469.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="1185.0" y="482.0" font-size="11" fill="#666666" text-anchor="middle">32</text>
+<line x1="990.0" y1="465.0" x2="1230.0" y2="465.0" stroke="#b3b3b3" stroke-width="1"/>
+<line x1="990.0" y1="165.0" x2="990.0" y2="465.0" stroke="#b3b3b3" stroke-width="1"/>
+<path d="M1009.0,465.0 L1009.0,221.6 Q1009.0,217.6 1013.0,217.6 L1027.0,217.6 Q1031.0,217.6 1031.0,221.6 L1031.0,465.0 Z" fill="#6a4ce2" data-series="capacity, no model latency" data-group="8 sessions" data-value="82.47"><title>8 sessions / capacity, no model latency: 82 /min</title></path>
+<path d="M1039.0,465.0 L1039.0,446.7 Q1039.0,442.7 1043.0,442.7 L1057.0,442.7 Q1061.0,442.7 1061.0,446.7 L1061.0,465.0 Z" fill="#ec4647" data-series="with simulated 20 s model calls" data-group="8 sessions" data-value="7.4399999999999995"><title>8 sessions / with simulated 20 s model calls: 7 /min</title></path>
+<path d="M1084.0,465.0 L1084.0,240.5 Q1084.0,236.5 1088.0,236.5 L1102.0,236.5 Q1106.0,236.5 1106.0,240.5 L1106.0,465.0 Z" fill="#6a4ce2" data-series="capacity, no model latency" data-group="16 sessions" data-value="76.18"><title>16 sessions / capacity, no model latency: 76 /min</title></path>
+<path d="M1114.0,465.0 L1114.0,428.3 Q1114.0,424.3 1118.0,424.3 L1132.0,424.3 Q1136.0,424.3 1136.0,428.3 L1136.0,465.0 Z" fill="#ec4647" data-series="with simulated 20 s model calls" data-group="16 sessions" data-value="13.57"><title>16 sessions / with simulated 20 s model calls: 14 /min</title></path>
+<path d="M1159.0,465.0 L1159.0,248.5 Q1159.0,244.5 1163.0,244.5 L1177.0,244.5 Q1181.0,244.5 1181.0,248.5 L1181.0,465.0 Z" fill="#6a4ce2" data-series="capacity, no model latency" data-group="32 sessions" data-value="73.51"><title>32 sessions / capacity, no model latency: 74 /min</title></path>
+<path d="M1189.0,465.0 L1189.0,397.4 Q1189.0,393.4 1193.0,393.4 L1207.0,393.4 Q1211.0,393.4 1211.0,397.4 L1211.0,465.0 Z" fill="#ec4647" data-series="with simulated 20 s model calls" data-group="32 sessions" data-value="23.865000000000002"><title>32 sessions / with simulated 20 s model calls: 24 /min</title></path>
+<text x="1020.0" y="211.6" font-size="10.5" fill="#191919" text-anchor="middle">82</text>
+<text x="1050.0" y="436.7" font-size="10.5" fill="#191919" text-anchor="middle">7.4</text>
+<text x="1095.0" y="230.5" font-size="10.5" fill="#191919" text-anchor="middle">76</text>
+<text x="1125.0" y="418.3" font-size="10.5" fill="#191919" text-anchor="middle">13.6</text>
+<text x="1170.0" y="238.5" font-size="10.5" fill="#191919" text-anchor="middle">74</text>
+<text x="1200.0" y="387.4" font-size="10.5" fill="#191919" text-anchor="middle">23.9</text>
+<text x="990.0" y="155.0" font-size="13" fill="#191919" font-weight="600">model latency</text>
+<text x="990.0" y="139.0" font-size="13" fill="#191919" font-weight="600">C.  One process, simulated</text>
+<text x="1110.0" y="511.0" font-size="11.5" fill="#666666" text-anchor="middle">concurrent sessions</text>
+</g></g><clipPath id="c0" clipPathUnits="userSpaceOnUse"><rect x="21.0" y="124.5" width="534.5" height="393.0"/></clipPath><clipPath id="c1" clipPathUnits="userSpaceOnUse"><rect x="608.0" y="141.5" width="306.0" height="376.0"/></clipPath><clipPath id="c2" clipPathUnits="userSpaceOnUse"><rect x="960.5" y="125.0" width="273.5" height="390.5"/></clipPath></defs>
+<g transform="translate(-1.0,-62.5)" clip-path="url(#c0)"><use href="#src"/></g>
+<g transform="translate(-588.0,343.5)" clip-path="url(#c1)"><use href="#src"/></g>
+<g transform="translate(-604.5,360.0)" clip-path="url(#c2)"><use href="#src"/></g>
+</svg>

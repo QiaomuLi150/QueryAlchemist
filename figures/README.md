@@ -5,7 +5,7 @@ The measurement and architecture figures used by the README, the evaluation repo
 - **Generated:** `python evaluation/tools/make_figures.py` builds fig0 to fig9 from `evaluation/data/figure_data.json`, which `evaluation/tools/build_data.py` derives from the raw receipts; `python evaluation/tools/make_qb_figure.py` builds fig10 from `evaluation/data/question_bank_v130.json`; `python evaluation/tools/write_captions.py` writes the captions. PNG and PDF rendering needs `cairosvg` and `pillow` (`requirements-optional.txt`).
 - **Style:** one font (Inter, with Helvetica and Arial as fallbacks), one colour per concept across the diagrams (analyst, model, deterministic code), the validated colour-blind-safe series palette in the charts, thin strokes, and no titles, badges or footnotes inside the images.
 - **Checked:** `python evaluation/tools/verify_figures.py` checks every figure against the raw receipts and writes [FIGURE_VERIFICATION.json](FIGURE_VERIFICATION.json).
-- **`readme_excerpts/`:** the two cropped excerpts shown in the README, with their manifest.
+- **`readme_excerpts/`:** two README-width excerpts of Figures 1 and 9 (clipped views of their panels), with their manifest; `evaluation/tools/make_article_excerpts.py` builds them and the article excerpts.
 - **What each figure shows** (conditions, units, ranges, evidence class): [docs/articles/FIGURES.md](../docs/articles/FIGURES.md). The articles' own illustrations are in [docs/articles/figures/](../docs/articles/figures/).
 
 The file paths here are recorded in the verification receipt and the evaluation register, so the figures stay in this folder.

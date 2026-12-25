@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="667" viewBox="12 9 952 667" font-family="Inter,'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="From compiled statement to delivered file, and what is timed">
+<title>From compiled statement to delivered file, and what is timed</title><desc>The plan is compiled into one exact statement, the analyst approves that statement, and the approval then runs it. The direct reference starts from the same statement, runs it as the same read-only role and writes the CSV; the difference between the two is what governance costs. Evidence class: DESIGN DIAGRAM: NO MEASUREMENT. Amber bar: the three stages that run after approval sit inside one approval step (the application&#x27;s “approve” timer). Compilation happens before it. In the multi-table plan delivering 100,000 rows, one governed approval issues 173 PostgreSQL statements, 10 of which read source data; the direct reference issues one by construction. Session-start catalogue and value sampling (a bounded, fixed set of SELECT DISTINCT ... LIMIT statements per session) is outside this path and reported separately. This diagram shows what the stages are and what each is compared with; the per-stage times are in the figures that follow.</desc>
+<rect x="12" y="9" width="952" height="667" fill="#ffffff"/>
+<g transform="translate(30,0)">
+<defs><marker id="ah" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7.2" refY="4" orient="auto-start-reverse"><path d="M0,0.6 L7.6,4 L0,7.4 Z" fill="#4d4d4d"/></marker></defs>
+<text x="20.0" y="35.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Direct reference (the floor)</text>
+<rect x="20.0" y="48.0" width="428.0" height="66.5" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="32.0" y="73.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Execute and fetch</text>
+<text x="32.0" y="94.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">the approved statement, one statement, same read-only role</text>
+<path d="M452.0,81.2 L488.0,81.2" fill="none" stroke="#4d4d4d" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="492.0" y="48.0" width="428.0" height="66.5" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="504.0" y="73.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Write CSV</text>
+<text x="504.0" y="94.5" font-size="12.5" fill="#4a4a4a" font-weight="400" text-anchor="start">dataset.csv only</text>
+<text x="20.0" y="151.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Governed path (V1.2.1): the application&#x27;s own stage timers</text>
+<text x="34.0" y="176.5" font-size="11.5" fill="#6b6b6b" font-weight="600" text-anchor="start">Stage</text>
+<text x="234.0" y="176.5" font-size="11.5" fill="#6b6b6b" font-weight="600" text-anchor="start">What happens</text>
+<text x="614.0" y="176.5" font-size="11.5" fill="#6b6b6b" font-weight="600" text-anchor="start">Timer and counterpart</text>
+<line x1="20" y1="186.5" x2="920.0" y2="186.5" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="192.5" width="3" height="68.0" fill="#00a37f"/>
+<text x="36.0" y="214.0" font-size="14.5" fill="#00a37f" font-weight="700" text-anchor="start">1</text>
+<text x="56.0" y="214.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">compile</text>
+<text x="234.0" y="213.5" font-size="13" fill="#4a4a4a" font-weight="400">The typed plan becomes one SQL statement through</text>
+<text x="234.0" y="231.5" font-size="13" fill="#4a4a4a" font-weight="400">reviewed operators; no model writes it. This is the</text>
+<text x="234.0" y="249.5" font-size="13" fill="#4a4a4a" font-weight="400">statement the analyst is shown.</text>
+<text x="614.0" y="212.5" font-size="12" fill="#6b6b6b" font-weight="400">compile; no counterpart in the direct reference (the</text>
+<text x="614.0" y="229.5" font-size="12" fill="#6b6b6b" font-weight="400">statement is given)</text>
+<line x1="20" y1="266.5" x2="920.0" y2="266.5" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="272.5" width="3" height="86.0" fill="#e0681f"/>
+<text x="56.0" y="294.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">approval</text>
+<text x="234.0" y="293.5" font-size="13" fill="#4a4a4a" font-weight="400">The analyst approves this exact statement. The approval</text>
+<text x="234.0" y="311.5" font-size="13" fill="#4a4a4a" font-weight="400">is bound to it, to the schema, the principal and the</text>
+<text x="234.0" y="329.5" font-size="13" fill="#4a4a4a" font-weight="400">session, and works once. In the study it is scripted and</text>
+<text x="234.0" y="347.5" font-size="13" fill="#4a4a4a" font-weight="400">preapproved.</text>
+<text x="614.0" y="292.5" font-size="12" fill="#6b6b6b" font-weight="400">not timed on its own: no waiting in the study; the</text>
+<text x="614.0" y="309.5" font-size="12" fill="#6b6b6b" font-weight="400">approval step below starts here</text>
+<line x1="20" y1="364.5" x2="920.0" y2="364.5" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="370.5" width="3" height="68.0" fill="#00a37f"/>
+<text x="36.0" y="392.0" font-size="14.5" fill="#00a37f" font-weight="700" text-anchor="start">2</text>
+<text x="56.0" y="392.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">execute</text>
+<text x="234.0" y="391.5" font-size="13" fill="#4a4a4a" font-weight="400">The approved statement runs once, in one read-only</text>
+<text x="234.0" y="409.5" font-size="13" fill="#4a4a4a" font-weight="400">transaction on a consistent snapshot, with a timeout and</text>
+<text x="234.0" y="427.5" font-size="13" fill="#4a4a4a" font-weight="400">a row limit.</text>
+<text x="614.0" y="390.5" font-size="12" fill="#6b6b6b" font-weight="400">execute; the direct reference&#x27;s execute and fetch</text>
+<line x1="20" y1="444.5" x2="920.0" y2="444.5" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="450.5" width="3" height="68.0" fill="#00a37f"/>
+<text x="36.0" y="472.0" font-size="14.5" fill="#00a37f" font-weight="700" text-anchor="start">3</text>
+<text x="56.0" y="472.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">verify</text>
+<text x="234.0" y="471.5" font-size="13" fill="#4a4a4a" font-weight="400">The delivered rows are checked against the plan:</text>
+<text x="234.0" y="489.5" font-size="13" fill="#4a4a4a" font-weight="400">population, grain, columns, source values, feature</text>
+<text x="234.0" y="507.5" font-size="13" fill="#4a4a4a" font-weight="400">lineage, timing, value ranges.</text>
+<text x="614.0" y="470.5" font-size="12" fill="#6b6b6b" font-weight="400">validate; no counterpart</text>
+<line x1="20" y1="524.5" x2="920.0" y2="524.5" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="530.5" width="3" height="52.0" fill="#00a37f"/>
+<text x="36.0" y="552.0" font-size="14.5" fill="#00a37f" font-weight="700" text-anchor="start">4</text>
+<text x="56.0" y="552.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">profile, guidance,</text>
+<text x="56.0" y="571.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">save, gateway</text>
+<text x="234.0" y="551.5" font-size="13" fill="#4a4a4a" font-weight="400">Statistics, next-step text, the workspace record and the</text>
+<text x="234.0" y="569.5" font-size="13" fill="#4a4a4a" font-weight="400">gateway&#x27;s own checks.</text>
+<text x="614.0" y="550.5" font-size="12" fill="#6b6b6b" font-weight="400">approve minus execute minus validate; no</text>
+<text x="614.0" y="567.5" font-size="12" fill="#6b6b6b" font-weight="400">counterpart</text>
+<line x1="20" y1="588.5" x2="920.0" y2="588.5" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="594.5" width="3" height="33.0" fill="#00a37f"/>
+<text x="36.0" y="616.0" font-size="14.5" fill="#00a37f" font-weight="700" text-anchor="start">5</text>
+<text x="56.0" y="616.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">export</text>
+<text x="234.0" y="615.5" font-size="13" fill="#4a4a4a" font-weight="400">One zip: dataset.csv, query.sql, specification.json.</text>
+<text x="614.0" y="614.5" font-size="12" fill="#6b6b6b" font-weight="400">export; the direct reference&#x27;s CSV write</text>
+<line x1="20" y1="633.5" x2="920.0" y2="633.5" stroke="#e2e4e8" stroke-width="1"/>
+<path d="M15,372.5 L10,372.5 L10,580.5 L15,580.5" fill="none" stroke="#e0681f" stroke-width="1.5"/>
+<text x="4.0" y="476.5" font-size="11.5" fill="#4a4a4a" font-weight="500" text-anchor="middle" transform="rotate(-90 4.0 476.5)">“approve” timer</text>
+<rect x="20" y="649.5" width="16" height="12" rx="2" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="43.0" y="659.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">reference path</text>
+<rect x="146.78125" y="649.5" width="3" height="13" fill="#00a37f"/>
+<text x="157.8" y="659.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">deterministic code</text>
+<rect x="282.45703125" y="649.5" width="3" height="13" fill="#e0681f"/>
+<text x="293.5" y="659.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">analyst</text>
+</g>
+</svg>

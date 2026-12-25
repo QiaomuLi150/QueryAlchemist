@@ -22,4 +22,4 @@ Two kinds of text live here. They are produced differently and checked different
 
 **What this check does not do.** It is a consistency check between the articles, the trace and the shipped data. It does not recompute the values the trace marks as derived by formula (those were computed by editorial tooling that is not part of this repository), it does not re-measure anything, and it cannot tell whether the data are right; the evidence base is checked by `evaluation/tools/verify_figures.py` and by the tests. The revised articles are a record of numbers that were traced once, not a regeneration of them from receipts on every build.
 
-The editorial tooling that built the revised articles' figures and their trace (pixel-exact excerpts of the verified figures, mechanism diagrams, number sourcing, lint) is not in this repository.
+The articles' figures are generated in this repository: `evaluation/tools/make_article_excerpts.py` builds the excerpts of the verified figures and `evaluation/tools/article_diagrams.py` the mechanism diagrams. The rest of the editorial tooling (number sourcing, lint) is not in this repository.

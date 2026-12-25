@@ -78,6 +78,7 @@ class Figure:
 
     def legend(self, items, x, y, size=12):
         """items: [(label, color, kind)] kind in {'line','dot','box','dash','hollow'}"""
+        self.legend_items.append(list(items))
         cx = x
         for label, color, kind in items:
             if kind == "box":
@@ -129,6 +130,7 @@ class Axes:
     def __init__(self, fig, x, y, w, h, xlim, ylim, xscale="linear", yscale="linear", title="", xlabel="", ylabel="", xticks=None, yticks=None, xcompact=True, ycompact=False, panel_id="", xticklabels=None,
                  ytick_suffix="", exact=""):
         self.f, self.x, self.y, self.w, self.h = fig, x, y, w, h
+        fig.__dict__.setdefault("axes_list", []).append(self)
         self.xs, self.ys, self.id = xscale, yscale, panel_id or title
         self.xticklabels, self.ytick_suffix = xticklabels, ytick_suffix
         def decades(lo, hi):

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="928" height="664" viewBox="36 5 928 664" font-family="Inter,'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="A ratio that became a product: the recorded trace">
+<title>A ratio that became a product: the recorded trace</title><desc>One consultation of the sealed paired evaluation, followed from the request to the published file. Highlighted text is where the representation changed. Evidence class: OBSERVED REAL-MODEL FAILURE: SEALED RECORD. Source: the preserved per-run record of EP1-D02 under arm A0 (attempt 2), unmodified. The plan vocabulary has no row-level quotient (combine is none, difference, sum or product), so the request had no exact representation; the model chose a representable operator that contradicts its own definition text. Not established: why it chose product, and whether a person reading the plan would have noticed “times”.</desc>
+<rect x="36" y="5" width="928" height="664" fill="#ffffff"/>
+<g transform="translate(30,0)">
+<defs><marker id="ah" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7.2" refY="4" orient="auto-start-reverse"><path d="M0,0.6 L7.6,4 L0,7.4 Z" fill="#4d4d4d"/></marker></defs>
+<line x1="20" y1="20.0" x2="920.0" y2="20.0" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="26.0" width="3" height="50.0" fill="#e0681f"/>
+<text x="36.0" y="47.5" font-size="14.5" fill="#e0681f" font-weight="700" text-anchor="start">1</text>
+<text x="56.0" y="47.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Request (verbatim)</text>
+<text x="264.0" y="47.0" font-size="13" fill="#4a4a4a" font-weight="400">“Compute annuity_to_income_ratio as amt_annuity divided by amt_income_total (ratio, using division),</text>
+<text x="264.0" y="65.0" font-size="13" fill="#4a4a4a" font-weight="400">and credit_goods_gap as amt_credit minus amt_goods_price (difference, using subtraction).”</text>
+<line x1="20" y1="82.0" x2="920.0" y2="82.0" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="88.0" width="3" height="144.0" fill="#257de0"/>
+<text x="36.0" y="109.5" font-size="14.5" fill="#257de0" font-weight="700" text-anchor="start">2</text>
+<text x="56.0" y="109.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Plan, as recorded (column</text>
+<text x="56.0" y="128.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">1 of 2)</text>
+<rect x="264.0" y="96.0" width="642.0" height="130.0" rx="3" fill="#f5f6f8"/>
+<text x="274.0" y="117.0" font-size="11.5" fill="#1a1a1a" font-weight="400" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve">name: annuity_to_income_ratio</text>
+<text x="274.0" y="133.0" font-size="11.5" fill="#1a1a1a" font-weight="400" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve">definition: The annuity of the current loan divided by the applicant&#x27;s total income.</text>
+<text x="274.0" y="149.0" font-size="11.5" fill="#1a1a1a" font-weight="400" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve">sources: [&#x27;hc.application.amt_annuity&#x27;, &#x27;hc.application.amt_income_total&#x27;]</text>
+<text x="274.0" y="165.0" font-size="11.5" fill="#1a1a1a" font-weight="400" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve">aggregation: none</text>
+<rect x="264.0" y="169.0" width="642.0" height="16.0" fill="#fde8e6"/>
+<text x="274.0" y="181.0" font-size="11.5" fill="#b42318" font-weight="700" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve">combine: product</text>
+<text x="274.0" y="197.0" font-size="11.5" fill="#1a1a1a" font-weight="400" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve">basis.quote: Compute annuity_to_income_ratio as amt_annuity divided by amt_income_total</text>
+<text x="274.0" y="213.0" font-size="11.5" fill="#1a1a1a" font-weight="400" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve">    (ratio, using division)</text>
+<line x1="20" y1="238.0" x2="920.0" y2="238.0" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="244.0" width="3" height="74.0" fill="#e0681f"/>
+<text x="36.0" y="265.5" font-size="14.5" fill="#e0681f" font-weight="700" text-anchor="start">3</text>
+<text x="56.0" y="265.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Shown to the reviewer</text>
+<text x="264.0" y="265.0" font-size="13" fill="#4a4a4a" font-weight="400">Plan column: “the value of (hc.application.amt_annuity times hc.application.amt_income_total)”.</text>
+<text x="264.0" y="289.0" font-size="13" fill="#4a4a4a" font-weight="400">Requirement list: “Compute annuity_to_income_ratio as amt_annuity divided by amt_income_total ...” →</text>
+<text x="264.0" y="307.0" font-size="13" fill="#4a4a4a" font-weight="400">implemented: in the plan: the value of (... times ...) [... combine: product]</text>
+<line x1="20" y1="324.0" x2="920.0" y2="324.0" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="330.0" width="3" height="112.0" fill="#00a37f"/>
+<text x="36.0" y="351.5" font-size="14.5" fill="#00a37f" font-weight="700" text-anchor="start">4</text>
+<text x="56.0" y="351.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">SQL compiled by reviewed</text>
+<text x="56.0" y="370.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">operators</text>
+<rect x="264.0" y="338.0" width="642.0" height="98.0" rx="3" fill="#f5f6f8"/>
+<text x="274.0" y="359.0" font-size="11.5" fill="#1a1a1a" font-weight="400" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve">SELECT a.sk_id_curr, a.target,</text>
+<rect x="264.0" y="363.0" width="642.0" height="16.0" fill="#fde8e6"/>
+<text x="274.0" y="375.0" font-size="11.5" fill="#b42318" font-weight="700" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve">       (a.amt_annuity * a.amt_income_total) AS annuity_to_income_ratio,</text>
+<text x="274.0" y="391.0" font-size="11.5" fill="#1a1a1a" font-weight="400" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve">       (a.amt_credit - a.amt_goods_price) AS credit_goods_gap</text>
+<text x="274.0" y="407.0" font-size="11.5" fill="#1a1a1a" font-weight="400" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve">FROM (SELECT * FROM hc.application WHERE name_family_status = &#x27;Civil marriage&#x27;</text>
+<text x="274.0" y="423.0" font-size="11.5" fill="#1a1a1a" font-weight="400" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve">      AND target IS NOT NULL) AS a</text>
+<line x1="20" y1="448.0" x2="920.0" y2="448.0" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="454.0" width="3" height="86.0" fill="#00a37f"/>
+<text x="36.0" y="475.5" font-size="14.5" fill="#00a37f" font-weight="700" text-anchor="start">5</text>
+<text x="56.0" y="475.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Approval, execution,</text>
+<text x="56.0" y="494.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">verification</text>
+<text x="264.0" y="475.0" font-size="13" fill="#4a4a4a" font-weight="400">The evaluation&#x27;s scripted analyst confirmed the plan and approved the statement; it ran once. Three</text>
+<text x="264.0" y="493.0" font-size="13" fill="#4a4a4a" font-weight="400">model calls in the whole consultation, 94.4 s to delivery. The system&#x27;s message: “Extracted 3,994 rows.</text>
+<text x="264.0" y="511.0" font-size="13" fill="#4a4a4a" font-weight="400">It is the whole result. 13 of 13 checks passed. ... Those definitions are what you confirmed; the checks</text>
+<text x="264.0" y="529.0" font-size="13" fill="#4a4a4a" font-weight="400">do not show that they match what you meant.”</text>
+<line x1="20" y1="546.0" x2="920.0" y2="546.0" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="552.0" width="3" height="68.0" fill="#c8312b"/>
+<text x="36.0" y="573.5" font-size="14.5" fill="#c8312b" font-weight="700" text-anchor="start">6</text>
+<text x="56.0" y="573.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Published</text>
+<text x="264.0" y="573.0" font-size="13" fill="#4a4a4a" font-weight="400">3,994 rows exported as dataset.csv. Against the independent reference the delivered dataset is</text>
+<text x="264.0" y="591.0" font-size="13" fill="#4a4a4a" font-weight="400">incorrect. For the same request the direct text-to-SQL comparator wrote a.amt_annuity /</text>
+<text x="264.0" y="609.0" font-size="13" fill="#4a4a4a" font-weight="400">a.amt_income_total, and its dataset was correct.</text>
+<line x1="20" y1="626.0" x2="920.0" y2="626.0" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20" y="642" width="3" height="13" fill="#e0681f"/>
+<text x="31.0" y="652.0" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">analyst</text>
+<rect x="93.84375" y="642" width="3" height="13" fill="#257de0"/>
+<text x="104.8" y="652.0" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">model</text>
+<rect x="162.34375" y="642" width="3" height="13" fill="#00a37f"/>
+<text x="173.3" y="652.0" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">deterministic code</text>
+<rect x="298.01953125" y="642" width="3" height="13" fill="#c8312b"/>
+<text x="309.0" y="652.0" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">where it went wrong</text>
+<rect x="443.7734375" y="641" width="22" height="14" rx="2" fill="#fde8e6"/>
+<text x="472.8" y="652.0" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">where the representation changed</text>
+</g>
+</svg>

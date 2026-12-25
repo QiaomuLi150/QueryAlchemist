@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="853" viewBox="5 8 544 853" font-family="Inter,'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="CPU and memory scaling with delivered volume (10.0 M source rows) (article excerpt)">
+<title>CPU and memory scaling with delivered volume (10.0 M source rows) (article excerpt)</title><desc>Top: CPU-seconds consumed by the application process plus the PostgreSQL process tree (exited parallel workers included). Bottom: peak memory. Medians of 5 repetitions. Evidence class: SCRIPTED MODEL / OFFLINE. Source: v1_2_1_ep/evidence/ep2/runs_10m.jsonl. CPU method validated against a known single-thread load (1.00 CPU/wall) and a 4-worker parallel scan (4.97); memory = child-process RSS and PostgreSQL tree PSS sampled every 0.1 s (whiskers min-max of 5): PSS points are not monotone in delivered rows because a short-lived parallel worker can fall between two samples. Pinning numeric-library threads (OPENBLAS/OMP/MKL/NUMEXPR = 1, configuration only) cut application CPU 2.5-5.6x for equal or shorter wall time. Tested range only: 1,000 to 211,318 delivered rows at 10.0 M source rows; scripted deterministic plans, synthetic data. Data plane, not workflow throughput. Excerpt of fig4: the CPU panels.</desc>
+<rect x="5" y="8" width="544" height="853" fill="#ffffff"/>
+<line x1="20.0" y1="27.0" x2="38.0" y2="27.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="29.0" cy="27.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="44.0" y="31.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" >governed, default numeric threads</text>
+<line x1="299.3" y1="27.0" x2="317.3" y2="27.0" stroke="#00b894" stroke-width="2" stroke-linecap="round"/><circle cx="308.3" cy="27.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="323.3" y="31.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" >governed, numeric threads pinned to 1</text>
+<line x1="20.0" y1="49.0" x2="38.0" y2="49.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><circle cx="29.0" cy="49.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="44.0" y="53.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" >direct PostgreSQL</text>
+<defs><g id="src"><line x1="24.0" y1="95.0" x2="42.0" y2="95.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="33.0" cy="95.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="48.0" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >governed, default numeric threads</text>
+<line x1="313.5" y1="95.0" x2="331.5" y2="95.0" stroke="#00b894" stroke-width="2" stroke-linecap="round"/><circle cx="322.5" cy="95.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="337.5" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >governed, numeric threads pinned to 1</text>
+<line x1="632.8" y1="95.0" x2="650.8" y2="95.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><circle cx="641.8" cy="95.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="656.8" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >direct PostgreSQL</text>
+<line x1="24.0" y1="405.0" x2="42.0" y2="405.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="33.0" cy="405.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="48.0" y="409.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >application RSS, governed</text>
+<line x1="254.0" y1="405.0" x2="272.0" y2="405.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><circle cx="263.0" cy="405.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="278.0" y="409.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >application RSS, direct</text>
+<line x1="469.1" y1="405.0" x2="487.1" y2="405.0" stroke="#00b894" stroke-width="2" stroke-linecap="round"/><circle cx="478.1" cy="405.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="493.1" y="409.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >PostgreSQL proportional memory, governed</text>
+<g data-panel="fig4-cpu-F" data-xscale="log" data-yscale="log" data-x0="700" data-x1="350000.0" data-y0="0.1" data-y1="100" data-px0="84.00" data-px1="424.00" data-py0="355.00" data-py1="165.00">
+<line x1="84.0" y1="355.0" x2="424.0" y2="355.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="76.0" y="359.0" font-size="11" fill="#666666" text-anchor="end">0.1</text>
+<line x1="84.0" y1="291.7" x2="424.0" y2="291.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="76.0" y="295.7" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="84.0" y1="228.3" x2="424.0" y2="228.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="76.0" y="232.3" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="84.0" y1="165.0" x2="424.0" y2="165.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="76.0" y="169.0" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="103.5" y1="355.0" x2="103.5" y2="359.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="103.5" y="372.0" font-size="11" fill="#666666" text-anchor="middle">1K</text>
+<line x1="229.5" y1="355.0" x2="229.5" y2="359.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="229.5" y="372.0" font-size="11" fill="#666666" text-anchor="middle">10K</text>
+<line x1="355.5" y1="355.0" x2="355.5" y2="359.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="355.5" y="372.0" font-size="11" fill="#666666" text-anchor="middle">100K</text>
+<line x1="84.0" y1="355.0" x2="424.0" y2="355.0" stroke="#b3b3b3" stroke-width="1"/>
+<line x1="84.0" y1="165.0" x2="84.0" y2="355.0" stroke="#b3b3b3" stroke-width="1"/>
+<path d="M103.5,292.8 L229.5,288.1 L355.5,215.6 L396.4,210.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="103.51" cy="292.79" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="governed default threads" data-x="1000.0" data-y="0.96"><title>governed default threads: x=1,000 y=0.96 CPU-s</title></circle>
+<circle cx="229.49" cy="288.06" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="governed default threads" data-x="10000.0" data-y="1.1400000000000001"><title>governed default threads: x=10,000 y=1.14 CPU-s</title></circle>
+<circle cx="355.46" cy="215.63" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="governed default threads" data-x="100000.0" data-y="15.870000000000001"><title>governed default threads: x=100,000 y=15.87 CPU-s</title></circle>
+<circle cx="396.40" cy="210.77" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="governed default threads" data-x="211318.0" data-y="18.94"><title>governed default threads: x=211,318 y=18.94 CPU-s</title></circle>
+<path d="M103.5,290.6 L229.5,286.0 L355.5,258.5 L396.4,242.5" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="103.51" cy="290.59" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="governed 1 thread" data-x="1000.0" data-y="1.04"><title>governed 1 thread: x=1,000 y=1.04 CPU-s</title></circle>
+<circle cx="229.49" cy="285.97" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="governed 1 thread" data-x="10000.0" data-y="1.23"><title>governed 1 thread: x=10,000 y=1.23 CPU-s</title></circle>
+<circle cx="355.46" cy="258.50" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="governed 1 thread" data-x="100000.0" data-y="3.3400000000000003"><title>governed 1 thread: x=100,000 y=3.34 CPU-s</title></circle>
+<circle cx="396.40" cy="242.52" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="governed 1 thread" data-x="211318.0" data-y="5.97"><title>governed 1 thread: x=211,318 y=5.97 CPU-s</title></circle>
+<path d="M103.5,343.8 L229.5,335.9 L355.5,305.7 L396.4,287.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="103.51" cy="343.85" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="direct" data-x="1000.0" data-y="0.15000000000000002"><title>direct: x=1,000 y=0.15 CPU-s</title></circle>
+<circle cx="229.49" cy="335.93" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="direct" data-x="10000.0" data-y="0.2"><title>direct: x=10,000 y=0.20 CPU-s</title></circle>
+<circle cx="355.46" cy="305.72" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="direct" data-x="100000.0" data-y="0.6"><title>direct: x=100,000 y=0.60 CPU-s</title></circle>
+<circle cx="396.40" cy="287.35" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="direct" data-x="211318.0" data-y="1.17"><title>direct: x=211,318 y=1.17 CPU-s</title></circle>
+<text x="84.0" y="155.0" font-size="13" fill="#191919" font-weight="600">Filter and projection</text>
+<text x="38.0" y="260.0" font-size="11.5" fill="#666666" text-anchor="middle" transform="rotate(-90 38.0 260.0)">CPU-seconds (app + PostgreSQL)</text>
+</g>
+<g data-panel="fig4-mem-F" data-xscale="log" data-yscale="linear" data-x0="700" data-x1="350000.0" data-y0="0" data-y1="400" data-px0="84.00" data-px1="424.00" data-py0="645.00" data-py1="455.00">
+<line x1="84.0" y1="645.0" x2="424.0" y2="645.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="76.0" y="649.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="84.0" y1="597.5" x2="424.0" y2="597.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="76.0" y="601.5" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="84.0" y1="550.0" x2="424.0" y2="550.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="76.0" y="554.0" font-size="11" fill="#666666" text-anchor="end">200</text>
+<line x1="84.0" y1="502.5" x2="424.0" y2="502.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="76.0" y="506.5" font-size="11" fill="#666666" text-anchor="end">300</text>
+<line x1="84.0" y1="455.0" x2="424.0" y2="455.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="76.0" y="459.0" font-size="11" fill="#666666" text-anchor="end">400</text>
+<line x1="103.5" y1="645.0" x2="103.5" y2="649.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="103.5" y="662.0" font-size="11" fill="#666666" text-anchor="middle">1K</text>
+<line x1="229.5" y1="645.0" x2="229.5" y2="649.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="229.5" y="662.0" font-size="11" fill="#666666" text-anchor="middle">10K</text>
+<line x1="355.5" y1="645.0" x2="355.5" y2="649.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="355.5" y="662.0" font-size="11" fill="#666666" text-anchor="middle">100K</text>
+<line x1="84.0" y1="645.0" x2="424.0" y2="645.0" stroke="#b3b3b3" stroke-width="1"/>
+<line x1="84.0" y1="455.0" x2="84.0" y2="645.0" stroke="#b3b3b3" stroke-width="1"/>
+<path d="M103.5,566.7 L229.5,560.7 L355.5,517.8 L396.4,487.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="103.51" cy="566.72" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="application RSS, governed" data-x="1000.0" data-y="164.8"><title>application RSS, governed: x=1,000 y=165 MB (min-max 165 to 165)</title></circle>
+<circle cx="229.49" cy="560.69" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="application RSS, governed" data-x="10000.0" data-y="177.5"><title>application RSS, governed: x=10,000 y=178 MB (min-max 177 to 178)</title></circle>
+<g stroke="#257de0" stroke-width="1.5"><line x1="355.5" y1="519.3" x2="355.5" y2="510.7"/><line x1="352.5" y1="519.3" x2="358.5" y2="519.3"/><line x1="352.5" y1="510.7" x2="358.5" y2="510.7"/></g>
+<circle cx="355.46" cy="517.84" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="application RSS, governed" data-x="100000.0" data-y="267.7"><title>application RSS, governed: x=100,000 y=268 MB (min-max 265 to 283)</title></circle>
+<g stroke="#257de0" stroke-width="1.5"><line x1="396.4" y1="489.2" x2="396.4" y2="478.8"/><line x1="393.4" y1="489.2" x2="399.4" y2="489.2"/><line x1="393.4" y1="478.8" x2="399.4" y2="478.8"/></g>
+<circle cx="396.40" cy="487.44" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="application RSS, governed" data-x="211318.0" data-y="331.7"><title>application RSS, governed: x=211,318 y=332 MB (min-max 328 to 350)</title></circle>
+<path d="M103.5,572.7 L229.5,571.4 L355.5,551.9 L396.4,525.2" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="103.51" cy="572.71" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="application RSS, direct" data-x="1000.0" data-y="152.2"><title>application RSS, direct: x=1,000 y=152 MB (min-max 152 to 152)</title></circle>
+<circle cx="229.49" cy="571.38" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="application RSS, direct" data-x="10000.0" data-y="155.0"><title>application RSS, direct: x=10,000 y=155 MB (min-max 155 to 155)</title></circle>
+<circle cx="355.46" cy="551.90" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="application RSS, direct" data-x="100000.0" data-y="196.0"><title>application RSS, direct: x=100,000 y=196 MB (min-max 196 to 196)</title></circle>
+<circle cx="396.40" cy="525.16" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="application RSS, direct" data-x="211318.0" data-y="252.3"><title>application RSS, direct: x=211,318 y=252 MB (min-max 252 to 252)</title></circle>
+<path d="M103.5,585.4 L229.5,584.2 L355.5,584.1 L396.4,583.8" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke="#00b894" stroke-width="1.5"><line x1="103.5" y1="638.5" x2="103.5" y2="579.1"/><line x1="100.5" y1="638.5" x2="106.5" y2="638.5"/><line x1="100.5" y1="579.1" x2="106.5" y2="579.1"/></g>
+<circle cx="103.51" cy="585.39" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="PostgreSQL PSS, governed" data-x="1000.0" data-y="125.5"><title>PostgreSQL PSS, governed: x=1,000 y=126 MB (min-max 14 to 139)</title></circle>
+<g stroke="#00b894" stroke-width="1.5"><line x1="229.5" y1="584.7" x2="229.5" y2="583.7"/><line x1="226.5" y1="584.7" x2="232.5" y2="584.7"/><line x1="226.5" y1="583.7" x2="232.5" y2="583.7"/></g>
+<circle cx="229.49" cy="584.15" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="PostgreSQL PSS, governed" data-x="10000.0" data-y="128.1"><title>PostgreSQL PSS, governed: x=10,000 y=128 MB (min-max 127 to 129)</title></circle>
+<g stroke="#00b894" stroke-width="1.5"><line x1="355.5" y1="585.7" x2="355.5" y2="581.5"/><line x1="352.5" y1="585.7" x2="358.5" y2="585.7"/><line x1="352.5" y1="581.5" x2="358.5" y2="581.5"/></g>
+<circle cx="355.46" cy="584.11" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="PostgreSQL PSS, governed" data-x="100000.0" data-y="128.2"><title>PostgreSQL PSS, governed: x=100,000 y=128 MB (min-max 125 to 134)</title></circle>
+<g stroke="#00b894" stroke-width="1.5"><line x1="396.4" y1="585.6" x2="396.4" y2="582.3"/><line x1="393.4" y1="585.6" x2="399.4" y2="585.6"/><line x1="393.4" y1="582.3" x2="399.4" y2="582.3"/></g>
+<circle cx="396.40" cy="583.82" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="PostgreSQL PSS, governed" data-x="211318.0" data-y="128.8"><title>PostgreSQL PSS, governed: x=211,318 y=129 MB (min-max 125 to 132)</title></circle>
+<text x="254.0" y="691.0" font-size="11.5" fill="#666666" text-anchor="middle">delivered rows (log)</text>
+<text x="38.0" y="550.0" font-size="11.5" fill="#666666" text-anchor="middle" transform="rotate(-90 38.0 550.0)">peak memory, MB</text>
+</g>
+<g data-panel="fig4-cpu-J" data-xscale="log" data-yscale="log" data-x0="700" data-x1="350000.0" data-y0="0.1" data-y1="100" data-px0="488.00" data-px1="828.00" data-py0="355.00" data-py1="165.00">
+<line x1="488.0" y1="355.0" x2="828.0" y2="355.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="359.0" font-size="11" fill="#666666" text-anchor="end">0.1</text>
+<line x1="488.0" y1="291.7" x2="828.0" y2="291.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="295.7" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="488.0" y1="228.3" x2="828.0" y2="228.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="232.3" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="488.0" y1="165.0" x2="828.0" y2="165.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="169.0" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="507.5" y1="355.0" x2="507.5" y2="359.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="507.5" y="372.0" font-size="11" fill="#666666" text-anchor="middle">1K</text>
+<line x1="633.5" y1="355.0" x2="633.5" y2="359.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="633.5" y="372.0" font-size="11" fill="#666666" text-anchor="middle">10K</text>
+<line x1="759.5" y1="355.0" x2="759.5" y2="359.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="759.5" y="372.0" font-size="11" fill="#666666" text-anchor="middle">100K</text>
+<line x1="488.0" y1="355.0" x2="828.0" y2="355.0" stroke="#b3b3b3" stroke-width="1"/>
+<line x1="488.0" y1="165.0" x2="488.0" y2="355.0" stroke="#b3b3b3" stroke-width="1"/>
+<path d="M507.5,250.2 L633.5,240.2 L759.5,199.7 L800.4,192.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="507.51" cy="250.17" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="governed default threads" data-x="1000.0" data-y="4.52"><title>governed default threads: x=1,000 y=4.52 CPU-s</title></circle>
+<circle cx="633.49" cy="240.18" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="governed default threads" data-x="10000.0" data-y="6.5"><title>governed default threads: x=10,000 y=6.50 CPU-s</title></circle>
+<circle cx="759.46" cy="199.73" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="governed default threads" data-x="100000.0" data-y="28.29"><title>governed default threads: x=100,000 y=28.29 CPU-s</title></circle>
+<circle cx="800.40" cy="192.95" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="governed default threads" data-x="211318.0" data-y="36.2"><title>governed default threads: x=211,318 y=36.20 CPU-s</title></circle>
+<path d="M507.5,249.1 L633.5,239.5 L759.5,218.9 L800.4,209.7" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="507.51" cy="249.10" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="governed 1 thread" data-x="1000.0" data-y="4.7"><title>governed 1 thread: x=1,000 y=4.70 CPU-s</title></circle>
+<circle cx="633.49" cy="239.51" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="governed 1 thread" data-x="10000.0" data-y="6.66"><title>governed 1 thread: x=10,000 y=6.66 CPU-s</title></circle>
+<circle cx="759.46" cy="218.90" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="governed 1 thread" data-x="100000.0" data-y="14.09"><title>governed 1 thread: x=100,000 y=14.09 CPU-s</title></circle>
+<circle cx="800.40" cy="209.70" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="governed 1 thread" data-x="211318.0" data-y="19.689999999999998"><title>governed 1 thread: x=211,318 y=19.69 CPU-s</title></circle>
+<path d="M507.5,288.8 L633.5,283.6 L759.5,262.9 L800.4,256.9" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="507.51" cy="288.80" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="direct" data-x="1000.0" data-y="1.1099999999999999"><title>direct: x=1,000 y=1.11 CPU-s</title></circle>
+<circle cx="633.49" cy="283.62" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="direct" data-x="10000.0" data-y="1.34"><title>direct: x=10,000 y=1.34 CPU-s</title></circle>
+<circle cx="759.46" cy="262.86" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="direct" data-x="100000.0" data-y="2.8499999999999996"><title>direct: x=100,000 y=2.85 CPU-s</title></circle>
+<circle cx="800.40" cy="256.90" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="direct" data-x="211318.0" data-y="3.54"><title>direct: x=211,318 y=3.54 CPU-s</title></circle>
+<text x="488.0" y="155.0" font-size="13" fill="#191919" font-weight="600">Multi-table features</text>
+</g>
+<g data-panel="fig4-mem-J" data-xscale="log" data-yscale="linear" data-x0="700" data-x1="350000.0" data-y0="0" data-y1="400" data-px0="488.00" data-px1="828.00" data-py0="645.00" data-py1="455.00">
+<line x1="488.0" y1="645.0" x2="828.0" y2="645.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="649.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="488.0" y1="597.5" x2="828.0" y2="597.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="601.5" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="488.0" y1="550.0" x2="828.0" y2="550.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="554.0" font-size="11" fill="#666666" text-anchor="end">200</text>
+<line x1="488.0" y1="502.5" x2="828.0" y2="502.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="506.5" font-size="11" fill="#666666" text-anchor="end">300</text>
+<line x1="488.0" y1="455.0" x2="828.0" y2="455.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="459.0" font-size="11" fill="#666666" text-anchor="end">400</text>
+<line x1="507.5" y1="645.0" x2="507.5" y2="649.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="507.5" y="662.0" font-size="11" fill="#666666" text-anchor="middle">1K</text>
+<line x1="633.5" y1="645.0" x2="633.5" y2="649.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="633.5" y="662.0" font-size="11" fill="#666666" text-anchor="middle">10K</text>
+<line x1="759.5" y1="645.0" x2="759.5" y2="649.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="759.5" y="662.0" font-size="11" fill="#666666" text-anchor="middle">100K</text>
+<line x1="488.0" y1="645.0" x2="828.0" y2="645.0" stroke="#b3b3b3" stroke-width="1"/>
+<line x1="488.0" y1="455.0" x2="488.0" y2="645.0" stroke="#b3b3b3" stroke-width="1"/>
+<path d="M507.5,564.9 L633.5,563.1 L759.5,535.9 L800.4,493.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="507.51" cy="564.87" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="application RSS, governed" data-x="1000.0" data-y="168.7"><title>application RSS, governed: x=1,000 y=169 MB (min-max 168 to 169)</title></circle>
+<circle cx="633.49" cy="563.06" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="application RSS, governed" data-x="10000.0" data-y="172.5"><title>application RSS, governed: x=10,000 y=172 MB (min-max 172 to 173)</title></circle>
+<g stroke="#257de0" stroke-width="1.5"><line x1="759.5" y1="537.4" x2="759.5" y2="534.9"/><line x1="756.5" y1="537.4" x2="762.5" y2="537.4"/><line x1="756.5" y1="534.9" x2="762.5" y2="534.9"/></g>
+<circle cx="759.46" cy="535.94" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="application RSS, governed" data-x="100000.0" data-y="229.6"><title>application RSS, governed: x=100,000 y=230 MB (min-max 227 to 232)</title></circle>
+<g stroke="#257de0" stroke-width="1.5"><line x1="800.4" y1="494.0" x2="800.4" y2="491.9"/><line x1="797.4" y1="494.0" x2="803.4" y2="494.0"/><line x1="797.4" y1="491.9" x2="803.4" y2="491.9"/></g>
+<circle cx="800.40" cy="493.90" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="application RSS, governed" data-x="211318.0" data-y="318.1"><title>application RSS, governed: x=211,318 y=318 MB (min-max 318 to 322)</title></circle>
+<path d="M507.5,572.8 L633.5,572.0 L759.5,558.4 L800.4,538.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="507.51" cy="572.80" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="application RSS, direct" data-x="1000.0" data-y="152.0"><title>application RSS, direct: x=1,000 y=152 MB (min-max 152 to 152)</title></circle>
+<circle cx="633.49" cy="571.99" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="application RSS, direct" data-x="10000.0" data-y="153.7"><title>application RSS, direct: x=10,000 y=154 MB (min-max 154 to 154)</title></circle>
+<circle cx="759.46" cy="558.36" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="application RSS, direct" data-x="100000.0" data-y="182.4"><title>application RSS, direct: x=100,000 y=182 MB (min-max 182 to 182)</title></circle>
+<circle cx="800.40" cy="538.79" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="application RSS, direct" data-x="211318.0" data-y="223.6"><title>application RSS, direct: x=211,318 y=224 MB (min-max 224 to 224)</title></circle>
+<path d="M507.5,575.6 L633.5,568.9 L759.5,529.1 L800.4,567.0" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke="#00b894" stroke-width="1.5"><line x1="507.5" y1="576.8" x2="507.5" y2="575.3"/><line x1="504.5" y1="576.8" x2="510.5" y2="576.8"/><line x1="504.5" y1="575.3" x2="510.5" y2="575.3"/></g>
+<circle cx="507.51" cy="575.56" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="PostgreSQL PSS, governed" data-x="1000.0" data-y="146.2"><title>PostgreSQL PSS, governed: x=1,000 y=146 MB (min-max 144 to 147)</title></circle>
+<circle cx="633.49" cy="568.86" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="PostgreSQL PSS, governed" data-x="10000.0" data-y="160.3"><title>PostgreSQL PSS, governed: x=10,000 y=160 MB (min-max 160 to 160)</title></circle>
+<circle cx="759.46" cy="529.15" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="PostgreSQL PSS, governed" data-x="100000.0" data-y="243.9"><title>PostgreSQL PSS, governed: x=100,000 y=244 MB (min-max 244 to 244)</title></circle>
+<circle cx="800.40" cy="567.00" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="PostgreSQL PSS, governed" data-x="211318.0" data-y="164.2"><title>PostgreSQL PSS, governed: x=211,318 y=164 MB (min-max 164 to 164)</title></circle>
+<text x="658.0" y="691.0" font-size="11.5" fill="#666666" text-anchor="middle">delivered rows (log)</text>
+</g>
+<g data-panel="fig4-cpu-T" data-xscale="log" data-yscale="log" data-x0="700" data-x1="350000.0" data-y0="0.1" data-y1="100" data-px0="892.00" data-px1="1232.00" data-py0="355.00" data-py1="165.00">
+<line x1="892.0" y1="355.0" x2="1232.0" y2="355.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="884.0" y="359.0" font-size="11" fill="#666666" text-anchor="end">0.1</text>
+<line x1="892.0" y1="291.7" x2="1232.0" y2="291.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="884.0" y="295.7" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="892.0" y1="228.3" x2="1232.0" y2="228.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="884.0" y="232.3" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="892.0" y1="165.0" x2="1232.0" y2="165.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="884.0" y="169.0" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="911.5" y1="355.0" x2="911.5" y2="359.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="911.5" y="372.0" font-size="11" fill="#666666" text-anchor="middle">1K</text>
+<line x1="1037.5" y1="355.0" x2="1037.5" y2="359.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="1037.5" y="372.0" font-size="11" fill="#666666" text-anchor="middle">10K</text>
+<line x1="1163.5" y1="355.0" x2="1163.5" y2="359.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="1163.5" y="372.0" font-size="11" fill="#666666" text-anchor="middle">100K</text>
+<line x1="892.0" y1="355.0" x2="1232.0" y2="355.0" stroke="#b3b3b3" stroke-width="1"/>
+<line x1="892.0" y1="165.0" x2="892.0" y2="355.0" stroke="#b3b3b3" stroke-width="1"/>
+<path d="M911.5,255.5 L1037.5,243.4 L1163.5,205.9 L1204.4,201.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="911.51" cy="255.46" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="governed default threads" data-x="1000.0" data-y="3.7299999999999995"><title>governed default threads: x=1,000 y=3.73 CPU-s</title></circle>
+<circle cx="1037.49" cy="243.41" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="governed default threads" data-x="10000.0" data-y="5.779999999999999"><title>governed default threads: x=10,000 y=5.78 CPU-s</title></circle>
+<circle cx="1163.46" cy="205.92" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="governed default threads" data-x="100000.0" data-y="22.59"><title>governed default threads: x=100,000 y=22.59 CPU-s</title></circle>
+<circle cx="1204.40" cy="201.56" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="governed default threads" data-x="211318.0" data-y="26.47"><title>governed default threads: x=211,318 y=26.47 CPU-s</title></circle>
+<path d="M911.5,253.8 L1037.5,243.0 L1163.5,225.9 L1204.4,218.0" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="911.51" cy="253.81" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="governed 1 thread" data-x="1000.0" data-y="3.96"><title>governed 1 thread: x=1,000 y=3.96 CPU-s</title></circle>
+<circle cx="1037.49" cy="242.99" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="governed 1 thread" data-x="10000.0" data-y="5.87"><title>governed 1 thread: x=10,000 y=5.87 CPU-s</title></circle>
+<circle cx="1163.46" cy="225.94" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="governed 1 thread" data-x="100000.0" data-y="10.91"><title>governed 1 thread: x=100,000 y=10.91 CPU-s</title></circle>
+<circle cx="1204.40" cy="218.02" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="governed 1 thread" data-x="211318.0" data-y="14.55"><title>governed 1 thread: x=211,318 y=14.55 CPU-s</title></circle>
+<path d="M911.5,293.7 L1037.5,289.3 L1163.5,265.8 L1204.4,263.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="911.51" cy="293.66" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="direct" data-x="1000.0" data-y="0.93"><title>direct: x=1,000 y=0.93 CPU-s</title></circle>
+<circle cx="1037.49" cy="289.30" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="direct" data-x="10000.0" data-y="1.09"><title>direct: x=10,000 y=1.09 CPU-s</title></circle>
+<circle cx="1163.46" cy="265.81" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="direct" data-x="100000.0" data-y="2.56"><title>direct: x=100,000 y=2.56 CPU-s</title></circle>
+<circle cx="1204.40" cy="263.64" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="direct" data-x="211318.0" data-y="2.77"><title>direct: x=211,318 y=2.77 CPU-s</title></circle>
+<text x="892.0" y="155.0" font-size="13" fill="#191919" font-weight="600">Temporal features</text>
+</g>
+<g data-panel="fig4-mem-T" data-xscale="log" data-yscale="linear" data-x0="700" data-x1="350000.0" data-y0="0" data-y1="400" data-px0="892.00" data-px1="1232.00" data-py0="645.00" data-py1="455.00">
+<line x1="892.0" y1="645.0" x2="1232.0" y2="645.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="884.0" y="649.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="892.0" y1="597.5" x2="1232.0" y2="597.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="884.0" y="601.5" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="892.0" y1="550.0" x2="1232.0" y2="550.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="884.0" y="554.0" font-size="11" fill="#666666" text-anchor="end">200</text>
+<line x1="892.0" y1="502.5" x2="1232.0" y2="502.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="884.0" y="506.5" font-size="11" fill="#666666" text-anchor="end">300</text>
+<line x1="892.0" y1="455.0" x2="1232.0" y2="455.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="884.0" y="459.0" font-size="11" fill="#666666" text-anchor="end">400</text>
+<line x1="911.5" y1="645.0" x2="911.5" y2="649.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="911.5" y="662.0" font-size="11" fill="#666666" text-anchor="middle">1K</text>
+<line x1="1037.5" y1="645.0" x2="1037.5" y2="649.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="1037.5" y="662.0" font-size="11" fill="#666666" text-anchor="middle">10K</text>
+<line x1="1163.5" y1="645.0" x2="1163.5" y2="649.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="1163.5" y="662.0" font-size="11" fill="#666666" text-anchor="middle">100K</text>
+<line x1="892.0" y1="645.0" x2="1232.0" y2="645.0" stroke="#b3b3b3" stroke-width="1"/>
+<line x1="892.0" y1="455.0" x2="892.0" y2="645.0" stroke="#b3b3b3" stroke-width="1"/>
+<path d="M911.5,565.8 L1037.5,563.8 L1163.5,537.9 L1204.4,500.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="911.51" cy="565.77" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="application RSS, governed" data-x="1000.0" data-y="166.8"><title>application RSS, governed: x=1,000 y=167 MB (min-max 166 to 168)</title></circle>
+<circle cx="1037.49" cy="563.77" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="application RSS, governed" data-x="10000.0" data-y="171.0"><title>application RSS, governed: x=10,000 y=171 MB (min-max 171 to 172)</title></circle>
+<g stroke="#257de0" stroke-width="1.5"><line x1="1163.5" y1="539.1" x2="1163.5" y2="537.3"/><line x1="1160.5" y1="539.1" x2="1166.5" y2="539.1"/><line x1="1160.5" y1="537.3" x2="1166.5" y2="537.3"/></g>
+<circle cx="1163.46" cy="537.93" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="application RSS, governed" data-x="100000.0" data-y="225.4"><title>application RSS, governed: x=100,000 y=225 MB (min-max 223 to 227)</title></circle>
+<g stroke="#257de0" stroke-width="1.5"><line x1="1204.4" y1="502.5" x2="1204.4" y2="482.6"/><line x1="1201.4" y1="502.5" x2="1207.4" y2="502.5"/><line x1="1201.4" y1="482.6" x2="1207.4" y2="482.6"/></g>
+<circle cx="1204.40" cy="500.55" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2" data-series="application RSS, governed" data-x="211318.0" data-y="304.1"><title>application RSS, governed: x=211,318 y=304 MB (min-max 300 to 342)</title></circle>
+<path d="M911.5,572.8 L1037.5,572.1 L1163.5,560.9 L1204.4,544.2" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="911.51" cy="572.85" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="application RSS, direct" data-x="1000.0" data-y="151.9"><title>application RSS, direct: x=1,000 y=152 MB (min-max 152 to 152)</title></circle>
+<circle cx="1037.49" cy="572.09" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="application RSS, direct" data-x="10000.0" data-y="153.5"><title>application RSS, direct: x=10,000 y=154 MB (min-max 153 to 154)</title></circle>
+<circle cx="1163.46" cy="560.88" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="application RSS, direct" data-x="100000.0" data-y="177.1"><title>application RSS, direct: x=100,000 y=177 MB (min-max 177 to 177)</title></circle>
+<circle cx="1204.40" cy="544.21" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2" data-series="application RSS, direct" data-x="211318.0" data-y="212.2"><title>application RSS, direct: x=211,318 y=212 MB (min-max 212 to 212)</title></circle>
+<path d="M911.5,576.4 L1037.5,572.8 L1163.5,560.2 L1204.4,552.6" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke="#00b894" stroke-width="1.5"><line x1="911.5" y1="577.2" x2="911.5" y2="575.7"/><line x1="908.5" y1="577.2" x2="914.5" y2="577.2"/><line x1="908.5" y1="575.7" x2="914.5" y2="575.7"/></g>
+<circle cx="911.51" cy="576.36" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="PostgreSQL PSS, governed" data-x="1000.0" data-y="144.5"><title>PostgreSQL PSS, governed: x=1,000 y=144 MB (min-max 143 to 146)</title></circle>
+<circle cx="1037.49" cy="572.85" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="PostgreSQL PSS, governed" data-x="10000.0" data-y="151.9"><title>PostgreSQL PSS, governed: x=10,000 y=152 MB (min-max 152 to 152)</title></circle>
+<circle cx="1163.46" cy="560.21" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="PostgreSQL PSS, governed" data-x="100000.0" data-y="178.5"><title>PostgreSQL PSS, governed: x=100,000 y=178 MB (min-max 178 to 178)</title></circle>
+<circle cx="1204.40" cy="552.57" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2" data-series="PostgreSQL PSS, governed" data-x="211318.0" data-y="194.6"><title>PostgreSQL PSS, governed: x=211,318 y=195 MB (min-max 195 to 195)</title></circle>
+<text x="1062.0" y="691.0" font-size="11.5" fill="#666666" text-anchor="middle">delivered rows (log)</text>
+</g></g><clipPath id="c0" clipPathUnits="userSpaceOnUse"><rect x="25.0" y="141.0" width="403.0" height="235.5"/></clipPath><clipPath id="c1" clipPathUnits="userSpaceOnUse"><rect x="458.5" y="141.0" width="373.5" height="235.5"/></clipPath><clipPath id="c2" clipPathUnits="userSpaceOnUse"><rect x="862.5" y="141.0" width="373.5" height="235.5"/></clipPath></defs>
+<g transform="translate(-5.0,-57.0)" clip-path="url(#c0)"><use href="#src"/></g>
+<g transform="translate(-438.5,208.5)" clip-path="url(#c1)"><use href="#src"/></g>
+<g transform="translate(-842.5,474.0)" clip-path="url(#c2)"><use href="#src"/></g>
+</svg>

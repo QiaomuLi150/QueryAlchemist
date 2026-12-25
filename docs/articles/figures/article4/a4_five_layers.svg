@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="928" height="647" viewBox="36 9 928 647" font-family="Inter,'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="Five questions that are not the same question">
+<title>Five questions that are not the same question</title><desc>A delivered dataset can be correct at every layer a program checks and still not be what the analyst meant. The right-hand column is the recorded failed consultation (EP1-D02, governed application). Evidence class: OBSERVED REAL-MODEL FAILURE: SEALED RECORD. Sealed record: EP1-D02, arm A0, attempt 2 of the paired evaluation (the plan, every message shown, the statement and the check results are preserved). The same defect recurred in the replays at 4 and 8 concurrent consultations.</desc>
+<rect x="36" y="9" width="928" height="647" fill="#ffffff"/>
+<g transform="translate(30,0)">
+<defs><marker id="ah" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7.2" refY="4" orient="auto-start-reverse"><path d="M0,0.6 L7.6,4 L0,7.4 Z" fill="#4d4d4d"/></marker></defs>
+<text x="34.0" y="32.0" font-size="11.5" fill="#6b6b6b" font-weight="600" text-anchor="start">Layer and its question</text>
+<text x="304.0" y="32.0" font-size="11.5" fill="#6b6b6b" font-weight="600" text-anchor="start">Who or what answers it</text>
+<text x="604.0" y="32.0" font-size="11.5" fill="#6b6b6b" font-weight="600" text-anchor="start">In the failed consultation</text>
+<line x1="20" y1="42.0" x2="920.0" y2="42.0" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="48.0" width="3" height="56.5" fill="#e0681f"/>
+<text x="36.0" y="69.5" font-size="14.5" fill="#e0681f" font-weight="700" text-anchor="start">1</text>
+<text x="56.0" y="69.5" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">User intent</text>
+<text x="56.0" y="90.5" font-size="12.5" fill="#4a4a4a" font-weight="400">Is this what the analyst meant?</text>
+<text x="304.0" y="69.0" font-size="13" fill="#4a4a4a" font-weight="400">the analyst, by reading and confirming</text>
+<text x="604.0" y="69.0" font-size="13" fill="#4a4a4a" font-weight="400">Asked for a quotient: “amt_annuity divided by</text>
+<text x="604.0" y="87.0" font-size="13" fill="#4a4a4a" font-weight="400">amt_income_total (ratio, using division)”.</text>
+<line x1="20" y1="110.5" x2="920.0" y2="110.5" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="116.5" width="3" height="74.0" fill="#c8312b"/>
+<text x="36.0" y="138.0" font-size="14.5" fill="#c8312b" font-weight="700" text-anchor="start">2</text>
+<text x="56.0" y="138.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Structured plan</text>
+<text x="56.0" y="159.0" font-size="12.5" fill="#4a4a4a" font-weight="400">Does the typed plan represent that</text>
+<text x="56.0" y="176.5" font-size="12.5" fill="#4a4a4a" font-weight="400">intent?</text>
+<text x="304.0" y="137.5" font-size="13" fill="#4a4a4a" font-weight="400">a model proposes; a plan check and the</text>
+<text x="304.0" y="155.5" font-size="13" fill="#4a4a4a" font-weight="400">analyst review it</text>
+<text x="604.0" y="137.5" font-size="13" fill="#b42318" font-weight="600">combine: product, with the definition “The</text>
+<text x="604.0" y="155.5" font-size="13" fill="#b42318" font-weight="600">annuity of the current loan divided by the</text>
+<text x="604.0" y="173.5" font-size="13" fill="#b42318" font-weight="600">applicant&#x27;s total income.”</text>
+<line x1="20" y1="196.5" x2="920.0" y2="196.5" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="202.5" width="3" height="74.0" fill="#00a37f"/>
+<text x="36.0" y="224.0" font-size="14.5" fill="#00a37f" font-weight="700" text-anchor="start">3</text>
+<text x="56.0" y="224.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">SQL computation</text>
+<text x="56.0" y="245.0" font-size="12.5" fill="#4a4a4a" font-weight="400">Does the SQL compute what the plan</text>
+<text x="56.0" y="262.5" font-size="12.5" fill="#4a4a4a" font-weight="400">says?</text>
+<text x="304.0" y="223.5" font-size="13" fill="#4a4a4a" font-weight="400">reviewed operators, tested against an</text>
+<text x="304.0" y="241.5" font-size="13" fill="#4a4a4a" font-weight="400">independent reference</text>
+<text x="604.0" y="223.5" font-size="13" fill="#4a4a4a" font-weight="400">(a.amt_annuity * a.amt_income_total): exactly</text>
+<text x="604.0" y="241.5" font-size="13" fill="#4a4a4a" font-weight="400">what the plan says.</text>
+<line x1="20" y1="282.5" x2="920.0" y2="282.5" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="288.5" width="3" height="74.0" fill="#00a37f"/>
+<text x="36.0" y="310.0" font-size="14.5" fill="#00a37f" font-weight="700" text-anchor="start">4</text>
+<text x="56.0" y="310.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Execution authorization</text>
+<text x="56.0" y="331.0" font-size="12.5" fill="#4a4a4a" font-weight="400">May this exact statement run, once,</text>
+<text x="56.0" y="348.5" font-size="12.5" fill="#4a4a4a" font-weight="400">for this person and session?</text>
+<text x="304.0" y="309.5" font-size="13" fill="#4a4a4a" font-weight="400">approval bound to the SQL, principal and</text>
+<text x="304.0" y="327.5" font-size="13" fill="#4a4a4a" font-weight="400">session; single use; read-only role</text>
+<text x="604.0" y="309.5" font-size="13" fill="#4a4a4a" font-weight="400">Approved and run once.</text>
+<line x1="20" y1="368.5" x2="920.0" y2="368.5" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20.0" y="374.5" width="3" height="74.0" fill="#00a37f"/>
+<text x="36.0" y="396.0" font-size="14.5" fill="#00a37f" font-weight="700" text-anchor="start">5</text>
+<text x="56.0" y="396.0" font-size="14.5" fill="#1a1a1a" font-weight="600" text-anchor="start">Dataset verification</text>
+<text x="56.0" y="417.0" font-size="12.5" fill="#4a4a4a" font-weight="400">Does the delivered data match the</text>
+<text x="56.0" y="434.5" font-size="12.5" fill="#4a4a4a" font-weight="400">plan?</text>
+<text x="304.0" y="395.5" font-size="13" fill="#4a4a4a" font-weight="400">recomputation from the plan&#x27;s structured</text>
+<text x="304.0" y="413.5" font-size="13" fill="#4a4a4a" font-weight="400">fields: 13 checks</text>
+<text x="604.0" y="395.5" font-size="13" fill="#4a4a4a" font-weight="400">“13 of 13 checks passed.”</text>
+<line x1="20" y1="454.5" x2="920.0" y2="454.5" stroke="#e2e4e8" stroke-width="1"/>
+<rect x="20" y="468.5" width="900" height="144.0" rx="4" fill="#f6f7f9"/>
+<text x="40.0" y="495.5" font-size="13" fill="#1a1a1a" font-weight="600">Layers 3, 4 and 5 are checked against layer 2: they are deterministic and each is tested. Between layers 1 and 2 the code checks</text>
+<text x="40.0" y="513.5" font-size="13" fill="#1a1a1a" font-weight="600">structure (named columns, quoted words, exclusions, periods); nothing deterministic compares the operation the request names with</text>
+<text x="40.0" y="531.5" font-size="13" fill="#1a1a1a" font-weight="600">the operator in the plan.</text>
+<text x="40.0" y="557.5" font-size="13" fill="#4a4a4a" font-weight="400">That comparison rests on a model&#x27;s coverage judgement (here it marked the requirement “implemented”) and on the analyst reading the</text>
+<text x="40.0" y="575.5" font-size="13" fill="#4a4a4a" font-weight="400">plan that was shown. The evaluation&#x27;s scripted analyst confirmed without reading, so the evaluation does not measure whether a person</text>
+<text x="40.0" y="593.5" font-size="13" fill="#4a4a4a" font-weight="400">would have caught it.</text>
+<rect x="20" y="628.5" width="3" height="13" fill="#e0681f"/>
+<text x="31.0" y="638.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">analyst</text>
+<rect x="93.84375" y="628.5" width="3" height="13" fill="#c8312b"/>
+<text x="104.8" y="638.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">where it went wrong</text>
+<rect x="239.59765625" y="628.5" width="3" height="13" fill="#00a37f"/>
+<text x="250.6" y="638.5" font-size="11.5" fill="#4a4a4a" font-weight="400" text-anchor="start">deterministic code</text>
+</g>
+</svg>
