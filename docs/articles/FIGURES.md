@@ -84,6 +84,7 @@ Every figure of the article, with the statement of what it asks, under what cond
 - Evidence class: live end-to-end workflows (v1.3.0), arithmetic on published counts; derived, not a new measurement
 - Principal observation: the consultant published the fewest datasets (56.5% after correction); 38.5% of them were wrong, against 44.7% for schema-only SQL and 31.7% for SQL with context; the wrong share compares different published subsets and is descriptive
 - Source: evaluation/data/question_bank_v130.json via evaluation/tools/derive_qb_metrics.py; drawn by evaluation/tools/make_editorial_figures.py; formulas in docs/evidence/DERIVED_METRICS_QB_V130.md
+- Check: `python evaluation/tools/make_editorial_figures.py --check` (read-only) compares every number drawn here with the derived-metrics module and with the same cell of that note
 
 
 ---
