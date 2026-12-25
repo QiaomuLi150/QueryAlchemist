@@ -35,6 +35,7 @@ from . import facts as F
 from . import governance as G
 from . import intent as I
 from . import methodology as M
+from . import provenance
 from . import questions
 from . import requirements as R
 from . import routing
@@ -205,13 +206,16 @@ class Consultation:
     # ------------------------------------------------------------------ model
     def _model(self, messages: list, schema: dict, purpose: str) -> str:
         self.usage["consultant_calls"] += 1
+        t0, ok = time.perf_counter(), False
         try:
-            return self.chat(messages, schema)
+            out = self.chat(messages, schema)
+            ok = True
+            return out
         finally:
             u = getattr(self.chat, "last_usage", None) or {}
             self.usage["consultant_prompt_tokens"] += u.get("prompt_tokens", 0)
             self.usage["consultant_completion_tokens"] += u.get("completion_tokens", 0)
-            self.trace.append({"purpose": purpose, **u})
+            self.trace.append({"purpose": purpose, **u, "ms": round((time.perf_counter() - t0) * 1000), "ok": ok})
 
     def total_calls(self) -> int:
         return self.usage["consultant_calls"] + self.qa.usage["chat_calls"]
@@ -2032,7 +2036,7 @@ class Consultation:
                                          "unmet": plan["output"].get("unmet", []), "excluded": plan["output"].get("excluded", [])} if plan and I.contract_of(plan) else {})}),
                 "options_offered": self.ws.options, "decisions": self.ws.decisions, "validation": self.ws.get("validation"), "profile": ds.get("profile"),
                 "guidance": self.ws.get("guidance"), "approval_digest": ds["approval"], "delivery": (self._current_delivery() or {}).get("id", ""), "run_id": ds.get("run_id"),
-                "schema_fingerprint": ds["schema_fingerprint"]}
+                "schema_fingerprint": ds["schema_fingerprint"], "provenance": provenance.record(self.chat)}
         v = self.ws.get("validation") or {}
         spec["verification"] = {"certified": bool(v.get("ok")), "columns": v.get("coverage", []), "not_established": v.get("unestablished", []), "failed": v.get("failed", []),
                                 "computation": {"reviewed_operators": "every column computed by the application's reviewed operators from the confirmed definitions; "
