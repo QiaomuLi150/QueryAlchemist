@@ -1428,7 +1428,7 @@
   {
    "check": "fig0b has every overview component and no other",
    "ok": true,
-   "detail": "['Data scientist', 'Conversational consultation', 'Plan version', 'Confirmed intent', 'Versioned intent contract', 'Authorized catalog discovery', 'Model endpoint', 'Governed SQL compilation', 'Human approval', 'Read-only execution', 'Dataset verification', 'Dataset delivery', 'Audit records', 'Revision loop']"
+   "detail": "['Data scientist', 'Conversational consultation', 'Versioned intent contract', 'Plan version', 'Confirmed intent', 'Authorized catalog discovery', 'Model endpoint', 'Revision loop', 'Governed SQL compilation', 'Human approval', 'Read-only execution', 'Dataset verification', 'Dataset delivery', 'Audit records']"
   },
   {
    "check": "fig0b component 'Data scientist' names at least one code anchor",
@@ -1437,6 +1437,11 @@
   },
   {
    "check": "fig0b component 'Conversational consultation' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Versioned intent contract' names at least one code anchor",
    "ok": true,
    "detail": ""
   },
@@ -1451,17 +1456,17 @@
    "detail": ""
   },
   {
-   "check": "fig0b component 'Versioned intent contract' names at least one code anchor",
-   "ok": true,
-   "detail": ""
-  },
-  {
    "check": "fig0b component 'Authorized catalog discovery' names at least one code anchor",
    "ok": true,
    "detail": ""
   },
   {
    "check": "fig0b component 'Model endpoint' names at least one code anchor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fig0b component 'Revision loop' names at least one code anchor",
    "ok": true,
    "detail": ""
   },
@@ -1492,11 +1497,6 @@
   },
   {
    "check": "fig0b component 'Audit records' names at least one code anchor",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "check": "fig0b component 'Revision loop' names at least one code anchor",
    "ok": true,
    "detail": ""
   },
@@ -1534,6 +1534,11 @@
    "check": "scope statement fig0b_architecture_overview.svg",
    "ok": true,
    "detail": ""
+  },
+  {
+   "check": "caption fig10_question_bank_outcomes.svg",
+   "ok": true,
+   "detail": "Same model (Qwen3.8-27B BF16, temperature 0), one run per case, synthetic credit"
   },
   {
    "check": "badge fig1_source_volume_latency.svg",

@@ -1,11 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="571" viewBox="0 0 1260 571" font-family="'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="Delivered dataset volume versus execution, verification and export cost (10.0 M source rows)">
-<title>Delivered dataset volume versus execution, verification and export cost (10.0 M source rows)</title><desc>[&#x27;Left bar of each pair: direct PostgreSQL (execute+fetch, write CSV). Right bar: governed V1.2.1 stages. Seconds, median of 5 repetitions; the number above a bar is the median total.&#x27;]</desc>
-<rect width="1260" height="571" fill="#ffffff"/>
-<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600" >Delivered dataset volume versus execution, verification and export cost (10.0 M source rows)</text>
-<text x="24.0" y="52.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >Left bar of each pair: direct PostgreSQL (execute+fetch, write CSV). Right bar: governed V1.2.1 stages. Seconds, median of 5</text>
-<text x="24.0" y="68.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >repetitions; the number above a bar is the median total.</text>
-<rect x="1030.7" y="14" width="205.3" height="22" rx="4" fill="#4a4a4a"/>
-<text x="1133.3" y="29.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600" >SCRIPTED MODEL / OFFLINE</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1222" height="423" viewBox="10 75 1222 423" font-family="Inter,'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="Delivered dataset volume versus execution, verification and export cost (10.0 M source rows)">
+<title>Delivered dataset volume versus execution, verification and export cost (10.0 M source rows)</title><desc>Left bar of each pair: direct PostgreSQL (execute+fetch, write CSV). Right bar: governed V1.2.1 stages. Seconds, median of 5 repetitions; the number above a bar is the median total. Evidence class: SCRIPTED MODEL / OFFLINE. Source: v1_2_1_ep/evidence/ep2/runs_10m.jsonl (234 runs). Segments are medians of each stage timer; &#x27;profile, guidance, save, gateway&#x27; = approve minus execute minus verification. Segment sums differ from the plotted total by under 3%. Delivered sizes: 1,000 / 10,000 / 100,000 / 211,318 rows (the whole eligible population). Tested range only. Scripted deterministic plans, synthetic data, 30 pinned cores on a shared host. Data plane, not workflow throughput.</desc>
+<rect x="10" y="75" width="1222" height="423" fill="#ffffff"/>
 <rect x="24.0" y="89.0" width="12" height="12" rx="2" fill="#257de0"/>
 <text x="42.0" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >compile (generate SQL)</text>
 <rect x="225.7" y="89.0" width="12" height="12" rx="2" fill="#f47230"/>
@@ -219,8 +214,4 @@
 <text x="888.0" y="155.0" font-size="13" fill="#191919" font-weight="600">Temporal features</text>
 <text x="1053.0" y="481.0" font-size="11.5" fill="#666666" text-anchor="middle">delivered rows (D = direct, G = governed)</text>
 </g>
-<text x="24.0" y="505.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >Source: v1_2_1_ep/evidence/ep2/runs_10m.jsonl (234 runs). Segments are medians of each stage timer; &#x27;profile, guidance, save, gateway&#x27; = approve minus execute minus verification.</text>
-<text x="24.0" y="520.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >Segment sums differ from the plotted total by under 3%.</text>
-<text x="24.0" y="535.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >Delivered sizes: 1,000 / 10,000 / 100,000 / 211,318 rows (the whole eligible population). Tested range only. Scripted deterministic plans, synthetic data, 30 pinned cores on a shared</text>
-<text x="24.0" y="550.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >host. Data plane, not workflow throughput.</text>
 </svg>

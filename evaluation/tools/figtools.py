@@ -11,7 +11,7 @@ import textwrap
 
 SURFACE, TEXT, TEXT2, GRID, AXIS = "#ffffff", "#191919", "#666666", "#e6e6e6", "#b3b3b3"
 SLOT = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
-FONT = "font-family=\"'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif\""
+FONT = "font-family=\"Inter,'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif\""
 esc = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 
 
@@ -96,9 +96,16 @@ class Figure:
             cx += off + tw(label, size) + 20
         return cx
 
-    def svg(self):
-        head = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}" {FONT} role="img" aria-label="{esc(self.title)}">',
-                f'<title>{esc(self.title)}</title><desc>{esc(self.subtitle)}</desc>', f'<rect width="{self.w}" height="{self.h}" fill="{SURFACE}"/>']
+    def caption(self):
+        """The text that belongs in the figure's caption, not in the image: subtitle, evidence-class badge and footnotes. Kept in <desc> so the labels stay machine-checkable."""
+        sub = self.subtitle if isinstance(self.subtitle, list) else [self.subtitle]
+        bits = [s for s in sub if s] + ([f"Evidence class: {self.badge[0]}."] if self.badge else []) + list(getattr(self, "notes", []))
+        return " ".join(bits)
+
+    def svg(self, view=None):
+        x0, y0, w, h = view or (0, 0, self.w, self.h)
+        head = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.0f}" height="{h:.0f}" viewBox="{x0:.0f} {y0:.0f} {w:.0f} {h:.0f}" {FONT} role="img" aria-label="{esc(self.title)}">',
+                f'<title>{esc(self.title)}</title><desc>{esc(self.caption())}</desc>', f'<rect x="{x0:.0f}" y="{y0:.0f}" width="{w:.0f}" height="{h:.0f}" fill="{SURFACE}"/>']
         out = head + self.parts
         return "\n".join(out + ["</svg>"])
 
@@ -106,25 +113,15 @@ class Figure:
         return textwrap.wrap(line, max(20, int(width / (size * 0.60)))) or [""]
 
     def header(self, y_after=0):
-        self.text(24, 30, self.title, 17, TEXT, weight="600")
+        """Title, subtitle and badge go to the caption (<desc>), not the image; the returned y keeps each layout's original coordinates, and save() trims the empty margin."""
         y = 52
         for line in (self.subtitle if isinstance(self.subtitle, list) else [self.subtitle]):
-            for w in self.wrap(line, 12, self.w - 48 - (230 if y < 70 else 0)):
-                self.text(24, y, w, 12, TEXT2)
-                y += 16
-        if self.badge:
-            label, color = self.badge
-            wd = tw(label, 11) * 1.12 + 22
-            self.add(f'<rect x="{self.w - 24 - wd:.1f}" y="14" width="{wd:.1f}" height="22" rx="4" fill="{color}"/>')
-            self.text(self.w - 24 - wd / 2, 29, label, 11, "#ffffff", "middle", "600")
+            y += 16 * len(self.wrap(line, 12, self.w - 48 - (230 if y < 70 else 0)))
         return y
 
     def footer_lines(self, lines, y):
-        for line in lines:
-            for w in self.wrap(line, 11, self.w - 48):
-                self.text(24, y, w, 11, TEXT2)
-                y += 15
-        self.h = max(self.h, y + 6)
+        """Footnotes belong in the caption: recorded in <desc>, not drawn."""
+        self.notes = list(getattr(self, "notes", [])) + list(lines)
         return y
 
 
@@ -285,7 +282,51 @@ class Axes:
         f.add("\n".join(g))
 
 
-def save(fig, path_svg, points_path=None):
-    open(path_svg, "w").write(fig.svg())
+def _content_box(svg_text, w, h, margin=14):
+    """Bounding box of everything drawn (rendered once with cairosvg), so the saved figure has an even margin and no empty header or footer band."""
+    import io
+    import cairosvg
+    from PIL import Image, ImageChops
+    png = cairosvg.svg2png(bytestring=svg_text.encode(), output_width=int(w), output_height=int(h))
+    im = Image.open(io.BytesIO(png)).convert("RGB")
+    box = ImageChops.difference(im, Image.new("RGB", im.size, SURFACE)).getbbox()
+    if not box:
+        return (0, 0, w, h)
+    x0, y0, x1, y1 = box
+    x0, y0 = max(0, x0 - margin), max(0, y0 - margin)
+    x1, y1 = min(w, x1 + margin), min(h, y1 + margin)
+    return (x0, y0, x1 - x0, y1 - y0)
+
+
+def _pdf(svg_text, path):
+    """Vector PDF with fixed metadata dates, so regenerating a figure gives the same bytes."""
+    import cairocffi
+    from cairosvg.parser import Tree
+    from cairosvg.surface import PDFSurface
+
+    class FixedDatePDF(PDFSurface):
+        def _create_surface(self, width, height):
+            surface, w, h = super()._create_surface(width, height)
+            for key in (cairocffi.PDF_METADATA_CREATE_DATE, cairocffi.PDF_METADATA_MOD_DATE):
+                surface.set_metadata(key, "2026-12-24T00:00:00Z")
+            return surface, w, h
+
+    with open(path, "wb") as out:
+        FixedDatePDF(Tree(bytestring=svg_text.encode()), out, 96)
+
+
+def save(fig, path_svg, points_path=None, trim=True):
+    """Writes the SVG (trimmed to its content), a 300-dpi-class PNG and a vector PDF beside it. Coordinates are unchanged by the trim (only the viewBox moves), so verify_figures' pixel-to-data inversion still holds."""
+    from pathlib import Path as _P
+    view = _content_box(fig.svg(), fig.w, fig.h) if trim else None
+    text = fig.svg(view)
+    open(path_svg, "w").write(text)
+    try:
+        import cairosvg
+        base = _P(path_svg).with_suffix("")
+        cairosvg.svg2png(bytestring=text.encode(), write_to=str(base) + ".png", scale=2.5)
+        _pdf(text, str(base) + ".pdf")
+    except ImportError:
+        pass
     if points_path:
         json.dump(fig.points, open(points_path, "w"), indent=0, default=str)

@@ -6,3 +6,7 @@ transformers==5.25.1
 # playwright
 # tokenizers: exact request-token budget of the V1.1 candidate (nl2sql/consultant/budget.py) when QA_TOKENIZER_DIR names the deployed model's tokenizer directory; without it the budget falls back to a named, calibrated estimate. Apache-2.0.
 tokenizers==0.22.2
+# Figures (evaluation/tools/make_figures.py, make_qb_figure.py): PNG and PDF rendering and margin trimming. LGPL-3.0 and MIT-CMU
+cairosvg==2.9.1
+cairocffi==1.7.1
+pillow==13.0.0

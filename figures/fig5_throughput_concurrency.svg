@@ -1,11 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="671" viewBox="0 0 1260 671" font-family="'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="Application throughput versus concurrent sessions and worker processes">
-<title>Application throughput versus concurrent sessions and worker processes</title><desc>[&#x27;Correct workflows per minute (plan, compile, approve, verify, publish, export; each delivered dataset equal to an independent oracle). Median of 3 repetitions, whiskers min-max.&#x27;]</desc>
-<rect width="1260" height="671" fill="#ffffff"/>
-<text x="24.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600" >Application throughput versus concurrent sessions and worker processes</text>
-<text x="24.0" y="52.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >Correct workflows per minute (plan, compile, approve, verify, publish, export; each delivered dataset equal to an independent oracle).</text>
-<text x="24.0" y="68.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >Median of 3 repetitions, whiskers min-max.</text>
-<rect x="1030.7" y="14" width="205.3" height="22" rx="4" fill="#4a4a4a"/>
-<text x="1133.3" y="29.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600" >SCRIPTED MODEL / OFFLINE</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1235" height="484" viewBox="9 76 1235 484" font-family="Inter,'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="Application throughput versus concurrent sessions and worker processes">
+<title>Application throughput versus concurrent sessions and worker processes</title><desc>Correct workflows per minute (plan, compile, approve, verify, publish, export; each delivered dataset equal to an independent oracle). Median of 3 repetitions, whiskers min-max. Evidence class: SCRIPTED MODEL / OFFLINE. Source: v1_2_1_ep/evidence/ep3a/cells.jsonl (69 throughput cells, 5,663 workflows, all correct, 0 isolation violations). Scripted model; 84,464 source rows; sessions are threads in one engine per process; PostgreSQL max_connections 100; 30 pinned cores, shared host. Panel C uses a simulated sleep, not a model: it shows the control plane is not the limit when model calls take 20 s. The only LIVE application-workflow measurement (L2-B, 4 concurrent consultations, 8 workflows) was 3.92 correct workflows/minute; it is not comparable to the scripted figures above. These are scripted application throughputs, not LIVE throughput. Eight processes with eight sessions deliver 94% of ideal linear scaling (one session per process). Tested ranges: 1-32 sessions, 1-8 processes; process counts above 8 and sessions above 32 were not tested.</desc>
+<rect x="9" y="76" width="1235" height="484" fill="#ffffff"/>
 <line x1="24.0" y1="95.0" x2="42.0" y2="95.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="33.0" cy="95.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="48.0" y="99.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" >1 process</text>
 <line x1="135.0" y1="95.0" x2="153.0" y2="95.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><circle cx="144.0" cy="95.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
@@ -172,10 +167,4 @@
 <text x="990.0" y="139.0" font-size="13" fill="#191919" font-weight="600">C.  One process, simulated</text>
 <text x="1110.0" y="511.0" font-size="11.5" fill="#666666" text-anchor="middle">concurrent sessions</text>
 </g>
-<text x="24.0" y="575.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >Source: v1_2_1_ep/evidence/ep3a/cells.jsonl (69 throughput cells, 5,663 workflows, all correct, 0 isolation violations). Scripted model; 84,464 source rows; sessions are threads in</text>
-<text x="24.0" y="590.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >one engine per process; PostgreSQL max_connections 100; 30 pinned cores, shared host.</text>
-<text x="24.0" y="605.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >Panel C uses a simulated sleep, not a model: it shows the control plane is not the limit when model calls take 20 s. The only LIVE application-workflow measurement (L2-B, 4 concurrent</text>
-<text x="24.0" y="620.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >consultations, 8 workflows) was 3.92 correct workflows/minute; it is not comparable to the scripted figures above. These are scripted application throughputs, not LIVE throughput.</text>
-<text x="24.0" y="635.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >Eight processes with eight sessions deliver 94% of ideal linear scaling (one session per process). Tested ranges: 1-32 sessions, 1-8 processes; process counts above 8 and sessions</text>
-<text x="24.0" y="650.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" >above 32 were not tested.</text>
 </svg>

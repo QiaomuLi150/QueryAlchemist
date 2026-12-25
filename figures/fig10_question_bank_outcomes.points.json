@@ -1,0 +1,166 @@
+[
+{
+"panel": "fig10-a",
+"series": "correct dataset delivered",
+"group": "A0 consultant, first scored",
+"value": 97
+},
+{
+"panel": "fig10-a",
+"series": "correctly stopped",
+"group": "A0 consultant, first scored",
+"value": 53
+},
+{
+"panel": "fig10-a",
+"series": "stopped where a dataset was expected",
+"group": "A0 consultant, first scored",
+"value": 104
+},
+{
+"panel": "fig10-a",
+"series": "right data, required question not asked",
+"group": "A0 consultant, first scored",
+"value": 7
+},
+{
+"panel": "fig10-a",
+"series": "wrong dataset published",
+"group": "A0 consultant, first scored",
+"value": 47
+},
+{
+"panel": "fig10-a",
+"series": "correct dataset delivered",
+"group": "A0 consultant, corrected",
+"value": 99
+},
+{
+"panel": "fig10-a",
+"series": "correctly stopped",
+"group": "A0 consultant, corrected",
+"value": 45
+},
+{
+"panel": "fig10-a",
+"series": "stopped where a dataset was expected",
+"group": "A0 consultant, corrected",
+"value": 89
+},
+{
+"panel": "fig10-a",
+"series": "right data, required question not asked",
+"group": "A0 consultant, corrected",
+"value": 8
+},
+{
+"panel": "fig10-a",
+"series": "wrong dataset published",
+"group": "A0 consultant, corrected",
+"value": 67
+},
+{
+"panel": "fig10-a",
+"series": "correct dataset delivered",
+"group": "B direct SQL",
+"value": 132
+},
+{
+"panel": "fig10-a",
+"series": "correctly stopped",
+"group": "B direct SQL",
+"value": 52
+},
+{
+"panel": "fig10-a",
+"series": "stopped where a dataset was expected",
+"group": "B direct SQL",
+"value": 12
+},
+{
+"panel": "fig10-a",
+"series": "right data, required question not asked",
+"group": "B direct SQL",
+"value": 3
+},
+{
+"panel": "fig10-a",
+"series": "wrong dataset published",
+"group": "B direct SQL",
+"value": 109
+},
+{
+"panel": "fig10-a",
+"series": "correct dataset delivered",
+"group": "B+ctx direct SQL + context",
+"value": 158
+},
+{
+"panel": "fig10-a",
+"series": "correctly stopped",
+"group": "B+ctx direct SQL + context",
+"value": 52
+},
+{
+"panel": "fig10-a",
+"series": "stopped where a dataset was expected",
+"group": "B+ctx direct SQL + context",
+"value": 10
+},
+{
+"panel": "fig10-a",
+"series": "right data, required question not asked",
+"group": "B+ctx direct SQL + context",
+"value": 10
+},
+{
+"panel": "fig10-a",
+"series": "wrong dataset published",
+"group": "B+ctx direct SQL + context",
+"value": 78
+},
+{
+"panel": "fig10-b",
+"series": "wrong share",
+"group": "A0 consultant, first scored",
+"value": 47,
+"share": 0.1525974025974026,
+"wilson95": [
+0.11673650029353203,
+0.19701735152685676
+]
+},
+{
+"panel": "fig10-b",
+"series": "wrong share",
+"group": "A0 consultant, corrected",
+"value": 67,
+"share": 0.21753246753246752,
+"wilson95": [
+0.17508945879165086,
+0.2669347010996933
+]
+},
+{
+"panel": "fig10-b",
+"series": "wrong share",
+"group": "B direct SQL",
+"value": 109,
+"share": 0.3538961038961039,
+"wilson95": [
+0.30259281011041594,
+0.40879899672993447
+]
+},
+{
+"panel": "fig10-b",
+"series": "wrong share",
+"group": "B+ctx direct SQL + context",
+"value": 78,
+"share": 0.2532467532467532,
+"wilson95": [
+0.20792475442775032,
+0.3046480749026192
+]
+}
+]

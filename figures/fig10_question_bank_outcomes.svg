@@ -1,53 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="354" viewBox="0 0 860 354" font-family="Helvetica, Arial, sans-serif">
-<rect width="860" height="354" fill="#ffffff"/>
-<text x="20" y="28" font-size="17" font-weight="bold" fill="#212121">Outcome of each of the 308 cases, by arm</text>
-<text x="20" y="48" font-size="12" fill="#616161">Same model (Qwen3.8-27B, temperature 0), one run per case, synthetic credit-style data</text>
-<text x="240" y="84.0" font-size="13" text-anchor="end" fill="#212121">A0 consultant, first scored</text>
-<rect x="250.0" y="62" width="176.4" height="34" fill="#2e7d32"/>
-<text x="338.2" y="84.0" font-size="12" text-anchor="middle" fill="#ffffff">97</text>
-<rect x="426.4" y="62" width="96.4" height="34" fill="#81c784"/>
-<text x="474.5" y="84.0" font-size="12" text-anchor="middle" fill="#ffffff">53</text>
-<rect x="522.7" y="62" width="189.1" height="34" fill="#9e9e9e"/>
-<text x="617.3" y="84.0" font-size="12" text-anchor="middle" fill="#ffffff">104</text>
-<rect x="711.8" y="62" width="12.7" height="34" fill="#f9a825"/>
-<rect x="724.5" y="62" width="85.5" height="34" fill="#c62828"/>
-<text x="767.3" y="84.0" font-size="12" text-anchor="middle" fill="#ffffff">47</text>
-<text x="240" y="136.0" font-size="13" text-anchor="end" fill="#212121">A0 consultant, corrected</text>
-<rect x="250.0" y="114" width="180.0" height="34" fill="#2e7d32"/>
-<text x="340.0" y="136.0" font-size="12" text-anchor="middle" fill="#ffffff">99</text>
-<rect x="430.0" y="114" width="81.8" height="34" fill="#81c784"/>
-<text x="470.9" y="136.0" font-size="12" text-anchor="middle" fill="#ffffff">45</text>
-<rect x="511.8" y="114" width="161.8" height="34" fill="#9e9e9e"/>
-<text x="592.7" y="136.0" font-size="12" text-anchor="middle" fill="#ffffff">89</text>
-<rect x="673.6" y="114" width="14.5" height="34" fill="#f9a825"/>
-<rect x="688.2" y="114" width="121.8" height="34" fill="#c62828"/>
-<text x="749.1" y="136.0" font-size="12" text-anchor="middle" fill="#ffffff">67</text>
-<text x="240" y="188.0" font-size="13" text-anchor="end" fill="#212121">B direct SQL</text>
-<rect x="250.0" y="166" width="240.0" height="34" fill="#2e7d32"/>
-<text x="370.0" y="188.0" font-size="12" text-anchor="middle" fill="#ffffff">132</text>
-<rect x="490.0" y="166" width="94.5" height="34" fill="#81c784"/>
-<text x="537.3" y="188.0" font-size="12" text-anchor="middle" fill="#ffffff">52</text>
-<rect x="584.5" y="166" width="21.8" height="34" fill="#9e9e9e"/>
-<rect x="606.4" y="166" width="5.5" height="34" fill="#f9a825"/>
-<rect x="611.8" y="166" width="198.2" height="34" fill="#c62828"/>
-<text x="710.9" y="188.0" font-size="12" text-anchor="middle" fill="#ffffff">109</text>
-<text x="240" y="240.0" font-size="13" text-anchor="end" fill="#212121">B+ctx direct SQL + context</text>
-<rect x="250.0" y="218" width="287.3" height="34" fill="#2e7d32"/>
-<text x="393.6" y="240.0" font-size="12" text-anchor="middle" fill="#ffffff">158</text>
-<rect x="537.3" y="218" width="94.5" height="34" fill="#81c784"/>
-<text x="584.5" y="240.0" font-size="12" text-anchor="middle" fill="#ffffff">52</text>
-<rect x="631.8" y="218" width="18.2" height="34" fill="#9e9e9e"/>
-<rect x="650.0" y="218" width="18.2" height="34" fill="#f9a825"/>
-<rect x="668.2" y="218" width="141.8" height="34" fill="#c62828"/>
-<text x="739.1" y="240.0" font-size="12" text-anchor="middle" fill="#ffffff">78</text>
-<rect x="20" y="284" width="12" height="12" fill="#2e7d32"/>
-<text x="37" y="295" font-size="12" fill="#424242">Correct dataset delivered</text>
-<rect x="400" y="284" width="12" height="12" fill="#81c784"/>
-<text x="417" y="295" font-size="12" fill="#424242">Correctly stopped</text>
-<rect x="20" y="304" width="12" height="12" fill="#9e9e9e"/>
-<text x="37" y="315" font-size="12" fill="#424242">Stopped where a dataset was expected</text>
-<rect x="400" y="304" width="12" height="12" fill="#f9a825"/>
-<text x="417" y="315" font-size="12" fill="#424242">Right data, required question not asked</text>
-<rect x="20" y="324" width="12" height="12" fill="#c62828"/>
-<text x="37" y="335" font-size="12" fill="#424242">Wrong dataset published</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1204" height="322" viewBox="10 1 1204 322" font-family="Inter,'Helvetica Neue',Helvetica,Arial,'DejaVu Sans',sans-serif" role="img" aria-label="Outcome of each of the 308 cases, by arm (v1.3.0 question bank)">
+<title>Outcome of each of the 308 cases, by arm (v1.3.0 question bank)</title><desc>Same model (Qwen3.8-27B BF16, temperature 0), one run per case, synthetic credit-style data. A0 is shown as first scored (the pre-registered result) and after the harness correction that completed 33 unfinished flows. (a) Outcome counts per arm. (b) Wrong datasets published, share of all cases with a 95% Wilson interval from the same counts. Counts from evaluation/data/question_bank_v130.json; the run and its limits are described in docs/evaluation/QUESTION_BANK_EVALUATION_V130.md. The Wilson intervals describe each arm on its own; the paired comparisons between arms are in the results page.</desc>
+<rect x="10" y="1" width="1204" height="322" fill="#ffffff"/>
+<text x="24" y="26" font-size="13" font-weight="600" fill="#191919">(a)  Outcome of each case</text>
+<line x1="178.0" y1="42" x2="178.0" y2="222" stroke="#e6e6e6" stroke-width="1"/>
+<text x="178.0" y="238" font-size="11" fill="#666666" text-anchor="middle">0</text>
+<line x1="281.9" y1="42" x2="281.9" y2="222" stroke="#e6e6e6" stroke-width="1"/>
+<text x="281.9" y="238" font-size="11" fill="#666666" text-anchor="middle">50</text>
+<line x1="385.8" y1="42" x2="385.8" y2="222" stroke="#e6e6e6" stroke-width="1"/>
+<text x="385.8" y="238" font-size="11" fill="#666666" text-anchor="middle">100</text>
+<line x1="489.7" y1="42" x2="489.7" y2="222" stroke="#e6e6e6" stroke-width="1"/>
+<text x="489.7" y="238" font-size="11" fill="#666666" text-anchor="middle">150</text>
+<line x1="593.6" y1="42" x2="593.6" y2="222" stroke="#e6e6e6" stroke-width="1"/>
+<text x="593.6" y="238" font-size="11" fill="#666666" text-anchor="middle">200</text>
+<line x1="697.5" y1="42" x2="697.5" y2="222" stroke="#e6e6e6" stroke-width="1"/>
+<text x="697.5" y="238" font-size="11" fill="#666666" text-anchor="middle">250</text>
+<line x1="801.4" y1="42" x2="801.4" y2="222" stroke="#e6e6e6" stroke-width="1"/>
+<text x="801.4" y="238" font-size="11" fill="#666666" text-anchor="middle">300</text>
+<text x="498.0" y="258" font-size="11.5" fill="#666666" text-anchor="middle">cases (of 308)</text>
+<text x="166" y="61" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">A0 consultant</text>
+<text x="166" y="75" font-size="11" fill="#666666" text-anchor="end">first scored</text>
+<rect x="178.00" y="48" width="200.06" height="30" fill="#257de0" data-series="correct dataset delivered" data-group="A0 consultant, first scored" data-value="97"><title>A0 consultant, first scored / correct dataset delivered: 97 of 308</title></rect>
+<text x="278.0" y="67.0" font-size="11.5" font-weight="500" fill="#ffffff" text-anchor="middle">97</text>
+<rect x="379.56" y="48" width="108.63" height="30" fill="#9cc3f0" data-series="correctly stopped" data-group="A0 consultant, first scored" data-value="53"><title>A0 consultant, first scored / correctly stopped: 53 of 308</title></rect>
+<text x="433.9" y="67.0" font-size="11.5" font-weight="500" fill="#191919" text-anchor="middle">53</text>
+<rect x="489.69" y="48" width="214.60" height="30" fill="#c4c4c4" data-series="stopped where a dataset was expected" data-group="A0 consultant, first scored" data-value="104"><title>A0 consultant, first scored / stopped where a dataset was expected: 104 of 308</title></rect>
+<text x="597.0" y="67.0" font-size="11.5" font-weight="500" fill="#191919" text-anchor="middle">104</text>
+<rect x="705.79" y="48" width="13.05" height="30" fill="#f2a600" data-series="right data, required question not asked" data-group="A0 consultant, first scored" data-value="7"><title>A0 consultant, first scored / right data, required question not asked: 7 of 308</title></rect>
+<text x="712.3" y="67.0" font-size="11.5" font-weight="500" fill="#191919" text-anchor="middle">7</text>
+<rect x="720.34" y="48" width="96.16" height="30" fill="#ec4647" data-series="wrong dataset published" data-group="A0 consultant, first scored" data-value="47"><title>A0 consultant, first scored / wrong dataset published: 47 of 308</title></rect>
+<text x="768.4" y="67.0" font-size="11.5" font-weight="500" fill="#ffffff" text-anchor="middle">47</text>
+<text x="166" y="107" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">A0 consultant</text>
+<text x="166" y="121" font-size="11" fill="#666666" text-anchor="end">harness-corrected</text>
+<rect x="178.00" y="94" width="204.21" height="30" fill="#257de0" data-series="correct dataset delivered" data-group="A0 consultant, corrected" data-value="99"><title>A0 consultant, corrected / correct dataset delivered: 99 of 308</title></rect>
+<text x="280.1" y="113.0" font-size="11.5" font-weight="500" fill="#ffffff" text-anchor="middle">99</text>
+<rect x="383.71" y="94" width="92.01" height="30" fill="#9cc3f0" data-series="correctly stopped" data-group="A0 consultant, corrected" data-value="45"><title>A0 consultant, corrected / correctly stopped: 45 of 308</title></rect>
+<text x="429.7" y="113.0" font-size="11.5" font-weight="500" fill="#191919" text-anchor="middle">45</text>
+<rect x="477.22" y="94" width="183.44" height="30" fill="#c4c4c4" data-series="stopped where a dataset was expected" data-group="A0 consultant, corrected" data-value="89"><title>A0 consultant, corrected / stopped where a dataset was expected: 89 of 308</title></rect>
+<text x="568.9" y="113.0" font-size="11.5" font-weight="500" fill="#191919" text-anchor="middle">89</text>
+<rect x="662.16" y="94" width="15.12" height="30" fill="#f2a600" data-series="right data, required question not asked" data-group="A0 consultant, corrected" data-value="8"><title>A0 consultant, corrected / right data, required question not asked: 8 of 308</title></rect>
+<text x="669.7" y="113.0" font-size="11.5" font-weight="500" fill="#191919" text-anchor="middle">8</text>
+<rect x="678.78" y="94" width="137.72" height="30" fill="#ec4647" data-series="wrong dataset published" data-group="A0 consultant, corrected" data-value="67"><title>A0 consultant, corrected / wrong dataset published: 67 of 308</title></rect>
+<text x="747.6" y="113.0" font-size="11.5" font-weight="500" fill="#ffffff" text-anchor="middle">67</text>
+<text x="166" y="153" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">B  direct SQL</text>
+<text x="166" y="167" font-size="11" fill="#666666" text-anchor="end">schema only</text>
+<rect x="178.00" y="140" width="272.79" height="30" fill="#257de0" data-series="correct dataset delivered" data-group="B direct SQL" data-value="132"><title>B direct SQL / correct dataset delivered: 132 of 308</title></rect>
+<text x="314.4" y="159.0" font-size="11.5" font-weight="500" fill="#ffffff" text-anchor="middle">132</text>
+<rect x="452.29" y="140" width="106.55" height="30" fill="#9cc3f0" data-series="correctly stopped" data-group="B direct SQL" data-value="52"><title>B direct SQL / correctly stopped: 52 of 308</title></rect>
+<text x="505.6" y="159.0" font-size="11.5" font-weight="500" fill="#191919" text-anchor="middle">52</text>
+<rect x="560.34" y="140" width="23.44" height="30" fill="#c4c4c4" data-series="stopped where a dataset was expected" data-group="B direct SQL" data-value="12"><title>B direct SQL / stopped where a dataset was expected: 12 of 308</title></rect>
+<text x="572.1" y="159.0" font-size="11.5" font-weight="500" fill="#191919" text-anchor="middle">12</text>
+<rect x="585.27" y="140" width="4.73" height="30" fill="#f2a600" data-series="right data, required question not asked" data-group="B direct SQL" data-value="3"><title>B direct SQL / right data, required question not asked: 3 of 308</title></rect>
+<rect x="591.51" y="140" width="224.99" height="30" fill="#ec4647" data-series="wrong dataset published" data-group="B direct SQL" data-value="109"><title>B direct SQL / wrong dataset published: 109 of 308</title></rect>
+<text x="704.0" y="159.0" font-size="11.5" font-weight="500" fill="#ffffff" text-anchor="middle">109</text>
+<text x="166" y="199" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">B+ctx  direct SQL</text>
+<text x="166" y="213" font-size="11" fill="#666666" text-anchor="end">with context text</text>
+<rect x="178.00" y="186" width="326.81" height="30" fill="#257de0" data-series="correct dataset delivered" data-group="B+ctx direct SQL + context" data-value="158"><title>B+ctx direct SQL + context / correct dataset delivered: 158 of 308</title></rect>
+<text x="341.4" y="205.0" font-size="11.5" font-weight="500" fill="#ffffff" text-anchor="middle">158</text>
+<rect x="506.31" y="186" width="106.55" height="30" fill="#9cc3f0" data-series="correctly stopped" data-group="B+ctx direct SQL + context" data-value="52"><title>B+ctx direct SQL + context / correctly stopped: 52 of 308</title></rect>
+<text x="559.6" y="205.0" font-size="11.5" font-weight="500" fill="#191919" text-anchor="middle">52</text>
+<rect x="614.36" y="186" width="19.28" height="30" fill="#c4c4c4" data-series="stopped where a dataset was expected" data-group="B+ctx direct SQL + context" data-value="10"><title>B+ctx direct SQL + context / stopped where a dataset was expected: 10 of 308</title></rect>
+<text x="624.0" y="205.0" font-size="11.5" font-weight="500" fill="#191919" text-anchor="middle">10</text>
+<rect x="635.14" y="186" width="19.28" height="30" fill="#f2a600" data-series="right data, required question not asked" data-group="B+ctx direct SQL + context" data-value="10"><title>B+ctx direct SQL + context / right data, required question not asked: 10 of 308</title></rect>
+<text x="644.8" y="205.0" font-size="11.5" font-weight="500" fill="#191919" text-anchor="middle">10</text>
+<rect x="655.92" y="186" width="160.58" height="30" fill="#ec4647" data-series="wrong dataset published" data-group="B+ctx direct SQL + context" data-value="78"><title>B+ctx direct SQL + context / wrong dataset published: 78 of 308</title></rect>
+<text x="736.2" y="205.0" font-size="11.5" font-weight="500" fill="#ffffff" text-anchor="middle">78</text>
+<rect x="24" y="276" width="12" height="12" rx="1.5" fill="#257de0"/>
+<text x="42" y="286" font-size="11.5" fill="#666666">correct dataset delivered</text>
+<rect x="204.06640625" y="276" width="12" height="12" rx="1.5" fill="#9cc3f0"/>
+<text x="222.06640625" y="286" font-size="11.5" fill="#666666">correctly stopped</text>
+<rect x="344.1953125" y="276" width="12" height="12" rx="1.5" fill="#c4c4c4"/>
+<text x="362.1953125" y="286" font-size="11.5" fill="#666666">stopped where a dataset was expected</text>
+<rect x="24" y="296" width="12" height="12" rx="1.5" fill="#f2a600"/>
+<text x="42" y="306" font-size="11.5" fill="#666666">right data, required question not asked</text>
+<rect x="278.1484375" y="296" width="12" height="12" rx="1.5" fill="#ec4647"/>
+<text x="296.1484375" y="306" font-size="11.5" fill="#666666">wrong dataset published</text>
+<text x="894" y="26" font-size="13" font-weight="600" fill="#191919">(b)  Wrong datasets published</text>
+<line x1="900.0" y1="42" x2="900.0" y2="222" stroke="#e6e6e6" stroke-width="1"/>
+<text x="900.0" y="238" font-size="11" fill="#666666" text-anchor="middle">0%</text>
+<line x1="966.7" y1="42" x2="966.7" y2="222" stroke="#e6e6e6" stroke-width="1"/>
+<text x="966.7" y="238" font-size="11" fill="#666666" text-anchor="middle">10%</text>
+<line x1="1033.3" y1="42" x2="1033.3" y2="222" stroke="#e6e6e6" stroke-width="1"/>
+<text x="1033.3" y="238" font-size="11" fill="#666666" text-anchor="middle">20%</text>
+<line x1="1100.0" y1="42" x2="1100.0" y2="222" stroke="#e6e6e6" stroke-width="1"/>
+<text x="1100.0" y="238" font-size="11" fill="#666666" text-anchor="middle">30%</text>
+<line x1="1166.7" y1="42" x2="1166.7" y2="222" stroke="#e6e6e6" stroke-width="1"/>
+<text x="1166.7" y="238" font-size="11" fill="#666666" text-anchor="middle">40%</text>
+<line x1="900" y1="222" x2="1200" y2="222" stroke="#b3b3b3" stroke-width="1"/>
+<text x="1050.0" y="258" font-size="11.5" fill="#666666" text-anchor="middle">share of all 308 cases (95% Wilson interval)</text>
+<line x1="977.8" y1="63.0" x2="1031.3" y2="63.0" stroke="#666666" stroke-width="1.5"/>
+<line x1="977.8" y1="59.0" x2="977.8" y2="67.0" stroke="#666666" stroke-width="1.5"/>
+<line x1="1031.3" y1="59.0" x2="1031.3" y2="67.0" stroke="#666666" stroke-width="1.5"/>
+<circle cx="1001.73" cy="63.00" r="4.5" fill="#ec4647" stroke="#ffffff" stroke-width="1.5"><title>A0 consultant, first scored: 47/308 = 15.3% (95% Wilson 11.7 to 19.7%)</title></circle>
+<text x="1039.3" y="67.0" font-size="11.5" fill="#191919">47</text>
+<line x1="1016.7" y1="109.0" x2="1078.0" y2="109.0" stroke="#666666" stroke-width="1.5"/>
+<line x1="1016.7" y1="105.0" x2="1016.7" y2="113.0" stroke="#666666" stroke-width="1.5"/>
+<line x1="1078.0" y1="105.0" x2="1078.0" y2="113.0" stroke="#666666" stroke-width="1.5"/>
+<circle cx="1045.02" cy="109.00" r="4.5" fill="#ec4647" stroke="#ffffff" stroke-width="1.5"><title>A0 consultant, corrected: 67/308 = 21.8% (95% Wilson 17.5 to 26.7%)</title></circle>
+<text x="1086.0" y="113.0" font-size="11.5" fill="#191919">67</text>
+<line x1="1101.7" y1="155.0" x2="1172.5" y2="155.0" stroke="#666666" stroke-width="1.5"/>
+<line x1="1101.7" y1="151.0" x2="1101.7" y2="159.0" stroke="#666666" stroke-width="1.5"/>
+<line x1="1172.5" y1="151.0" x2="1172.5" y2="159.0" stroke="#666666" stroke-width="1.5"/>
+<circle cx="1135.93" cy="155.00" r="4.5" fill="#ec4647" stroke="#ffffff" stroke-width="1.5"><title>B direct SQL: 109/308 = 35.4% (95% Wilson 30.3 to 40.9%)</title></circle>
+<text x="1180.5" y="159.0" font-size="11.5" fill="#191919">109</text>
+<line x1="1038.6" y1="201.0" x2="1103.1" y2="201.0" stroke="#666666" stroke-width="1.5"/>
+<line x1="1038.6" y1="197.0" x2="1038.6" y2="205.0" stroke="#666666" stroke-width="1.5"/>
+<line x1="1103.1" y1="197.0" x2="1103.1" y2="205.0" stroke="#666666" stroke-width="1.5"/>
+<circle cx="1068.83" cy="201.00" r="4.5" fill="#ec4647" stroke="#ffffff" stroke-width="1.5"><title>B+ctx direct SQL + context: 78/308 = 25.3% (95% Wilson 20.8 to 30.5%)</title></circle>
+<text x="1111.1" y="205.0" font-size="11.5" fill="#191919">78</text>
 </svg>
