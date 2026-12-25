@@ -712,17 +712,17 @@
  {
   "id": "QB-10",
   "where": "01; README",
-  "claim": "Of the 87 first-scored consultant stops on deliver cases, 69 (79%) were implementation coverage or plan validity, 6 (7%) inherent cost of governance (verification withheld 3, clarification exchange ended 3) and 12 (14%) harness or generation budget; none was an approval refusal; the 3 verification withholds all failed the value_sign check",
+  "claim": "Of the 87 first-scored consultant stops on deliver cases, 69 (79%) had a coverage- or plan-validity-related recorded trigger, 6 (7%) a verification- or clarification-related one (verification withheld 3, clarification exchange ended 3) and 12 (14%) a harness- or token-budget-related one; none was an approval refusal; the 3 verification withholds all failed the value_sign check",
   "evidence": "O-QB308; docs/evidence/STOP_CAUSES_QB_V130.md",
   "keys": "",
   "numbers_used_in_articles": "",
   "status": "SUPPORTED-LIVE-SEALED",
-  "required_qualifier": "classification by recorded trigger of private per-run records (not distributed; rule stated); 87 first-scored deliver-case stops, kept apart from the 89 corrected stops over all case types; the 16 requirement-check stops were not audited for false holds"
+  "required_qualifier": "classification by recorded trigger of private per-run records (not distributed; rule stated); a grouping of where runs ended, not a causal decomposition of the cost of governance, and not a measure of processing overhead; 87 first-scored deliver-case stops, kept apart from the 89 corrected stops over all case types; the 16 requirement-check stops were not audited for false holds"
  },
  {
   "id": "QB-11",
   "where": "01; README",
-  "claim": "Broader operator and plan coverage might recover some correct deliveries without removing a governance control (hypothesis); it might also turn stops that avoided a wrong dataset into wrong publications; neither has been tested",
+  "claim": "Broader operator and plan coverage might recover some correct deliveries without removing a control (hypothesis); it might also turn stops that avoided a wrong dataset into wrong publications; neither has been tested",
   "evidence": "docs/evidence/STOP_CAUSES_QB_V130.md",
   "keys": "",
   "numbers_used_in_articles": "",

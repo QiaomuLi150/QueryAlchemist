@@ -126,9 +126,9 @@ article,macro,value,evidence_class,source,context
 1,x:art1.tok_b,"2,648","live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""15,894 ÷ 2,648"")",schema-only SQL tokens per case
 1,x:art1.tok_bctx,"7,903","live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""15,894 ÷ 7,903"")",SQL with context tokens per case
 1,x:art1.sec_ratio,6.8,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/DERIVED_METRICS_QB_V130.md (contains ""6.8×; 7.2×"")",seconds ratio against schema-only SQL
-1,x:art1.stops_cov,69 (79%),"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/STOP_CAUSES_QB_V130.md (contains ""| **69** | **79%** |"")","implementation coverage and plan validity stops, of 87"
-1,x:art1.stops_gov,6 (7%),"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/STOP_CAUSES_QB_V130.md (contains ""| **6** | **7%** |"")","inherent cost of governance stops, of 87"
-1,x:art1.stops_harness,12 (14%),"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/STOP_CAUSES_QB_V130.md (contains ""| **12** | **14%** |"")","harness and generation budget stops, of 87"
+1,x:art1.stops_cov,69 (79%),"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/STOP_CAUSES_QB_V130.md (contains ""| **69** | **79%** |"")","coverage- or plan-validity-related stops, of 87"
+1,x:art1.stops_verif,6 (7%),"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/STOP_CAUSES_QB_V130.md (contains ""| **6** | **7%** |"")","verification- or clarification-related stops, of 87"
+1,x:art1.stops_harness,12 (14%),"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/STOP_CAUSES_QB_V130.md (contains ""| **12** | **14%** |"")","harness- or token-budget-related stops, of 87"
 1,x:art1.compiler21,(21),"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/STOP_CAUSES_QB_V130.md (contains ""| 21 | 24% | 21 |"")",compiler refusals among the stops
 1,x:art1.plan29,(29),"live end-to-end workflows (v1.3.0, 308 cases)","docs/evidence/STOP_CAUSES_QB_V130.md (contains ""| 29 | 33% | 29 |"")",plan rejected after one repair
 2,n:ep2.source_rows.10m,"10,027,398","scripted model, offline (data plane)",evaluation/evidence/ep2 (runs_*.jsonl); evaluation/data/NUMBERS.json,"that. ""Ten million"" is an aggregate: the largest database holds"

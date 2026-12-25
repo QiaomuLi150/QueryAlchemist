@@ -60,6 +60,10 @@ Every case in every arm has exactly one of five outcomes, so the five counts add
 | Fixed governed floor, filter plan, 1,000 delivered rows, largest tier (E-P2, V1.2.1) | 0.5796 s − 0.0538 s | about 0.53 s | medians of the five repetitions in `runs_10m.jsonl` (cell `F:1000`) |
 | Median model-call latency growth, 1 to 8 in flight | 46.0 s ÷ 31.0 s | 1.48× | COMPREHENSIVE_EVALUATION_REPORT section 10 |
 
+## Processing overhead and unsuccessful stops are different quantities
+
+The token and second ratios above are **processing overhead**: means over all 308 runs of an arm, stopped or not, of how much model work and wall time a consultation takes. An **unsuccessful stop** is a **task failure**: a run that ended with nothing published where a dataset was expected. Neither is derived from the other. The [stop-cause note](STOP_CAUSES_QB_V130.md) groups the stops by the trigger recorded in each trace; that grouping does not attribute any part of the overhead to a control and does not decompose what governance costs. A stopped run's tokens and seconds are part of the overhead means, and the per-correct-outcome ratios divide the total of all runs by the arm's correct outcomes, so they include the work spent on runs that stopped.
+
 ## Rounded and unrounded inputs
 
 - **Unrounded:** every token and second ratio of the 308-case run, the E-P2 stage shares and floor, the E-P3-C efficiencies and latency slowdowns.

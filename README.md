@@ -95,7 +95,7 @@ None is claimed to be universally better; each item says when the alternative wi
 2. **Typed plans and reviewed operators (over free SQL)**
    - *Benefit:* A defect locates to a stage; the analyst edits a structure
    - *Cost, and when the alternative is better:* Limited coverage. Free SQL wins outside the operator vocabulary
-   - *What the evidence established:* 1 of 25 division-word cases correct. 69 of the 87 first-scored deliver-case stops were coverage or plan validity ([causes](#why-the-consultant-stopped))
+   - *What the evidence established:* 1 of 25 division-word cases correct. The recorded trigger of 69 of the 87 first-scored deliver-case stops was coverage or plan validity ([triggers](#why-the-consultant-stopped))
 
 3. **Semantic context (over schema-only prompts)**
    - *Benefit:* Large gain, and **separable from orchestration**: the direct-SQL arm could use the same context
@@ -120,7 +120,7 @@ None is claimed to be universally better; each item says when the alternative wi
 7. **Fail closed (over best effort)**
    - *Benefit:* No unchecked data delivered
    - *Cost, and when the alternative is better:* Withholds some correct data. Best effort wins where a partial answer is acceptable
-   - *What the evidence established:* 0 wrong publications under injected database faults. **Verification withheld only 3 of the 87 first-scored stops**; most stops were coverage and plan validity, not fail-closed verification
+   - *What the evidence established:* 0 wrong publications under injected database faults. **Verification withheld 3 of the 87 first-scored stops**; the recorded trigger of most stops was coverage or plan validity, so these runs do not show what fail-closed verification costs
 
 8. **Concurrent inference (over sequential)**
    - *Benefit:* More completed work per minute
@@ -128,7 +128,7 @@ None is claimed to be universally better; each item says when the alternative wi
    - *What the evidence established:* 3.71× at 8 in flight; median call 31.0 → 46.0 s (V1.2.1, 20 consultations per level)
 
 
-**What the evidence implies for the design.** The comparison does not say "governance or no governance". It says where the cost sits. Most of the consultant's stops were coverage and plan-validity limits of this prototype, not the price of approval or verification, so broader operator coverage is the first thing to try; it might recover correct deliveries without removing a control, or might turn stops into wrong publications that the controls must then catch (a hypothesis, not an established improvement). The semantic context is a separate asset that every route should use. And because on precise requests the full pipeline mainly added stops, while on loosely worded ones it published fewer wrong datasets (as first scored), a **selective** design is worth testing: a lighter path for precise low-risk requests, more clarification for ambiguous ones, stronger review for complex definitions, and the same authorization and execution gates on every route. It is proposed, not built, and nothing here validates it.
+**What the evidence implies for the design.** The comparison does not say "governance or no governance", and it does not measure what the controls cost. It shows where the consultant's runs stopped: for most of its stops the recorded trigger was a coverage or plan-validity limit of this prototype, so broader operator coverage is the first thing to try; it might recover correct deliveries without removing a control, or might turn stops into wrong publications that the controls must then catch (a hypothesis, not an established improvement). The semantic context is a separate asset that every route should use. And because on precise requests the full pipeline mainly added stops, while on loosely worded ones it published fewer wrong datasets (as first scored), a **selective** design is worth testing: a lighter path for precise low-risk requests, more clarification for ambiguous ones, stronger review for complex definitions, and the same authorization and execution gates on every route. It is proposed, not built, and nothing here validates it.
 
 ## Evaluation
 
@@ -180,13 +180,13 @@ Formulas and intervals: [derived metrics](docs/evidence/DERIVED_METRICS_QB_V130.
 
 #### Why the consultant stopped
 
-The 87 first-scored stops on *deliver* cases (not the 89 corrected stops over all case types, which add 10 stops on *clarify* cases) have three kinds of cause, classified from the recorded trace of each run ([evidence](docs/evidence/STOP_CAUSES_QB_V130.md)):
+The 87 first-scored stops on *deliver* cases (not the 89 corrected stops over all case types, which add 10 stops on *clarify* cases) fall into three groups by the trigger recorded in each run's trace ([evidence](docs/evidence/STOP_CAUSES_QB_V130.md)). The groups are not a causal decomposition and do not measure what governance costs:
 
-- **Implementation coverage and plan validity: 69 of 87 (79%).** The compiler refused a shape it cannot express (21); the plan was rejected after one repair, mostly a filter with no value (29); the requirement check found the plan incomplete (16); operators failed (3).
-- **Inherent cost of governance: 6 (7%).** Verification withheld the rows after execution (3, all one sign check); a clarification exchange ended without a plan (3).
-- **Harness and generation budget: 12 (14%).** The scripted analyst left a flow unfinished (8, re-run in the correction); the 3,000-token cap cut a plan off (4).
+- **Coverage- or plan-validity-related: 69 of 87 (79%).** The compiler refused a shape it cannot express (21); the plan was rejected after one repair, mostly a filter with no value (29); the requirement check found the plan incomplete (16); operators failed (3).
+- **Verification- or clarification-related: 6 (7%).** Verification withheld the rows after execution (3, all one sign check); a clarification exchange ended without a plan (3).
+- **Harness- or token-budget-related: 12 (14%).** The scripted analyst left a flow unfinished (8, re-run in the correction); the 3,000-token cap cut a plan off (4).
 
-After the correction the deliver-case stops are 79. The classification is by recorded trigger, and the 16 requirement-check stops were not audited for false holds. **Hypothesis, not established:** broader operator and plan coverage might recover some correct deliveries without removing a governance control.
+After the correction the deliver-case stops are 79. The classification is by recorded trigger, and the 16 requirement-check stops were not audited for false holds. The processing overhead (tokens and seconds per case, above) is a different quantity from these task failures, and the groups attribute neither to the other. **Hypothesis, not established:** broader operator and plan coverage might recover some correct deliveries without removing a control.
 
 The results motivate narrower orchestration and broader operator coverage; they do not establish superiority. Detail: [308-case report](docs/evaluation/QUESTION_BANK_EVALUATION_V130.md) · [V1.2.1 report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md) · [register](docs/evidence/EVALUATION_REGISTER.md) · [claim matrix](docs/evidence/CLAIM_MATRIX.md)
 
