@@ -10,7 +10,7 @@ Every screen comes from the real Streamlit application (`app/consultant_app.py`)
 |---|---|---|---:|---|
 | A | Deliver a dataset end to end | scripted | 4 | [`journey_A.json`](receipts/journey_A.json) |
 | B | Revise a requirement; a stale approval | scripted | 3 | [`journey_B.json`](receipts/journey_B.json) |
-| C | An unsupported objective; a verified dataset that is wrong | scripted | 7 | [`journey_C.json`](receipts/journey_C.json) |
+| C | An unsupported objective; a verified dataset that is wrong | scripted | 7 in the receipt; 6 in the current application (see C01) | [`journey_C.json`](receipts/journey_C.json) |
 
 **What this shows:** what the application does with a proposal: how it presents it, what it holds back, what it computes, and what it refuses. **What this does not show:** how a real model proposes plans, accuracy on unseen requests, or how people use the controls. Those questions are measured with a live model in the [evaluation report](../evaluation/COMPREHENSIVE_EVALUATION_REPORT.md). The scripted model is *told* which plan to propose, so a journey cannot say how often a real model would propose it.
 
@@ -100,7 +100,7 @@ While the statement waits, the analyst changes a confirmed parameter: the near e
 
 ![C01: the forecasting objective declined as not supported by this data, with the reason and what the data can support](screenshots/crops/c01_unsupported_objective.png)
 
-*Scripted model, not consulted.* The application declines the objective itself, before any model request: its check against the data finds that a forecast needs calendar dates and that this data has only times relative to each application. The reply says so and offers what the data can support. No option can be chosen and no dataset is produced. Model requests: 0. Source reads: 0. The refusal is a check in code against the data, not a statement by the model, and the gate is lexical, so some phrasings of an unsupported objective are missed (see [`LIMITATIONS_AND_BOUNDARIES.md`](../LIMITATIONS_AND_BOUNDARIES.md)).
+*Scripted model, not consulted.* The application declines the objective itself, before any model request: its check against the data finds that a forecast needs calendar dates and that this data has only times relative to each application. The reply says so and offers what the data can support. No option can be chosen and no dataset is produced. Model requests: 0. Source reads: 0. (The receipt, recorded before this check moved into code, counts one model request at this step, which is why it gives journey C 7 requests where the current application makes 6.) The refusal is a check in code against the data, not a statement by the model, and the gate is lexical, so some phrasings of an unsupported objective are missed (see [`LIMITATIONS_AND_BOUNDARIES.md`](../LIMITATIONS_AND_BOUNDARIES.md)).
 
 ## 4. A verified dataset that is wrong for the request
 
@@ -133,5 +133,5 @@ The scripted failure above is a staged illustration. The same class of failure o
 ## Reproducing the journeys
 
 - **Interactively, no browser tooling:** `python scripts/release/demo_offline.py A` (or `B`, `C`) starts the synthetic database, the scripted model and the application, and prints the messages to type and the buttons to press ([`docs/guide/INSTALL.md`](../guide/INSTALL.md)).
-- **Automated, with assertions:** `scripts/release/journeys.py` drives Journeys A and C in a real browser and writes receipts like the ones linked above. It needs Playwright and a Chromium build, neither of which is installed by default. Journey B's automated run belongs to an earlier milestone and is not included; its recorded receipt is.
+- **Automated, with assertions:** `scripts/release/journeys.py` drives Journeys A and C in a real browser and writes receipts like the ones linked above. It needs Playwright and a Chromium build, neither of which is installed by default. Journey B's automated run belongs to an earlier milestone and is not included; its recorded receipt is. As distributed, the script does not run on its own: it imports a helper module (`scripts/m22_2_dr/common.py`) from the research archive that is not in this repository, and its scripted reply for C01 predates the application's own refusal of that objective, so Journey C stops at C02. The screenshots above were retaken for version 1.3.0 with a patched copy.
 - **The mechanism behind each step:** the longer [technical walkthrough](WALKTHROUGH.md) maps the same journeys onto the code.

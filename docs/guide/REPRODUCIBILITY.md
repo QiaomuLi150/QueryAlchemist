@@ -11,13 +11,13 @@ All commands run from the repository root after the install in [INSTALL.md](INST
 
 | Claim | Command | Expected | Class |
 |---|---|---|---|
-| The offline test suite passes | `make test` | 1,890 collected on `main` (1,875 at the release tag); all but 3 pass, and those 3 are skipped for documented reasons ([../REPRODUCE.md](../REPRODUCE.md), tier 0) | DEV |
+| The offline test suite passes | `make test` | 1,890 collected on `main` (1,875 at the V1.2.1 release tag (`v1.2.1-research-prototype`)); all but 3 pass, and those 3 are skipped for documented reasons ([../REPRODUCE.md](../REPRODUCE.md), tier 0) | DEV |
 | The M26-F mechanism tests | `python -m pytest -q tests/test_m26f.py` | 86 passed | DEV |
 | The release scenarios replay (supported calculation; typed recovery; wrong-column limitation) | `python -m pytest -q tests/test_release_scenarios.py` | 4 passed | DEV |
 | The 31-case control matrix on the frozen successor | `PYTHONPATH=. python evaluation/experiments/m26f/matrix.py out.json` then `python evaluation/experiments/m26f/summarize.py m25.json out.json summary.json` | A: 20 first plans preserved, 8 held, 3 wrong and not held; C: 30 oracle-matching, 1 withheld; 92 model calls | DEV |
 | The same matrix on frozen M25 (comparison; needs the `m25-public-candidate` tag of the research archive, which is not in this repository) | `W=$(mktemp -d); git archive m25-public-candidate nl2sql tests evaluation/experiments/m25 evaluation/experiments/m22_4 evaluation/experiments/m26f \| tar -x -C $W; (cd $W && PYTHONPATH=. python evaluation/experiments/m26f/matrix.py m25.json)` | A: 18 preserved, 1 held, 12 wrong and not held; 92 model calls | DEV |
 | Structured-output schemas compile under the served grammar backend (no inference) | `evaluation/experiments/m26f/structured_outputs/dump_schemas.py` (needs a local vLLM 0.28.0 install and tokenizer files) | 18 of 18 probes OK | DEV |
-| Browser journeys A, B, C | `PYTHONPATH=<playwright site-packages> python scripts/release/journeys.py "$PWD" out <chromium> A B C` | exit 0; screenshots and `result.json` | BROWSER |
+| Browser journeys A, B, C | `PYTHONPATH=<playwright site-packages> python scripts/release/journeys.py "$PWD" out <chromium> A B C` | exit 0; screenshots and `result.json`. Not runnable from this repository as distributed: it needs `scripts/m22_2_dr/common.py` (and, for B, `scripts/m26f/browser_contract.py`) from the research archive, and Journey C's first scripted reply predates the current refusal ([walkthrough](../demo/APPLICATION_WALKTHROUGH.md)) | BROWSER |
 | The release scenarios, the 31-case control matrix, the browser journeys and the interactive demonstration | see the rows above | these use only the synthetic lending database that the code generates; they do **not** need any of the restricted artifacts below | DEV / BROWSER |
 
 The matrix refuses to run a period case if the fixture has no record exactly on the boundary it uses. Run the M25 comparison from a `git archive` export, not the live checkout, and do not edit `nl2sql/` or `app/` while a run uses it.
