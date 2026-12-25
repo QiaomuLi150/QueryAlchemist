@@ -6,7 +6,7 @@ readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [{name = "QiaomuLi150"}]
 keywords = ["llm", "text-to-sql", "nl2sql", "data-engineering", "human-in-the-loop", "postgresql", "streamlit"]
-requires-python = ">=3.10"
+requires-python = ">=3.12,<3.13"          # the tested version (.python-version, CI); pgserver, the embedded demo database, has no build for 3.13
 # License: Apache-2.0 (see the LICENSE file).
 dependencies = ["streamlit>=1.40", "psycopg[binary]>=3.1", "pgserver", "openai", "pydantic>=2", "pandas", "sqlglot==30.33.0", "numpy", "requests"]
 
