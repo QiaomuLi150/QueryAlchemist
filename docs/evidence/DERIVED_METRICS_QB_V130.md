@@ -72,6 +72,19 @@ The token and second ratios above are **processing overhead**: means over all 30
 
 None of these ratios mixes denominators: each divides two numbers measured in the same run or the same table. The first three combine per-case means from one run of one version (v1.3.0); the fourth subtracts counts from the same run; the V1.2.1 rows (all but the first four) are V1.2.1 measurements and are never combined with the 308-case figures.
 
+## Terms
+
+The README and the articles use these terms. The five outcomes, publication coverage and the wrong share are defined above.
+
+- **Correct outcome:** a correct dataset delivered, or a correct stop where nothing should be published. **Correct dataset delivery** counts only the first.
+- **Unsuccessful stop:** a run that ended with nothing published where a dataset was expected. It is a task failure, not the same quantity as processing overhead.
+- **Wrong publication:** a published dataset that differs from the reference (or any dataset where none should be published). **Clarification miss** (the README's "question missed"): a dataset equal to the reference published without the question the case required.
+- **Publication coverage:** published datasets ÷ cases. **Wrong share of published:** wrong publications ÷ published datasets; descriptive only, because the arms publish different subsets.
+- **First scored:** the pre-registered scoring. **Corrected:** after completing the 33 flows the scripted analyst had left unfinished (a harness correction, not a new held-out result).
+- **Scripted analyst:** a script that answers questions and approves whatever the consultant plans. **Oracle:** an independent computation of the expected dataset.
+- **E-P1:** the earlier paired evaluation of 24 consultations on V1.2.1. **Pooled reconciliation:** the database statement log matched to approved statements in aggregate, not per user.
+- **Processing overhead:** the extra calls, tokens and seconds of a consultation, measured on every run (see the section above). **Recorded trigger:** where a stopped run's trace ended (see the [stop-cause note](STOP_CAUSES_QB_V130.md)).
+
 ## Limits
 
 - The counts come from one run per case on one model; there is no variance estimate (see the evaluation report's limits).

@@ -702,7 +702,7 @@
  {
   "id": "RD-2",
   "where": "README",
-  "claim": "The evaluation table, the 308-case table with coverage and wrong share, the requirements table and the trade-off table restate counts from the 308-case report, the V1.2.1 report and the ADRs",
+  "claim": "The evaluation table, the two 308-case tables with coverage and wrong share, the quality-coverage figure and the eight-decision list restate counts from the 308-case report, the V1.2.1 report and the ADRs",
   "evidence": "register; derived-metrics note; ADR 0001-0009",
   "keys": "",
   "numbers_used_in_articles": "",

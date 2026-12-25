@@ -494,3 +494,11 @@ article,macro,value,evidence_class,source,context
 4,x:walk.c03_rows,"3,300","scripted model, synthetic data (screen capture)","docs/demo/APPLICATION_WALKTHROUGH.md (contains ""3,299 of 3,300 rows differ"")",caption of figure a4_shot_c03
 4,x:art4.div25,1 of 25,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""division words (A0 1 of 25 correct"")","division-word cases correct, consultant, as first scored"
 4,x:art4.quot11,0 of 11,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""per-row quotients (0 of 11"")","per-row quotient cases correct, consultant"
+1,x:art1.caution11,11,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""11 came after a real caution"")","wrong publications (of 47, first scored) that followed a real caution shown before approval"
+1,x:art1.notice19,19,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""19 after only the"")",wrong publications that followed only the 'You did not state these choices' notice
+1,x:art1.silent17,17,"live end-to-end workflows (v1.3.0, 308 cases)","docs/evaluation/QUESTION_BANK_EVALUATION_V130.md (contains ""17 were silent"")",wrong publications that were silent
+1,x:art1.checks13,13 of 13,live end-to-end workflows,"evaluation/evidence/live/ep1/attempt2/runs/EP1-D02__A0/record.json (contains ""13 of 13 checks passed"")","checks passed by the ratio published as a product (E-P1, EP1-D02)"
+1,n:ep3c.levels.C8.wall_speedup_vs_C1,3.71,live end-to-end workflows,"evaluation/evidence/live/ep3c/attempt2 (scorecard.json, ep3c_results.json); evaluation/data/NUMBERS.json",correct-dataset throughput speed-up at 8 in flight (V1.2.1)
+1,d:ep3c_p50_c1,31.0,derived from sealed numbers,derived: median call latency at C=1,"median model-call latency with one consultation in flight, in seconds"
+1,d:ep3c_p50_c8,46.0,derived from sealed numbers,derived: median call latency at C=8,"median model-call latency with eight in flight, in seconds"
+1,n:ep3c.levels.C8.n,20,live end-to-end workflows,"evaluation/evidence/live/ep3c/attempt2 (scorecard.json, ep3c_results.json); evaluation/data/NUMBERS.json",consultations per level in the complete-workflow concurrency run

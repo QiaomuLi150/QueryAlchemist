@@ -2,7 +2,7 @@
 
 *When does a governed, analyst-in-the-loop system justify its complexity over a language model that writes SQL directly? A design, two evaluations, and an honest answer.*
 
-**QueryAlchemist engineering series, part 1 of 4** · about 21 min read · [all articles](README.md)
+**QueryAlchemist engineering series, part 1 of 4** · about 23 min read · [all articles](README.md)
 
 **In short**
 
@@ -285,6 +285,50 @@ What did not change: the pipeline's value is not measured in correct deliveries 
 | More correct datasets than direct text-to-SQL | not a design goal we can claim | not established in E-P1 (14 of 20 against 19, p = 0.125); the opposite on 308 cases: 99 against 132 and 158 | live end to end |
 | Fewer wrong datasets published than direct text-to-SQL | fewer silent errors | against schema-only SQL, yes (67 against 109); against SQL with context, not established (67 against 78, exact p = 0.27); not in E-P1 (1 against 1) | live end to end |
 | The delivered dataset is what the analyst meant | confirmed contract, versioned intent | not established; the E-P1 incorrect publication is exactly this gap | live end to end |
+
+### The eight design decisions in detail
+
+The README states each decision in one line. Here each comes with its benefit, its cost and when the alternative is better, and what the evidence established. None is claimed to be universally better. The numbers are from the 308-case run (v1.3.0, live model) unless another record is named; "first scored" means the pre-registered scoring (see the [terms](../evidence/DERIVED_METRICS_QB_V130.md#terms)).
+
+1. **Conversational planning (over single-turn SQL)**
+   - *Benefit:* Ambiguity surfaces before computing; the definition persists and can be revised
+   - *Cost, and when the alternative is better:* Extra calls and stopping points. Single-turn wins when the request is already precise
+   - *What the evidence established:* Precisely worded requests: direct SQL 96 and 100 of 104 correct. Loosely worded: direct SQL published a wrong dataset in 101 and 74 of 204 cases, the consultant in 41 (all first scored; per-wording results after the correction are not published)
+
+2. **Typed plans and reviewed operators (over free SQL)**
+   - *Benefit:* A defect locates to a stage; the analyst edits a structure
+   - *Cost, and when the alternative is better:* Limited coverage. Free SQL wins outside the operator vocabulary
+   - *What the evidence established:* 1 of 25 division-word cases correct. The recorded trigger of 69 of the 87 first-scored deliver-case stops was coverage or plan validity ([triggers](#why-the-consultant-stopped-the-recorded-triggers))
+
+3. **Semantic context (over schema-only prompts)**
+   - *Benefit:* Large gain, and **separable from orchestration**: the direct-SQL arm could use the same context
+   - *Cost, and when the alternative is better:* Needs an owner, versioning and regression tests
+   - *What the evidence established:* Direct SQL: 184 → 210 correct outcomes, 109 → 78 wrong publications. Context alone removed 31 wrong publications; the experiment does not separate context from orchestration
+
+4. **Full authorized catalogue (over adaptive retrieval)**
+   - *Benefit:* No retrieval error
+   - *Cost, and when the alternative is better:* Prompt size; retrieval may be needed for much larger schemas
+   - *What the evidence established:* [ADR-0007](../adr/0007-context-full-schema-default.md): table recall rose offline, end-to-end accuracy did not
+
+5. **Human approval (over autonomous execution)**
+   - *Benefit:* The approved statement is the one that runs
+   - *Cost, and when the alternative is better:* Analyst time (unmeasured). Approval confirms the statement, not that the plan matches intent. Autonomy may suit low-risk reads
+   - *What the evidence established:* The benchmark analyst approved everything: of 47 first-scored wrong publications, 11 followed a real caution, 19 only a notice, 17 were silent. Whether a human would catch them was not measured ([ADR-0002](../adr/0002-approval-bound-gateway.md), [0009](../adr/0009-release-scope-analyst-assisted.md))
+
+6. **Deterministic verification (over model-only checks)**
+   - *Benefit:* Not subject to the generator's blind spot
+   - *Cost, and when the alternative is better:* Checks the plan, not intent. A model checker may still be wanted for what code cannot decide
+   - *What the evidence established:* A model-based checker both blocked correct and accepted wrong definitions ([ADR-0006](../adr/0006-narrow-checking-no-repair-loop.md)); a ratio published as a product passed 13 of 13 checks ([Article 4](04_versioned_intent_contracts.md))
+
+7. **Fail closed (over best effort)**
+   - *Benefit:* No unchecked data delivered
+   - *Cost, and when the alternative is better:* Withholds some correct data. Best effort wins where a partial answer is acceptable
+   - *What the evidence established:* 0 wrong publications under injected database faults. **Verification withheld 3 of the 87 first-scored stops**; the recorded trigger of most stops was coverage or plan validity, so these runs do not show what fail-closed verification costs
+
+8. **Concurrent inference (over sequential)**
+   - *Benefit:* More completed work per minute
+   - *Cost, and when the alternative is better:* Slower individual calls
+   - *What the evidence established:* 3.71× at 8 in flight; median call 31.0 → 46.0 s (V1.2.1, 20 consultations per level)
 
 ## When is the complexity justified?
 
