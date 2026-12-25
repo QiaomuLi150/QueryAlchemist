@@ -16,8 +16,8 @@ code) in fig13, the series palette in fig11, thin strokes, and no title, badge o
 the SVG's <desc>, and figures/CAPTIONS.md is generated from it. fig12 uses no hue at all (the hues mean actors elsewhere), only fill and outline.
 
 They live in figures/editorial/, apart from the measurement figures that verify_figures.py inverts pixel by pixel (that check applies to figures/fig*.svg).
-None replaces or alters a historical figure. PNG and PDF need cairosvg (requirements-optional.txt); without it only the SVG is written. Two runs give byte-identical SVG and PNG
-files; the PDFs carry a creation timestamp and differ in those bytes only.
+None replaces or alters a historical figure. PNG and PDF need cairosvg (requirements-optional.txt); without it only the SVG is written. Two runs give byte-identical SVG, PNG and PDF
+files (the PDF metadata dates are fixed); the PNG and PDF match the shipped ones only where the Inter font is installed, as for the other figures.
 
 --check does not draw or write anything. For fig11 it verifies that (1) the text at the end of each of the 12 bars and each bar's hover title are the values the derived-metrics module
 gives for that arm, and nothing else with a number is drawn except the axis ticks and the denominators; (2) the same value is the cell of docs/evidence/DERIVED_METRICS_QB_V130.md for that
@@ -59,7 +59,8 @@ def write(name, w, h, title, desc, body):
         print(f"wrote {path.relative_to(ROOT)} (no cairosvg: PNG and PDF not written)")
         return
     cairosvg.svg2png(url=str(path), write_to=str(OUT / f"{name}.png"), scale=2.5)
-    cairosvg.svg2pdf(url=str(path), write_to=str(OUT / f"{name}.pdf"))
+    from figtools import _pdf
+    _pdf(svg, str(OUT / f"{name}.pdf"))                 # fixed metadata dates, so a rebuild gives the same bytes
     print(f"wrote {path.relative_to(ROOT)}, .png and .pdf")
 
 
@@ -69,8 +70,8 @@ def fig11_model():
     n = d["cases"]
     res = {r["label"]: r for r in (dq.derive(a, n) for a in d["arms"])}
     rows = [  # label, source label, colour, hollow
-        ("Consultant, corrected", "A0 consultant, corrected", SLOT[0], False),
         ("Consultant, first scored", "A0 consultant, first scored", SLOT[0], True),
+        ("Consultant, corrected", "A0 consultant, corrected", SLOT[0], False),
         ("Direct SQL", "B direct SQL", SLOT[1], False),
         ("Direct SQL + context", "B+ctx direct SQL + context", SLOT[2], False),
     ]
