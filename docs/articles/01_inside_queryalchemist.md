@@ -66,13 +66,13 @@ We wrote down what such a system would have to do before choosing a design, and 
 | Domain-aware data discovery | The model must see real relations, keys and domain conventions | implemented: authorized catalogue plus a reviewed semantic layer |
 | Iterative clarification | Requests are incomplete | implemented; clarification gates are lexical (known limitation) |
 | Structured population and feature definitions | Code must be able to read the definition | implemented: typed plan with the analyst's quoted words per column |
-| Revision with dependency invalidation | A changed requirement must make earlier work stale | implemented for typed period edits; other revisions re-plan ([Article 4](04_versioned_intent_contracts.md)) |
+| Revision with dependency invalidation | A changed requirement must make earlier work stale | implemented for typed period edits; other revisions re-plan ([Article 4](https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html)) |
 | SQL generation, review and approval | The thing approved must be the thing that runs | implemented: exact-statement, single-use approval |
 | Governed execution and computational verification | No unapproved reads; no unchecked delivery | implemented and evaluated |
 | Reproducible delivery | The dataset must be regenerable and explicable | implemented: `dataset.csv`, `query.sql`, `specification.json` |
 | Semantic reliability | The delivered dataset is the one the analyst meant | **not met** on the 308-case bank (see below) |
 | Authorization and execution integrity | The model must not enlarge what the analyst may read | implemented, audited; the principal is configured, not authenticated |
-| Resource efficiency, data-volume scalability, concurrent workloads, failure containment | A service must be affordable and stay up | measured in [Articles 2 and 3](02_scaling_the_data_plane.md); no service-wide admission control, no restart recovery |
+| Resource efficiency, data-volume scalability, concurrent workloads, failure containment | A service must be affordable and stay up | measured in [Articles 2 and 3](https://qiaomuli150.github.io/QueryAlchemist/02-scaling-the-data-plane.html); no service-wide admission control, no restart recovery |
 
 Two things about this list shaped the design. Semantic reliability cannot be checked by code alone, because only the analyst knows what they meant. And authorization is a property of the execution path, not of the model, which is why the model is kept off that path.
 
@@ -98,7 +98,7 @@ We chose the last knowing it adds stages and cost. The first two are measured ag
 
 **Authorized catalogue and semantic context.** The model sees only the relations and columns the analyst's principal is authorized for, together with a reviewed semantic layer: relationships, observation grain, temporal conventions and missing-value rules. At session start the application takes a bounded set of `SELECT DISTINCT ... LIMIT` samples (46 reads per session in the evaluation) so plans can name real values; they sit outside the approval gate and are reported separately throughout this series. We kept the full authorized catalogue as context rather than adopting retrieval: retrieval raised table recall offline but did not raise end-to-end accuracy ([ADR-0007](../adr/0007-context-full-schema-default.md)).
 
-**Structured planning and the versioned contract.** The plan is a typed object: a population, a row grain and, per column, its sources, aggregation, filters, how two columns combine, and a `basis` that quotes the analyst's own words. The *plan version* advances whenever the plan changes; the *confirmed intent version* advances only when the analyst confirms a revision. [Article 4](04_versioned_intent_contracts.md) is about why this distinction exists.
+**Structured planning and the versioned contract.** The plan is a typed object: a population, a row grain and, per column, its sources, aggregation, filters, how two columns combine, and a `basis` that quotes the analyst's own words. The *plan version* advances whenever the plan changes; the *confirmed intent version* advances only when the analyst confirms a revision. [Article 4](https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html) is about why this distinction exists.
 
 **Deterministic compilation, approval, execution.** Reviewed operators write the statement. The analyst sees the exact SQL and the conditions it applies. The approval is bound to that SQL, the analyst's data access and the session, expires, and works once. The statement runs as a read-only role with a timeout and a row limit.
 
@@ -177,7 +177,7 @@ The approval is bound to the exact statement. It runs once, read-only, and the p
 
 **Figure 5. The published dataset, its checks and what they do not show.** *Scripted model, synthetic data, real application screen.* 12 of 12 checks passed, and the application states that the checks do not show that the definitions match what the analyst meant. Conditions: the check table scrolls. Unit: 3,300 rows, 3 columns.
 
-That sentence is the honest statement of what verification is: it compares the delivered data with the plan the analyst confirmed. Whether the plan says what the analyst meant is a different question, to which [Article 4](04_versioned_intent_contracts.md) is devoted. The whole consultation used 4 scripted model requests (the proposal, the plan, the requirement check and, after publication, the guidance text).
+That sentence is the honest statement of what verification is: it compares the delivered data with the plan the analyst confirmed. Whether the plan says what the analyst meant is a different question, to which [Article 4](https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html) is devoted. The whole consultation used 4 scripted model requests (the proposal, the plan, the requirement check and, after publication, the guidance text).
 
 ## How the design was evaluated
 
@@ -326,7 +326,7 @@ The README states each decision in one line. Here each comes with its benefit, i
 6. **Deterministic verification (over model-only checks)**
    - *Benefit:* Not subject to the generator's blind spot
    - *Cost, and when the alternative is better:* Checks the plan, not intent. A model checker may still be wanted for what code cannot decide
-   - *What the evidence established:* A model-based checker both blocked correct and accepted wrong definitions ([ADR-0006](../adr/0006-narrow-checking-no-repair-loop.md)); a ratio published as a product passed 13 of 13 checks ([Article 4](04_versioned_intent_contracts.md))
+   - *What the evidence established:* A model-based checker both blocked correct and accepted wrong definitions ([ADR-0006](../adr/0006-narrow-checking-no-repair-loop.md)); a ratio published as a product passed 13 of 13 checks ([Article 4](https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html))
 
 7. **Fail closed (over best effort)**
    - *Benefit:* No unchecked data delivered
@@ -374,7 +374,7 @@ The honest comparison for it is not against schema-only SQL. It is against direc
 
 ## Where the series goes next
 
-The path from compiled statement to delivered file has its own cost and limits ([Article 2](02_scaling_the_data_plane.md)). Scaling the whole system is three measurements with three denominators ([Article 3](03_high_concurrency_llm_analytics.md)). How a dataset can pass every check and still not be what was meant is the subject of [Article 4](04_versioned_intent_contracts.md). What a deployment would still need is in the [production-readiness document](../PRODUCTION_READINESS.md). The full 308-case statistics, harness correction and limits are in the [question-bank evaluation](../evaluation/QUESTION_BANK_EVALUATION_V130.md); the E-P1 result document is [here](https://github.com/QiaomuLi150/QueryAlchemist/blob/v1.2.1-research-prototype/evaluation/evidence/live/ep1/attempt2/EP1_LIVE_RESULT.md).
+The path from compiled statement to delivered file has its own cost and limits ([Article 2](https://qiaomuli150.github.io/QueryAlchemist/02-scaling-the-data-plane.html)). Scaling the whole system is three measurements with three denominators ([Article 3](https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html)). How a dataset can pass every check and still not be what was meant is the subject of [Article 4](https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html). What a deployment would still need is in the [production-readiness document](../PRODUCTION_READINESS.md). The full 308-case statistics, harness correction and limits are in the [question-bank evaluation](../evaluation/QUESTION_BANK_EVALUATION_V130.md); the E-P1 result document is [here](https://github.com/QiaomuLi150/QueryAlchemist/blob/v1.2.1-research-prototype/evaluation/evidence/live/ep1/attempt2/EP1_LIVE_RESULT.md).
 
 ## References
 
@@ -394,7 +394,7 @@ The path from compiled statement to delivered file has its own cost and limits (
 <table>
 <tr>
 <td width="50%"></td>
-<td width="50%" valign="top" align="right"><sub>NEXT →</sub><br><a href="02_scaling_the_data_plane.md"><img src="figures/covers/article2_card_1200x627.png" alt="Part 2: Scaling Governed Analytics to Ten Million Records" width="100%"></a></td>
+<td width="50%" valign="top" align="right"><sub>NEXT →</sub><br><a href="https://qiaomuli150.github.io/QueryAlchemist/02-scaling-the-data-plane.html"><img src="figures/covers/article2_card_1200x627.png" alt="Part 2: Scaling Governed Analytics to Ten Million Records" width="100%"></a></td>
 </tr>
 </table>
 

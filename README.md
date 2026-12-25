@@ -34,7 +34,7 @@ The hard part is not producing executable SQL. A valid query can silently choose
 
 ## How the requirements are met
 
-**Silent definition errors:** a typed dataset plan tied to the analyst's own words, reviewed operators, clarification before building (**not met**: 99 of 308 cases delivered a correct dataset). **Changing requirements:** versioned plan and intent mark earlier statements, approvals and datasets stale. **Missing domain knowledge:** an authorized catalogue and a reviewed semantic layer. **Access and execution integrity:** a read-only role, one gateway, exact-statement single-use approval. **Traceability:** the exported dataset, SQL and specification. **Cost, scale and failure:** compiled SQL (no model writes it), a per-engine statement limiter, fail-closed verification. [Requirement-by-requirement table](docs/articles/01_inside_queryalchemist.md#requirements).
+**Silent definition errors:** a typed dataset plan tied to the analyst's own words, reviewed operators, clarification before building (**not met**: 99 of 308 cases delivered a correct dataset). **Changing requirements:** versioned plan and intent mark earlier statements, approvals and datasets stale. **Missing domain knowledge:** an authorized catalogue and a reviewed semantic layer. **Access and execution integrity:** a read-only role, one gateway, exact-statement single-use approval. **Traceability:** the exported dataset, SQL and specification. **Cost, scale and failure:** compiled SQL (no model writes it), a per-engine statement limiter, fail-closed verification. [Requirement-by-requirement table](https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html#requirements).
 
 ## Architecture
 
@@ -57,7 +57,7 @@ The system separates **interpretation** from **execution**: the model proposes t
 
 ### Design decisions and trade-offs
 
-Mechanism, principal benefit and principal limitation of each; alternatives, numbers and caveats are in [Article 1](docs/articles/01_inside_queryalchemist.md#the-eight-design-decisions-in-detail).
+Mechanism, principal benefit and principal limitation of each; alternatives, numbers and caveats are in [Article 1](https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html#the-eight-design-decisions-in-detail).
 
 1. **Conversational planning (over single-turn SQL).** Ambiguity surfaces before computing, and the definition persists and can be revised. Limitation: extra calls and stopping points; on precisely worded requests direct SQL was near-perfect.
 2. **Typed plans with reviewed operators (over free SQL).** A defect locates to a stage and the analyst edits a structure. Limitation: reach ends at the operator vocabulary (1 of 25 division-word cases correct).
@@ -113,7 +113,7 @@ Regression suite: **1,887 passed**, 3 documented skips (v1.3.0, offline CI).
 - **Favourable:** it published fewer wrong datasets than schema-only SQL (−13.6 points). **Context mattered most:** it raised direct SQL from 184 to 210 correct outcomes and cut wrong publications from 109 to 78; the experiment does not separate context from orchestration.
 - **Why it stopped:** of the 87 first-scored stops on deliver cases (the table's 104 add 17 on clarify cases; after the correction, 79 and 10 make the 89), 69 (79%) were coverage- or plan-validity-related, 6 (7%) verification- or clarification-related and 12 (14%) harness- or token-budget-related. The groups are the trigger recorded in each trace, not a causal decomposition of what governance costs. [Stop-cause note](docs/evidence/STOP_CAUSES_QB_V130.md).
 
-The results motivate narrower orchestration and broader operator coverage; they do not establish superiority. Detail: [Article 1](docs/articles/01_inside_queryalchemist.md#quality-coverage-and-cost-the-308-case-run) · [308-case report](docs/evaluation/QUESTION_BANK_EVALUATION_V130.md) · [V1.2.1 report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md) · [register](docs/evidence/EVALUATION_REGISTER.md) · [claim matrix](docs/evidence/CLAIM_MATRIX.md)
+The results motivate narrower orchestration and broader operator coverage; they do not establish superiority. Detail: [Article 1](https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html#quality-coverage-and-cost-the-308-case-run) · [308-case report](docs/evaluation/QUESTION_BANK_EVALUATION_V130.md) · [V1.2.1 report](docs/evaluation/COMPREHENSIVE_EVALUATION_REPORT.md) · [register](docs/evidence/EVALUATION_REGISTER.md) · [claim matrix](docs/evidence/CLAIM_MATRIX.md)
 
 ## From prototype to production
 
@@ -121,14 +121,14 @@ The results motivate narrower orchestration and broader operator coverage; they 
 
 ## Engineering articles
 
-Read them on the **[QueryAlchemist engineering blog](https://qiaomuli150.github.io/QueryAlchemist/)**, or as markdown below.
+Each title opens the article on the **[QueryAlchemist engineering blog](https://qiaomuli150.github.io/QueryAlchemist/)**; the markdown sources are in [docs/articles](docs/articles/).
 
 | Article | Engineering question |
 | --- | --- |
-| [Beyond Text-to-SQL: Building a Conversational AI Data Consultant](docs/articles/01_inside_queryalchemist.md) | When is a governed conversational system worth its complexity? |
-| [Scaling Governed Analytics to Ten Million Records](docs/articles/02_scaling_the_data_plane.md) | How are data-plane bottlenecks found and prioritized? |
-| [Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](docs/articles/03_high_concurrency_llm_analytics.md) | Why optimize completed useful work, not token throughput? |
-| [When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](docs/articles/04_versioned_intent_contracts.md) | How can a verified workflow still be wrong? |
+| [Beyond Text-to-SQL: Building a Conversational AI Data Consultant](https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html) | When is a governed conversational system worth its complexity? |
+| [Scaling Governed Analytics to Ten Million Records](https://qiaomuli150.github.io/QueryAlchemist/02-scaling-the-data-plane.html) | How are data-plane bottlenecks found and prioritized? |
+| [Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html) | Why optimize completed useful work, not token throughput? |
+| [When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html) | How can a verified workflow still be wrong? |
 
 [Article index](docs/articles/README.md) · [Evidence trace](docs/articles/EVIDENCE_TRACE.md) · [Project history](docs/PROJECT_HISTORY.md) · [First edition](docs/articles/first_edition/)
 

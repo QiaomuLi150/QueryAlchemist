@@ -91,7 +91,7 @@ Two observations we cannot fully explain. First, the KV cache was not full: its 
 
 First, one compact application journey at 1, 2 and 4 concurrent consultations: 1.12, 1.91 and 3.92 correct workflows per minute (3.5 times from 1 to 4), exactly 3.0 model calls per workflow, 8 of 8 granted workflows published and equal to an independent oracle, and 2 of 2 zero-grant principals refused with no calls and no reads (an application-level refusal: those principals shared the application's database reader, not a separate zero-grant database role). The audit of analytical reads after session start reconciled all 40 of them (8 executions and 32 verification reads) with approved statements, in the pooled wave-level way described below: it is not a per-principal attribution, and the session-start catalogue samples are outside it.
 
-Then the full replay. The 20 supported consultations of the paired evaluation ([Article 1](01_inside_queryalchemist.md)) ran with 1, 4 and 8 in flight, in closed waves (five waves of four; waves of eight, eight and four); the sequential level is the application arm's own run in that evaluation, made about an hour earlier. The measure is **correct datasets delivered per minute**: correct deliveries divided by elapsed wall time, with incorrect and incomplete workflows left in the time.
+Then the full replay. The 20 supported consultations of the paired evaluation ([Article 1](https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html)) ran with 1, 4 and 8 in flight, in closed waves (five waves of four; waves of eight, eight and four); the sequential level is the application arm's own run in that evaluation, made about an hour earlier. The measure is **correct datasets delivered per minute**: correct deliveries divided by elapsed wall time, with incorrect and incomplete workflows left in the time.
 
 <p align="center"><img src="figures/article3/a3_fig9_workflows.png" alt="Correct datasets per minute and call latency against concurrency" width="728"></p>
 
@@ -124,7 +124,7 @@ Within the tested configuration, then, model inference is the likely dominant bo
 
 ### Correct under load, and authorized under load
 
-Concurrency introduced no new incorrect publication. 19 of 20 consultations had the same outcome class at all three levels (13 correct, one incorrect, 5 incomplete). One consultation, EP1-G04, was incomplete at four in flight and correct at the other levels. The incorrect one, EP1-D02, a ratio published as a product, appears at every level; [Article 4](04_versioned_intent_contracts.md) is about it. Throughput counts only correct datasets, so it never gets the credit.
+Concurrency introduced no new incorrect publication. 19 of 20 consultations had the same outcome class at all three levels (13 correct, one incorrect, 5 incomplete). One consultation, EP1-G04, was incomplete at four in flight and correct at the other levels. The incorrect one, EP1-D02, a ratio published as a product, appears at every level; [Article 4](https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html) is about it. Throughput counts only correct datasets, so it never gets the credit.
 
 The authorization audit is a *pooled, wave-level* reconciliation: the database's statement log is matched with the application's audit records as a multiset by the hash of each statement. At four in flight there were 61 reads after session start (15 approved executions and 46 verification reads), at eight 66 (16 and 50), with 0 unauthorized and 0 unlogged records at both. This shows no unauthorized analytical read after session start in these waves, here and in the compact journey above. It does not show per-principal isolation of the kind a role-level audit would, and it excludes the 920 session-start samples per level (the same qualifier applies to every audit figure in this series).
 
@@ -215,8 +215,8 @@ The levers are in a clear order, from the measurements above. **Measured:** add 
 
 <table>
 <tr>
-<td width="50%" valign="top"><sub>← PREVIOUS</sub><br><a href="02_scaling_the_data_plane.md"><img src="figures/covers/article2_card_1200x627.png" alt="Part 2: Scaling Governed Analytics to Ten Million Records" width="100%"></a></td>
-<td width="50%" valign="top" align="right"><sub>NEXT →</sub><br><a href="04_versioned_intent_contracts.md"><img src="figures/covers/article4_card_1200x627.png" alt="Part 4: When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts" width="100%"></a></td>
+<td width="50%" valign="top"><sub>← PREVIOUS</sub><br><a href="https://qiaomuli150.github.io/QueryAlchemist/02-scaling-the-data-plane.html"><img src="figures/covers/article2_card_1200x627.png" alt="Part 2: Scaling Governed Analytics to Ten Million Records" width="100%"></a></td>
+<td width="50%" valign="top" align="right"><sub>NEXT →</sub><br><a href="https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html"><img src="figures/covers/article4_card_1200x627.png" alt="Part 4: When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts" width="100%"></a></td>
 </tr>
 </table>
 

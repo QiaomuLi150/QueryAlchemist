@@ -1,24 +1,24 @@
 # Engineering articles
 
-Four articles, each answering one technical question about QueryAlchemist. They are also published as web pages on the **[QueryAlchemist engineering blog](https://qiaomuli150.github.io/QueryAlchemist/)**. Read them in this order; every number in them is traced to a shipped receipt in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md).
+Four articles, each answering one technical question about QueryAlchemist. Each title and cover opens the article on the **[QueryAlchemist engineering blog](https://qiaomuli150.github.io/QueryAlchemist/)**; the markdown sources are the files in this folder. Read them in this order; every number in them is traced to a shipped receipt in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md).
 
 <table>
 <tr>
-<td width="50%"><a href="01_inside_queryalchemist.md"><img src="figures/covers/article1_card_1200x627.png" alt="Part 1: Beyond Text-to-SQL: Building a Conversational AI Data Consultant"></a></td>
-<td width="50%"><a href="02_scaling_the_data_plane.md"><img src="figures/covers/article2_card_1200x627.png" alt="Part 2: Scaling Governed Analytics to Ten Million Records"></a></td>
+<td width="50%"><a href="https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html"><img src="figures/covers/article1_card_1200x627.png" alt="Part 1: Beyond Text-to-SQL: Building a Conversational AI Data Consultant"></a></td>
+<td width="50%"><a href="https://qiaomuli150.github.io/QueryAlchemist/02-scaling-the-data-plane.html"><img src="figures/covers/article2_card_1200x627.png" alt="Part 2: Scaling Governed Analytics to Ten Million Records"></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="03_high_concurrency_llm_analytics.md"><img src="figures/covers/article3_card_1200x627.png" alt="Part 3: Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery"></a></td>
-<td width="50%"><a href="04_versioned_intent_contracts.md"><img src="figures/covers/article4_card_1200x627.png" alt="Part 4: When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts"></a></td>
+<td width="50%"><a href="https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html"><img src="figures/covers/article3_card_1200x627.png" alt="Part 3: Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery"></a></td>
+<td width="50%"><a href="https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html"><img src="figures/covers/article4_card_1200x627.png" alt="Part 4: When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts"></a></td>
 </tr>
 </table>
 
 | # | Article | The question it answers | Reading time |
 |---|---|---|---|
-| 1 | [Beyond Text-to-SQL: Building a Conversational AI Data Consultant](01_inside_queryalchemist.md) | When does a governed, analyst-in-the-loop system justify its complexity over a model that writes SQL directly? Requirements, alternatives, two evaluations (E-P1 and 308 cases), and a quality-coverage-cost answer. | 26 min |
-| 2 | [Scaling Governed Analytics to Ten Million Records](02_scaling_the_data_plane.md) | How should engineers find and prioritize the bottlenecks of a governed analytical data path? Cost against source and delivered volume, and a priority list that separates measured, hypothesised and untested remedies. | 16 min |
-| 3 | [Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](03_high_concurrency_llm_analytics.md) | Why optimize useful completed work rather than token throughput? Three layers of throughput, the throughput-latency trade at each concurrency level, and what a deployment operating envelope would still need. | 19 min |
-| 4 | [When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](04_versioned_intent_contracts.md) | How can an authorized, structured, computationally verified workflow still produce the wrong result? A recorded failure, a hierarchy of five correctness questions, and what a versioned contract can and cannot check. | 19 min |
+| 1 | [Beyond Text-to-SQL: Building a Conversational AI Data Consultant](https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html) | When does a governed, analyst-in-the-loop system justify its complexity over a model that writes SQL directly? Requirements, alternatives, two evaluations (E-P1 and 308 cases), and a quality-coverage-cost answer. | 26 min |
+| 2 | [Scaling Governed Analytics to Ten Million Records](https://qiaomuli150.github.io/QueryAlchemist/02-scaling-the-data-plane.html) | How should engineers find and prioritize the bottlenecks of a governed analytical data path? Cost against source and delivered volume, and a priority list that separates measured, hypothesised and untested remedies. | 16 min |
+| 3 | [Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html) | Why optimize useful completed work rather than token throughput? Three layers of throughput, the throughput-latency trade at each concurrency level, and what a deployment operating envelope would still need. | 19 min |
+| 4 | [When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html) | How can an authorized, structured, computationally verified workflow still produce the wrong result? A recorded failure, a hierarchy of five correctness questions, and what a versioned contract can and cannot check. | 19 min |
 
 ## Supporting files
 

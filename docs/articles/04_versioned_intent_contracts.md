@@ -242,7 +242,7 @@ Items 1 to 4 and 6 are lessons about design; 5 and 7 are about checking. The tab
 
 Internals are described from code and traces. The failure gallery comes from small, partly development-exposed live runs, and the raw planner output was not kept in the earlier runs, so the planner's side is inferred. The sealed evaluation has 20 supported cases and one run each, and no counterfactual was run on EP1-D02: we do not know why the model chose `product`, whether a different prompt would have produced a quotient, or whether a person would have caught the plan text. The 308-case figures quoted above are as first scored, one run per case, and the bank was written with access to the semantic files. The successor was one bounded attempt.
 
-[Article 1](01_inside_queryalchemist.md) puts this failure in the context of the paired evaluations it comes from; [Article 3](03_high_concurrency_llm_analytics.md) shows it recurring at every concurrency level. The code, the preserved record of EP1-D02 and the tests are in the [repository](https://github.com/QiaomuLi150/QueryAlchemist/tree/v1.2.1-research-prototype/evaluation/evidence/live/ep1/attempt2).
+[Article 1](https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html) puts this failure in the context of the paired evaluations it comes from; [Article 3](https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html) shows it recurring at every concurrency level. The code, the preserved record of EP1-D02 and the tests are in the [repository](https://github.com/QiaomuLi150/QueryAlchemist/tree/v1.2.1-research-prototype/evaluation/evidence/live/ep1/attempt2).
 
 ## References
 
@@ -257,7 +257,7 @@ Internals are described from code and traces. The failure gallery comes from sma
 
 <table>
 <tr>
-<td width="50%" valign="top"><sub>← PREVIOUS</sub><br><a href="03_high_concurrency_llm_analytics.md"><img src="figures/covers/article3_card_1200x627.png" alt="Part 3: Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery" width="100%"></a></td>
+<td width="50%" valign="top"><sub>← PREVIOUS</sub><br><a href="https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html"><img src="figures/covers/article3_card_1200x627.png" alt="Part 3: Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery" width="100%"></a></td>
 <td width="50%"></td>
 </tr>
 </table>
