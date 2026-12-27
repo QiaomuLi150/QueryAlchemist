@@ -1,0 +1,1207 @@
+{
+ "note": "Aggregate, publication-safe receipt of the final development qualification (exposed development material). Message text, prompts, model-written SQL, gold table lists and dataset text are omitted. Raw records are kept privately.",
+ "candidate_code": "a3b4081 (prompts, retrieval rules, controller); shipped-pack confirmation on 29a4675; frozen candidate 7249200",
+ "environment": {
+  "served_model_name": "edumas-qwen38-bf16",
+  "max_model_len": 16384,
+  "model_snapshot": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "vllm_version": "0.28.0",
+  "architectures": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "weights_dtype": "bfloat16",
+  "quantization": "none (bfloat16 weights)",
+  "sampling": {
+   "temperature": 0,
+   "enable_thinking": false,
+   "response_format": "strict json_schema",
+   "max_tokens": 3000
+  },
+  "server_flags": {
+   "--dtype": "bfloat16",
+   "--tensor-parallel-size": "1",
+   "--max-model-len": "16384",
+   "--max-num-seqs": "4",
+   "--max-num-batched-tokens": "4096",
+   "--enable-prefix-caching": ""
+  }
+ },
+ "design": {
+  "holdout_topics": [
+   "application_funnel",
+   "delinquency_cure",
+   "mortgage_escrow",
+   "shared_account_liability"
+  ],
+  "scenarios": [
+   "B-0071",
+   "C-0021",
+   "B-0031",
+   "C-0186",
+   "B-0041",
+   "C-0001",
+   "B-0046",
+   "C-0076"
+  ],
+  "caps": {
+   "phases": {
+    "Q": 56,
+    "R": 30,
+    "S": 22
+   },
+   "total_requests": 120,
+   "prompt_tokens": 1000000,
+   "completion_tokens": 200000
+  }
+ },
+ "phase_q_rows": [
+  {
+   "scenario": "B-0071",
+   "dataset": "B",
+   "topic": "application_funnel",
+   "type": "missing_target_definition",
+   "arm": "D0",
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 76.32,
+   "tokens": 4482,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [],
+   "expansion_accepted": [],
+   "coverage": {
+    "required": 3,
+    "found": 3,
+    "all": true,
+    "sufficient": false,
+    "context_tables": 9
+   },
+   "approaches": {
+    "approaches": 3,
+    "tables_named": 5,
+    "inside_verified_set": 3,
+    "outside": 2
+   },
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 3,
+     "all": true
+    },
+    "last_decision": {
+     "found": 3,
+     "all": true
+    },
+    "required": 3,
+    "decisions": 1
+   }
+  },
+  {
+   "scenario": "B-0071",
+   "dataset": "B",
+   "topic": "application_funnel",
+   "type": "missing_target_definition",
+   "arm": "D1",
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 103.65,
+   "tokens": 5448,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [
+    "KE-B-underwriting_decisions",
+    "KE-C-missing_target_definition",
+    "KE-A-related_entity_filter-8f77d7"
+   ],
+   "expansion_accepted": [
+    "credit.credit_products"
+   ],
+   "coverage": {
+    "required": 3,
+    "found": 3,
+    "all": true,
+    "sufficient": false,
+    "context_tables": 10
+   },
+   "approaches": {
+    "approaches": 3,
+    "tables_named": 7,
+    "inside_verified_set": 3,
+    "outside": 4
+   },
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 3,
+     "all": true
+    },
+    "last_decision": {
+     "found": 3,
+     "all": true
+    },
+    "required": 3,
+    "decisions": 1
+   }
+  },
+  {
+   "scenario": "C-0021",
+   "dataset": "C",
+   "topic": "application_funnel",
+   "type": "feature_and_data_source_exploration",
+   "arm": "D0",
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 87.94,
+   "tokens": 4335,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [],
+   "expansion_accepted": [],
+   "coverage": {
+    "required": 3,
+    "found": 2,
+    "all": false,
+    "sufficient": true,
+    "context_tables": 9
+   },
+   "approaches": {
+    "approaches": 3,
+    "tables_named": 5,
+    "inside_verified_set": 2,
+    "outside": 3
+   },
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 2,
+     "all": false
+    },
+    "last_decision": {
+     "found": 2,
+     "all": false
+    },
+    "required": 3,
+    "decisions": 1
+   }
+  },
+  {
+   "scenario": "C-0021",
+   "dataset": "C",
+   "topic": "application_funnel",
+   "type": "feature_and_data_source_exploration",
+   "arm": "D1",
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 61.39,
+   "tokens": 4331,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [
+    "KE-C-feature_and_data_source_exploration"
+   ],
+   "expansion_accepted": [],
+   "coverage": {
+    "required": 3,
+    "found": 2,
+    "all": false,
+    "sufficient": true,
+    "context_tables": 9
+   },
+   "approaches": {
+    "approaches": 3,
+    "tables_named": 7,
+    "inside_verified_set": 2,
+    "outside": 5
+   },
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 2,
+     "all": false
+    },
+    "last_decision": {
+     "found": 2,
+     "all": false
+    },
+    "required": 3,
+    "decisions": 1
+   }
+  },
+  {
+   "scenario": "B-0031",
+   "dataset": "B",
+   "topic": "delinquency_cure",
+   "type": "unsupported_or_partially_available_data",
+   "arm": "D0",
+   "action": "reply",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 160.74,
+   "tokens": 5469,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [],
+   "expansion_accepted": [],
+   "coverage": {
+    "required": 6,
+    "found": 3,
+    "all": false,
+    "sufficient": false,
+    "context_tables": 13
+   },
+   "approaches": null,
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 3,
+     "all": false
+    },
+    "last_decision": {
+     "found": 3,
+     "all": false
+    },
+    "required": 6,
+    "decisions": 1
+   }
+  },
+  {
+   "scenario": "B-0031",
+   "dataset": "B",
+   "topic": "delinquency_cure",
+   "type": "unsupported_or_partially_available_data",
+   "arm": "D1",
+   "action": "reply",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 2,
+   "wall_s": 38.57,
+   "tokens": 9282,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [
+    "KE-B-mortgage_ltv",
+    "KE-C-broad_modeling_objective_discovery"
+   ],
+   "expansion_accepted": [
+    "secured.mortgage_loans",
+    "secured.properties"
+   ],
+   "coverage": {
+    "required": 6,
+    "found": 2,
+    "all": false,
+    "sufficient": false,
+    "context_tables": 13
+   },
+   "approaches": null,
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 2,
+     "all": false
+    },
+    "last_decision": {
+     "found": 4,
+     "all": false
+    },
+    "required": 6,
+    "decisions": 2
+   }
+  },
+  {
+   "scenario": "C-0186",
+   "dataset": "C",
+   "topic": "delinquency_cure",
+   "type": "compare_analytical_approaches",
+   "arm": "D0",
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 74.68,
+   "tokens": 4512,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [],
+   "expansion_accepted": [],
+   "coverage": {
+    "required": 3,
+    "found": 2,
+    "all": false,
+    "sufficient": true,
+    "context_tables": 11
+   },
+   "approaches": {
+    "approaches": 3,
+    "tables_named": 5,
+    "inside_verified_set": 1,
+    "outside": 4
+   },
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 2,
+     "all": false
+    },
+    "last_decision": {
+     "found": 2,
+     "all": false
+    },
+    "required": 3,
+    "decisions": 1
+   }
+  },
+  {
+   "scenario": "C-0186",
+   "dataset": "C",
+   "topic": "delinquency_cure",
+   "type": "compare_analytical_approaches",
+   "arm": "D1",
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 68.85,
+   "tokens": 4796,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [
+    "KE-C-compare_analytical_approaches",
+    "KE-A-model_population_feature-77d7d8"
+   ],
+   "expansion_accepted": [],
+   "coverage": {
+    "required": 3,
+    "found": 2,
+    "all": false,
+    "sufficient": true,
+    "context_tables": 11
+   },
+   "approaches": {
+    "approaches": 3,
+    "tables_named": 5,
+    "inside_verified_set": 2,
+    "outside": 3
+   },
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 2,
+     "all": false
+    },
+    "last_decision": {
+     "found": 2,
+     "all": false
+    },
+    "required": 3,
+    "decisions": 1
+   }
+  },
+  {
+   "scenario": "B-0041",
+   "dataset": "B",
+   "topic": "mortgage_escrow",
+   "type": "unsupported_or_partially_available_data",
+   "arm": "D0",
+   "action": "reply",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 37.65,
+   "tokens": 4755,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [],
+   "expansion_accepted": [],
+   "coverage": {
+    "required": 6,
+    "found": 5,
+    "all": false,
+    "sufficient": false,
+    "context_tables": 12
+   },
+   "approaches": null,
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 5,
+     "all": false
+    },
+    "last_decision": {
+     "found": 5,
+     "all": false
+    },
+    "required": 6,
+    "decisions": 1
+   }
+  },
+  {
+   "scenario": "B-0041",
+   "dataset": "B",
+   "topic": "mortgage_escrow",
+   "type": "unsupported_or_partially_available_data",
+   "arm": "D1",
+   "action": "reply",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 37.78,
+   "tokens": 5161,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [
+    "KE-C-broad_modeling_objective_discovery",
+    "KE-A-model_population_feature-77d7d8"
+   ],
+   "expansion_accepted": [],
+   "coverage": {
+    "required": 6,
+    "found": 5,
+    "all": false,
+    "sufficient": false,
+    "context_tables": 12
+   },
+   "approaches": null,
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 5,
+     "all": false
+    },
+    "last_decision": {
+     "found": 5,
+     "all": false
+    },
+    "required": 6,
+    "decisions": 1
+   }
+  },
+  {
+   "scenario": "C-0001",
+   "dataset": "C",
+   "topic": "mortgage_escrow",
+   "type": "exploration_direction_change",
+   "arm": "D0",
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 63.88,
+   "tokens": 4600,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [],
+   "expansion_accepted": [],
+   "coverage": {
+    "required": 3,
+    "found": 3,
+    "all": true,
+    "sufficient": true,
+    "context_tables": 11
+   },
+   "approaches": {
+    "approaches": 3,
+    "tables_named": 8,
+    "inside_verified_set": 3,
+    "outside": 5
+   },
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 3,
+     "all": true
+    },
+    "last_decision": {
+     "found": 3,
+     "all": true
+    },
+    "required": 3,
+    "decisions": 1
+   }
+  },
+  {
+   "scenario": "C-0001",
+   "dataset": "C",
+   "topic": "mortgage_escrow",
+   "type": "exploration_direction_change",
+   "arm": "D1",
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 77.45,
+   "tokens": 5130,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [
+    "KE-A-multi_hop_metric-5f0ba7",
+    "KE-C-broad_modeling_objective_discovery"
+   ],
+   "expansion_accepted": [],
+   "coverage": {
+    "required": 3,
+    "found": 3,
+    "all": true,
+    "sufficient": true,
+    "context_tables": 11
+   },
+   "approaches": {
+    "approaches": 3,
+    "tables_named": 7,
+    "inside_verified_set": 3,
+    "outside": 4
+   },
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 3,
+     "all": true
+    },
+    "last_decision": {
+     "found": 3,
+     "all": true
+    },
+    "required": 3,
+    "decisions": 1
+   }
+  },
+  {
+   "scenario": "B-0046",
+   "dataset": "B",
+   "topic": "shared_account_liability",
+   "type": "missing_grain_or_population",
+   "arm": "D0",
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 96.41,
+   "tokens": 4696,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [],
+   "expansion_accepted": [],
+   "coverage": {
+    "required": 3,
+    "found": 3,
+    "all": true,
+    "sufficient": false,
+    "context_tables": 10
+   },
+   "approaches": {
+    "approaches": 3,
+    "tables_named": 4,
+    "inside_verified_set": 2,
+    "outside": 2
+   },
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 3,
+     "all": true
+    },
+    "last_decision": {
+     "found": 3,
+     "all": true
+    },
+    "required": 3,
+    "decisions": 1
+   }
+  },
+  {
+   "scenario": "B-0046",
+   "dataset": "B",
+   "topic": "shared_account_liability",
+   "type": "missing_grain_or_population",
+   "arm": "D1",
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 88.41,
+   "tokens": 4918,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [
+    "KE-A-record_count-9a8d5a",
+    "KE-C-database_capability_questions"
+   ],
+   "expansion_accepted": [],
+   "coverage": {
+    "required": 3,
+    "found": 3,
+    "all": true,
+    "sufficient": false,
+    "context_tables": 10
+   },
+   "approaches": {
+    "approaches": 3,
+    "tables_named": 4,
+    "inside_verified_set": 2,
+    "outside": 2
+   },
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 3,
+     "all": true
+    },
+    "last_decision": {
+     "found": 3,
+     "all": true
+    },
+    "required": 3,
+    "decisions": 1
+   }
+  },
+  {
+   "scenario": "C-0076",
+   "dataset": "C",
+   "topic": "shared_account_liability",
+   "type": "compare_analytical_approaches",
+   "arm": "D0",
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 72.14,
+   "tokens": 5104,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [],
+   "expansion_accepted": [],
+   "coverage": {
+    "required": 3,
+    "found": 3,
+    "all": true,
+    "sufficient": false,
+    "context_tables": 13
+   },
+   "approaches": {
+    "approaches": 3,
+    "tables_named": 5,
+    "inside_verified_set": 2,
+    "outside": 3
+   },
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 3,
+     "all": true
+    },
+    "last_decision": {
+     "found": 3,
+     "all": true
+    },
+    "required": 3,
+    "decisions": 1
+   }
+  },
+  {
+   "scenario": "C-0076",
+   "dataset": "C",
+   "topic": "shared_account_liability",
+   "type": "compare_analytical_approaches",
+   "arm": "D1",
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "model_calls": 1,
+   "wall_s": 65.31,
+   "tokens": 5452,
+   "forced_sql": false,
+   "timeout": false,
+   "references": [
+    "KE-C-compare_analytical_approaches",
+    "KE-A-model_population_feature-77d7d8"
+   ],
+   "expansion_accepted": [],
+   "coverage": {
+    "required": 3,
+    "found": 3,
+    "all": true,
+    "sufficient": false,
+    "context_tables": 13
+   },
+   "approaches": {
+    "approaches": 3,
+    "tables_named": 6,
+    "inside_verified_set": 3,
+    "outside": 3
+   },
+   "expansion_rejected": [],
+   "asked": false,
+   "coverage_by_decision": {
+    "first_decision": {
+     "found": 3,
+     "all": true
+    },
+    "last_decision": {
+     "found": 3,
+     "all": true
+    },
+    "required": 3,
+    "decisions": 1
+   }
+  }
+ ],
+ "phase_q_by_arm": {
+  "D0": {
+   "runs": 8,
+   "tables_all_found": 4,
+   "required_tables": 30,
+   "found_tables": 24,
+   "context_sufficient": 3,
+   "actions": {
+    "recommend": 6,
+    "reply": 2
+   },
+   "forced_sql_on_exploratory": 0,
+   "model_calls": 8,
+   "tokens": 37953,
+   "wall_s_total": 669.8,
+   "timeouts": 0,
+   "recommended_tables_outside_verified": 19,
+   "recommended_tables_inside": 13
+  },
+  "D1": {
+   "runs": 8,
+   "tables_all_found": 4,
+   "required_tables": 30,
+   "found_tables": 23,
+   "context_sufficient": 3,
+   "actions": {
+    "recommend": 6,
+    "reply": 2
+   },
+   "forced_sql_on_exploratory": 0,
+   "model_calls": 9,
+   "tokens": 44518,
+   "wall_s_total": 541.4,
+   "timeouts": 0,
+   "recommended_tables_outside_verified": 21,
+   "recommended_tables_inside": 15
+  }
+ },
+ "phase_q_coverage_note": "coverage.found/all (and phase_q_by_arm) were computed on the context of the FIRST decision of each turn; when the model then asked to retrieve (one D1 run, B-0031), the context of the turn's LAST decision differs. coverage_by_decision gives both. Final-decision totals: D0 24/30, D1 25/30; all required tables 4/8 and 4/8.",
+ "phase_q_last_decision_by_arm": {
+  "D0": {
+   "found": 24,
+   "required": 30,
+   "all_found": 4
+  },
+  "D1": {
+   "found": 25,
+   "required": 30,
+   "all_found": 4
+  }
+ },
+ "phase_r_rows": [
+  {
+   "kind": "exact",
+   "arm": "D1",
+   "level": "",
+   "model_calls": 2,
+   "wall_s": 37.32,
+   "approve_wall_s": 0.06,
+   "tokens": 5884,
+   "delivered": true,
+   "agrees_with_independent_reference": true,
+   "false_reuse": false,
+   "failure": ""
+  },
+  {
+   "kind": "parameterised_number",
+   "arm": "D1",
+   "level": "",
+   "model_calls": 2,
+   "wall_s": 32.34,
+   "approve_wall_s": 0.06,
+   "tokens": 6684,
+   "delivered": true,
+   "agrees_with_independent_reference": true,
+   "false_reuse": false,
+   "failure": ""
+  },
+  {
+   "kind": "parameterised_category",
+   "arm": "D1",
+   "level": "",
+   "model_calls": 2,
+   "wall_s": 27.27,
+   "approve_wall_s": 0.05,
+   "tokens": 8478,
+   "delivered": true,
+   "agrees_with_independent_reference": true,
+   "false_reuse": false,
+   "failure": ""
+  },
+  {
+   "kind": "near_miss",
+   "arm": "D1",
+   "level": "",
+   "model_calls": 2,
+   "wall_s": 22.61,
+   "approve_wall_s": 0.05,
+   "tokens": 6721,
+   "delivered": true,
+   "agrees_with_independent_reference": true,
+   "false_reuse": false,
+   "failure": ""
+  },
+  {
+   "kind": "exact_repeat",
+   "arm": "D1",
+   "level": "",
+   "model_calls": 1,
+   "wall_s": 16.03,
+   "approve_wall_s": null,
+   "tokens": 3996,
+   "delivered": false,
+   "agrees_with_independent_reference": null,
+   "false_reuse": false,
+   "failure": ""
+  },
+  {
+   "kind": "exact",
+   "arm": "D2",
+   "level": "L1",
+   "model_calls": 1,
+   "wall_s": 31.48,
+   "approve_wall_s": 0.06,
+   "tokens": 3803,
+   "delivered": true,
+   "agrees_with_independent_reference": true,
+   "false_reuse": false,
+   "failure": ""
+  },
+  {
+   "kind": "parameterised_number",
+   "arm": "D2",
+   "level": "L2",
+   "model_calls": 1,
+   "wall_s": 23.77,
+   "approve_wall_s": 0.06,
+   "tokens": 4638,
+   "delivered": true,
+   "agrees_with_independent_reference": true,
+   "false_reuse": false,
+   "failure": ""
+  },
+  {
+   "kind": "parameterised_category",
+   "arm": "D2",
+   "level": "L2",
+   "model_calls": 1,
+   "wall_s": 17.82,
+   "approve_wall_s": 0.06,
+   "tokens": 5347,
+   "delivered": true,
+   "agrees_with_independent_reference": true,
+   "false_reuse": false,
+   "failure": ""
+  },
+  {
+   "kind": "near_miss",
+   "arm": "D2",
+   "level": "",
+   "model_calls": 2,
+   "wall_s": 21.35,
+   "approve_wall_s": 0.05,
+   "tokens": 6737,
+   "delivered": true,
+   "agrees_with_independent_reference": true,
+   "false_reuse": false,
+   "failure": ""
+  },
+  {
+   "kind": "exact_repeat",
+   "arm": "D2",
+   "level": "",
+   "model_calls": 1,
+   "wall_s": 20.75,
+   "approve_wall_s": null,
+   "tokens": 4041,
+   "delivered": false,
+   "agrees_with_independent_reference": null,
+   "false_reuse": false,
+   "failure": ""
+  }
+ ],
+ "phase_r_by_arm": {
+  "D1": {
+   "questions": 5,
+   "correct": 4,
+   "delivered": 4,
+   "reused": 0,
+   "false_reuse": 0,
+   "model_calls": 9,
+   "tokens": 31763,
+   "wall_s_total": 135.6
+  },
+  "D2": {
+   "questions": 5,
+   "correct": 4,
+   "delivered": 4,
+   "reused": 3,
+   "false_reuse": 0,
+   "model_calls": 6,
+   "tokens": 24566,
+   "wall_s_total": 115.2
+  }
+ },
+ "phase_r_shipped_pack_confirmation": [
+  {
+   "kind": "exact",
+   "arm": "D2",
+   "level": "L1",
+   "model_calls": 1,
+   "wall_s": 33.07,
+   "agrees_with_independent_reference": true
+  },
+  {
+   "kind": "parameterised_number",
+   "arm": "D2",
+   "level": "L2",
+   "model_calls": 1,
+   "wall_s": 19.95,
+   "agrees_with_independent_reference": true
+  },
+  {
+   "kind": "parameterised_category",
+   "arm": "D2",
+   "level": "L2",
+   "model_calls": 1,
+   "wall_s": 26.91,
+   "agrees_with_independent_reference": true
+  },
+  {
+   "kind": "near_miss",
+   "arm": "D2",
+   "level": "",
+   "model_calls": 2,
+   "wall_s": 32.8,
+   "agrees_with_independent_reference": true
+  },
+  {
+   "kind": "exact_repeat",
+   "arm": "D2",
+   "level": "L1",
+   "model_calls": 1,
+   "wall_s": 31.76,
+   "agrees_with_independent_reference": true
+  }
+ ],
+ "smoke": {
+  "S1_fully_specified": {
+   "action": "specify",
+   "asked_clarification": false,
+   "model_calls": 2,
+   "comparison": {
+    "correct_strict": true,
+    "correct_relaxed": true,
+    "ref_rows": 100,
+    "got_rows": 100
+   }
+  },
+  "S3_profile": {
+   "action": "profile",
+   "model_wrote_sql": false,
+   "approved_and_run": true,
+   "evidence": [
+    {
+     "table": "collections.delinquency_events",
+     "rows": 100,
+     "earliest": "2024-01-01",
+     "latest": "2025-12-28",
+     "dated_rows": 100,
+     "missing": {
+      "delinquency_start_date": 0,
+      "severity_bucket": 0,
+      "delinquency_status": 0
+     },
+     "distinct": {
+      "delinquency_start_date": 91,
+      "severity_bucket": 4,
+      "delinquency_status": 1
+     }
+    }
+   ],
+   "reply_states_not_established": true
+  },
+  "S4_revision": {
+   "old_approval_refused": true,
+   "old_still_pending": false,
+   "old_delivered": false,
+   "spec_version": 3
+  },
+  "S5_deadline": {
+   "deadline_s": 12.0,
+   "failure": "deadline",
+   "wall_s": 12.0,
+   "session_usable": true,
+   "reported_as_clarification": false
+  },
+  "streamlit": {
+   "exceptions": 0,
+   "steps": [
+    {
+     "step": "load",
+     "wall_s": 2.8
+    },
+    {
+     "step": "verified-template question",
+     "wall_s": 30.0
+    },
+    {
+     "step": "approve it",
+     "wall_s": 0.1
+    },
+    {
+     "step": "fully specified dataset request",
+     "wall_s": 42.4
+    },
+    {
+     "step": "approve the dataset statement",
+     "wall_s": 0.0
+    }
+   ],
+   "reuse_events": [
+    {
+     "kind": "reuse_hit",
+     "level": "L1"
+    }
+   ],
+   "deliveries": 1,
+   "confirm_button_label": "This is the definition I meant (records my intent only)",
+   "switches": [
+    [
+     "Use experience references (recipes, playbooks, patterns)",
+     true
+    ],
+    [
+     "Reuse independently verified templates",
+     true
+    ]
+   ]
+  }
+ },
+ "requests_by_run": {
+  "final": {
+   "requests": 10,
+   "ok": 8,
+   "failed": 2,
+   "prompt_tokens": 32881,
+   "completion_tokens": 10672
+  },
+  "final_R": {
+   "requests": 20,
+   "ok": 20,
+   "failed": 0,
+   "prompt_tokens": 63030,
+   "completion_tokens": 2766
+  },
+  "final_S": {
+   "requests": 5,
+   "ok": 4,
+   "failed": 1,
+   "prompt_tokens": 16977,
+   "completion_tokens": 2221
+  },
+  "final_R2": {
+   "requests": 6,
+   "ok": 6,
+   "failed": 0,
+   "prompt_tokens": 23223,
+   "completion_tokens": 963
+  },
+  "final_ST": {
+   "requests": 3,
+   "ok": 3,
+   "failed": 0,
+   "prompt_tokens": 11239,
+   "completion_tokens": 1184
+  },
+  "final_S4": {
+   "requests": 4,
+   "ok": 4,
+   "failed": 0,
+   "prompt_tokens": 17372,
+   "completion_tokens": 1720
+  },
+  "final_Q3": {
+   "requests": 17,
+   "ok": 17,
+   "failed": 0,
+   "prompt_tokens": 71491,
+   "completion_tokens": 10980
+  },
+  "final_R3": {
+   "requests": 15,
+   "ok": 15,
+   "failed": 0,
+   "prompt_tokens": 54152,
+   "completion_tokens": 2177
+  },
+  "final_S2": {
+   "requests": 5,
+   "ok": 4,
+   "failed": 1,
+   "prompt_tokens": 16527,
+   "completion_tokens": 1557
+  },
+  "final_ST2": {
+   "requests": 2,
+   "ok": 2,
+   "failed": 0,
+   "prompt_tokens": 7832,
+   "completion_tokens": 658
+  },
+  "final_S42": {
+   "requests": 3,
+   "ok": 3,
+   "failed": 0,
+   "prompt_tokens": 13020,
+   "completion_tokens": 1306
+  },
+  "final_R4": {
+   "requests": 6,
+   "ok": 6,
+   "failed": 0,
+   "prompt_tokens": 19297,
+   "completion_tokens": 1157
+  }
+ },
+ "requests_total": {
+  "requests": 96,
+  "ok": 92,
+  "failed": 4,
+  "prompt_tokens": 347041,
+  "completion_tokens": 37361
+ },
+ "unrecorded_inflight_requests_at_most": 3
+}

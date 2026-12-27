@@ -1,5 +1,8 @@
 # Application walkthrough
 
+> [!NOTE]
+> **Historical (v1.x).** This page describes the earlier seven-table consultant (`app/consultant_app.py`, `nl2sql/consultant/`) evaluated on a Home Credit-style synthetic sample. It is kept for the record and for reproducing v1.x results. The current system is described in [the system design](../SYSTEM_DESIGN.md).
+
 A guided tour of the QueryAlchemist application through three recorded journeys: delivering a dataset, revising a requirement, and two of the application's limits. It follows the screens in order and says, for each, what the screen shows and what only the recorded run establishes.
 
 ## What these screens are

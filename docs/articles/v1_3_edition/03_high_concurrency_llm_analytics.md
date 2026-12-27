@@ -1,10 +1,14 @@
 <sub>QUERYALCHEMIST ENGINEERING SERIES · PART 3 OF 4</sub>
 
+> [!WARNING]
+> **Historical edition (v1.3.0, 2026-12-25).** This article describes the earlier seven-table consultant evaluated on a Home Credit-style synthetic sample. Its measurements belong to that version and are not evidence about the current system. The current series is in [the articles index](../README.md).
+
+
 # Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery
 
 *Why should LLM application infrastructure optimize useful completed work rather than model token throughput alone? Three layers of "throughput", three denominators, and the one number a data scientist cares about.*
 
-<sub>**[Read on the web](https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html)** · About 19 min read · [All articles](README.md) · [Evidence trace](EVIDENCE_TRACE.md) · [Figure notes](FIGURES.md)</sub>
+<sub>**[Read on the web](https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html)** · About 19 min read · [All articles](../README.md) · [Evidence trace](../EVIDENCE_TRACE.md) · [Figure notes](../FIGURES.md)</sub>
 
 <table><tr><td>
 
@@ -40,7 +44,7 @@ This article asks one question: **when you scale an LLM analytics system, what i
 
 ## Three layers, three denominators
 
-<p align="center"><img src="figures/article3/a3_three_layers.png" alt="Three throughput layers with their units and evidence classes"></p>
+<p align="center"><img src="../figures/article3/a3_three_layers.png" alt="Three throughput layers with their units and evidence classes"></p>
 
 **Figure 1. Three layers, three different denominators.** *Mixed: design diagram carrying measured headlines.* The unit, evidence class and tested range differ by layer, so the three numbers cannot be compared or multiplied. Conditions: headline numbers restated from the sealed receipts of each layer. Unit: workflow, model request, correct dataset. Tested range: control plane 1 to 32 sessions; serving 1 to 8 concurrent; workflows 1, 4 and 8 in flight.
 
@@ -51,7 +55,7 @@ A *request* is one call to the model. A *workflow* is one consultation, from obj
 
 Take the model out and what remains is the application, the database and the approval path. With a scripted model the control plane was measured on a real PostgreSQL (connection limit 100), a source database of 84,464 rows, in 69 cells of the grid of sessions (threads in one engine per process) by worker processes, each cell the median of three repetitions. Every workflow's delivered dataset is compared with an independent oracle.
 
-<p align="center"><img src="figures/article3/a3_fig5_control_plane.png" alt="Control-plane throughput against sessions and processes" width="635"></p>
+<p align="center"><img src="../figures/article3/a3_fig5_control_plane.png" alt="Control-plane throughput against sessions and processes" width="635"></p>
 
 **Figure 2. Control-plane throughput with a scripted model.** *Scripted model, offline.* 5,663 of 5,663 workflows were correct; throughput peaked at 552.6 per minute with 8 processes and 32 sessions, and 8 processes with 8 sessions delivered 94% of ideal scaling. Conditions: scripted model, real PostgreSQL (max_connections 100), 84,464 source rows, 30 pinned cores on a shared host, median of 3 repetitions. Unit: correct workflows per minute; each delivered dataset equal to an independent oracle. Tested range: 1 to 32 sessions, 1 to 8 worker processes.
 
@@ -74,7 +78,7 @@ Layer B removes the application and replays the application's own request payloa
 
 The first version of this replay capped generation at 256 and 512 tokens. It stopped after 5 calls, at the plain one-client cell, because 2 of the 5 responses stopped at the cap (finish reason "length", exactly as many completion tokens as the cap allowed) in the middle of a plan. A plan cut off at the cap is not a complete structured response, and the harness correctly counted them as failures; each began as a plan and nothing after the cut was produced. The caps were wrong for this workload, and the finding was about the benchmark, not the model. We preserved that run unchanged and versioned the correction: the second version uses a ceiling of 3,000 tokens, and across its 42 requests completions had a median of 586 tokens and a maximum of 728, with no truncation. The lesson is cheap and easy to skip: size generation limits from the real response distribution before measuring anything else, and keep the failed run.
 
-<p align="center"><img src="figures/article3/a3_fig7_serving.png" alt="Provider-only replay and application workflows against concurrency" width="718"></p>
+<p align="center"><img src="../figures/article3/a3_fig7_serving.png" alt="Provider-only replay and application workflows against concurrency" width="718"></p>
 
 **Figure 3. Serving a real model at 1 to 8 concurrent requests.** *Live provider serving.* Aggregate output tokens per second rose about 3 to 4 times from 1 to 8 concurrent requests while the plain shape queued four requests at concurrency 8. Conditions: Qwen3.8-27B-INT4 on vLLM, one GPU shared with other jobs at 99 to 100% utilization, 4 to 8 requests per cell. Unit: tokens per second; seconds; percent of KV cache; correct workflows per minute. Tested range: concurrency 1 to 8 (provider-only) and 1 to 4 (workflows).
 
@@ -93,7 +97,7 @@ First, one compact application journey at 1, 2 and 4 concurrent consultations: 1
 
 Then the full replay. The 20 supported consultations of the paired evaluation ([Article 1](https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html)) ran with 1, 4 and 8 in flight, in closed waves (five waves of four; waves of eight, eight and four); the sequential level is the application arm's own run in that evaluation, made about an hour earlier. The measure is **correct datasets delivered per minute**: correct deliveries divided by elapsed wall time, with incorrect and incomplete workflows left in the time.
 
-<p align="center"><img src="figures/article3/a3_fig9_workflows.png" alt="Correct datasets per minute and call latency against concurrency" width="728"></p>
+<p align="center"><img src="../figures/article3/a3_fig9_workflows.png" alt="Correct datasets per minute and call latency against concurrency" width="728"></p>
 
 **Figure 4. Complete workflows: correct datasets per minute and call latency.** *Live end-to-end workflows.* 0.3438, 0.9624 and 1.2763 correct datasets per minute (1.00, 2.80 and 3.71 times) while the median model-call latency rose from 31.0 to 46.0 s. Conditions: same 20 consultations at each level, closed waves, one run per level, shared GPU, frozen V1.2.1. Unit: correct datasets per minute (time includes incorrect and incomplete workflows); seconds per model call. Tested range: 1, 4 and 8 consultations in flight.
 
@@ -147,7 +151,7 @@ The three layers answer different questions, and an operator needs all of them. 
 | 4 | 0.9624 | 70% | 40.4 | 65.3 |
 | 8 | 1.2763 | 46% | 46.0 | 85.8 |
 
-Efficiency is the speed-up in correct datasets per minute divided by the number in flight (2.80 ÷ 4 and 3.71 ÷ 8; [derived](../evidence/DERIVED_METRICS_QB_V130.md)). Going from 4 to 8 in flight raised throughput by a factor of 1.33 while the median call slowed by 14% and the 95th percentile by 31%. The two full closed waves of eight took 213 and 270 s against 123 to 199 s for the waves of four; a consultation run alone took about 122 s on average. These are *call* latencies and *wave* times on a shared GPU, not consultation latencies at a stated load, and each level is 20 consultations, one run each.
+Efficiency is the speed-up in correct datasets per minute divided by the number in flight (2.80 ÷ 4 and 3.71 ÷ 8; [derived](../../evidence/DERIVED_METRICS_QB_V130.md)). Going from 4 to 8 in flight raised throughput by a factor of 1.33 while the median call slowed by 14% and the 95th percentile by 31%. The two full closed waves of eight took 213 and 270 s against 123 to 199 s for the waves of four; a consultation run alone took about 122 s on average. These are *call* latencies and *wave* times on a shared GPU, not consultation latencies at a stated load, and each level is 20 consultations, one run each.
 
 **Increasing concurrency does not necessarily improve the user experience.** Throughput is what a queue of work experiences; latency is what each person experiences. A system tuned to the 8-in-flight point gives the most completed datasets per minute and every analyst a longer wait. This is a queueing property, not a defect: a server that batches more requests per step produces more total tokens and gives each request fewer of them. Layer B shows the same shape one level down: aggregate output tokens per second rose 3.1 times from 1 to 8 clients while median time to first token went from 0.293 s to 13.0 s.
 
@@ -161,7 +165,7 @@ Efficiency is the speed-up in correct datasets per minute divided by the number 
 
 The scripted control plane gives the only measured saturation: one process saturated between 1.0 and 1.5 arrivals per second (open loop); at 1.0 per second the median workflow took 2.5 s, at 1.5 per second 13.8 s and at 3.0 per second 55.4 s, with 74 PostgreSQL connections. Nothing failed and nothing was dropped. Overload was visible only as waiting.
 
-**What the application's limiter does, and does not do.** There is one: a per-engine `BoundedSemaphore` of `QA_MAX_CONCURRENT_RUNS` slots (default 4), acquired with a `QA_QUEUE_TIMEOUT_S` wait (default 30 s) after which the call raises `Busy`. It is taken inside `Engine.execute()` (the approved statement and each verification statement) and `Engine.propose()`. It does **not** bound the consultant's own model calls, the probe reads that go through `ProbeExecutor`, session-start catalogue sampling, whole consultations (a slot is held for one statement), the number of waiting threads, or concurrency across processes (eight worker processes admit up to 8 × 4 = 32 concurrent statements), and it adds no rate limiting or backpressure. In the recorded cells it was never the binding constraint (above), and no `Busy` failure was recorded, so the **historical 4-to-8 experiment does not show that the limiter protects the system from overload**. It is a local guard on database statements, not admission control. When it does time out, the approved statement fails as "busy", and a verification read that raises `Busy` is not retried: the required check is not established and the dataset is withheld (reproduced by `evaluation/tools/probe_busy_handling.py`, which injects the error offline; see the [production-readiness document](../PRODUCTION_READINESS.md#21-the-local-concurrency-limiter-exactly)). Under sustained saturation, then, the limiter would fail closed on verification, and an operator would see withheld datasets rather than an overload signal.
+**What the application's limiter does, and does not do.** There is one: a per-engine `BoundedSemaphore` of `QA_MAX_CONCURRENT_RUNS` slots (default 4), acquired with a `QA_QUEUE_TIMEOUT_S` wait (default 30 s) after which the call raises `Busy`. It is taken inside `Engine.execute()` (the approved statement and each verification statement) and `Engine.propose()`. It does **not** bound the consultant's own model calls, the probe reads that go through `ProbeExecutor`, session-start catalogue sampling, whole consultations (a slot is held for one statement), the number of waiting threads, or concurrency across processes (eight worker processes admit up to 8 × 4 = 32 concurrent statements), and it adds no rate limiting or backpressure. In the recorded cells it was never the binding constraint (above), and no `Busy` failure was recorded, so the **historical 4-to-8 experiment does not show that the limiter protects the system from overload**. It is a local guard on database statements, not admission control. When it does time out, the approved statement fails as "busy", and a verification read that raises `Busy` is not retried: the required check is not established and the dataset is withheld (reproduced by `evaluation/tools/probe_busy_handling.py`, which injects the error offline; see the [production-readiness document](../../PRODUCTION_READINESS.md#21-the-local-concurrency-limiter-exactly)). Under sustained saturation, then, the limiter would fail closed on verification, and an operator would see withheld datasets rather than an overload signal.
 
 In production the dangerous failure mode is the one this implies: an unbounded set of consultations turns a brief overload into a long tail of abandoned work that still consumes model and database capacity.
 
@@ -215,9 +219,9 @@ The levers are in a clear order, from the measurements above. **Measured:** add 
 
 <table>
 <tr>
-<td width="50%" valign="top"><sub>← PREVIOUS</sub><br><a href="https://qiaomuli150.github.io/QueryAlchemist/02-scaling-the-data-plane.html"><img src="figures/covers/article2_card_1200x627.png" alt="Part 2: Scaling Governed Analytics to Ten Million Records" width="100%"></a></td>
-<td width="50%" valign="top" align="right"><sub>NEXT →</sub><br><a href="https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html"><img src="figures/covers/article4_card_1200x627.png" alt="Part 4: When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts" width="100%"></a></td>
+<td width="50%" valign="top"><sub>← PREVIOUS</sub><br><a href="https://qiaomuli150.github.io/QueryAlchemist/02-scaling-the-data-plane.html"><img src="../figures/covers/article2_card_1200x627.png" alt="Part 2: Scaling Governed Analytics to Ten Million Records" width="100%"></a></td>
+<td width="50%" valign="top" align="right"><sub>NEXT →</sub><br><a href="https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html"><img src="../figures/covers/article4_card_1200x627.png" alt="Part 4: When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts" width="100%"></a></td>
 </tr>
 </table>
 
-<sub>QueryAlchemist engineering series · [All articles](README.md) · Every result in this article is traced to a shipped record in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md); figure conditions are in [FIGURES.md](FIGURES.md).</sub>
+<sub>QueryAlchemist engineering series · [All articles](../README.md) · Every result in this article is traced to a shipped record in [EVIDENCE_TRACE.md](../EVIDENCE_TRACE.md); figure conditions are in [FIGURES.md](../FIGURES.md).</sub>

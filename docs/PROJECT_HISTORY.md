@@ -16,3 +16,24 @@ QueryAlchemist was built in stages before the consultant in this repository took
 - **Kept:** deterministic control around a model that proposes typed actions (M4), and a typed contract between the request and the SQL (M6-A), now versioned and approval-bound.
 - **Not kept:** the reuse cache (M8-B) and the retrieval pipeline (M9). The schemas of this domain fit the model's window, and retrieval did not improve end-to-end accuracy ([ADR-0007](adr/0007-context-full-schema-default.md)).
 - **Superseded as evidence:** the released consultant is measured in the [question-bank evaluation](evaluation/QUESTION_BANK_EVALUATION_V130.md), where it delivered fewer correct datasets than the same model writing SQL directly. The M6-A improvement was against a different baseline and pipeline and does not carry over.
+
+
+## After v1.3.0: the architectural recovery and the final candidate
+
+The v1.x consultant had narrowed the project to a seven-table sample and dropped runtime retrieval, the relationship graph and verified-experience reuse. In the recovery the original 100-table database became the target again, and those components were restored:
+
+| Stage | Commit | What it added | Record |
+| --- | --- | --- | --- |
+| 1 | `92f43b2` | original-database identity and loader, retrieval-first context (BM25/BM25F, PK/FK graph, scope) | `docs/RETRIEVAL_FIRST_CONTEXT.md` |
+| 2 | `8378677` | consultation controller, governed model SQL with static checks, per-property verification, M8-B reuse, Streamlit page | `docs/CONSULTATION.md` |
+| 3A | `c5a41ff` | live qualification with the deployed model; review findings closed | `docs/LIVE_QUALIFICATION_STAGE3A.md` |
+| final | `7249200` | institutional knowledge (offline build, independent verification, read-only pack), experience RAG, deadline, profiling | `docs/SYSTEM_DESIGN.md`, `docs/LIVE_QUALIFICATION_FINAL.md` |
+
+**What this changes in the table above.**
+- **M8-B (reuse)** is restored in a stricter form: admission only by an offline authority after independent verification, and reuse only on literal wording.
+- **M9-P3 (retrieval)** is restored as plain BM25 with BM25F selectable. The 5,000-table catalogue results are not restated for this database.
+- **The "Not kept" reasoning above belongs to v1.x.** The original database's catalogue does not fit the model's window.
+
+### The independent evaluation and the release correction (2026-12-26 and 27)
+The frozen candidate `7249200` was evaluated independently (297 live requests on 56 new sealed cases, plus offline suites and scale measurements). The result was mixed and is reported as such: fewer wrong publications and no forced SQL on non-SQL requests, equal cold accuracy, no benefit of experience references, a regression from the deterministic clause loop, and a metadata defect that made 15 of 66 verified templates unusable. A bounded correction pass followed (no new architecture): scope-aware source-column resolution and a rebuilt pack, opt-in references with a recalibrated selection policy, the clause loop off by default, an output contract for agreed specifications, required tables pinned in place, and a bare client timeout handled as a provider timeout. The corrected build is `release/correction` (`8c01879`, pack `15a41e58…`). It was then independently confirmed in a separate campaign (134 live requests on 36 new cases): 66 of 66 templates usable, a tie on strict match with fewer wrong publications, references still without a demonstrated benefit (so opt-in), and one minor contract bug, `CORR-01`, left unfixed because fixing it would change the confirmed build. See [evidence/RELEASE_CORRECTION.md](evidence/RELEASE_CORRECTION.md).
+

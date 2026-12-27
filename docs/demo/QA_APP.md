@@ -1,5 +1,8 @@
 # QueryAlchemist Phase D: governed question-answering demo
 
+> [!NOTE]
+> **Historical (v1.x).** This page describes the earlier seven-table consultant (`app/consultant_app.py`, `nl2sql/consultant/`) evaluated on a Home Credit-style synthetic sample. It is kept for the record and for reproducing v1.x results. The current system is described in [the system design](../SYSTEM_DESIGN.md).
+
 Lifecycle: question -> screen (ANSWER / ASK / DECLINE) -> multi-turn clarification -> proposed SQL -> approval -> read-only execution -> publication
 (table + SQL + provenance + optional chart) -> error recovery (retry creates a NEW run).
 

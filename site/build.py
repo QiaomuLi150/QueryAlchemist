@@ -20,7 +20,7 @@ OUT = ROOT / "_site"
 REPO = "https://github.com/QiaomuLi150/QueryAlchemist"
 SITE = "https://qiaomuli150.github.io/QueryAlchemist/"          # where the Pages workflow publishes it
 AUTHOR = ("QiaomuLi150", "https://github.com/QiaomuLi150")
-ARTICLES = ["01_inside_queryalchemist.md", "02_scaling_the_data_plane.md", "03_high_concurrency_llm_analytics.md", "04_versioned_intent_contracts.md"]
+ARTICLES = ["01_inside_queryalchemist.md", "02_enterprise_scale_knowledge_discovery.md", "03_institutional_experience_and_trusted_reuse.md", "04_governed_analytical_execution.md"]
 PAGE = {f: f.replace("_", "-").removesuffix(".md") + ".html" for f in ARTICLES}
 ACCENT = ["#257de0", "#00a37f", "#d27b00", "#c8312b"]
 MD = MarkdownIt("commonmark", {"html": True, "typographer": False}).enable("table").enable("strikethrough")
@@ -126,7 +126,7 @@ def page(title, description, image, body, canonical):
 <nav><a href="index.html">Articles</a><a href="{REPO}">GitHub</a></nav></div></header>
 {body}
 <footer class="site"><div class="bar"><p>QueryAlchemist is a research prototype evaluated on synthetic data. Every number in these articles is traced to a shipped record in the
-<a href="{REPO}/blob/main/docs/articles/EVIDENCE_TRACE.md">evidence trace</a>. Apache-2.0. Source: <a href="{REPO}/tree/main/docs/articles">docs/articles</a>.</p></div></footer>
+<a href="{REPO}/blob/main/docs/evidence/FINAL_CLAIMS.md">evidence matrix</a>. Apache-2.0. Source: <a href="{REPO}/tree/main/docs/articles">docs/articles</a>.</p></div></footer>
 </body>
 </html>
 """
@@ -169,12 +169,12 @@ def main():
 <section class="series"><h2>More in this series</h2><div class="pair">{prev_}{next_}</div></section>
 </main>"""
         (OUT / PAGE[f]).write_text(page(title, stand, f"assets/docs/articles/figures/covers/article{i + 1}_card_1200x627.png", art, PAGE[f]))
-    intro = ("Four articles on building a governed, conversational AI data consultant: what it is worth against a language model that writes SQL "
-             "directly, how its data plane scales, what concurrency means for an LLM system, and how a verified workflow can still be wrong.")
+    intro = ("Four articles on an experience-augmented, knowledge-grounded AI data consultant for consumer-credit modelling: the end-to-end design, "
+             "knowledge discovery at catalogue scale, institutional experience and trusted reuse, and governed analytical execution.")
     grid = "".join(card(i, f, meta) for i, f in enumerate(ARTICLES))
     index = f"""<main class="index">
 <p class="kicker">QueryAlchemist engineering series</p>
-<h1>Engineering a governed AI data consultant</h1>
+<h1>Engineering an experience-augmented AI data consultant</h1>
 <p class="standfirst">{intro}</p>
 <div class="grid">{grid}</div>
 </main>"""

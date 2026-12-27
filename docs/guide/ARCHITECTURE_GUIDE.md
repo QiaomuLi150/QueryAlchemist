@@ -1,5 +1,8 @@
 # Architecture guide
 
+> [!NOTE]
+> **Historical (v1.x).** This page describes the earlier seven-table consultant (`app/consultant_app.py`, `nl2sql/consultant/`) evaluated on a Home Credit-style synthetic sample. It is kept for the record and for reproducing v1.x results. The current system is described in [the system design](../SYSTEM_DESIGN.md).
+
 QueryAlchemist is an **analyst-assisted AI Data Consultant** over a relational database. This guide describes the system **as implemented** in the recommended demonstration version
 (RECOMMENDED_VERSION.md *(research archive, not in this repository)*). Where something is experimental, partial or absent, it says so. Diagrams show the actual call structure, not an aspirational one.
 Evidence for the statements about behaviour is in EVALUATION_REPORT.md *(research archive, not in this repository)*; limits are in [LIMITATIONS.md](LIMITATIONS.md) and [SECURITY.md](SECURITY.md).

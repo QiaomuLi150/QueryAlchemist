@@ -1,0 +1,39 @@
+{
+ "title": "Confirmation of the corrected candidate: 16 new SQL requests, release defaults against direct SQL (counts)",
+ "xlabel": "measure",
+ "ylabel": "count",
+ "kind": "bar",
+ "series": [
+  {
+   "label": "direct SQL",
+   "x": [
+    "strict match (of 16)",
+    "delivered (of 16)",
+    "wrong published",
+    "not delivered"
+   ],
+   "y": [
+    11,
+    16,
+    5,
+    0
+   ]
+  },
+  {
+   "label": "corrected candidate, release defaults",
+   "x": [
+    "strict match (of 16)",
+    "delivered (of 16)",
+    "wrong published",
+    "not delivered"
+   ],
+   "y": [
+    11,
+    14,
+    3,
+    2
+   ]
+  }
+ ],
+ "source": "independent confirmation of the corrected candidate 8c01879 (aggregates transcribed from its hand-off; separate from the 7249200 campaign)"
+}

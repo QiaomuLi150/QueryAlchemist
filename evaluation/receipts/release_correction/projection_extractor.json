@@ -1,0 +1,23 @@
+{
+ "statements": 10033,
+ "by_source": {
+  "A:agree": 10000,
+  "B:agree": 33
+ },
+ "reader_declines_to_name_columns": 0,
+ "differences": [],
+ "mutation_control": {
+  "contracts": 6040,
+  "own_statement_passes": 6040,
+  "missing_feature_tried": 2300,
+  "missing_feature_flagged": 2300,
+  "extra_column_tried": 2300,
+  "extra_column_flagged": 2300
+ },
+ "totals": {
+  "A": 10000,
+  "B": 33,
+  "C": 0
+ },
+ "note": "ground truth = PostgreSQL's result description; Dataset A and the development/validation splits of B and C only"
+}

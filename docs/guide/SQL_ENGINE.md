@@ -1,5 +1,8 @@
 # The governed SQL engine and its evaluation arms
 
+> [!NOTE]
+> **Historical (v1.x).** This page describes the earlier seven-table consultant (`app/consultant_app.py`, `nl2sql/consultant/`) evaluated on a Home Credit-style synthetic sample. It is kept for the record and for reproducing v1.x results. The current system is described in [the system design](../SYSTEM_DESIGN.md).
+
 *This page is the previous top-level README, kept in full. It describes the single-question governed SQL engine (`nl2sql/qa`), the evaluated arms, the offline studies and the configuration table. The recommended entry point is now the analyst-assisted consultant: see the repository [README](../../README.md).*
 
 ---

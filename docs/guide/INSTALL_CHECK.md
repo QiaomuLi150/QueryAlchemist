@@ -1,5 +1,8 @@
 # Clean-environment install check
 
+> [!NOTE]
+> **Historical (v1.x).** This page describes the earlier seven-table consultant (`app/consultant_app.py`, `nl2sql/consultant/`) evaluated on a Home Credit-style synthetic sample. It is kept for the record and for reproducing v1.x results. The current system is described in [the system design](../SYSTEM_DESIGN.md).
+
 This is a **developer check**, run by the author of the change on a development machine. Independent offline qualification of V1.2.1 later passed (register entry Q-V121); this page remains the developer's install check. The repository had no remote
 at the time, so the GitHub Actions workflow was not executed: only its YAML was parsed and its `make` commands run locally. The workflow has since run on GitHub for the published commits.
 

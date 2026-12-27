@@ -1,5 +1,8 @@
 # Known limitations
 
+> [!NOTE]
+> **Historical (v1.x).** This page describes the earlier seven-table consultant (`app/consultant_app.py`, `nl2sql/consultant/`) evaluated on a Home Credit-style synthetic sample. It is kept for the record and for reproducing v1.x results. The current system is described in [the system design](../SYSTEM_DESIGN.md).
+
 A single list of what the system does not do and what the evidence does not show. Security-specific limits are in [SECURITY.md](SECURITY.md).
 
 ## Product limitations (observed in independent controls and LIVE runs)

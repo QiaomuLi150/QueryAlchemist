@@ -12,7 +12,7 @@ The four revised articles in docs/articles/ are edited Markdown (see docs/articl
 It does NOT recompute values derived by formula in the editorial tooling (kind 'd' rows are only checked for presence in the article), and it is not an independent re-measurement: it catches drift between the articles, the trace and the shipped data, not an error in the data. Exit status 1 on any failure."""
 import csv, json, re, sys
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]; ART = ROOT / "docs" / "articles"
+ROOT = Path(__file__).resolve().parents[2]; ART = ROOT / "docs" / "articles" / "v1_3_edition"; DOC = ROOT / "docs" / "articles"     # the v1.3.0 edition this trace belongs to (historical); the trace files stay in docs/articles
 FILES = {1: "01_inside_queryalchemist.md", 2: "02_scaling_the_data_plane.md", 3: "03_high_concurrency_llm_analytics.md", 4: "04_versioned_intent_contracts.md"}
 N = json.load(open(ROOT / "evaluation" / "data" / "NUMBERS.json"))
 res = {"pass": 0, "fail": []}
@@ -46,7 +46,7 @@ for n, f in FILES.items():                                                    # 
     for link in links:
         if link.startswith(("http://", "https://", "mailto:")): continue
         ok((ART / link).exists(), f"{f}: relative link does not resolve: {link}")
-rows = list(csv.DictReader(open(ART / "EVIDENCE_TRACE_VALUES.csv", newline="")))
+rows = list(csv.DictReader(open(DOC / "EVIDENCE_TRACE_VALUES.csv", newline="")))
 for r in rows:
     n = int(r["article"]); kind = r["macro"].split(":")[0]; path = r["macro"].split(":", 1)[1]; val = r["value"]
     if kind != "code": ok(val in texts[n], f"article {n}: traced value {val!r} ({r['macro']}) does not occur in the article")                 # 2
@@ -56,12 +56,15 @@ for r in rows:
     elif kind == "x":                                                         # 4
         m = re.match(r'(.+?) \(contains "(.*)"\)$', r["source"])
         if not m: ok(False, f"article {n}: {r['macro']}: source column not in the form file (contains \"string\")"); continue
-        f = ROOT / m.group(1); ok(f.exists() and m.group(2) in f.read_text(errors="replace"), f"article {n}: {r['macro']}: {m.group(2)!r} not found in {m.group(1)}")
+        f = ROOT / m.group(1)
+        if not f.exists() and m.group(1).startswith("docs/articles/0"):                        # the v1.3.0 articles moved to v1_3_edition/ unchanged
+            f = ART / Path(m.group(1)).name
+        ok(f.exists() and m.group(2) in f.read_text(errors="replace"), f"article {n}: {r['macro']}: {m.group(2)!r} not found in {m.group(1)}")
     elif kind == "code":                                                      # 5
         f = ROOT / re.sub(r" \(.*$", "", r["source"]); ok(f.exists(), f"article {n}: code excerpt source missing: {f}")
-figs = (ART / "FIGURES.md").read_text()                                       # 6. the figure notes carry resolved text, never template placeholders
+figs = (DOC / "FIGURES.md").read_text()                                       # 6. the figure notes carry resolved text, never template placeholders
 ok("{{" not in figs, "FIGURES.md contains unresolved template placeholders: " + ", ".join(sorted(set(re.findall(r"\{\{[^}]*\}\}", figs)))[:5]))
-trace = (ART / "EVIDENCE_TRACE.md").read_text()                               # 7. the readable record states the counts of the tables it holds, and its value table is the CSV
+trace = (DOC / "EVIDENCE_TRACE.md").read_text()                               # 7. the readable record states the counts of the tables it holds, and its value table is the CSV
 part1, part2 = trace.split("## Part 2.", 1)
 claims = [x for x in part1.split("## Part 1.", 1)[1].splitlines() if x.startswith("|")][2:]
 values = [x for x in part2.splitlines() if x.startswith("|")][2:]

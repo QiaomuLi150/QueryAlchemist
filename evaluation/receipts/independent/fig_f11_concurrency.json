@@ -1,0 +1,22 @@
+{
+ "title": "Live throughput of the full system (3 points; GPU-bound; scripted infrastructure is 2.6 to 4.0 sessions/s, not plotted)",
+ "xlabel": "concurrent sessions",
+ "ylabel": "sessions per second",
+ "kind": "line",
+ "series": [
+  {
+   "label": "live full system",
+   "x": [
+    1,
+    2,
+    4
+   ],
+   "y": [
+    0.0552,
+    0.1023,
+    0.1396
+   ]
+  }
+ ],
+ "source": "independent evaluation of the frozen candidate 7249200 (aggregates transcribed from its reports; not a measurement of the corrected candidate)"
+}

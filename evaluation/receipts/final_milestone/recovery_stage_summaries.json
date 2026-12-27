@@ -1,0 +1,13 @@
+{
+ "note": "Values transcribed from the public stage records of this system on the original database; raw diagnostics are kept privately because they contain dataset text. Versioned: each value belongs to the stage named, not to the final candidate unless stated.",
+ "retrieval_recall": [
+  {"workload": "Dataset A as written\n(names its tables)", "metric": "table recall, BM25F", "value": 99.93, "stage": "Stage 1 (92f43b2)", "source": "docs/RETRIEVAL_FIRST_CONTEXT.md"},
+  {"workload": "Dataset A single-table,\nnames removed (BM25)", "metric": "table recall", "value": 93.8, "stage": "Stage 1 (92f43b2)", "source": "docs/RETRIEVAL_FIRST_CONTEXT.md"},
+  {"workload": "Dataset A single-table,\nnames removed (BM25F)", "metric": "table recall", "value": 90.1, "stage": "Stage 1 (92f43b2)", "source": "docs/RETRIEVAL_FIRST_CONTEXT.md"},
+  {"workload": "B/C first message:\nshare of required tables", "metric": "share", "value": 74.7, "stage": "Stage 1 (92f43b2)", "source": "docs/RETRIEVAL_FIRST_CONTEXT.md"},
+  {"workload": "B/C first message:\nall required tables", "metric": "share of scenarios", "value": 41.4, "stage": "Stage 1 (92f43b2)", "source": "docs/RETRIEVAL_FIRST_CONTEXT.md"},
+  {"workload": "live, 22 scenarios:\nall required tables", "metric": "share of scenarios", "value": 27.3, "stage": "Stage 3A (c5a41ff)", "source": "docs/LIVE_QUALIFICATION_STAGE3A.md"}
+ ],
+ "insufficiency_flag": {"precision": 55.6, "recall": 52.9, "loop_all_found": 40.0, "single_all_found": 41.1, "stage": "Stage 2 (8378677)", "source": "docs/CONSULTATION.md"},
+ "context_cost": {"budget_tokens": 4000, "full_catalogue_tokens": 26660, "stage": "Stage 1 (92f43b2)", "source": "docs/RETRIEVAL_FIRST_CONTEXT.md"}
+}

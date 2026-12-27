@@ -1,0 +1,172 @@
+{
+ "source": "Independent confirmation of the corrected candidate 8c01879: aggregates transcribed from the evaluator's publication-safe hand-off (schema p-conf-aggregates-v1, SHA-256 4180a0b735598701834ea624db5c554a6222102219218f983214bc9af9326a5e), not recomputed. Never pooled with the 7249200 campaign.",
+ "candidate": {
+  "commit": "8c01879ce5311e6ede85e624da4b9d4c57e37b46",
+  "tree": "faa8cfb788b781cf6b41d182942b89073dcd46e7",
+  "pack_sha256": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+  "defaults": {
+   "references": false,
+   "executable": true,
+   "reference_policy": "release_correction_v1",
+   "clause_decomposition": false,
+   "output_contract": true,
+   "deadline_s": 240,
+   "max_calls": 4,
+   "max_retrievals": 6,
+   "max_repairs": 1
+  }
+ },
+ "environment": {
+  "model": "edumas-qwen38-bf16 (Qwen3.8-27B BF16)",
+  "server": "vLLM 16384 ctx, --max-num-seqs 4, --enable-prefix-caching, temperature=0, enable_thinking=false, strict json_schema"
+ },
+ "resources": {
+  "calls": 134,
+  "ok": 134,
+  "timeouts": 0,
+  "errors": 0,
+  "unknown_usage": 0,
+  "prompt_tokens": 361044,
+  "completion_tokens": 44304,
+  "latency_s": {
+   "min": 5.66,
+   "p50": 20.14,
+   "p95": 70.08,
+   "max": 116.54,
+   "mean": 27.86
+  },
+  "cap_calls": 190
+ },
+ "P-CONF-A": {
+  "name": "template eligibility and reuse",
+  "n": 66,
+  "n_unit": "shipped templates offline; 7 live cases",
+  "metrics": {
+   "offline_eligible": "66/66",
+   "offline_pg_ok": "66/66",
+   "restored_after_template_metadata_defect": "15/15",
+   "byte_identical_rebuild": true,
+   "l2_numeric": "6/6",
+   "l2_categorical": "7/7",
+   "domain_rejected": "26/26",
+   "near_miss_rejected": "19/19",
+   "paraphrase_hits": "0/19",
+   "revoked_table_col_stale_digests_rejected": "5/5 each",
+   "admission_write_blocked": true,
+   "live_5_restored_families": "5/5 L1 hits, 1 call each (8.9-14.0s), fresh approval, exact PG match",
+   "live_l2_num": "1/1 L2 hit, 1 call (9.2s), exact PG match",
+   "live_near_miss": "0/1 false reuse (2 calls)",
+   "cold_unseen_f2_reuse_hits": "0/16"
+  }
+ },
+ "P-CONF-B": {
+  "name": "references enabled against disabled, and compact pack against raw Q&A",
+  "n": 12,
+  "n_unit": "new cases (6 for the raw Q&A comparison)",
+  "metrics": {
+   "population": "12 new K2 cases (6 recipe, 2 ref_pattern, 2 novel_combo, 2 misleading), exec_reuse=OFF verified 0 violations",
+   "policy": "release_correction_v1",
+   "offline_uncovered_leaks": "0/5 (down from 5/6 on 7249200c)",
+   "live_misleading_irrelevant_leaks": "0/2 (ret=[] both)",
+   "live_novel_combo_recipe_leaks": "0/2 (1 pattern hit @ 18.14)",
+   "live_relevant_recipe_retrieved": "5/6 exact, 1/6 wrong neighbor",
+   "live_ref_pattern_exact": "1/2 exact (+1 alt pattern + recipe)",
+   "calls_b3r_vs_b3er": "14 vs 15",
+   "prompt_tokens_b3r_vs_b3er": "47931 vs 56103 (+17.1%)",
+   "completion_tokens_b3r_vs_b3er": "7120 vs 7963 (+11.8%)",
+   "downstream_sql_match": "0/2 vs 0/2",
+   "exp_d_rawqa_vs_compact_n6.rawqa.calls": 10,
+   "exp_d_rawqa_vs_compact_n6.rawqa.prompt_tokens": 37443,
+   "exp_d_rawqa_vs_compact_n6.rawqa.completion_tokens": 3325,
+   "exp_d_rawqa_vs_compact_n6.rawqa.sql_match": "0/2",
+   "exp_d_rawqa_vs_compact_n6.rawqa.off_domain_noise": "injected",
+   "exp_d_rawqa_vs_compact_n6.compact.calls": 9,
+   "exp_d_rawqa_vs_compact_n6.compact.prompt_tokens": 35747,
+   "exp_d_rawqa_vs_compact_n6.compact.completion_tokens": 3414,
+   "exp_d_rawqa_vs_compact_n6.compact.sql_match": "0/2",
+   "exp_d_rawqa_vs_compact_n6.compact.off_domain_noise": "0 (ret=[])"
+  },
+  "notes": "keep references=False (opt-in) by default"
+ },
+ "P-CONF-C": {
+  "name": "extraction, projection and multi-turn consultation",
+  "n": 24,
+  "n_unit": "new cases (16 extraction, 8 multi-turn)",
+  "metrics": {
+   "exp_a_f2_16_b1_vs_b4r.B1.match": "11/16",
+   "exp_a_f2_16_b1_vs_b4r.B1.ci95": [
+    0.444,
+    0.8584
+   ],
+   "exp_a_f2_16_b1_vs_b4r.B1.delivered": "16/16",
+   "exp_a_f2_16_b1_vs_b4r.B1.wrong_pub": 5,
+   "exp_a_f2_16_b1_vs_b4r.B1.calls": 16,
+   "exp_a_f2_16_b1_vs_b4r.B1.prompt_tokens": 25646,
+   "exp_a_f2_16_b1_vs_b4r.B1.completion_tokens": 3573,
+   "exp_a_f2_16_b1_vs_b4r.B4-R.match": "11/16",
+   "exp_a_f2_16_b1_vs_b4r.B4-R.ci95": [
+    0.444,
+    0.8584
+   ],
+   "exp_a_f2_16_b1_vs_b4r.B4-R.delivered": "14/16",
+   "exp_a_f2_16_b1_vs_b4r.B4-R.cond_correct": "11/14 (78.6%)",
+   "exp_a_f2_16_b1_vs_b4r.B4-R.wrong_pub": 3,
+   "exp_a_f2_16_b1_vs_b4r.B4-R.non_delivery": 2,
+   "exp_a_f2_16_b1_vs_b4r.B4-R.unnec_clarif": 0,
+   "exp_a_f2_16_b1_vs_b4r.B4-R.calls": 30,
+   "exp_a_f2_16_b1_vs_b4r.B4-R.prompt_tokens": 80519,
+   "exp_a_f2_16_b1_vs_b4r.B4-R.completion_tokens": 9488,
+   "exp_a_f2_16_b1_vs_b4r.paired_mcnemar.B4R_only": 3,
+   "exp_a_f2_16_b1_vs_b4r.paired_mcnemar.B1_only": 3,
+   "exp_a_f2_16_b1_vs_b4r.paired_mcnemar.exact_p": 1.0,
+   "exp_b_p2_8_b1chat_vs_b3r.sql_eligible_4.B1-CHAT": "2/4",
+   "exp_b_p2_8_b1chat_vs_b3r.sql_eligible_4.B3-R": "3/4",
+   "exp_b_p2_8_b1chat_vs_b3r.forced_sql_on_4_non_sql.B1-CHAT": "1/4",
+   "exp_b_p2_8_b1chat_vs_b3r.forced_sql_on_4_non_sql.B3-R": "0/4",
+   "exp_b_p2_8_b1chat_vs_b3r.governed_profiling_on_2_degenerate_traps.B1-CHAT": "0/2",
+   "exp_b_p2_8_b1chat_vs_b3r.governed_profiling_on_2_degenerate_traps.B3-R": "2/2",
+   "exp_b_p2_8_b1chat_vs_b3r.revision_invalidation.B3-R": "2/2 v1 invalidated & v2 exact match",
+   "exp_b_p2_8_b1chat_vs_b3r.calls_b1c_vs_b3r": "12 vs 20",
+   "exp_b_p2_8_b1chat_vs_b3r.prompt_tokens_b1c_vs_b3r": "22218 vs 53589"
+  },
+  "notes": "Finding CORR-01 (minor): the output contract asks for a key column twice when the model lists it among the features; observed twice live, each a strict shape mismatch."
+ },
+ "P-CONF-D": {
+  "name": "retrieval and strict relationship diagnostic",
+  "n": 6,
+  "n_unit": "relationship-critical cases",
+  "metrics": {
+   "clause_decomposition_default": false,
+   "pinning_regression_previously_refused_case": "fixed prior context_budget stop (exec=True, 100/100 rows)",
+   "exp_e_strict_kg_n6.G0_strict_no_fk_8c01879c.match": "1/6",
+   "exp_e_strict_kg_n6.G0_strict_no_fk_8c01879c.prompt_tokens": 8928,
+   "exp_e_strict_kg_n6.G1_block_only_7249200c.match": "1/6",
+   "exp_e_strict_kg_n6.G1_block_only_7249200c.prompt_tokens": 9439,
+   "exp_e_strict_kg_n6.G2_full_pack_7249200c.match": "1/6",
+   "exp_e_strict_kg_n6.G2_full_pack_7249200c.prompt_tokens": 12795,
+   "exp_e_strict_kg_n6.context_parity": "byte-identical retrieve(prompt) with empty must_include"
+  }
+ },
+ "P-CONF-E": {
+  "name": "reliability",
+  "n": 91,
+  "n_unit": "targeted tests (plus the full-suite receipt)",
+  "metrics": {
+   "bare_TimeoutError_handled": true,
+   "deadline_0_35s_abort_s": 0.351,
+   "late_reply_discarded": true,
+   "authorization_probe_check": "sql_sub=False, qual_leak=False",
+   "targeted_pytest_8c01879c": "91 passed in 65.70s",
+   "full_suite_receipt_8c01879c": "2186 passed, 3 skipped, 1 xfailed in 957.18s"
+  }
+ },
+ "finding_corr_01": {
+  "id": "CORR-01",
+  "severity": "minor",
+  "location": "nl2sql/consultation/contract.py, OutputContract.from_spec",
+  "summary": "keys and features are de-duplicated separately, so a key column also listed as a feature is requested twice",
+  "observed": "twice in the live confirmation (100 of 100 rows and 27 of 27 rows), each failing a strict shape comparison",
+  "fix_proposed_by_evaluator": "feats = tuple(f for f in feats if f not in keys) (not applied: it would change the frozen runtime)"
+ },
+ "separate_original_campaign": "7249200: 297 of 800 calls, all ok (independent_aggregates_7249200.json)"
+}

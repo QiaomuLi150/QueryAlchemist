@@ -1,0 +1,68 @@
+{
+ "split": "development only (exposed)",
+ "budget_tokens": 4000,
+ "legacy": {
+  "scenarios": 350,
+  "with_a_required_table_missing": 8,
+  "of_which_it_had_been_in_the_base_pack": 8,
+  "packs_over_the_nominal_budget": 3,
+  "tokens_mean": 3669,
+  "tokens_max": 4212,
+  "missing_ids": [
+   "B-0065",
+   "B-0078",
+   "B-0274",
+   "B-0299",
+   "C-0179",
+   "C-0180",
+   "C-0218",
+   "C-0220"
+  ]
+ },
+ "current": {
+  "scenarios": 350,
+  "with_a_required_table_missing": 0,
+  "of_which_it_had_been_in_the_base_pack": 0,
+  "packs_over_the_nominal_budget": 7,
+  "tokens_mean": 3681,
+  "tokens_max": 4450,
+  "missing_ids": []
+ },
+ "current_over_budget_detail": [
+  {
+   "id": "B-0031",
+   "tokens": 4145,
+   "required": 6
+  },
+  {
+   "id": "B-0065",
+   "tokens": 4269,
+   "required": 4
+  },
+  {
+   "id": "B-0166",
+   "tokens": 4364,
+   "required": 7
+  },
+  {
+   "id": "B-0169",
+   "tokens": 4035,
+   "required": 6
+  },
+  {
+   "id": "B-0301",
+   "tokens": 4450,
+   "required": 5
+  },
+  {
+   "id": "C-0082",
+   "tokens": 4279,
+   "required": 6
+  },
+  {
+   "id": "C-0177",
+   "tokens": 4144,
+   "required": 6
+  }
+ ]
+}

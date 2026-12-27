@@ -1,0 +1,22 @@
+{
+ "title": "Strict relationship diagnostic (6 cases, 1 solved in every arm): prompt tokens by context variant",
+ "xlabel": "context variant (build that produced it)",
+ "ylabel": "prompt tokens, 6 cases",
+ "kind": "bar",
+ "series": [
+  {
+   "label": "prompt tokens",
+   "x": [
+    "no foreign-key text (corrected)",
+    "block removed (first candidate)",
+    "full pack (first candidate)"
+   ],
+   "y": [
+    8928,
+    9439,
+    12795
+   ]
+  }
+ ],
+ "source": "independent confirmation of the corrected candidate 8c01879 (aggregates transcribed from its hand-off; separate from the 7249200 campaign); the last two arms were reused from the 7249200 campaign"
+}

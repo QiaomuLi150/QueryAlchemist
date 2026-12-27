@@ -1,0 +1,21 @@
+{
+ "figures": [
+  "fig_f1_architecture",
+  "fig_f2_consultation_sequence",
+  "fig_f3_knowledge_compression",
+  "fig_f4_retrieval_context_cost",
+  "fig_f5b_recipe_offer_rule",
+  "fig_f6_experience_by_stratum",
+  "fig_f7_mutant_detection",
+  "fig_f8_verified_reuse",
+  "fig_f5_kg_ablation",
+  "fig_f9_metadata_scaling",
+  "fig_f10_database_scaling",
+  "fig_f11_concurrency",
+  "fig_f12_quality_cost_latency",
+  "fig_f6b_experience_in_coverage",
+  "fig_f13_confirmation_extraction",
+  "fig_f14_confirmation_strict_kg"
+ ],
+ "pending_are_placeholders": true
+}

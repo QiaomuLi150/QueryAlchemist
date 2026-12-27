@@ -10,3 +10,6 @@ tokenizers==0.22.2
 cairosvg==2.9.1
 cairocffi==1.7.1
 pillow==13.0.0
+# Final-candidate figures (evaluation/tools/make_final_figures.py) and the article site check (site/build.py).
+matplotlib>=3.5
+markdown-it-py==4.4.0

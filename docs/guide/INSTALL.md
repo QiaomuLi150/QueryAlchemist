@@ -1,5 +1,8 @@
 # Installation and quick start
 
+> [!NOTE]
+> **Historical (v1.x).** This page describes the earlier seven-table consultant (`app/consultant_app.py`, `nl2sql/consultant/`) evaluated on a Home Credit-style synthetic sample. It is kept for the record and for reproducing v1.x results. The current system is described in [the system design](../SYSTEM_DESIGN.md).
+
 Three configurations (see RECOMMENDED_VERSION.md *(research archive, not in this repository)*). Start with the first; it needs nothing but Python.
 
 ## Supported environment

@@ -1,10 +1,14 @@
 <sub>QUERYALCHEMIST ENGINEERING SERIES · PART 4 OF 4</sub>
 
+> [!WARNING]
+> **Historical edition (v1.3.0, 2026-12-25).** This article describes the earlier seven-table consultant evaluated on a Home Credit-style synthetic sample. Its measurements belong to that version and are not evidence about the current system. The current series is in [the articles index](../README.md).
+
+
 # When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts
 
 *How can a structured, authorized and computationally verified LLM workflow still produce the wrong result? A recorded failure, a ladder of five correctness questions, and what a contract between interpretation and execution can and cannot check.*
 
-<sub>**[Read on the web](https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html)** · About 19 min read · [All articles](README.md) · [Evidence trace](EVIDENCE_TRACE.md) · [Figure notes](FIGURES.md)</sub>
+<sub>**[Read on the web](https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html)** · About 19 min read · [All articles](../README.md) · [Evidence trace](../EVIDENCE_TRACE.md) · [Figure notes](../FIGURES.md)</sub>
 
 <table><tr><td>
 
@@ -46,7 +50,7 @@ Three words have to be kept apart from here on. **Verified** means the delivered
 
 ## Five questions, one ladder
 
-<p align="center"><img src="figures/article4/a4_five_layers.png" alt="Five layers of correctness and what checks each"></p>
+<p align="center"><img src="../figures/article4/a4_five_layers.png" alt="Five layers of correctness and what checks each"></p>
 
 **Figure 1. Five questions that are not the same question.** *Observed real-model failure, from the sealed per-run record.* Layers 3, 4 and 5 reported success against a plan whose operator contradicted the request; nothing deterministic compared the operation the request names with the operator in the plan. Conditions: the sealed record of EP1-D02, arm A0 (governed application, attempt 2). Tested range: one consultation. The figure's layers are numbered by position in the pipeline; the table below orders the same five questions as rungs of a ladder.
 
@@ -64,7 +68,7 @@ Rungs 1 to 3 are deterministic and each is tested; all three check *against rung
 
 ## The recorded trace
 
-<p align="center"><img src="figures/article4/a4_failure_trace.png" alt="Trace of the failed consultation from request to published dataset"></p>
+<p align="center"><img src="../figures/article4/a4_failure_trace.png" alt="Trace of the failed consultation from request to published dataset"></p>
 
 **Figure 2. A ratio that became a product: the recorded trace.** *Observed real-model failure, from the sealed per-run record.* The plan recorded combine: product beside a definition saying 'divided by'; the plan text shown said 'times'; the SQL multiplied; 13 of 13 checks passed; 3,994 rows were published. Conditions: one live consultation of the paired evaluation, governed application, scripted analyst. Unit: one consultation. Tested range: one consultation (observed failure).
 
@@ -116,7 +120,7 @@ That is a *representation gap*, and it produced a silent substitution: the neare
 
 Each of the two independent workloads contains exactly one request for a per-row quotient of two columns, and every application run on such a request published a wrong dataset. That is two requests, not a frequency, and the table is a taxonomy drawn from small, partly development-exposed runs, not a rate. The defect also did not move with concurrency: in the live replay with 1, 4 and 8 consultations in flight it was an incorrect publication at every level, the only one of its kind.
 
-<p align="center"><img src="figures/article4/a4_fig9_outcomes.png" alt="Outcome of each consultation at 1, 4 and 8 in flight" width="353"></p>
+<p align="center"><img src="../figures/article4/a4_fig9_outcomes.png" alt="Outcome of each consultation at 1, 4 and 8 in flight" width="353"></p>
 
 **Figure 3. One consultation fails at every concurrency level.** *Live end-to-end workflows.* Consultation D02 is an incorrect publication at all three levels; 19 of 20 consultations have the same outcome class at all levels (the grid is panel C of the repository figure for this replay; panels A and B, throughput and call latency, are in Article 3). Conditions: live replay of the same 20 supported consultations, frozen application, one run per consultation and level. Unit: outcome per consultation and level. Tested range: 1, 4 and 8 consultations in flight.
 
@@ -131,7 +135,7 @@ Conversational text-to-SQL work tracks state across turns, for example with a ta
 
 The design response to *drift* (a later message silently replacing an earlier one) and *stale approval* (a statement approved for requirements that have since changed) is a versioned contract. It is implemented in V1.2.1 and asserted by regression tests.
 
-<p align="center"><img src="figures/article4/a4_versions.png" alt="Plan version, confirmed intent version and approval"></p>
+<p align="center"><img src="../figures/article4/a4_versions.png" alt="Plan version, confirmed intent version and approval"></p>
 
 **Figure 4. Two version counters: only the analyst moves intent.** *Design diagram: no measurement.* A model turn can propose a revision but never confirm one; an approval is valid for one intent version and one exact statement. Conditions: design as implemented in V1.2.1.
 
@@ -150,12 +154,12 @@ Regression tests in the repository assert these behaviours, among them that the 
 
 Two scripted screens show the visible side of this. The analyst changes a confirmed period while a statement waits for approval; the plan is rebuilt and the changed item is held because it now contradicts the analyst's words, and the earlier statement and its Approve button are gone.
 
-<p align="center"><img src="figures/article4/shot_b05_plan_after_parameter_change.png" alt="Screenshot: the plan after a changed parameter, with the changed item held"></p>
+<p align="center"><img src="../figures/article4/shot_b05_plan_after_parameter_change.png" alt="Screenshot: the plan after a changed parameter, with the changed item held"></p>
 
 **Figure 5. A changed parameter: the plan is rebuilt and the item is held.** *Scripted model, synthetic data, real application screen.* The changed item is marked not implemented because it contradicts the analyst's own words (the right-hand column of the table is cut off by the crop of the screen). Conditions: (Journey B).
 
 
-<p align="center"><img src="figures/article4/shot_b05_no_approval_offered.png" alt="Screenshot: no approval offered after the change"></p>
+<p align="center"><img src="../figures/article4/shot_b05_no_approval_offered.png" alt="Screenshot: no approval offered after the change"></p>
 
 **Figure 6. No approval is offered for the earlier statement.** *Scripted model, synthetic data, real application screen.* The earlier statement and its Approve button are gone and the earlier statement did not run (analytical source reads: 0). Conditions: scripted model, synthetic data (Journey B).
 
@@ -182,7 +186,7 @@ Two scripted screens show the visible side of this. The analyst changes a confir
 
 The next screen is not an observed failure. A scripted model was told to attach the analyst's genuine words, "the income", to a column whose source is the credit amount. The quotation is genuine, so the plan is not held, the statement runs, and the page reports 12 of 12 checks passed. Against an independent oracle for the original request, 3,299 of 3,300 rows differ. It illustrates a failure class and cannot be read as a rate.
 
-<p align="center"><img src="figures/article4/shot_c03_published_but_wrong.png" alt="Screenshot: 12 of 12 checks passed and the dataset published"></p>
+<p align="center"><img src="../figures/article4/shot_c03_published_but_wrong.png" alt="Screenshot: 12 of 12 checks passed and the dataset published"></p>
 
 **Figure 7. Staged illustration: verified and published, and wrong.** *Staged failure illustration.* The page reports 12 of 12 checks passed and the caveat that the checks do not show the definitions match what was meant; against an independent oracle 3,299 of 3,300 rows differ. Conditions: scripted model told to propose the wrong source (a staged failure). Unit: 3,300 rows.
 
@@ -257,9 +261,9 @@ Internals are described from code and traces. The failure gallery comes from sma
 
 <table>
 <tr>
-<td width="50%" valign="top"><sub>← PREVIOUS</sub><br><a href="https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html"><img src="figures/covers/article3_card_1200x627.png" alt="Part 3: Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery" width="100%"></a></td>
+<td width="50%" valign="top"><sub>← PREVIOUS</sub><br><a href="https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html"><img src="../figures/covers/article3_card_1200x627.png" alt="Part 3: Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery" width="100%"></a></td>
 <td width="50%"></td>
 </tr>
 </table>
 
-<sub>QueryAlchemist engineering series · [All articles](README.md) · Every result in this article is traced to a shipped record in [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md); figure conditions are in [FIGURES.md](FIGURES.md).</sub>
+<sub>QueryAlchemist engineering series · [All articles](../README.md) · Every result in this article is traced to a shipped record in [EVIDENCE_TRACE.md](../EVIDENCE_TRACE.md); figure conditions are in [FIGURES.md](../FIGURES.md).</sub>

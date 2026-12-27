@@ -125,7 +125,7 @@ class Canon(BaseModel):
 # ------------------------------------------------------------------ catalogue view (authorized only)
 class View:
     """Authorized metadata: {table: {"primary_key": [...], "foreign_keys": [...], "columns": [{"name","data_type"}]}}
-    plus optional authorized categorical values {column_id: [values]} (ATG / bounded catalogue reads)."""
+    plus optional authorized categorical values {column_id: [values]} (independent review finding / bounded catalogue reads)."""
 
     def __init__(self, tables: dict, categories: dict | None = None, aliases: dict | None = None, identity: dict | None = None):
         self.tables, self.categories = tables, categories or {}
@@ -895,7 +895,7 @@ def _reconcile_literal(c: Canon, col: str, v: str, req: str, view: View, scope) 
 
 def _ground_aliases(c: Canon, req: str, view: View, base: str, plan: dict, need, Q) -> None:
     """Verified business aliases ("credit cards" -> credit_products.product_type = 'Credit Card'), bound only against the
-    authorized catalogue, the trusted service identity and the revision the plan was approved against (ATG 0945b69)."""
+    authorized catalogue, the trusted service identity and the revision the plan was approved against (independent review finding, evidence 0945b69)."""
     if not view.aliases or not view.identity:
         return
     from .canonical_grounding import resolve_categorical_value
@@ -1325,7 +1325,7 @@ def _canonicalize_inner(plan: dict, view: View, ledger: "Ledger | None" = None) 
         t = col.rpartition(".")[0]
         for v in values:
             if isinstance(v, str) and len(v) > 2 and f" {v.lower()} " in lowered:
-                g = ground_value(v, view, [base] + [e.related_table for e in c.existence])   # ATG: authorized, visible, unambiguous
+                g = ground_value(v, view, [base] + [e.related_table for e in c.existence])   # independent review finding: authorized, visible, unambiguous
                 if g["status"] == "AMBIGUOUS_MATCH":
                     r = need("category", v); r.status = "ambiguous"
                     Q.append(f"'{v}' matches several stored values: " + ", ".join(f"{x['column']} = {x['value']!r}" for x in g["candidates"][:4]) + ". Which one?")
@@ -1766,7 +1766,7 @@ def value_polarity(req: str, term: str):
 
 
 def ground_value(term: str, view: View, scope_tables) -> dict:
-    """ATG resolver over authorized, visible stored values (+ ATG's verified aliases). Never invents a mapping."""
+    """Resolver over authorized, visible stored values (+ the verified aliases from the independent review). Never invents a mapping."""
     from .canonical_grounding import VERIFIED_CREDIT_ALIASES, resolve_categorical_value
     tabs = {t: view.tables[t] for t in scope_tables if t in view.tables}
     cats = {k: v for k, v in view.categories.items() if k.rpartition(".")[0] in tabs}
@@ -1775,7 +1775,7 @@ def ground_value(term: str, view: View, scope_tables) -> dict:
 
 
 def _ground_uncovered(c: Canon, phrases: list[str], view: View, need, Q) -> list[str]:
-    """Bind uncovered phrases that ATG resolves to exactly one authorized stored value in scope; return the rest."""
+    """Bind uncovered phrases that the resolver resolves to exactly one authorized stored value in scope; return the rest."""
     scope = [c.entity] + [e.related_table for e in c.existence]
     # tables reachable from the entity through ONE many-to-one FK chain (each entity row has at most one row there): a stored
     # value stated in the request may filter through them without changing the counted rows' grain

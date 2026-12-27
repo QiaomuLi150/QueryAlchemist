@@ -1,0 +1,362 @@
+{
+ "material": {
+  "recipe_test_messages": 245,
+  "recipes_built_from_half_of_each_topic": 28,
+  "playbook_types": 12,
+  "pattern_questions": 765,
+  "controls": 12,
+  "note": "all material is exposed construction material (development and validation splits); nothing reserved is read"
+ },
+ "results": [
+  {
+   "policy": "frozen_7249200",
+   "recipe": {
+    "messages": 245,
+    "covered_offered_own": 217,
+    "coverage": 0.886,
+    "abstained": 28,
+    "abstention_rate": 0.114,
+    "misdirected_to_other_topic_when_own_exists": 0,
+    "misdirection_rate": 0.0,
+    "precision_when_offered": 1.0,
+    "uncovered_false_offer": 24,
+    "uncovered_false_offer_rate": 0.098,
+    "tokens_mean": 414.0,
+    "latency_ms_p50": 2.67,
+    "latency_ms_p95": 2.83
+   },
+   "recipe_paraphrase": {
+    "requests": 20,
+    "offered_own": 11,
+    "coverage": 0.55,
+    "withheld": 8,
+    "offered_other_topic": 1,
+    "uncovered_false_offer": 2
+   },
+   "playbook": {
+    "messages": 490,
+    "offered": 486,
+    "correct": 334,
+    "precision_when_offered": 0.687,
+    "coverage": 0.682,
+    "abstention_rate": 0.008,
+    "tokens_mean": 196.6,
+    "latency_ms_p50": 0.38,
+    "latency_ms_p95": 0.69
+   },
+   "pattern": {
+    "questions": 765,
+    "offered": 759,
+    "correct_family": 722,
+    "precision_when_offered": 0.951,
+    "coverage": 0.944,
+    "abstention_rate": 0.008,
+    "tokens_mean": 109.2,
+    "latency_ms_p95": 2.27
+   },
+   "off_domain_controls": {
+    "requests": 12,
+    "with_any_offer": 12,
+    "with_playbook": 12,
+    "with_recipe": 0,
+    "with_pattern": 1,
+    "detail": [
+     {
+      "message": "Analyze and predict customer churn for our streaming subscriptions across regions.",
+      "offered": [
+       {
+        "id": "KE-C-database_capability_questions",
+        "kind": "playbook",
+        "score": 15.735,
+        "terms": [
+         "across",
+         "analyze",
+         "for",
+         "our"
+        ]
+       }
+      ]
+     },
+     {
+      "message": "Help me forecast weekly demand for each warehouse across all product categories.",
+      "offered": [
+       {
+        "id": "KE-C-corrections_and_revisions",
+        "kind": "playbook",
+        "score": 6.955,
+        "terms": [
+         "across",
+         "for",
+         "product"
+        ]
+       }
+      ]
+     },
+     {
+      "message": "Build a dataset to predict equipment failure for each turbine in the wind farm.",
+      "offered": [
+       {
+        "id": "KE-C-missing_target_definition",
+        "kind": "playbook",
+        "score": 8.611,
+        "terms": [
+         "a",
+         "for",
+         "predict",
+         "the"
+        ]
+       }
+      ]
+     },
+     {
+      "message": "I want to analyze employee attrition across departments and predict who will leave.",
+      "offered": [
+       {
+        "id": "KE-C-database_capability_questions",
+        "kind": "playbook",
+        "score": 7.873,
+        "terms": [
+         "across",
+         "analyze"
+        ]
+       }
+      ]
+     },
+     {
+      "message": "Create a model dataset for predicting patient readmission across hospitals.",
+      "offered": [
+       {
+        "id": "KE-A-model_population_feature-77d7d8",
+        "kind": "pattern",
+        "score": 16.847,
+        "terms": [
+         "a",
+         "across",
+         "create",
+         "for",
+         "model"
+        ]
+       },
+       {
+        "id": "KE-C-missing_target_definition",
+        "kind": "playbook",
+        "score": 6.763,
+        "terms": [
+         "a",
+         "across",
+         "for",
+         "model"
+        ]
+       }
+      ]
+     },
+     {
+      "message": "Analyze website conversion for each campaign and predict next month's sign-ups.",
+      "offered": [
+       {
+        "id": "KE-C-database_capability_questions",
+        "kind": "playbook",
+        "score": 7.862,
+        "terms": [
+         "analyze",
+         "for"
+        ]
+       }
+      ]
+     },
+     {
+      "message": "We need to predict crop yield per field across seasons.",
+      "offered": [
+       {
+        "id": "KE-C-missing_target_definition",
+        "kind": "playbook",
+        "score": 7.873,
+        "terms": [
+         "across",
+         "predict"
+        ]
+       }
+      ]
+     },
+     {
+      "message": "Compare delivery times across carriers and predict late shipments.",
+      "offered": [
+       {
+        "id": "KE-C-compare_analytical_approaches",
+        "kind": "playbook",
+        "score": 8.664,
+        "terms": [
+         "across",
+         "compare"
+        ]
+       }
+      ]
+     },
+     {
+      "message": "Analyze energy consumption per household and predict peak load.",
+      "offered": [
+       {
+        "id": "KE-C-database_capability_questions",
+        "kind": "playbook",
+        "score": 7.16,
+        "terms": [
+         "analyze"
+        ]
+       }
+      ]
+     },
+     {
+      "message": "Build features for predicting student dropout across schools.",
+      "offered": [
+       {
+        "id": "KE-C-feature_and_data_source_exploration",
+        "kind": "playbook",
+        "score": 9.07,
+        "terms": [
+         "across",
+         "feature",
+         "features",
+         "for"
+        ]
+       }
+      ]
+     },
+     {
+      "message": "Predict ticket resolution time for each support agent across queues.",
+      "offered": [
+       {
+        "id": "KE-C-missing_target_definition",
+        "kind": "playbook",
+        "score": 8.574,
+        "terms": [
+         "across",
+         "for",
+         "predict"
+        ]
+       }
+      ]
+     },
+     {
+      "message": "Analyze and compare sales across stores for each quarter.",
+      "offered": [
+       {
+        "id": "KE-C-compare_analytical_approaches",
+        "kind": "playbook",
+        "score": 9.712,
+        "terms": [
+         "across",
+         "compare",
+         "for"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "policy": "selected",
+   "recipe": {
+    "messages": 245,
+    "covered_offered_own": 207,
+    "coverage": 0.845,
+    "abstained": 38,
+    "abstention_rate": 0.155,
+    "misdirected_to_other_topic_when_own_exists": 0,
+    "misdirection_rate": 0.0,
+    "precision_when_offered": 1.0,
+    "uncovered_false_offer": 22,
+    "uncovered_false_offer_rate": 0.09,
+    "tokens_mean": 414.6,
+    "latency_ms_p50": 0.29,
+    "latency_ms_p95": 0.59
+   },
+   "recipe_paraphrase": {
+    "requests": 20,
+    "offered_own": 12,
+    "coverage": 0.6,
+    "withheld": 8,
+    "offered_other_topic": 0,
+    "uncovered_false_offer": 1
+   },
+   "playbook": {
+    "messages": 490,
+    "offered": 332,
+    "correct": 302,
+    "precision_when_offered": 0.91,
+    "coverage": 0.616,
+    "abstention_rate": 0.322,
+    "tokens_mean": 195,
+    "latency_ms_p50": 0.12,
+    "latency_ms_p95": 0.19
+   },
+   "pattern": {
+    "questions": 765,
+    "offered": 704,
+    "correct_family": 682,
+    "precision_when_offered": 0.969,
+    "coverage": 0.892,
+    "abstention_rate": 0.08,
+    "tokens_mean": 112.3,
+    "latency_ms_p95": 0.81
+   },
+   "off_domain_controls": {
+    "requests": 12,
+    "with_any_offer": 0,
+    "with_playbook": 0,
+    "with_recipe": 0,
+    "with_pattern": 0,
+    "detail": [
+     {
+      "message": "Analyze and predict customer churn for our streaming subscriptions across regions.",
+      "offered": []
+     },
+     {
+      "message": "Help me forecast weekly demand for each warehouse across all product categories.",
+      "offered": []
+     },
+     {
+      "message": "Build a dataset to predict equipment failure for each turbine in the wind farm.",
+      "offered": []
+     },
+     {
+      "message": "I want to analyze employee attrition across departments and predict who will leave.",
+      "offered": []
+     },
+     {
+      "message": "Create a model dataset for predicting patient readmission across hospitals.",
+      "offered": []
+     },
+     {
+      "message": "Analyze website conversion for each campaign and predict next month's sign-ups.",
+      "offered": []
+     },
+     {
+      "message": "We need to predict crop yield per field across seasons.",
+      "offered": []
+     },
+     {
+      "message": "Compare delivery times across carriers and predict late shipments.",
+      "offered": []
+     },
+     {
+      "message": "Analyze energy consumption per household and predict peak load.",
+      "offered": []
+     },
+     {
+      "message": "Build features for predicting student dropout across schools.",
+      "offered": []
+     },
+     {
+      "message": "Predict ticket resolution time for each support agent across queues.",
+      "offered": []
+     },
+     {
+      "message": "Analyze and compare sales across stores for each quarter.",
+      "offered": []
+     }
+    ]
+   }
+  }
+ ]
+}

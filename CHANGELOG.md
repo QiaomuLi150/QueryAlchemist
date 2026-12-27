@@ -2,6 +2,35 @@
 
 Each entry is the text of its GitHub release. The v1.3.0 text is also kept on its own in [`docs/release/RELEASE_NOTES_v1.3.0.md`](docs/release/RELEASE_NOTES_v1.3.0.md), ready to paste into the release page.
 
+## Unreleased: 2.0.0 candidate (not tagged; independent confirmation of the corrected build complete; awaiting owner approval)
+
+A different system from 1.x: the target is the original synthetic 100-table consumer-credit database, and the product is an experience-augmented, knowledge-grounded AI data consultant. Two builds matter: `7249200` (pack `3ca039c9…`) was independently evaluated; the corrected release candidate (pack `15a41e58…`, see [`docs/evidence/RELEASE_CORRECTION.md`](docs/evidence/RELEASE_CORRECTION.md)) fixes what that evaluation found.
+
+### What changed
+- **Original database.** The verified 100-table fixture (10,000 synthetic rows, 140 foreign keys) is the target, loaded into a disposable PostgreSQL with a read-only role.
+- **Retrieval-first context.** BM25 schema retrieval within a 4,000-token budget, a runtime PK/FK graph (declared keys only) for join paths, feasibility and expansion. The full catalogue is no longer the default; it does not fit.
+- **Consultation controller.** One typed decision per step (reply, ask, retrieve, recommend, specify, extract, lookup, guide, profile). A versioned workspace with dependency-aware invalidation. Governed profiling. Model-written SQL behind static checks, a dry run and exact-statement approval. A per-property verification report.
+- **Institutional knowledge.** A deterministic offline build (no model) turns 10,490 construction cases into 192 entries: 86 patterns, 66 independently verified templates, 28 recipes and 12 playbooks. The online repository is read-only; analyst confirmation records intent only. Verified templates are reused at L1/L2 on the analyst's own words, always re-approved.
+- **Bounded turns.** A 240 s processing deadline, at most 4 model calls, 6 retrieval operations and 1 repair per turn; the model client honours the deadline.
+- **Documentation.** System design, a 23-entry decision register (alternatives, mechanism, cost, failure modes, evidence class), a technical interview guide, an evidence-to-claim matrix with a checker, four engineering articles (the v1.3.0 edition is kept as history), evaluation and scalability reports.
+
+### Release corrections (after the independent evaluation of `7249200`)
+- **Template metadata (P1).** SELECT output aliases had been recorded as physical columns, so 15 of 66 verified templates (five families) were refused at reuse. Source columns are now resolved per SELECT scope; the pack was rebuilt (15 entries changed, 177 identical, byte-identical rebuild); 66 of 66 are eligible and equal to the independent reference.
+- **Experience references are opt-in.** Function words are dropped from recipe and playbook queries; playbook floor 4 to 10, pattern floor 12 to 18. On development material: held-out playbook precision 0.69 to 0.91; off-domain requests receiving a reference 12/12 to 0/12. No benefit of injecting references has been shown.
+- **Deterministic clause loop off by default.** It lowered complete-context recall (0.4257 to 0.3714 independently) and multiplied tail latency; the model's own retrieve queries, pinned tables and declared-key expansion stay.
+- **Output contract.** The agreed key columns, features and one target column are told to the SQL step, checked before approval (one bounded repair), and checked on the result; nothing is ever trimmed.
+- **Required tables are pinned in place**, so including one needed table cannot displace another (8 of 350 development scenarios lost a required table; now 0).
+- **A client's bare `TimeoutError`** is reported as a provider timeout; the session and agreed requirements are intact.
+
+### Evidence
+- Independent evaluation of `7249200`, 297 live requests, none failed: cold SQL accuracy equal to direct SQL (13/20 each) with fewer wrong publications (3 against 7) at about twice the calls; SQL forced on 0 of 5 non-SQL requests against 3 of 5; strict SQL match on partial requests lower (1 of 5 against 3 of 5); exploratory quality uncertain; relationship text block tied at 37% more tokens; references not shown to help; live reuse 4 of 4 eligible, 0 of 2 false; constant context to 5,000 tables; flat governance overhead to 1,000,000 rows; live concurrency 2.53 times at four sessions (preliminary).
+- Corrected build: offline suite 2,186 passed, 3 skipped, 1 expected failure; a bounded live smoke of 10 requests (agreed columns kept in 3 of 3; 3 of 3 restored templates reused exactly). **Independent confirmation of the corrected build** (a separate campaign, 134 live requests on 36 new cases, none failed): 66 of 66 templates usable and the five restored families reused live; extraction tied direct SQL on strict match (11/16 each) with fewer wrong publications (3 against 5); multi-turn SQL-eligible 3/4 against 2/4 with no forced SQL; references again showed no downstream benefit (0/2 each) at +17% tokens and stay opt-in; one minor finding, `CORR-01` (a key column also listed as a feature is requested twice), **deliberately not fixed**: the owner decided to ship the confirmed build and document it.
+
+See `docs/evaluation/FINAL_EVALUATION_REPORT.md`, `docs/evidence/RELEASE_CORRECTION.md` and `docs/evidence/FINAL_CLAIMS.md`.
+
+### Known limitations
+`CORR-01` (a documented limitation, deliberately left unfixed so that the published build is exactly the confirmed one); semantic fidelity is unestablished; wrong populations (including a specification that drifts from the request) evade structural checks; references can displace context and are unproven; executable coverage is narrow and 62 of 283 template mutants are undetected; no authenticated identity or durable jobs; slow shared-server inference; live concurrency measured at three points. Full list: `docs/LIMITATIONS_AND_BOUNDARIES.md`.
+
 ## 1.3.0 (2026-12-25)
 
 [Release](https://github.com/QiaomuLi150/QueryAlchemist/releases/tag/v1.3.0) · tag `v1.3.0`

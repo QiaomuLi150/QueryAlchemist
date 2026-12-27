@@ -1,0 +1,68 @@
+{
+ "frozen": {
+  "commit": "7249200c966fbfa262d3ba97643790ae54513405",
+  "pack_sha256": "3ca039c9e32c364e5a8113054176578841056498a2c7fce6979d8f63937b0abe",
+  "bytes": 675777,
+  "entries": 192
+ },
+ "corrected": {
+  "pack_sha256": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+  "bytes": 672593,
+  "entries": 192
+ },
+ "entries_changed": 15,
+ "entries_byte_identical": 177,
+ "entries_added": 0,
+ "entries_removed": 0,
+ "changed_ids": [
+  "KE-A-00885",
+  "KE-A-01019",
+  "KE-A-01826",
+  "KE-A-02019",
+  "KE-A-03057",
+  "KE-A-04676",
+  "KE-A-05208",
+  "KE-A-05348",
+  "KE-A-06402",
+  "KE-A-07679",
+  "KE-A-07697",
+  "KE-A-08225",
+  "KE-A-08313",
+  "KE-A-08346",
+  "KE-A-08489"
+ ],
+ "changed_fields": [
+  "digest",
+  "evidence/columns",
+  "executable/columns",
+  "executable/docs_digests",
+  "executable/key_columns",
+  "executable/schema_digests"
+ ],
+ "changed_by_family": {
+  "categorical_distribution": 3,
+  "cohort_size_filter": 3,
+  "monthly_volume": 3,
+  "segment_metric": 3,
+  "top_segment": 3
+ },
+ "unchanged_fields": "sql, template slots, verification evidence (conditions, parameters, controls), applicability, evidence tables, relationships, provenance",
+ "rebuild": {
+  "builds_compared": 2,
+  "pack_byte_identical": true,
+  "manifest_byte_identical": true,
+  "corpus_report_differs_only_in": [
+   "elapsed_s"
+  ]
+ },
+ "corpus_report_diff_vs_frozen": {
+  "elapsed_s": [
+   44.8,
+   45.3
+  ],
+  "retained.index_bytes": [
+   675777,
+   672593
+  ]
+ }
+}

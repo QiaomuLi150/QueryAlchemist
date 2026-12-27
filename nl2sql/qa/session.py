@@ -213,13 +213,18 @@ class QASession:
             self._propose(run)
             return run
 
-    def submit(self, question: str, sql: str, *, context: str = "", arm: str = "reviewed-operators", path: str = "compiled") -> Run:
-        """A statement that no model wrote (the consultant's reviewed operators): checked statically and planned by PostgreSQL (nothing runs), then the SAME
-        approval as any proposal: bound to this SQL, the schema, the principal, the session and `context`."""
+    def submit(self, question: str, sql: str, *, context: str = "", arm: str = "reviewed-operators", path: str = "compiled", origin: str = AUTH.REVIEWED_OPERATORS,
+               review: bool | None = None) -> Run:
+        """A statement produced outside the engine's arms: by the reviewed operators (the default), or by a caller's own governed generation (`origin=AUTH.MODEL_SQL`, which
+        keeps the model-SQL admission rules and binds that origin into the approval). Checked statically and planned by PostgreSQL (nothing runs), then the SAME
+        approval as any proposal: bound to this SQL, the schema, the principal, the session and `context`. `review=False` skips the engine's post-approval evidence
+        review (a caller that does its own bounded verification)."""
         with self._lock:
             sql = sql.strip().rstrip(";")
             run = Run(run_id=uuid.uuid4().hex[:8], question=question.strip(), context=context, disposition="ANSWER", sql=sql, arm=arm, path=path,
-                      origin=AUTH.REVIEWED_OPERATORS)
+                      origin=origin)
+            if review is not None:
+                run.review = review
             self.runs[run.run_id] = run
             self.order.append(run.run_id)
             self.usage["runs"] += 1
@@ -406,7 +411,7 @@ class QASession:
                 raise ApprovalError(reason, f"the approval no longer matches ({reason}); the run must be retried")
             ap.consumed = True
             run.scope = AUTH.RELATIONS if self.review_reads == "relations" else scope
-            run.review = review
+            run.review = review and run.review
             self._log("approved", run, digest=ap.digest, sql=ap.sql, origin=ap.origin,
                       auxiliary_reads="none" if run.scope is AUTH.EXACT else "granted relations" if run.scope == AUTH.RELATIONS else "approved analytical scope")
             self._execute(run, relations)

@@ -24,6 +24,8 @@ include = ["nl2sql*"]
 # so a built wheel must carry them; without this, a non-editable install fails when Discovery loads the semantics.
 [tool.setuptools.package-data]
 "nl2sql.consultant" = ["*.json"]
+"nl2sql.original_db" = ["data/*.json"]
+"nl2sql.knowledge" = ["data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
