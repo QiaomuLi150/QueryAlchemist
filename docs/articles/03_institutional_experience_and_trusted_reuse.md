@@ -32,7 +32,7 @@ Feeding all of it as past question-answer pairs bloats the context, repeats one 
 
 ![Compression](../../figures/final/fig_f3_knowledge_compression.png)
 
-**Figure 1. From construction cases to entries.** *Measured counts; not quality.*
+**Figure 1. From construction cases to entries.** *Measured counts; not quality.* (a) Each construction stage, log scale. (b) The 192 retained entries by kind. 75/10,000 statements equal a template up to literals: corpus membership, not a workload hit rate. Source: `nl2sql/knowledge/data/CORPUS_REPORT.json`.
 
 **Corpus and isolation.**
 - Dataset A: 10,000 questions with reference SQL, all exposed and construction-covered.
@@ -70,7 +70,7 @@ Execution success says nothing about meaning. A template is admitted only when a
 
 ![Mutants](../../figures/final/fig_f7_mutant_detection.png)
 
-**Figure 2. Mutant detection by family.** *Measured; 221 of 283 applicable mutants detected over the 66 templates.* An undetected mutant returned the reference's result on all four data conditions. The tests could not tell it apart, which is a limit of the data conditions, not proof of equivalence.
+**Figure 2. Mutant detection by family.** *Measured; 221 of 283 applicable mutants detected over the 66 templates.* An undetected mutant returned the reference's result on all four data conditions. The tests could not tell it apart, which is a limit of the data conditions, not proof of equivalence. Families are sorted by detection rate. Source: `institutional_pack.json` (executable.verification.controls).
 
 Outcome: 82 candidates verified, 66 accepted (19 parameterised, 47 exact-only, all ten domains), 16 rejected, all on timestamp columns. 22 of 86 patterns have a template [F-K10].
 
@@ -91,13 +91,13 @@ The analyst's "this is the definition I meant" records intent. A regression test
 
 ![Experience by stratum](../../figures/final/fig_f6_experience_by_stratum.png)
 
-**Figure 3. Out-of-coverage stratum.** *Measured; eight held-out scenarios, one run each.* All required tables were found in 4/8 runs in both arms. Required tables found were 24/30 for D0 and 25/30 for D1 at each turn's last decision (23/30 for D1 at the first) [F-L01, F-L02]. Two D1 runs received a neighbouring topic's recipe; in one, the accepted expansion displaced a required table until the model retrieved again [F-L03]. **This measured robustness when the relevant recipe is absent, not positive transfer.** No improvement is claimed. Independently, 3 of 8 covered-topic recipes were injected, 5 of 6 off-domain requests received an irrelevant playbook, and downstream improvement was not established [I-E6B]; the corrected selection removes the off-domain offers on development material (0 of 12) [C-S02], and references are now opt-in.
+**Figure 3. Out-of-coverage stratum.** *Measured; eight held-out scenarios, one run each.* All required tables were found in 4/8 runs in both arms. Required tables found were 24/30 for D0 and 25/30 for D1 at each turn's last decision (23/30 for D1 at the first) [F-L01, F-L02]. Two D1 runs received a neighbouring topic's recipe; in one, the accepted expansion displaced a required table until the model retrieved again [F-L03]. **This measured robustness when the relevant recipe is absent, not positive transfer.** No improvement is claimed. Independently, 3 of 8 covered-topic recipes were injected, 5 of 6 off-domain requests received an irrelevant playbook, and downstream improvement was not established [I-E6B]; the corrected selection removes the off-domain offers on development material (0 of 12) [C-S02], and references are now opt-in. Source: `evaluation/receipts/final_milestone/live_qualification.json`.
 
 **Executable reuse (L1, L2).** The analyst's own words must match a verified template's wording as a whole, with typed values in their domain, current authorisation, and unchanged schema and documentation digests. The statement then goes through static checks, a dry run, a **new** approval, a fresh execution and a fresh verification.
 
 ![Reuse](../../figures/final/fig_f8_verified_reuse.png)
 
-**Figure 4. Verified reuse, five questions.** *Measured; one run per cell.*
+**Figure 4. Verified reuse, five questions.** *Measured; one run per cell.* (a) Model calls per question; the label over each D2 bar is the reuse level (L1, L2) or what happened instead. (b) Tokens per question. 0 false reuse observed; latency not compared (shared-server contention). Source: `evaluation/receipts/final_milestone/live_qualification.json`.
 
 | | D1 (no reuse) | D2 (reuse) |
 | --- | --- | --- |

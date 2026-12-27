@@ -4,9 +4,9 @@ name: blog
 on:
   push:
     branches: [main]
-    paths: ["docs/articles/**", "figures/editorial/**", "site/**", ".github/workflows/pages.yml"]
+    paths: ["docs/articles/**", "figures/editorial/**", "figures/final/**", "site/**", ".github/workflows/pages.yml"]
   pull_request:
-    paths: ["docs/articles/**", "figures/editorial/**", "site/**", ".github/workflows/pages.yml"]
+    paths: ["docs/articles/**", "figures/editorial/**", "figures/final/**", "site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
