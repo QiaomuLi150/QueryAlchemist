@@ -1,6 +1,6 @@
 # Graph service evaluation (E13): deterministic relationship services
 
-**Status: DRAFT, independent results PENDING.** Deterministic development observations are recorded because they are reproducible properties of the runtime; they are not held-out evidence and not outcomes of the study.
+**Status: RESULTS RECORDED (§7).** §6 holds deterministic development observations on exposed material (class D; not held-out). §7 holds the independent evaluator's results on held-out cases. Campaign, budget and limits: [SUPPLEMENTARY_SYSTEM_DESIGN_EVALUATION](SUPPLEMENTARY_SYSTEM_DESIGN_EVALUATION.md) §7.
 
 ## 1. Question
 
@@ -77,6 +77,55 @@ Paired against G0: G1 recovered 3 required tables (all neighbours) and lost none
 
 **Scale (processing cost only).** On synthetic replications of the real structure: 100 tables, 140 edges: build 0.9 ms, connection P50 0.8 ms; 5,000 tables, 7,000 edges: build 114 ms, connection P50 4.4 ms. Copies do not connect to each other, so this is a lower bound.
 
-## 7. Results on the independent population (PENDING)
+## 7. Results on the independent population
 
-Discovery table by configuration and category; paired G2 against G0; irrelevant share and displacement; relationship validation of the evaluator's A1 proposals through V0 to V4; scope probe on the evaluator's cases; the evaluator's relationship-critical subgroup shown separately.
+### 7.1 Discovery (class C, no model call): 60 held-out cases (40 extraction and 20 relationship-critical)
+
+| | complete required tables | relevant-table recall | tokens mean | graph-added tables | irrelevant share of those | gold tables connected | flagged `unconnected` | P50 / P95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| G0 | 0.767 (46/60) | 0.906 | 1,804 | 0.00 | none | 0.883 | 0.667 | 5.4 / 7.0 |
+| G1 | 0.817 (49/60) | 0.921 | 1,853 (+49.5) | 0.10 | 0.500 | 0.917 | 0.650 | 5.4 / 7.3 |
+| **G2 (published)** | **0.967 (58/60)** | **0.990** | **2,756 (+952.1)** | **2.10** | **0.889** | **0.983** | **0.033** | 6.6 / 24.9 |
+
+Paired against G0: G1 recovered 3 required tables (all neighbours), lost none, made 3 cases complete (P95 +543 tokens). **G2 recovered 14 required tables (13 as bridges, 1 as a neighbour), lost 1, made 12 cases complete and none incomplete** (P95 +2,149 tokens). The evaluator's own implementation of the same comparison (BM25F anchors) agrees in direction: 49/60 to 57/60 complete; relationship-critical cases 15/20 to 20/20, bridge subtype 4/6 to 6/6.
+
+**Authorisation.** With one referenced table removed from the principal's scope (5 informative cases): **0 dangling edges, 0 leaks** of the hidden name in connection, descriptions or pack text; cases that needed it were flagged `unconnected` honestly; 2 of 2 statements naming the hidden table were blocked as `unknown_table`.
+
+**Connectivity is not relevance.** 89% of the tables the graph added were not required: 126 tables were added over the 60 cases (2.10 each), of which 14 were required. The price of recovery is +952 mean context tokens.
+
+### 7.2 Validation (class D): the checker on valid statements, mutants and probes
+
+| set | n | blocking defect | advisory | findings |
+| --- | ---: | ---: | ---: | --- |
+| **valid statements** (reference statements validated on PostgreSQL 16.2) | 59 | **0** | 6 (10.2%) | `fanout_risk` 4, `parallel_fk` 3 |
+| **semantic mutants** (wrong filter, window, aggregation, key, grain) | 75 | 1 (1.3%) | 20 (26.7%) | `integer_division` 1; `fanout_risk` 29, `parallel_fk` 3 |
+| **structural probes** | 10 | 10 of 10 as expected | | undeclared join, cartesian join, unknown table, unknown column, integer division, unguarded denominator, parallel keys (advisory and mismatch), fan-out through a parent aggregate and through two children |
+
+So the checker **never blocked a valid statement**, caught every structural probe, and is **structural, not semantic**: 74 of 75 business-logic mutants passed with no blocking defect and 54 of 75 with no finding at all. The advisories on valid statements: 3 on the schema's real parallel-key pair, 3 on multi-table joins that were safe by grain. **This corroborates the development finding that `fanout_risk` annotates some valid statements (§6: 5 of 60 gold statements carry an advisory; here 4 of 59 carry `fanout_risk`).** Nothing is blocked by an advisory.
+
+### 7.3 Variants V0 to V4 on the 64 statements the model proposed live (40 extraction and 24 from §7.4)
+
+| variant | statements with a blocking defect | statements with an advisory | findings |
+| --- | ---: | ---: | --- |
+| V0 none, V1 schema | 0 | 0 | none |
+| V2 all but relationship | 0 | 1 | `unguarded_denominator` 1 |
+| V3 schema and relationship | 0 | 13 | `fanout_risk` 14, `parallel_fk` 2 |
+| **V4 published** | **0** | **14** | `fanout_risk` 14, `unguarded_denominator` 1, `parallel_fk` 2 |
+
+On real model output no variant found a **blocking** defect; the relationship checks raised **14 advisories that the schema checks cannot raise**. The evaluator did not adjudicate how many of those 14 were warranted, so the precision of the live advisories is **unknown**; the share of valid statements that carry an advisory (about 8 to 10 percent, §7.2) bounds the false-alarm side only roughly.
+
+### 7.4 Downstream effect on 8 relationship-critical cases (live, G0, G1, G2; 24 requests)
+
+| arm | published | strict | **computational** | row-count match | prompt tokens mean | wall per case |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| G0 | 8/8 | 1/8 | 4/8 | 6/8 | 2,115 | 20.5 s |
+| G1 | 8/8 | 1/8 | 4/8 | 6/8 | 2,115 | 18.6 s |
+| G2 | 8/8 | 1/8 | 3/8 | **8/8** | 2,627 | 17.9 s |
+
+G2 against G0: computational match 0:1 (p = 1.0), prompt tokens **+512** [+119, +923]. Too small to conclude anything about correctness: G2 repaired both row-count misses but the remaining errors were semantic (the parallel-key cases 0 of 2 and the fan-out cases 0 of 2 were still wrong).
+
+### 7.5 Reading against §5
+
+- *G2 recovers required tables over G0 in the independent population*: **occurred** (46/60 to 58/60; 14 recovered, 1 lost). The graph is justified **as a discovery service in class C**, with +952 mean tokens and an irrelevant share of 0.89 as the stated price; **displacement** is 1 required table lost against 14 recovered. The register's "no relevance test on expansions" (ADR-10) is replaced by the measured share.
+- *Relationship validation flags statements the schema checks pass*: **occurred** (probes and 14 live advisories), with no blocking defect on valid or live statements; about 8 to 10 percent of valid statements carry an advisory, mostly `fanout_risk` (development 5 of 60, held-out 6 of 59).
+- *Discovery's effect on final correctness* is **not shown** (8 cases). A declared key does not guarantee a correct grain, and the checker does not replace semantic verification.

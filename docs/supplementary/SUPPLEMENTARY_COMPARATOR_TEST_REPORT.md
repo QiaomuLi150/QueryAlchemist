@@ -63,3 +63,10 @@ The checks were useful: six real defects in the evaluator itself were found and 
 ## Development runs (class D; exposed material; no model, no embedding)
 
 [development_runs/](development_runs/README.md) records `graph-dev`, `reuse-replay`, `state-replay`, the lexical configurations of `retrieval-dev` and the scale probe, each with its command and the runtime identity.
+
+## Findings from the live campaign (harness limitations; no code changed, the freeze stands)
+
+The independent evaluator's live run (commit `788524a`, 274 requests, all returned) exposed two limitations of the harness that its tests could not. Both were disclosed by the evaluator; neither changes a number in the companion documents beyond what is stated there.
+
+1. **Conversational messages are not persisted.** A `Receipt` stores a hash and a length for each message (`text_sha`, `text_len`, `systems.py`), so the blinded rubric planned for the exploratory conversations could not be applied after the run, and **no score was estimated or filled in**. The study reports behaviour counts for those cases instead ([evaluation §7.3](SUPPLEMENTARY_SYSTEM_DESIGN_EVALUATION.md)). A future freeze should persist the message text under the same access controls as the receipts.
+2. **The recorded run list omits the action kind.** The list built from the session's runs (`systems.py`, around line 281) does not carry `"kind"`, so a first scoring that read it counted governed profiling statements as forced dataset statements. The evaluator verified the statement kinds directly (0 dataset statements) and corrected the scoring before reporting. The `kind` is recorded in the proposals (`systems.py`, around line 253).

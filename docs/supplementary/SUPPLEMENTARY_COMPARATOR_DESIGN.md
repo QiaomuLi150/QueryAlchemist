@@ -1,6 +1,6 @@
 # Supplementary comparator design (E11 to E16)
 
-**Status.** Frozen evaluator design for the final supplementary system-design study. It describes evaluator-only harnesses; it changes nothing in the published system. The independent evaluator builds the cases, accepts or rejects the fairness of every comparator below, runs the live campaign and scores it. **No result of the study exists yet; every results table elsewhere in this folder is marked PENDING.**
+**Status.** Frozen evaluator design for the final supplementary system-design study. It describes evaluator-only harnesses; it changes nothing in the published system. The independent evaluator builds the cases, accepts or rejects the fairness of every comparator below, runs the live campaign and scores it. **This document is unchanged by the results**: the independent evaluator has since run the frozen harness (commit `788524a`) and returned aggregate receipts, recorded in the companion documents.
 
 ## 0. What this is, and what it is not
 

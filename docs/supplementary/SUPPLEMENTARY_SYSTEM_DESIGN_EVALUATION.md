@@ -1,6 +1,6 @@
 # Supplementary system-design evaluation: evidence structure and analysis plan
 
-**Status: DRAFT, results PENDING.** This document fixes *how* the supplementary study connects design decisions to evidence, and *what each outcome would mean*, before any independent result exists. Results are added only from the independent evaluator's aggregate receipts. Where a number appears below it is labelled with its evidence class; development observations on exposed material are not evidence of performance on the independent population.
+**Status: RESULTS RECORDED (2026-12-27); the decision register and the interview guide have not been updated yet.** Sections 1 to 6 were written, and the analysis rules fixed, before any independent result existed and are unchanged. The independent evaluator then ran the frozen harness (commit `788524a`) and returned aggregate receipts; §7 records them and §8 states what they do to each decision. Every number carries its evidence class. Development observations on exposed material (class D) are never mixed with the evaluator's held-out numbers, and nothing here changes the published system.
 
 Companion documents: [design](SUPPLEMENTARY_COMPARATOR_DESIGN.md) · [incremental architecture](INCREMENTAL_ARCHITECTURE_ANALYSIS.md) · [retrieval alternatives](RETRIEVAL_ALTERNATIVES.md) · [graph services](GRAPH_SERVICE_EVALUATION.md) · [workload efficiency](WORKLOAD_EFFICIENCY_REPORT.md).
 
@@ -91,7 +91,7 @@ Notation: N tables (100 here), q query terms, d embedding dimension (2048), a an
 
 ## 6. What each outcome would change in the register and the guide
 
-After the independent receipts arrive, the register and the interview guide are updated **only** where the study changes what can be said. The runtime is not changed by any outcome of this study. Planned edits, by outcome:
+*Written before the results; the edits below are **not yet applied**. §8 states which of them the results call for.* After the independent receipts arrive, the register and the interview guide are updated **only** where the study changes what can be said. The runtime is not changed by any outcome of this study. Planned edits, by outcome:
 
 - A decision's *Justification* gains a line in the class that the new evidence has, with the claim id (`I-SUP-*` rows, added to the matrix by the same generator) and the sentence "not pooled with the earlier campaigns".
 - An *Open limit* that the study closes is removed; one it sharpens is rewritten with the number.
@@ -99,12 +99,60 @@ After the independent receipts arrive, the register and the interview guide are 
 - A suspected defect the study finds in a published mechanism is recorded as a limitation, never silently fixed; the runtime changes only by a separate, authorised, separately qualified build.
 - The interview guide's trade-off tables and "what I would do differently" are updated with the same numbers and labels.
 
-## 7. Results (PENDING)
+## 7. Results
 
-| experiment | companion | status |
+### 7.1 The campaign
+
+| item | value |
+| --- | --- |
+| subject | v2.0.0: release `ca4fb3b`, runtime `8c01879`, pack `15a41e58…`; **no runtime edit** |
+| harness | frozen evaluator commit `788524af81f4760a175293203a3fd6d776378564`, tree `e0aa49fced7ae2652b2aa7ff8f7674c4add951f1`; retrieval parameters digest `3382f33a4777dd19`, **not re-selected** for the held-out run |
+| model | Qwen3.8-27B BF16 on the shared server, temperature 0, thinking off, 3,000 completion tokens, **transport retries 0** |
+| population | 100 independent cases: 40 extraction, 20 partial, 10 exploratory, 20 relationship-critical, 10 recurring |
+| generative budget | **274 of 450** wire attempts (E11 115 of 175, E13 24 of 65, E14 22 of 35, E15 113 of 130, E12 none, reserve unused); 274 of 274 returned, **0 failed, 0 timed out, 0 with unknown usage**; 739,599 prompt and 67,364 completion tokens; latency P50 21.6 s, P95 71.0 s, maximum 149.6 s |
+| embedding | 19 held-out requests to the shared embedding service (the development run's 499 requests are separate) |
+| isolation | **never pooled** with the 297-request and the 134-request campaigns, or with the development observations |
+| receipt | aggregate hand-off, schema `publication-safe-supplementary-handoff-v1`, SHA-256 `d2a7e89cda25c7c4b740c6c7888316dcfa5ee8705f6989f986e842f5da44615c`; it contains no prompts, SQL, hidden states, rubrics or case identifiers |
+
+The full matrix would have needed about 2,220 requests; the evaluator ran compact pre-registered subsets inside the 450-request ceiling the owner set. **Primary comparison P1 (A2 against A4) was therefore run on extraction only** (A1 live, A3 live, A0 and A2 by replay); the relationship-critical cases were used for the graph comparison (E13) and the recurring cases for reuse (E14).
+
+### 7.2 Headline by experiment
+
+| experiment | result (evidence class) | companion |
 | --- | --- | --- |
-| E11 incremental architecture | [INCREMENTAL_ARCHITECTURE_ANALYSIS](INCREMENTAL_ARCHITECTURE_ANALYSIS.md) | PENDING the independent receipts |
-| E12 retrieval alternatives | [RETRIEVAL_ALTERNATIVES](RETRIEVAL_ALTERNATIVES.md) | PENDING the independent population; development parameters set with the live embedder and frozen |
-| E13 graph services | [GRAPH_SERVICE_EVALUATION](GRAPH_SERVICE_EVALUATION.md) | PENDING; deterministic development observations recorded |
-| E14 workload efficiency | [WORKLOAD_EFFICIENCY_REPORT](WORKLOAD_EFFICIENCY_REPORT.md) | PENDING the live ten-case workload; deterministic replay recorded |
-| E15 consultation and state | [INCREMENTAL_ARCHITECTURE_ANALYSIS](INCREMENTAL_ARCHITECTURE_ANALYSIS.md) §6 | PENDING; deterministic state scenarios recorded |
+| **E11** extraction, 40 cases | the direct validated statement (A1) and the typed consultation (A3) are **not distinguishable on computational correctness: 32/40 each, discordant 2:2, p = 1.0**; A3 used **2.26 times the prompt tokens and 2.7 times the wall time**, lost 5 cases to non-deliveries and produced duplicated key columns on 5 of 35 deliveries (CORR-01); matched replay: **0 of 40** statements triggered any blocking check, so A0, A1 and A2 are identical (class C) | [INCREMENTAL_ARCHITECTURE_ANALYSIS](INCREMENTAL_ARCHITECTURE_ANALYSIS.md) |
+| **E12** retrieval, 88 held-out requests | graph assistance: **0.761 to 0.943 pipeline-complete (16:0, p = 3.1e-5)**; hybrid with graph against the shipped pipeline **1:0, p = 1.0 at +15.7% tokens**; without the graph hybrid beats BM25 (9:0, p = 0.0039) (class C) | [RETRIEVAL_ALTERNATIVES](RETRIEVAL_ALTERNATIVES.md) |
+| **E13** graph services | discovery, 60 held-out cases: **46/60 to 58/60 complete** (14 required tables recovered, 1 lost, 12 cases made complete) at **+952 mean tokens** with an **irrelevant share of 0.89**, 0 scope leaks (class C); checker: 10/10 structural probes, **0 of 59 valid statements blocked**, 74 of 75 semantic mutants not blocked (class D); 8 live cases: not distinguishable | [GRAPH_SERVICE_EVALUATION](GRAPH_SERVICE_EVALUATION.md) |
+| **E14** reuse | **4 of 4 eligible hits** (2 exact, 2 parameterised), 4 of 4 correct against the database oracle, **0 of 6 false reuses**; per hit **calls 2.0 to 1.0, prompt tokens −42.1%, seconds −32.6%**; offline 66/66 exact matches and 66/66 refusals under each of three environment changes (classes C and D) | [WORKLOAD_EFFICIENCY_REPORT](WORKLOAD_EFFICIENCY_REPORT.md) |
+| **E15** consultation | on the 20 requests that call for no dataset query, the tool-equipped conversation (C1) forced **0** dataset statements and ran governed profiling on **19**; the typed consultation (C3) forced **0** and profiled on **2**, at 2.5 to 3.0 times the wall time; on the 10 answerable partial requests 5 against 4 correct (1:2, p = 1.0); history-only state presented **stale artifacts as current in 2 of 4 revision cases, versioned state in 0** (class C; the quality of the replies was **not** graded, §7.3 item 4) | [INCREMENTAL_ARCHITECTURE_ANALYSIS](INCREMENTAL_ARCHITECTURE_ANALYSIS.md) §7 |
+
+### 7.3 Limits that apply to every number above
+
+1. **Resolution.** Slices have 4 to 40 cases (E12: 88 requests with no model call). Only large differences are visible; "not distinguishable" always means *at this resolution*, never "equal".
+2. **One model, one run.** One strong 27-billion-parameter model at temperature 0, one attempt per case and arm. That no blocking check fired on 40 extraction statements says nothing about weaker models.
+3. **Two scoring tiers.** The plain-English requests did not prescribe output column names, so the *strict* tier (exact names and values) understates correctness (6/40 and 2/40); the *computational* tier (row-aligned values, invariant to names and order) is the primary correctness measure; both are always shown. The evaluator corrected one post-run scoring error (governed profiling statements counted as forced dataset queries); the corrected scoring is the one reported.
+4. **Exploratory replies were not quality-graded.** The harness stores only a hash and a length for each conversational message, so the planned blinded rubric could not be applied and **no score was estimated or filled in**. E15 therefore reports behaviour (publications, forced dataset statements, governed profiling), not whether the replies were good. Recorded as a harness limitation in the [test report](SUPPLEMENTARY_COMPARATOR_TEST_REPORT.md).
+5. **Scope.** See §7.1: not every comparison was run on every category.
+6. **Conditions.** The shared GPUs were 37 to 100 percent utilised during the live run; latencies reflect a shared host.
+7. **Provenance of the cases.** The cases were built, validated against the database and scored by an automated, model-based process; **there was no human peer review**, no legal clearance and no production-readiness claim. Six non-discriminating mutants and one recurring template were revised **before any model output** was observed.
+8. **Development numbers are in-sample.** The earlier dense and hybrid tables in the companion documents were measured on exposed material with the parameters chosen there; they are kept as development records and are labelled so.
+
+## 8. What the results do to each decision
+
+*Readings only. The register and the guide are updated in a separate step; the runtime is unchanged by any entry below. "Class" is the class of the new evidence.*
+
+| decision | what the study found | class | reading |
+| --- | --- | :-: | --- |
+| **ADR-01** retrieval-first | held-out context pack mean 2,846 tokens (P95 3,891) against a 26,660-token catalogue | M, D | unchanged; a constraint |
+| **ADR-02** BM25 | dense and hybrid **with** the graph are not distinguishable from the shipped pipeline (1:0, p = 1.0) at +15.7% tokens and an embedding dependency; **without** the graph hybrid is better (9:0, p = 0.0039); BM25F with the graph is not distinguishable from BM25 with the graph (3:1, p = 0.63) | C | "dense is untested" becomes a measurement: the graph recovers the tables a dense ranker would add. BM25 stays justified by cost and dependency on this catalogue; implicit-wording workloads without the graph would favour hybrid |
+| **ADR-03** declared-key graph | discovery recovers required tables (46/60 to 58/60) and the pipeline gain is significant (16:0); validation flags undeclared joins, cartesian joins and fan-out with no valid statement blocked; about 8 to 10 percent of valid statements carry an advisory, mostly `fanout_risk` | C (discovery), D (validation) | the highest-value component; its price is +952 tokens and an irrelevant expansion share of 0.89; a declared key does not guarantee a correct grain |
+| **ADR-04** progressive retrieval | held-out pipeline coverage 0.95 to 0.97 with the clause loop off | C | unchanged |
+| **ADR-10** graph-validated expansion | irrelevant share 0.89 measured; displacement 1 required table lost against 14 recovered | C, D | the "no relevance test" limit is replaced by the measured share |
+| **ADR-11** structured against conversational | a conversation with governed tools forced no dataset statement and profiled far more often than the typed consultation, at lower cost; accuracy on answerable requests not distinguishable | C | the typed layer's advantage in safety or accuracy over a tool-equipped conversation is **not shown** on these 30 cases; reply quality was not graded; the layer's remaining justification is versioned state (ADR-13) and bounded, auditable turns |
+| **ADR-12** typed turns | on fully specified extraction A1 = A3 on correctness at 2.26 times the tokens; A3 was less often wrong when it delivered (3/35 against 8/40) but delivered less often | C | the typed layer's value is **not shown on single-shot extraction**; a future build could route such requests to the simpler path (a separate, qualified build, not made here) |
+| **ADR-13** versioned workspace | live: stale artifacts presented as current 2 of 4 (history) against 0 (versioned); deterministic 3 against 0; nothing stale executed in either | D, C (4 cases) | the strongest justification for typed state; the live evidence is four cases |
+| **ADR-15** trusted reuse | 4/4 hits correct, 0/6 false reuse, per hit calls −50%, prompt tokens −42.1%, seconds −32.6% | C, D | unchanged and strengthened; **the natural recurrence rate is still unknown** |
+| **ADR-16** literal matching | paraphrase, near miss, repeated literal and invalid domain all missed (0/6 live, 0/519 replay) | D | unchanged |
+| **ADR-20** governed execution | no statement was withheld or wrongly rejected on extraction (gains 0, costs 0); tool access enabled profiling (4/4 against 0/4); the checker is structural: 74/75 semantic mutants pass | D, C | kept for authorisation, structure and profiling; **no accuracy gain from static checks is established** |
+| **ADR-21** deadlines | 274/274 returned, 0 timeouts, maximum 149.6 s against a 240 s turn deadline | D, M | unchanged |
+| **ADR-22** output contract | **CORR-01 reproduced: duplicated key columns on 5 of 35 typed deliveries (14.3%), 0 of 40 on the direct path**; excluding them the typed layer scores 27/40 against 32/40 | C | stays a documented limitation; the frequency is now measured; fixing it is a separate qualified build and an owner decision |
