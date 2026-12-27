@@ -22,6 +22,9 @@ from .sqlguard import check_functions
 
 def _default_registry() -> dict:
     """Arms selectable through QA_ARM. QA_ARM_REGISTRY=m20 adds the M20 arms (nl2sql.m20.registry: A0..A4R, M20 integrated candidate, B4 context arms); default is the M19 registry."""
+    if os.environ.get("QA_ARM_REGISTRY", "").lower() == "recovery":    # recovered architecture: the M21 arms plus the retrieval-first arm R1 (nl2sql.retrieval)
+        from ..retrieval.registry import ARMS as RECOVERY_ARMS
+        return RECOVERY_ARMS
     if os.environ.get("QA_ARM_REGISTRY", "").lower() == "m21":      # M21 arms: A9QA (governed + intent-aware evidence repair), A1B4 (+ conventional self-correction), and every M20 arm
         from ..m21.registry import ARMS as M21_ARMS
         return M21_ARMS
@@ -94,10 +97,15 @@ def sample_values(dsn: str, tables: list[dict], max_distinct: int = 12) -> dict:
     out: dict = {}
     with psycopg.connect(dsn, **reader_kwargs(5000)) as con:
         for t in tables:
+            ns = t.get("schema_name") or t["table_id"].partition(".")[0]
+            rel = t["table_id"][len(ns) + 1:]
             for c in t["columns"]:
                 if not c["data_type"].startswith(("text", "char", "varchar", "character")) or c["name"] in t["primary_key"]:
                     continue
-                q = f'SELECT v FROM (SELECT DISTINCT "{c["name"]}" AS v FROM {t["table_id"]} WHERE "{c["name"]}" IS NOT NULL LIMIT %s) s ORDER BY v'
+                # Every name comes from the catalog, never from a user, but a catalog name may contain a quote, a dot, a space or capitals: each part is quoted as an identifier.
+                col = pgsql.Identifier(c["name"])
+                q = pgsql.SQL("SELECT v FROM (SELECT DISTINCT {col} AS v FROM {rel} WHERE {col} IS NOT NULL LIMIT %s) s ORDER BY v").format(
+                    col=col, rel=pgsql.SQL("{}.{}").format(pgsql.Identifier(ns), pgsql.Identifier(rel)))
                 vals = [str(r[0]) for r in con.execute(q, (max_distinct + 1,)).fetchall()]
                 if 0 < len(vals) <= max_distinct:
                     out.setdefault(t["table_id"], {})[c["name"]] = vals
@@ -142,7 +150,8 @@ class LLMChat:
             pass
         return random.uniform(0, min(self.BACKOFF_CAP_S, self.BACKOFF_S * 2 ** attempt))
 
-    def __call__(self, messages, schema=None) -> str:
+    def __call__(self, messages, schema=None, deadline: float | None = None) -> str:
+        """`deadline` (absolute time.monotonic() value): no attempt starts, and no attempt waits, past it (the turn's processing deadline)."""
         import openai
         self.last_usage = None                                  # never report a previous request's tokens for a failed one
         BG.check(messages, schema, self)                        # V1.1: the sender itself refuses a request that cannot fit the window with its reserved reply (every consultation path, and the native QA app, end here)
@@ -154,7 +163,12 @@ class LLMChat:
         self.attempts = 0
         while True:
             self.attempts += 1
+            left = None if deadline is None else deadline - time.monotonic()
+            if left is not None and left <= 0.5:
+                raise ProviderError("the processing deadline left no time for another attempt" + (f" (after {self.attempts - 1} attempts)" if self.attempts > 1 else ""))
             try:
+                if left is not None:
+                    kw["timeout"] = max(1.0, min(self.timeout, left))                       # the per-attempt wait never outlives the turn
                 r = self._client.chat.completions.create(model=self.model, messages=messages, temperature=0, max_tokens=self.max_tokens,
                                                          extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **kw)
                 break
@@ -162,6 +176,8 @@ class LLMChat:
                 if self.attempts > self.retries or not self._transient(e):
                     raise ProviderError(f"{type(e).__name__}: {str(e)[:200]}" + (f" (after {self.attempts} attempts)" if self.attempts > 1 else "")) from e
                 wait = self._backoff(self.attempts - 1, e)
+                if deadline is not None:
+                    wait = min(wait, max(0.0, deadline - time.monotonic() - 1.0))
                 log.warning("model request failed (%s), retry %d of %d in %.1f s", type(e).__name__, self.attempts, self.retries, wait)
                 self._sleep(wait)
         u = getattr(r, "usage", None)

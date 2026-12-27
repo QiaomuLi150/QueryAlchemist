@@ -1,5 +1,8 @@
 # From research prototype to production: deployment architecture, operational constraints and acceptance criteria
 
+> [!NOTE]
+> **Historical (v1.x).** This page describes the earlier seven-table consultant (`app/consultant_app.py`, `nl2sql/consultant/`) evaluated on a Home Credit-style synthetic sample. It is kept for the record and for reproducing v1.x results. The current system is described in [the system design](SYSTEM_DESIGN.md).
+
 QueryAlchemist is a research prototype. This page does not describe a deployed service and does not claim production readiness. It states what a deployment would have to add, what the existing evidence already says about each requirement, and the acceptance criteria that would have to be met before anyone relied on the system. Everything marked *proposed* is a proposal that has not been built, tested or evaluated.
 
 How to read the labels: **measured** means a result in the [evaluation register](evidence/EVALUATION_REGISTER.md) or the [308-case report](evaluation/QUESTION_BANK_EVALUATION_V130.md), with its version and workload; **implemented** means present in the code and covered by tests; **proposed** means neither. V1.2.1 and v1.3.0 results are never combined.

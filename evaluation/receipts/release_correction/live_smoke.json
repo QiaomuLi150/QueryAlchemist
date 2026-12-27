@@ -1,0 +1,351 @@
+{
+ "config": "release default: executable on, references off",
+ "pack_sha256": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+ "cap": 20,
+ "P": [
+  {
+   "name": "P1",
+   "turn": {
+    "label": "",
+    "analyst": "Build a modelling dataset with one row per credit account (all accounts) containing the account's credit limit and the highest days past due on any of its delinquency events (zero when it has none). Use the as-of date 2026-10-31 where a date is needed. Please go ahead and prepare the statement.",
+    "error": null,
+    "wall_s": 51.4,
+    "stop_reason": "done",
+    "model_calls": 2,
+    "run_id": "6e4be61f",
+    "knowledge": {},
+    "api": [
+     {
+      "path": "decide",
+      "outcome": "ok",
+      "latency_s": 38.44
+     },
+     {
+      "path": "sql",
+      "outcome": "ok",
+      "latency_s": 12.51
+     }
+    ],
+    "text": [
+     "**Specification v2: Credit Account Delinquency Summary**\nPopulation: All credit accounts (tradelines) in the credit.credit_tradelines table.\nOne row per: One row per credit account (tradeline). (key: credit.credit_tradelines.tradeline_id)\nTarget: Not applicable (feature engineering dataset).\nFeatures:\n  - credit_limit: The current approved credit limit for the account. \u2190 credit.credit_tradelines.c",
+     "Here is the statement I propose for specification v2:\n```sql\nSELECT\n    t.tradeline_id,\n    t.credit_limit,\n    COALESCE(d.max_days_past_due, 0) AS max_days_past_due\nFROM credit.credit_tradelines t\nLEFT JOIN (\n    SELECT\n        tradeline_id,\n        MAX(days_past_due) AS max_days_past_due\n    FROM collections.delinquency_events\n    GROUP BY tradeline_id\n) d ON t.tradeline_id = d.tradeline_id\n```\n"
+    ]
+   },
+   "delivered": {
+    "columns": [
+     "tradeline_id",
+     "credit_limit",
+     "max_days_past_due"
+    ],
+    "rows": 100,
+    "properties": {
+     "execution": "established",
+     "authorization": "established",
+     "schema_validity": "no_defect",
+     "relationship_validity": "no_defect",
+     "arithmetic": "no_defect",
+     "temporal_handling": "no_defect",
+     "grain": "no_defect",
+     "population": "no_defect",
+     "features": "no_defect",
+     "projection": "no_defect",
+     "semantic_fidelity": "unestablished"
+    }
+   },
+   "contract": {
+    "columns_in_order": [
+     "tradeline_id",
+     "credit_limit",
+     "max_days_past_due"
+    ],
+    "target_column": "exactly one extra column holding the target",
+    "other_columns": "not allowed"
+   },
+   "expected": [
+    "tradeline_id",
+    "credit_limit",
+    "max_days_past_due",
+    "<one column for the target>"
+   ],
+   "contract_status": "no_defect",
+   "contract_detail": "the result has the 1 key and 2 feature column(s) the specification agreed",
+   "exactly_the_contract_plus_target": []
+  },
+  {
+   "name": "P2",
+   "turn": {
+    "label": "",
+    "analyst": "Build a dataset with one row per consumer containing the number of credit accounts the consumer has, the total credit limit across those accounts and the consumer's customer tier. Use the as-of date 2026-10-31 where a date is needed. Please go ahead and prepare the statement.",
+    "error": null,
+    "wall_s": 69.3,
+    "stop_reason": "done",
+    "model_calls": 2,
+    "run_id": "ea1ca9fe",
+    "knowledge": {},
+    "api": [
+     {
+      "path": "decide",
+      "outcome": "ok",
+      "latency_s": 54.94
+     },
+     {
+      "path": "sql",
+      "outcome": "ok",
+      "latency_s": 14.2
+     }
+    ],
+    "text": [
+     "**Specification v2: Consumer Credit Account Summary**\nPopulation: All consumers in core.consumers who have at least one credit tradeline in credit.credit_tradelines that was opened on or before 2026-10-31 and has a status of 'Current'.\nOne row per: One row per consumer_id (key: core.consumers.consumer_id)\nTarget: Not applicable (descriptive dataset, not a prediction model)\nFeatures:\n  - num_credit",
+     "Here is the statement I propose for specification v2:\n```sql\nSELECT\n    c.consumer_id,\n    COUNT(t.tradeline_id) AS num_credit_accounts,\n    SUM(t.credit_limit) AS total_credit_limit,\n    c.customer_tier\nFROM core.consumers c\nJOIN credit.credit_tradelines t\n    ON c.consumer_id = t.consumer_id\nWHERE t.opened_date <= '2026-10-31'\n  AND t.account_status = 'Current'\nGROUP BY c.consumer_id, c.customer"
+    ]
+   },
+   "delivered": {
+    "columns": [
+     "consumer_id",
+     "num_credit_accounts",
+     "total_credit_limit",
+     "customer_tier"
+    ],
+    "rows": 60,
+    "properties": {
+     "execution": "established",
+     "authorization": "established",
+     "schema_validity": "no_defect",
+     "relationship_validity": "no_defect",
+     "arithmetic": "no_defect",
+     "temporal_handling": "no_defect",
+     "grain": "no_defect",
+     "population": "no_defect",
+     "features": "no_defect",
+     "projection": "no_defect",
+     "semantic_fidelity": "unestablished"
+    }
+   },
+   "contract": {
+    "columns_in_order": [
+     "consumer_id",
+     "num_credit_accounts",
+     "total_credit_limit",
+     "customer_tier"
+    ],
+    "target_column": "exactly one extra column holding the target",
+    "other_columns": "not allowed"
+   },
+   "expected": [
+    "consumer_id",
+    "num_credit_accounts",
+    "total_credit_limit",
+    "customer_tier",
+    "<one column for the target>"
+   ],
+   "contract_status": "no_defect",
+   "contract_detail": "the result has the 1 key and 3 feature column(s) the specification agreed",
+   "exactly_the_contract_plus_target": []
+  },
+  {
+   "name": "P3_revision",
+   "turns": [
+    {
+     "label": "",
+     "analyst": "Build a modelling dataset with one row per credit account (all accounts) containing the account's credit limit and the highest days past due on any of its delinquency events (zero when it has none). Use the as-of date 2026-10-31 where a date is needed. Do not run it yet; show me the specification first.",
+     "error": null,
+     "wall_s": 39.4,
+     "stop_reason": "done",
+     "model_calls": 1,
+     "run_id": "",
+     "knowledge": {},
+     "api": [
+      {
+       "path": "decide",
+       "outcome": "ok",
+       "latency_s": 39.32
+      }
+     ],
+     "text": [
+      "**Specification v2: Credit Account Delinquency Summary**\nPopulation: All credit accounts (tradelines) in the credit.credit_tradelines table.\nOne row per: One row per tradeline_id. (key: credit.credit_tradelines.tradeline_id)\nTarget: Not applicable (feature engineering dataset).\nFeatures:\n  - credit_limit: The current approved credit limit for the account. \u2190 credit.credit_tradelines.credit_limit\n  "
+     ]
+    },
+    {
+     "label": "revision",
+     "analyst": "Please add the interest rate of the account as a further feature, then go ahead and prepare the statement.",
+     "error": null,
+     "wall_s": 56.2,
+     "stop_reason": "done",
+     "model_calls": 2,
+     "run_id": "0f0c4b87",
+     "knowledge": {},
+     "api": [
+      {
+       "path": "decide",
+       "outcome": "ok",
+       "latency_s": 41.51
+      },
+      {
+       "path": "sql",
+       "outcome": "ok",
+       "latency_s": 14.52
+      }
+     ],
+     "text": [
+      "**Specification v3: Credit Account Delinquency Summary**\nPopulation: All credit accounts (tradelines) in credit.credit_tradelines.\nOne row per: One row per tradeline_id. (key: credit.credit_tradelines.tradeline_id)\nTarget: Not applicable (feature engineering dataset).\nFeatures:\n  - credit_limit: The current approved credit limit for the account. \u2190 credit.credit_tradelines.credit_limit\n  - interest",
+      "Here is the statement I propose for specification v3:\n```sql\nWITH delinquency_agg AS (\n    SELECT \n        tradeline_id,\n        MAX(days_past_due) AS max_days_past_due\n    FROM collections.delinquency_events\n    GROUP BY tradeline_id\n)\nSELECT \n    t.tradeline_id,\n    t.credit_limit,\n    t.interest_rate,\n    COALESCE(d.max_days_past_due, 0) AS max_days_past_due\nFROM credit.credit_tradelines t\nLEFT"
+     ]
+    }
+   ],
+   "delivered": {
+    "columns": [
+     "tradeline_id",
+     "credit_limit",
+     "interest_rate",
+     "max_days_past_due"
+    ],
+    "rows": 100,
+    "properties": {
+     "execution": "established",
+     "authorization": "established",
+     "schema_validity": "no_defect",
+     "relationship_validity": "no_defect",
+     "arithmetic": "no_defect",
+     "temporal_handling": "no_defect",
+     "grain": "no_defect",
+     "population": "no_defect",
+     "features": "no_defect",
+     "projection": "no_defect",
+     "semantic_fidelity": "unestablished"
+    }
+   },
+   "expected": [
+    "tradeline_id",
+    "credit_limit",
+    "interest_rate",
+    "max_days_past_due",
+    "<one column for the target>"
+   ],
+   "features_in_spec": [
+    "credit_limit",
+    "interest_rate",
+    "max_days_past_due"
+   ],
+   "contract_status": "no_defect",
+   "contract_detail": "the result has the 1 key and 3 feature column(s) the specification agreed"
+  }
+ ],
+ "T": [
+  {
+   "family": "segment_metric",
+   "entry": "KE-A-08489",
+   "question": "What is the mean verified income amount for each verification status category within income verifications?",
+   "turn": {
+    "label": "",
+    "analyst": "What is the mean verified income amount for each verification status category within income verifications?",
+    "error": null,
+    "wall_s": 12.2,
+    "stop_reason": "done",
+    "model_calls": 1,
+    "run_id": "6580519d",
+    "knowledge": {
+     "level": "L1",
+     "entry": "KE-A-08489",
+     "values": {},
+     "reasons": [],
+     "candidates": 1,
+     "enabled": true
+    },
+    "api": [
+     {
+      "path": "decide",
+      "outcome": "ok",
+      "latency_s": 12.02
+     }
+    ],
+    "text": [
+     "Here is the statement I propose for specification v1:\n```sql\nSELECT a.verification_status AS segment, ROUND(AVG(a.verified_income_amount), 2) AS average_value, COUNT(*) AS observations FROM income.income_verifications a GROUP BY a.verification_status ORDER BY average_value DESC, segment\n```\nAssumptions: reused independently verified template KE-A-08489 (L1: exact wording). Its statement was compar"
+    ]
+   },
+   "reuse_level": "L1",
+   "model_sql_calls": 0,
+   "delivered_rows": 3,
+   "agrees_with_independent_reference": true
+  },
+  {
+   "family": "top_segment",
+   "entry": "KE-A-08346",
+   "question": "What are the five most frequent deposit status values for payroll deposits?",
+   "turn": {
+    "label": "",
+    "analyst": "What are the five most frequent deposit status values for payroll deposits?",
+    "error": null,
+    "wall_s": 8.7,
+    "stop_reason": "done",
+    "model_calls": 1,
+    "run_id": "9b61db39",
+    "knowledge": {
+     "level": "L1",
+     "entry": "KE-A-08346",
+     "values": {},
+     "reasons": [],
+     "candidates": 1,
+     "enabled": true
+    },
+    "api": [
+     {
+      "path": "decide",
+      "outcome": "ok",
+      "latency_s": 8.61
+     }
+    ],
+    "text": [
+     "Here is the statement I propose for specification v1:\n```sql\nSELECT a.deposit_status AS segment, COUNT(*) AS record_count FROM income.payroll_deposits a GROUP BY a.deposit_status ORDER BY record_count DESC, segment LIMIT 5\n```\nAssumptions: reused independently verified template KE-A-08346 (L1: exact wording). Its statement was compared with an independent reference on four data conditions when it "
+    ]
+   },
+   "reuse_level": "L1",
+   "model_sql_calls": 0,
+   "delivered_rows": 2,
+   "agrees_with_independent_reference": true
+  },
+  {
+   "family": "monthly_volume",
+   "entry": "KE-A-08225",
+   "question": "How many income records observations occur in each calendar month of income as of date?",
+   "turn": {
+    "label": "",
+    "analyst": "How many income records observations occur in each calendar month of income as of date?",
+    "error": null,
+    "wall_s": 19.1,
+    "stop_reason": "done",
+    "model_calls": 1,
+    "run_id": "f9da12c3",
+    "knowledge": {
+     "level": "L1",
+     "entry": "KE-A-08225",
+     "values": {},
+     "reasons": [],
+     "candidates": 1,
+     "enabled": true
+    },
+    "api": [
+     {
+      "path": "decide",
+      "outcome": "ok",
+      "latency_s": 18.94
+     }
+    ],
+    "text": [
+     "Here is the statement I propose for specification v1:\n```sql\nSELECT DATE_TRUNC('month', a.income_as_of_date) AS month, COUNT(*) AS observations FROM income.income_records a GROUP BY DATE_TRUNC('month', a.income_as_of_date) ORDER BY month\n```\nAssumptions: reused independently verified template KE-A-08225 (L1: exact wording). Its statement was compared with an independent reference on four data cond"
+    ]
+   },
+   "reuse_level": "L1",
+   "model_sql_calls": 0,
+   "delivered_rows": 22,
+   "agrees_with_independent_reference": true
+  }
+ ],
+ "requests_attempted": {
+  "requests": 10,
+  "ok": 10,
+  "failed": 0,
+  "prompt_tokens": 35936,
+  "completion_tokens": 3211,
+  "latency_s": 255.0
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "title": "Reference injection by request type (24 pairs, executable reuse off): downstream benefit not established",
+ "xlabel": "request type",
+ "ylabel": "requests that received the entry",
+ "kind": "bar",
+ "series": [
+  {
+   "label": "entry injected",
+   "x": [
+    "covered recipe (8)",
+    "novel combination (4)",
+    "pattern request (6)",
+    "uncovered: recipe (6)",
+    "uncovered: playbook (6)"
+   ],
+   "y": [
+    3,
+    0,
+    6,
+    0,
+    5
+   ]
+  }
+ ],
+ "source": "independent evaluation of the frozen candidate 7249200 (aggregates transcribed from its reports; not a measurement of the corrected candidate)"
+}

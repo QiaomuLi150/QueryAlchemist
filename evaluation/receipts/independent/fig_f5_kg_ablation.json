@@ -1,0 +1,43 @@
+{
+ "title": "Relationship text block: identical outcomes (18 pairs; +37.4% prompt tokens)",
+ "xlabel": "question family",
+ "ylabel": "correct (of the pairs in the family)",
+ "kind": "bar",
+ "series": [
+  {
+   "label": "without block",
+   "x": [
+    "single table (4)",
+    "ratio features (3)",
+    "temporal (3)",
+    "multi-table (4)",
+    "fan-out (4)"
+   ],
+   "y": [
+    4,
+    3,
+    3,
+    1,
+    0
+   ]
+  },
+  {
+   "label": "with block",
+   "x": [
+    "single table (4)",
+    "ratio features (3)",
+    "temporal (3)",
+    "multi-table (4)",
+    "fan-out (4)"
+   ],
+   "y": [
+    4,
+    3,
+    3,
+    1,
+    0
+   ]
+  }
+ ],
+ "source": "independent evaluation of the frozen candidate 7249200 (aggregates transcribed from its reports; not a measurement of the corrected candidate)"
+}

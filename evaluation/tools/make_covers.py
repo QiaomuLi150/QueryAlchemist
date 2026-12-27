@@ -10,14 +10,14 @@ from figtools import FONT  # noqa: E402
 OUT = Path(__file__).resolve().parents[2] / "docs" / "articles" / "figures" / "covers"
 INK, BODY, MUTED, RULE, BG = "#1a1a1a", "#4a4a4a", "#6b6b6b", "#dfe2e6", "#f7f8fa"
 ARTICLES = [
-    ("#257de0", "Beyond Text-to-SQL: Building a Conversational AI Data Consultant",
-     "What a governed, analyst-in-the-loop pipeline adds to a language model that writes SQL, and what two evaluations say it did and did not deliver"),
-    ("#00a37f", "Scaling Governed Analytics to Ten Million Records",
-     "What the governed path from a compiled statement to a delivered file costs as source data and delivered data grow"),
-    ("#d27b00", "Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery",
-     "Three layers of throughput, three different denominators, and the one number a data scientist cares about"),
-    ("#c8312b", "When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts",
-     "A recorded failure, five layers of correctness, and what a contract between interpretation and execution can and cannot check"),
+    ("#257de0", "Inside QueryAlchemist: An Experience-Augmented Consultant for Consumer-Credit Modelling",
+     "How a consultation turns a modelling objective into a governed dataset, and which parts are deterministic"),
+    ("#00a37f", "Enterprise-Scale Knowledge Discovery: Schema Retrieval, Relationship Grounding and Context Budgets",
+     "Finding the right tables when the catalogue no longer fits the prompt, and knowing what was not found"),
+    ("#d27b00", "Institutional Experience and Trusted Reuse",
+     "Distilling 10,490 construction cases into 192 auditable entries, and why only 66 may ever execute"),
+    ("#c8312b", "Governed Analytical Execution: Specifications, Approval, Verification and Deadlines",
+     "What must hold before model-written SQL touches data, and what a delivered dataset can honestly claim"),
 ]
 
 
@@ -49,9 +49,41 @@ def card(i, accent, title, sub, w, h):
     return "\n".join(out + ["</svg>"])
 
 
+def _matplotlib_card(i, accent, title, sub, w, h, path):
+    """Fallback when cairosvg is not installed: the same layout drawn with matplotlib (system sans-serif instead of Inter). No data."""
+    import textwrap
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig = plt.figure(figsize=(w / 100, h / 100), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, w); ax.set_ylim(h, 0); ax.axis("off")
+    ax.add_patch(plt.Rectangle((0, 0), w, h, color=BG)); ax.add_patch(plt.Rectangle((0, 0), 10 * w / 1200, h, color=accent))
+    s = w / 1200
+    ax.text(72 * s, 92 * s, f"QUERYALCHEMIST ENGINEERING SERIES · PART {i} OF 4", color=accent, fontsize=13 * s, weight="bold")
+    y = 150 * s
+    for ln in textwrap.wrap(title, 38):
+        ax.text(72 * s, y, ln, color=INK, fontsize=34 * s, weight="bold", va="top"); y += 52 * s
+    y += 14 * s
+    for ln in textwrap.wrap(sub, 70):
+        ax.text(72 * s, y, ln, color=BODY, fontsize=16 * s, va="top"); y += 28 * s
+    ax.plot([72 * s, w - 72 * s], [h - 82 * s, h - 82 * s], color=RULE, lw=1)
+    ax.text(72 * s, h - 48 * s, "Research prototype · synthetic data · numbers traced to recorded runs", color=MUTED, fontsize=12 * s)
+    ax.text(w - 72 * s, h - 48 * s, "QueryAlchemist", color=INK, fontsize=12 * s, weight="bold", ha="right")
+    fig.savefig(path, dpi=100)
+    plt.close(fig)
+
+
 def main():
-    import cairosvg
+    try:
+        import cairosvg
+    except ImportError:
+        cairosvg = None
     for i, (accent, title, sub) in enumerate(ARTICLES, 1):
+        if cairosvg is None:
+            _matplotlib_card(i, accent, title, sub, 1200, 627, OUT / f"article{i}_card_1200x627.png")
+            _matplotlib_card(i, accent, title, sub, 1000, 420, OUT / f"article{i}_cover_1000x420.png")
+            print("wrote article", i, "(matplotlib fallback)")
+            continue
         for kind, (w, h), scale in (("card_1200x627", (1200, 627), 1), ("cover_1000x420", (1000, 420), 2)):
             svg = card(i, accent, title, sub, w, h)
             cairosvg.svg2png(bytestring=svg.encode(), write_to=str(OUT / f"article{i}_{kind}.png"), scale=scale)

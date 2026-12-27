@@ -1,5 +1,16 @@
 # Data provenance
 
+## Final candidate (original synthetic database)
+
+| question | answer |
+|---|---|
+| What data does the final candidate use? | `evaluation/original_assets/synthetic_credit_database_100_tables.json`: 100 tables, 950 columns, 10,000 rows (100 per table), 140 foreign keys, seed 20261121, SHA-256 `69c9b278…`. The database is artificial: its values were fabricated or altered so that no record corresponds to a real person, account or organisation, and it is verified by SHA-256 on every load. Its schema and documentation reflect consumer-credit analytics practice. The program that produced it was not recovered. This is the maintainer's statement; the repository cannot show it. It is loaded and verified by hash on every run. |
+| Is it row-level data? | Yes, synthetic. It is the second row-level file in the repository besides `demo/fixture.json`. |
+| Which evaluation material is included? | The four evaluation files (Datasets A, B, C and the split manifest) are **not** included; their hashes are in `nl2sql/original_db/identity.py`. The institutional knowledge pack contains derived material: 66 Dataset A question wordings with reference SQL, abstract skeletons, representative ids, and recipes and playbooks assembled from recurring statements of the development and validation scenarios of Datasets B and C. Reserved scenarios, hidden user states and answers are not included. |
+| Can the generator be reproduced? | The original generator has not been recovered and verified; no equivalence of any generator to the fixture is claimed. |
+
+## v1.x (earlier versions)
+
 **No original source data is distributed in this repository.** The schema that the application works on is modeled on a public consumer-credit dataset (the *Home Credit Default Risk* competition data, hosted on Kaggle), which is named here for attribution. The repository contains none of that dataset's files, none of its rows and no database built from it.
 
 | question | answer |

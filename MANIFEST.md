@@ -1,5 +1,23 @@
 # Manifest: what is in this repository, and what was left out
 
+## Final candidate (2.0.0, unreleased)
+
+| Path | What it is |
+| --- | --- |
+| `app/consultation_app.py`, `nl2sql/consultation/`, `nl2sql/retrieval/`, `nl2sql/knowledge/`, `nl2sql/original_db/`, `nl2sql/qa/` | the runtime of the final candidate (frozen at `7249200`) |
+| `nl2sql/knowledge/data/` | the institutional pack (SHA-256 `15a41e58…`; the independently evaluated pack was `3ca039c9…`), its manifest and compression report |
+| `evaluation/original_assets/` | the original synthetic database fixture and its hash |
+| `scripts/build_knowledge.py`, `nl2sql/knowledge/construct/` | the offline knowledge construction |
+| `evaluation/live/` | the live qualification drivers, pre-registrations and deviations |
+| `evaluation/receipts/final_milestone/` | publication-safe aggregate receipts |
+| `evaluation/tools/{final_claims,make_final_figures,experience_retrieval_diagnostics}.py` | the evidence matrix, figures and offline diagnostics |
+| `docs/SYSTEM_DESIGN.md`, `docs/ARCHITECTURE_DECISIONS.md`, `docs/articles/` | design documentation |
+| Left out | the evaluation datasets (hashes only), raw live records (prompts, model replies, dataset text), the independent evaluation's sealed material |
+
+Reading paths: [README.md](README.md), then [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md), then [docs/articles/](docs/articles/README.md), then [docs/evidence/FINAL_CLAIMS.md](docs/evidence/FINAL_CLAIMS.md).
+
+## v1.x
+
 The application under `app/` and `nl2sql/` are no longer byte-identical to the frozen V1.2.1 runtime (commit `fdd33505765ec67db6b374878a905a2c0ecc652a`). Version 1.3.0 on `main` adds a lint-only cleanup (unused imports and variables removed in 19 files, no behaviour change) and an operator guard in `nl2sql/consultant/consultant.py` (a plan column whose own words ask to divide one column by another is stopped instead of being given another operator). The release tag `v1.2.1-research-prototype` is **byte-identical** to the frozen commit; the file hashes in [`RELEASE_IDENTITY.json`](RELEASE_IDENTITY.json) are those of the frozen commit. After version 1.3.0 the consultant package `nl2sql/m22/` was renamed `nl2sql/consultant/` and the top-level `eval/` modules moved to `evaluation/experiments/`, with no change to their code beyond import paths.
 
 ## Reading paths

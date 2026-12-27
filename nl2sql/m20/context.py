@@ -177,6 +177,7 @@ class ContextConfig:
     rrf_k: int = 60
     dense_k: int = 20
     token_counter: Callable[[str], int] | None = None
+    renderer: Callable | None = None       # recovery: renderer(tables, samples, selected_ids, roles) -> text, replacing render_schema (None = unchanged behaviour)
 
 
 @dataclass
@@ -476,7 +477,7 @@ def _assemble(ix: SchemaIndex, st: dict, cfg: ContextConfig, budget: int) -> Con
         for (t, k), vs in st["values"].items():
             if t in sel and (t, k) in vals_on and vs and k in cols[t]:
                 samp.setdefault(t, {})[k] = vs
-        body = render_schema(tabs, samp)
+        body = cfg.renderer(tabs, samp, sel, roles) if cfg.renderer else render_schema(tabs, samp)
         hdr = ""
         extra = []
         for t in sel:
@@ -497,12 +498,12 @@ def _assemble(ix: SchemaIndex, st: dict, cfg: ContextConfig, budget: int) -> Con
     n = _count(cfg, text)
     while n > budget:
         if vals_on:                                   # 1. discovered values, weakest tables first
-            k = sorted(vals_on, key=lambda k: (roles.get(k[0]) == "anchor", k))[0]
+            k = sorted(vals_on, key=lambda k: (roles.get(k[0]) in ("anchor", "pinned"), k))[0]
             vals_on.discard(k); steps_b.append(f"budget: dropped values {k[0]}.{k[1]}")
         elif fan_on and joins_on and any(e.kind == "fanout" for e in ev):   # 2. fan-out notes
             fan_on = False; steps_b.append("budget: dropped fan-out warnings")
-        elif any(t not in reduce_all and roles.get(t) != "anchor" and len(ix.tables[t]["columns"]) > 4 for t in sel):   # 3. reduce non-anchor columns
-            t = [t for t in sel if t not in reduce_all and roles.get(t) != "anchor"][-1]
+        elif any(t not in reduce_all and roles.get(t) not in ("anchor", "pinned") and len(ix.tables[t]["columns"]) > 4 for t in sel):   # 3. reduce non-anchor columns
+            t = [t for t in sel if t not in reduce_all and roles.get(t) not in ("anchor", "pinned")][-1]
             reduce_all.add(t); steps_b.append(f"budget: reduced columns of {t}")
         elif any(roles.get(t) in ("neighbour", "expanded") for t in sel):   # 4. neighbours / expansion additions (latest first)
             t = [t for t in sel if roles.get(t) in ("neighbour", "expanded")][-1]
@@ -544,7 +545,7 @@ def _evaluate(ix: SchemaIndex, st: dict, cfg: ContextConfig) -> None:
     st["out_of_schema"] = [t for t in cand if t not in ix.vocab]   # not a schema name (English filler, values, unsupported concept): never drives expansion
     if un:
         st["insuff"].append("unmatched_terms: " + ", ".join(un))
-    anchors = [t for t in sel if st["roles"].get(t) == "anchor"]
+    anchors = [t for t in sel if st["roles"].get(t) in ("anchor", "pinned")]
     ac = {tuple(sorted(c & set(anchors))) for c in ix.components(set(anchors)) if c & set(anchors)}
     if len(ac) > 1:
         st["insuff"].append("disconnected_anchors: " + " | ".join(",".join(g) for g in sorted(ac)))
@@ -610,11 +611,12 @@ def build_context(question: str, tables: list[dict], samples: Mapping | None = N
                   index: SchemaIndex | None = None) -> ContextResult:
     cfg = config or ContextConfig()
     ix = index or SchemaIndex(tables, samples)
-    full_text = render_schema(tables, dict(samples or {}) if cfg.include_samples else {})
-    ft = _count(cfg, full_text)
+    shortcut = cfg.full_schema_cap_tokens > 0                    # recovery: with the shortcut disabled the whole catalogue is never rendered or counted here
+    full_text = render_schema(tables, dict(samples or {}) if cfg.include_samples else {}) if shortcut else ""
+    ft = _count(cfg, full_text) if shortcut else 0
     st = _new_state(question, ix, cfg, run_readonly, dense, samples)
     st["ix_ref"] = ix
-    if ft <= min(cfg.full_schema_cap_tokens, budget_tokens):
+    if shortcut and ft <= min(cfg.full_schema_cap_tokens, budget_tokens):
         sel = [t["table_id"] for t in tables]
         st.update(sel=sel, roles={t: "full" for t in sel}, steps=[f"full schema fits ({ft} <= cap {min(cfg.full_schema_cap_tokens, budget_tokens)} tokens): no retrieval"])
         text, ev = full_text, [Evidence("full_schema", f"{len(sel)} tables, {ft} tokens", tuple(sel))]
@@ -673,7 +675,7 @@ def expand_context(ctx: ContextResult, signal: Signal | str = "auto", tables: li
         return out
     st = {**st0, "sel": list(st0["sel"]), "roles": dict(st0["roles"]), "values": dict(st0["values"]), "steps": list(st0["steps"]),
           "evidence": list(st0["evidence"]), "reduce": set(), "exp": st0["exp"] + 1}
-    before = (list(st["sel"]), len([v for v in st["values"].values() if v]))
+    before = (list(st["sel"]), len([v for v in st["values"].values() if v]), dict(st["roles"]))
     kind = signal.kind
     if kind == "auto":
         text = " ".join(ctx.insufficiency)
@@ -700,7 +702,7 @@ def expand_context(ctx: ContextResult, signal: Signal | str = "auto", tables: li
                 st["tscore"][t] = max(st["tscore"].get(t, 0), s)
                 _bridge(ix, st, cfg, [t], cfg.max_hops + 2)
     elif kind == "disconnected":
-        anchors = [t for t in st["sel"] if st["roles"].get(t) == "anchor"]
+        anchors = [t for t in st["sel"] if st["roles"].get(t) in ("anchor", "pinned")]
         for a in anchors[1:]:
             _bridge(ix, st, cfg, [a], cfg.max_hops + 3)
     elif kind == "widen":
@@ -717,11 +719,22 @@ def expand_context(ctx: ContextResult, signal: Signal | str = "auto", tables: li
             if s > 0:
                 st["sel"].append(t); st["roles"][t] = "expanded"; st["evidence"].append(Evidence("expanded", f"{t} contains '{name}'", (t,)))
                 _bridge(ix, st, cfg, [t], cfg.max_hops + 2)
+    elif kind == "include":                                   # recovery: a table the conversation already uses (progressive retrieval across turns)
+        t = signal.detail.strip()
+        if t in ix.tables and t not in st["sel"]:
+            # "pinned": the conversation itself needs this table (its specification names it). Under budget pressure it is kept before any weaker table, never before the hard limit.
+            st["sel"].append(t); st["roles"][t] = "pinned"; st["evidence"].append(Evidence("pinned", f"{t} already in use in the conversation", (t,)))
+            _bridge(ix, st, cfg, [t], cfg.max_hops + 2)
+        elif t in ix.tables and st["roles"].get(t) != "pinned":
+            # the table is already selected, but only as a ranked anchor, neighbour or expansion: those are what the budget drops first. A table the conversation needs is pinned in place, so
+            # that including ANOTHER needed table can never displace it (found on exposed scenarios: a needed table retrieved as a neighbour was dropped by the next inclusion).
+            st["roles"][t] = "pinned"; st["evidence"].append(Evidence("pinned", f"{t} already in use in the conversation (kept in place)", (t,)))
+            st["steps"].append(f"pinned {t}")
     elif kind == "value_miss":
         _discover(ix, st, st["sel"], st["terms"], cfg, run, widen=True)
     st["reduce"] = set()
     _evaluate(ix, st, cfg)
-    after = (list(st["sel"]), len([v for v in st["values"].values() if v]))
+    after = (list(st["sel"]), len([v for v in st["values"].values() if v]), dict(st["roles"]))
     if after == before:
         st["steps"].append("no_expansion_possible")
     return _assemble(ix, st, cfg, budget_tokens)

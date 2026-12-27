@@ -1,0 +1,55 @@
+{
+ "split": "development only",
+ "ranker": "bm25",
+ "single": {
+  "n": 350,
+  "flagged": 196,
+  "truly_missing": 206,
+  "precision": 0.556,
+  "recall": 0.529,
+  "table_fraction": 0.7347,
+  "all_required_found": 0.4114,
+  "tokens_mean": 3584,
+  "ms_p50": 22.3,
+  "ms_p95": 47.5
+ },
+ "progressive_clause_loop": {
+  "n": 350,
+  "flagged": 193,
+  "truly_missing": 244,
+  "precision": 0.746,
+  "recall": 0.59,
+  "table_fraction": 0.6692,
+  "all_required_found": 0.3029,
+  "tokens_mean": 3707,
+  "ms_p50": 72.2,
+  "ms_p95": 192.4,
+  "stop_reasons": {
+   "sufficient": 157,
+   "max_calls": 118,
+   "no_progress": 75
+  },
+  "retrieval_calls_mean": 3.72,
+  "retrieval_calls_max": 6
+ },
+ "progressive_default": {
+  "n": 350,
+  "flagged": 195,
+  "truly_missing": 205,
+  "precision": 0.554,
+  "recall": 0.527,
+  "table_fraction": 0.7347,
+  "all_required_found": 0.4143,
+  "tokens_mean": 3603,
+  "ms_p50": 24.9,
+  "ms_p95": 60.1,
+  "stop_reasons": {
+   "sufficient": 155,
+   "no_progress": 194,
+   "max_calls": 1
+  },
+  "retrieval_calls_mean": 1.65,
+  "retrieval_calls_max": 3
+ },
+ "note": "precision = share of flagged packs that really lack a required table; recall = share of packs lacking one that were flagged; all_required_found = share of scenarios whose pack holds every required table. Latency is wall time of the retrieval work on one CPU, no model."
+}

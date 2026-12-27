@@ -1,0 +1,39 @@
+{
+ "title": "Retrieval latency against catalogue size (metadata only; context stays near 2.5K tokens)",
+ "xlabel": "tables in the catalogue",
+ "ylabel": "milliseconds",
+ "kind": "line",
+ "series": [
+  {
+   "label": "median",
+   "x": [
+    100,
+    500,
+    1000,
+    5000
+   ],
+   "y": [
+    6.2,
+    20.2,
+    43.7,
+    218.9
+   ]
+  },
+  {
+   "label": "P95",
+   "x": [
+    100,
+    500,
+    1000,
+    5000
+   ],
+   "y": [
+    23.8,
+    49.6,
+    97.2,
+    357.5
+   ]
+  }
+ ],
+ "source": "independent evaluation of the frozen candidate 7249200 (aggregates transcribed from its reports; not a measurement of the corrected candidate)"
+}

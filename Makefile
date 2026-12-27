@@ -3,7 +3,26 @@
 PYTHON ?= python
 export PYTHONPATH := $(CURDIR)
 
-.PHONY: consultant test lint smoke demo
+.PHONY: consultant consultation knowledge claims figures site test lint smoke demo
+
+# The final candidate's AI Data Consultant (scripted demo model unless NL2SQL_LLM_URL / NL2SQL_LLM_MODEL are set).
+consultation:
+	$(PYTHON) -m streamlit run app/consultation_app.py
+
+# Rebuild the institutional knowledge pack (needs QA_ORIGINAL_ASSETS_DIR; about 45 s; no model). OUT defaults to a scratch directory.
+OUT ?= /tmp/queryalchemist-pack
+knowledge:
+	$(PYTHON) scripts/build_knowledge.py --out $(OUT)
+
+# The evidence-to-claim matrix: recompute and compare (no writes).
+claims:
+	$(PYTHON) evaluation/tools/final_claims.py --check
+
+# Final-candidate figures (matplotlib) and the article site (markdown-it-py).
+figures:
+	$(PYTHON) evaluation/tools/make_final_figures.py
+site:
+	$(PYTHON) site/build.py
 
 test:
 	$(PYTHON) -m pytest tests -q

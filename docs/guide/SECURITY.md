@@ -1,5 +1,8 @@
 # Security model, safe use and known limitations
 
+> [!NOTE]
+> **Mostly v1.x.** The threat model (prompt injection, approval binding, read-only role) applies to both systems; concrete settings and examples describe the v1.x consultant. Final-candidate trust boundaries are in [the system design, section 5](../SYSTEM_DESIGN.md#5-trust-boundaries).
+
 QueryAlchemist is a **research prototype**. It demonstrates an authorization-preserving execution design; it is **not** a production security product. This page states what the design does, what the evidence covers,
 and what it does not.
 

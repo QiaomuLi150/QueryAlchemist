@@ -1,0 +1,156 @@
+{
+ "pack_sha256": "3ca039c9e32c364e5a8113054176578841056498a2c7fce6979d8f63937b0abe",
+ "messages": 490,
+ "holdout_topics_excluded_from_calibration": [
+  "application_funnel",
+  "delinquency_cure",
+  "mortgage_escrow",
+  "shared_account_liability"
+ ],
+ "calibration_topics": [
+  "cash_flow_liquidity",
+  "employment_stability",
+  "payment_allocation",
+  "tradeline_status"
+ ],
+ "recipe_top1_is_own_topic_in_sample": 477,
+ "offer_rule_grid": [
+  {
+   "floor": 12,
+   "margin": 1.0,
+   "own_topic_offered": 397,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 65,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 12,
+   "margin": 1.2,
+   "own_topic_offered": 377,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 15,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 12,
+   "margin": 1.4,
+   "own_topic_offered": 362,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 4,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 12,
+   "margin": 1.7,
+   "own_topic_offered": 274,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 1,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 18,
+   "margin": 1.0,
+   "own_topic_offered": 388,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 15,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 18,
+   "margin": 1.2,
+   "own_topic_offered": 374,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 4,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 18,
+   "margin": 1.4,
+   "own_topic_offered": 360,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 2,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 18,
+   "margin": 1.7,
+   "own_topic_offered": 272,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 1,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 24,
+   "margin": 1.0,
+   "own_topic_offered": 306,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 3,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 24,
+   "margin": 1.2,
+   "own_topic_offered": 298,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 1,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 24,
+   "margin": 1.4,
+   "own_topic_offered": 291,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 0,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 24,
+   "margin": 1.7,
+   "own_topic_offered": 229,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 0,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 30,
+   "margin": 1.0,
+   "own_topic_offered": 241,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 0,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 30,
+   "margin": 1.2,
+   "own_topic_offered": 239,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 0,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 30,
+   "margin": 1.4,
+   "own_topic_offered": 236,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 0,
+   "calibration_messages": 80
+  },
+  {
+   "floor": 30,
+   "margin": 1.7,
+   "own_topic_offered": 198,
+   "messages": 410,
+   "neighbour_offered_when_own_absent": 0,
+   "calibration_messages": 80
+  }
+ ],
+ "selected_rule": {
+  "floor": 18,
+  "margin": 1.4
+ },
+ "playbook_type_accuracy_topic_holdout": {
+  "correct": 310,
+  "messages": 490,
+  "types": 12
+ }
+}

@@ -1,5 +1,8 @@
 # Demonstration scenarios (all offline unless marked)
 
+> [!NOTE]
+> **Historical (v1.x).** This page describes the earlier seven-table consultant (`app/consultant_app.py`, `nl2sql/consultant/`) evaluated on a Home Credit-style synthetic sample. It is kept for the record and for reproducing v1.x results. The current system is described in [the system design](../SYSTEM_DESIGN.md).
+
 Every scripted scenario drives the **public `Consultation` API** that the Streamlit buttons call, with a scripted model: they show mechanisms, not model capability. Transcripts of D1-D4 were generated in this stage (`demo/transcripts/`).
 
 | id | scenario | what it shows | command | duration | status |

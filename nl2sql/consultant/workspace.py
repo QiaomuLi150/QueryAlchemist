@@ -17,13 +17,13 @@ import uuid
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-ARTIFACTS = ("recommendations", "sql", "dataset", "validation", "guidance", "lookup")
+ARTIFACTS = ("recommendations", "sql", "dataset", "validation", "guidance", "lookup", "references", "feasibility", "evidence", "assumptions")
 DEPENDS = {                       # changed requirement -> artifacts that become stale
-    "objective": ARTIFACTS,
-    "plan": ("sql", "dataset", "validation", "guidance"),
+    "objective": tuple(a for a in ARTIFACTS if a != "evidence"),          # what the data was found to contain does not depend on what the analyst wants
+    "plan": ("sql", "dataset", "validation", "guidance", "feasibility"),
     "sql": ("dataset", "validation", "guidance"),
     "access": ARTIFACTS,          # the authorized schema or privileges changed
-    "restart": ("sql", "dataset", "validation", "guidance", "lookup"),
+    "restart": ("sql", "dataset", "validation", "guidance", "lookup", "evidence"),
 }
 
 

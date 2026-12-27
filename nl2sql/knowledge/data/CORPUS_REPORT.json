@@ -1,0 +1,247 @@
+{
+ "builder": "kb-1",
+ "elapsed_s": 45.3,
+ "model_calls": 0,
+ "corpus": {
+  "dataset_a_cases": 10000,
+  "dataset_b_construction_scenarios": 280,
+  "dataset_b_reserved_not_read": 120,
+  "dataset_c_construction_scenarios": 210,
+  "dataset_c_reserved_not_read": 90
+ },
+ "reference_statements": {
+  "executed": 10000,
+  "invalid": 0,
+  "empty_result": 30,
+  "invalid_ids": []
+ },
+ "structure": {
+  "cases": 10000,
+  "parsed": 10000,
+  "unparsed": 0,
+  "distinct_exact_signatures": 10000,
+  "exact_duplicate_groups": 0,
+  "distinct_concrete_signatures": 9699,
+  "parameter_variant_groups": 284,
+  "cases_in_parameter_variant_groups": 585,
+  "distinct_abstract_signatures": 197,
+  "distinct_analytical_families_by_intent": 63,
+  "distinct_patterns": 86,
+  "distinct_masked_questions": 9871,
+  "undeclared_join_cases": 2,
+  "cases_per_pattern": {
+   "min": 1,
+   "max": 654,
+   "median": 84
+  }
+ },
+ "selection": {
+  "patterns": 86,
+  "representatives": 228,
+  "rule": "per pattern up to 3 instances, each adding a business domain or anchor table not yet represented"
+ },
+ "retained": {
+  "entries": 192,
+  "by_type_kind": {
+   "A/pattern": 86,
+   "A/template": 66,
+   "B/recipe": 28,
+   "C/playbook": 12
+  },
+  "index_bytes": 672593
+ },
+ "executable": {
+  "attempted": 82,
+  "accepted": 66,
+  "rejected": 16,
+  "parameterised": 19,
+  "exact_only": 47,
+  "rejection_reasons": {
+   "timestamp column governance.credit_file_access_logs.access_timestamp: a date literal's bou": 5,
+   "timestamp column applications.inquiry_audit_events.audit_timestamp: a date literal's bound": 5,
+   "timestamp column governance.data_lineage_events.event_timestamp: a date literal's boundary": 3,
+   "timestamp column applications.application_fraud_screenings.screening_timestamp: a date lit": 2,
+   "timestamp column governance.reporting_batches.ingestion_timestamp: a date literal's bounda": 1
+  }
+ },
+ "coverage": {
+  "cases_in_patterns_with_a_reference_entry": 10000,
+  "patterns_with_executable_template": 22,
+  "patterns_without_executable_template": [
+   "P-above_baseline_segment-b024bb",
+   "P-binary_model_feature-1840ef",
+   "P-bottom_risk_records-594dcb",
+   "P-conditional_metric-610667",
+   "P-conditional_time_series-1810c3",
+   "P-credit_modeling-0f62e3",
+   "P-credit_modeling-1509b8",
+   "P-credit_modeling-1a8797",
+   "P-credit_modeling-1e00a9",
+   "P-credit_modeling-24ccbb",
+   "P-credit_modeling-25d6b3",
+   "P-credit_modeling-2f4a61",
+   "P-credit_modeling-3db9ed",
+   "P-credit_modeling-4ea2db",
+   "P-credit_modeling-543762",
+   "P-credit_modeling-588b66",
+   "P-credit_modeling-6b1366",
+   "P-credit_modeling-839d50",
+   "P-credit_modeling-8cf551",
+   "P-credit_modeling-8ffb95",
+   "P-credit_modeling-907597",
+   "P-credit_modeling-9ba15d",
+   "P-credit_modeling-a3c60c",
+   "P-credit_modeling-b5ee5d",
+   "P-credit_modeling-ea3ea6",
+   "P-credit_modeling-edc4c5",
+   "P-credit_modeling-f86483",
+   "P-cross_segmentation-315a75",
+   "P-cumulative_volume-a9c0e4",
+   "P-group_share-f90d3c",
+   "P-historical_screen-a1284e",
+   "P-joined_cohort_cross_tab-fb5c5b",
+   "P-joined_segment_coverage-f3e9c6",
+   "P-joined_segment_reach-3ecbad",
+   "P-latest_observations-15f000",
+   "P-latest_snapshot_per_entity-a2e827",
+   "P-linked_metric-e11730",
+   "P-model_eligibility_cohort-6df8f6",
+   "P-model_population_feature-77d7d8",
+   "P-month_over_month-03181f",
+   "P-monthly_metric-8b688e",
+   "P-monthly_outliers-1d869f",
+   "P-multi_attribute_cohort-12efa2",
+   "P-multi_hop_exclusion-6e0df4",
+   "P-multi_hop_filter-dda3bc",
+   "P-multi_hop_metric-5f0ba7",
+   "P-multi_hop_numeric_screen-659f56",
+   "P-multi_hop_segment-5e7744",
+   "P-peak_month-1a247a",
+   "P-quantile_cohorts-179071",
+   "P-recency_screen-35bbfe",
+   "P-related_segment_metric-559878",
+   "P-relative_model_feature-3266a9",
+   "P-relative_segment_size-f73136",
+   "P-risk_decile_proxy-11a0e7",
+   "P-rolling_volume-b55b0a",
+   "P-segment_exposure-864b61",
+   "P-segment_popularity_rank-5852a5",
+   "P-segment_rank-e8bdf4",
+   "P-segment_time_series-90d16b",
+   "P-temporal_model_feature-1b73c6",
+   "P-time_series_metric-7cd332",
+   "P-top_risk_records-f75a05",
+   "P-within_segment_ranking-84e716"
+  ],
+  "cases_equal_to_an_accepted_template_by_concrete_signature": 75,
+  "note": "Coverage counts structural membership in the construction corpus. It is not semantic equivalence: a pattern entry says the shape recurs, a template says one statement was independently verified."
+ },
+ "rejected_examples": [
+  {
+   "id": "QAL_NL2SQL_09891",
+   "intent": "historical_screen",
+   "reasons": [
+    "timestamp column governance.credit_file_access_logs.access_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  },
+  {
+   "id": "QAL_NL2SQL_04490",
+   "intent": "historical_screen",
+   "reasons": [
+    "timestamp column applications.inquiry_audit_events.audit_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  },
+  {
+   "id": "QAL_NL2SQL_04667",
+   "intent": "historical_screen",
+   "reasons": [
+    "timestamp column applications.application_fraud_screenings.screening_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  },
+  {
+   "id": "QAL_NL2SQL_04493",
+   "intent": "historical_screen",
+   "reasons": [
+    "timestamp column applications.inquiry_audit_events.audit_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  },
+  {
+   "id": "QAL_NL2SQL_09301",
+   "intent": "historical_screen",
+   "reasons": [
+    "timestamp column governance.data_lineage_events.event_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  },
+  {
+   "id": "QAL_NL2SQL_09854",
+   "intent": "historical_screen",
+   "reasons": [
+    "timestamp column governance.credit_file_access_logs.access_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  },
+  {
+   "id": "QAL_NL2SQL_04492",
+   "intent": "historical_screen",
+   "reasons": [
+    "timestamp column applications.inquiry_audit_events.audit_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  },
+  {
+   "id": "QAL_NL2SQL_09374",
+   "intent": "monthly_volume",
+   "reasons": [
+    "timestamp column governance.data_lineage_events.event_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  },
+  {
+   "id": "QAL_NL2SQL_09850",
+   "intent": "recency_screen",
+   "reasons": [
+    "timestamp column governance.credit_file_access_logs.access_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  },
+  {
+   "id": "QAL_NL2SQL_04609",
+   "intent": "recency_screen",
+   "reasons": [
+    "timestamp column applications.application_fraud_screenings.screening_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  },
+  {
+   "id": "QAL_NL2SQL_09129",
+   "intent": "recency_screen",
+   "reasons": [
+    "timestamp column governance.reporting_batches.ingestion_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  },
+  {
+   "id": "QAL_NL2SQL_09851",
+   "intent": "recency_screen",
+   "reasons": [
+    "timestamp column governance.credit_file_access_logs.access_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  },
+  {
+   "id": "QAL_NL2SQL_09843",
+   "intent": "recency_screen",
+   "reasons": [
+    "timestamp column governance.credit_file_access_logs.access_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  },
+  {
+   "id": "QAL_NL2SQL_04469",
+   "intent": "recency_screen",
+   "reasons": [
+    "timestamp column applications.inquiry_audit_events.audit_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  },
+  {
+   "id": "QAL_NL2SQL_04488",
+   "intent": "recency_screen",
+   "reasons": [
+    "timestamp column applications.inquiry_audit_events.audit_timestamp: a date literal's boundary depends on the session time zone"
+   ]
+  }
+ ],
+ "holdout_families": []
+}

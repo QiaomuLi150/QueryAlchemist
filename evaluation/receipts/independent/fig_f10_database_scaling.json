@@ -1,0 +1,49 @@
+{
+ "title": "Governed execution overhead against row volume (flat); verification stays cheap",
+ "xlabel": "rows in the database",
+ "ylabel": "median milliseconds (log scale)",
+ "kind": "line",
+ "series": [
+  {
+   "label": "direct execution",
+   "x": [
+    10000,
+    100000,
+    1000000
+   ],
+   "y": [
+    0.28,
+    1.26,
+    10.28
+   ]
+  },
+  {
+   "label": "governed execution",
+   "x": [
+    10000,
+    100000,
+    1000000
+   ],
+   "y": [
+    71.3,
+    73.7,
+    82.4
+   ]
+  },
+  {
+   "label": "verification",
+   "x": [
+    10000,
+    100000,
+    1000000
+   ],
+   "y": [
+    0.21,
+    0.09,
+    0.09
+   ]
+  }
+ ],
+ "source": "independent evaluation of the frozen candidate 7249200 (aggregates transcribed from its reports; not a measurement of the corrected candidate)",
+ "yscale": "log"
+}

@@ -4,27 +4,31 @@ Four articles, each answering one technical question about QueryAlchemist. Each 
 
 <table>
 <tr>
-<td width="50%"><a href="https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html"><img src="figures/covers/article1_card_1200x627.png" alt="Part 1: Beyond Text-to-SQL: Building a Conversational AI Data Consultant"></a></td>
-<td width="50%"><a href="https://qiaomuli150.github.io/QueryAlchemist/02-scaling-the-data-plane.html"><img src="figures/covers/article2_card_1200x627.png" alt="Part 2: Scaling Governed Analytics to Ten Million Records"></a></td>
+<td width="50%"><a href="https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html"><img src="figures/covers/article1_card_1200x627.png" alt="Part 1: Inside QueryAlchemist"></a></td>
+<td width="50%"><a href="https://qiaomuli150.github.io/QueryAlchemist/02-enterprise-scale-knowledge-discovery.html"><img src="figures/covers/article2_card_1200x627.png" alt="Part 2: Enterprise-Scale Knowledge Discovery"></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html"><img src="figures/covers/article3_card_1200x627.png" alt="Part 3: Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery"></a></td>
-<td width="50%"><a href="https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html"><img src="figures/covers/article4_card_1200x627.png" alt="Part 4: When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts"></a></td>
+<td width="50%"><a href="https://qiaomuli150.github.io/QueryAlchemist/03-institutional-experience-and-trusted-reuse.html"><img src="figures/covers/article3_card_1200x627.png" alt="Part 3: Institutional Experience and Trusted Reuse"></a></td>
+<td width="50%"><a href="https://qiaomuli150.github.io/QueryAlchemist/04-governed-analytical-execution.html"><img src="figures/covers/article4_card_1200x627.png" alt="Part 4: Governed Analytical Execution"></a></td>
 </tr>
 </table>
 
-| # | Article | The question it answers | Reading time |
-|---|---|---|---|
-| 1 | [Beyond Text-to-SQL: Building a Conversational AI Data Consultant](https://qiaomuli150.github.io/QueryAlchemist/01-inside-queryalchemist.html) | When does a governed, analyst-in-the-loop system justify its complexity over a model that writes SQL directly? Requirements, alternatives, two evaluations (E-P1 and 308 cases), and a quality-coverage-cost answer. | 26 min |
-| 2 | [Scaling Governed Analytics to Ten Million Records](https://qiaomuli150.github.io/QueryAlchemist/02-scaling-the-data-plane.html) | How should engineers find and prioritize the bottlenecks of a governed analytical data path? Cost against source and delivered volume, and a priority list that separates measured, hypothesised and untested remedies. | 16 min |
-| 3 | [Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery](https://qiaomuli150.github.io/QueryAlchemist/03-high-concurrency-llm-analytics.html) | Why optimize useful completed work rather than token throughput? Three layers of throughput, the throughput-latency trade at each concurrency level, and what a deployment operating envelope would still need. | 19 min |
-| 4 | [When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts](https://qiaomuli150.github.io/QueryAlchemist/04-versioned-intent-contracts.html) | How can an authorized, structured, computationally verified workflow still produce the wrong result? A recorded failure, a hierarchy of five correctness questions, and what a versioned contract can and cannot check. | 19 min |
+| # | Article | The question it answers |
+|---|---|---|
+| 1 | [Inside QueryAlchemist](01_inside_queryalchemist.md) | How does a consultation turn a modelling objective into a governed dataset, which parts are deterministic, and what has been shown? |
+| 2 | [Enterprise-Scale Knowledge Discovery](02_enterprise_scale_knowledge_discovery.md) | How does the system find and connect the right tables when the catalogue does not fit the prompt, and how weak is that step? |
+| 3 | [Institutional Experience and Trusted Reuse](03_institutional_experience_and_trusted_reuse.md) | What knowledge is distilled, verified and reused, by whose authority, and what did it buy in a live run? |
+| 4 | [Governed Analytical Execution](04_governed_analytical_execution.md) | What must hold before model-written SQL touches data, what can a delivered dataset honestly claim, and how does a turn end? |
+
+Every number in these articles carries a claim id from the [evidence-to-claim matrix](../evidence/FINAL_CLAIMS.md), which `python evaluation/tools/final_claims.py --check` verifies against the shipped pack and receipts.
+
+**Earlier editions.** The v1.3.0 articles (2026-12-25) described an earlier seven-table consultant on a Home Credit-style synthetic sample. They are kept unchanged in [v1_3_edition/](v1_3_edition/) as history; their measurements are not evidence about the current system. Their evidence trace is [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md).
 
 ## Supporting files
 
 | File or folder | What it holds |
 |---|---|
-| [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md), [EVIDENCE_TRACE_VALUES.csv](EVIDENCE_TRACE_VALUES.csv) | Every claim and number in the articles with its evidence class and source; `python evaluation/tools/check_article_trace.py` checks them |
+| [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md), [EVIDENCE_TRACE_VALUES.csv](EVIDENCE_TRACE_VALUES.csv) | The trace of the v1.3.0 edition (historical); `python evaluation/tools/check_article_trace.py` checks it |
 | [FIGURES.md](FIGURES.md) | What each figure asks, under what conditions and over what range |
 | [EDITORIAL_WORKFLOW.md](EDITORIAL_WORKFLOW.md) | How the articles are maintained and checked |
 | `figures/` | The pictures of each article (`article1` to `article4`) and title cards (`covers`, used above and at the end of each article; drawn by `evaluation/tools/make_covers.py`) |

@@ -1,5 +1,8 @@
 # Reproducibility guide
 
+> [!NOTE]
+> **Historical (v1.x).** This page describes the earlier seven-table consultant (`app/consultant_app.py`, `nl2sql/consultant/`) evaluated on a Home Credit-style synthetic sample. It is kept for the record and for reproducing v1.x results. The current system is described in [the system design](../SYSTEM_DESIGN.md).
+
 What an engineer who has only this repository can reproduce, what needs more than the repository, and what is restricted. Every claim in EVALUATION_REPORT.md *(research archive, not in this repository)* falls into one of the three groups below.
 Do not read this page as saying every historical evaluation is publicly reproducible: it is not.
 
