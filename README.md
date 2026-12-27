@@ -140,6 +140,4 @@ They are kept in [docs/PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md), the [v1.3.0
 
 The original database is artificial (seed 20261121, SHA-256-verified on every load): its values were fabricated or altered so that no record corresponds to a real person, account or organisation, and its schema and documentation reflect consumer-credit analytics practice. The program that produced it was not recovered. No consumer-credit dataset records are distributed. The evaluation question and scenario files are not redistributed; only their hashes are in the repository.
 
-The application, tests and harnesses were developed by the maintainer working with AI coding assistants. Separate, model-based review and evaluation procedures were used; these are not human peer review or independent third-party replication. No institution has reviewed or endorsed this work.
-
 Apache-2.0 ([LICENSE](LICENSE)). [Documentation index](docs/README.md) · [Security](docs/guide/SECURITY.md) · [Changelog](CHANGELOG.md)
