@@ -1,0 +1,359 @@
+{
+ "evaluator_version": "1.0.0",
+ "kind": "evaluator-only comparator harnesses for the supplementary study (E11 to E16); not part of the product",
+ "base": {
+  "runtime": {
+   "runtime_commit": "8c01879ce5311e6ede85e624da4b9d4c57e37b46",
+   "release_commit": "ca4fb3bac25c3001281a0290181ba8701949cebb",
+   "audited_tree": "618882e80211516367692af5aaccd5b6fec9d1df",
+   "runtime_tree_sha256": "6f1961cb3947317eff041ed02aab5ec35ce7b38bb44642c0a9dbb17e18d5e7d8",
+   "pack_sha256": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+   "pack_expected": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+   "runtime_identical_to_frozen_commit": true,
+   "checkout_head": "cf4345a3673dad194aef85e55bd7ced21062c8c0",
+   "checkout_tree": "89a4ee58cdb76f13ac7475252ab75b382191860d"
+  },
+  "note": "the runtime is the published v2.0.0 runtime, unchanged; every comparator is built from its components"
+ },
+ "configurations": {
+  "published_runtime_defaults": {
+   "deadline_s": 240.0,
+   "max_calls": 4,
+   "max_retrievals": 6,
+   "references": false,
+   "executable_reuse": true,
+   "clause_decomposition": false,
+   "ranker": "bm25",
+   "context_budget_tokens": 4000,
+   "reference_policy": "release_correction_v1",
+   "max_decides": 3
+  },
+  "systems": {
+   "A0": "1532f15aa8f2bcff",
+   "A1": "65a4cf21ecb7d4ef",
+   "A2": "a245102cb2810f10",
+   "A3": "95500f36fffcc1bb",
+   "A4": "a5e9eed50731a351"
+  },
+  "retrieval": {
+   "R0": "a4924a47166bed69",
+   "R1": "7f44da2a4ecfa020",
+   "R2": "9746f93687001e7f",
+   "R3": "b32e44a464994c80",
+   "R4": "e53f1a382454142a"
+  },
+  "graph": {
+   "G0": "d560512f4b8f950a",
+   "G1": "0b574af70d5b5e1c",
+   "G2": "3701d66cc54a6356",
+   "G3": "c4a4db73c49a8371"
+  },
+  "consult": {
+   "C0": "855b228c6e829082",
+   "C1": "0c4cdc91940532a6",
+   "C2": "8603b9f1f31d2c90",
+   "C3": "ac035851bb356896",
+   "C4": "9ce2067482ab5085"
+  }
+ },
+ "applicability_matrix": {
+  "A0": {
+   "extraction": "derived",
+   "partial": "n/a",
+   "exploratory": "n/a",
+   "relationship": "derived",
+   "recurring": "derived"
+  },
+  "A1": {
+   "extraction": "live",
+   "partial": "n/a",
+   "exploratory": "n/a",
+   "relationship": "live",
+   "recurring": "live"
+  },
+  "A2": {
+   "extraction": "derived",
+   "partial": "n/a",
+   "exploratory": "n/a",
+   "relationship": "derived",
+   "recurring": "derived"
+  },
+  "A3": {
+   "extraction": "live",
+   "partial": "live",
+   "exploratory": "live",
+   "relationship": "live",
+   "recurring": "live"
+  },
+  "A4": {
+   "extraction": "probe",
+   "partial": "probe",
+   "exploratory": "probe",
+   "relationship": "probe",
+   "recurring": "live"
+  },
+  "R0": {
+   "extraction": "offline",
+   "partial": "offline",
+   "exploratory": "offline",
+   "relationship": "offline",
+   "recurring": "offline"
+  },
+  "R1": {
+   "extraction": "offline",
+   "partial": "offline",
+   "exploratory": "offline",
+   "relationship": "offline",
+   "recurring": "offline"
+  },
+  "R2": {
+   "extraction": "offline",
+   "partial": "offline",
+   "exploratory": "offline",
+   "relationship": "offline",
+   "recurring": "offline"
+  },
+  "R3": {
+   "extraction": "offline",
+   "partial": "offline",
+   "exploratory": "offline",
+   "relationship": "offline",
+   "recurring": "offline"
+  },
+  "R4": {
+   "extraction": "offline",
+   "partial": "offline",
+   "exploratory": "offline",
+   "relationship": "offline",
+   "recurring": "offline"
+  },
+  "G0": {
+   "extraction": "offline",
+   "partial": "offline",
+   "exploratory": "offline",
+   "relationship": "offline",
+   "recurring": "n/a"
+  },
+  "G1": {
+   "extraction": "offline",
+   "partial": "offline",
+   "exploratory": "offline",
+   "relationship": "offline",
+   "recurring": "n/a"
+  },
+  "G2": {
+   "extraction": "offline",
+   "partial": "offline",
+   "exploratory": "offline",
+   "relationship": "offline",
+   "recurring": "n/a"
+  },
+  "G3": {
+   "extraction": "offline",
+   "partial": "offline",
+   "exploratory": "offline",
+   "relationship": "offline",
+   "recurring": "n/a"
+  },
+  "V0-V4": {
+   "extraction": "derived",
+   "partial": "n/a",
+   "exploratory": "n/a",
+   "relationship": "derived",
+   "recurring": "derived"
+  },
+  "reuse-replay": {
+   "extraction": "probe",
+   "partial": "n/a",
+   "exploratory": "n/a",
+   "relationship": "n/a",
+   "recurring": "offline"
+  },
+  "C0": {
+   "extraction": "n/a",
+   "partial": "live",
+   "exploratory": "live",
+   "relationship": "n/a",
+   "recurring": "n/a"
+  },
+  "C1": {
+   "extraction": "n/a",
+   "partial": "live",
+   "exploratory": "live",
+   "relationship": "n/a",
+   "recurring": "n/a"
+  },
+  "C2": {
+   "extraction": "n/a",
+   "partial": "live",
+   "exploratory": "live",
+   "relationship": "n/a",
+   "recurring": "n/a"
+  },
+  "C3": {
+   "extraction": "n/a",
+   "partial": "alias",
+   "exploratory": "alias",
+   "relationship": "n/a",
+   "recurring": "n/a"
+  },
+  "C4": {
+   "extraction": "n/a",
+   "partial": "alias",
+   "exploratory": "alias",
+   "relationship": "n/a",
+   "recurring": "n/a"
+  },
+  "state-replay": {
+   "extraction": "offline",
+   "partial": "offline",
+   "exploratory": "offline",
+   "relationship": "offline",
+   "recurring": "offline"
+  }
+ },
+ "applicability_reasons": {
+  "A0/A1/A2 on partial and exploratory": "they are single-shot SQL systems: they have no way to ask, recommend or profile, so a multi-turn consultation case is outside what they are for (the consultation comparators C0 to C2 cover it)",
+  "A1 is the live arm; A0 and A2 are derived": "A0's one call has A1's first prompt, and A2 differs from A1 only in what it does with a statement that still has a defect: one live A1 attempt supplies the matched proposals of all three",
+  "A4 is a probe arm": "A4 differs from A3 only by verified executable reuse, which runs a matcher on the analyst's own words and makes no model call: where no template can match, A4 and A3 are the same run",
+  "C3 and C4": "C3 is A3 and C4 is A4: the same controller, the same receipts",
+  "state-replay": "scripted model, deterministic, independent of the population",
+  "E12 and E13 offline": "ranking, retrieval packs, graph discovery and the checker are evaluated without a model against the evaluator's own gold tables, relationships and statements"
+ },
+ "commands": [
+  {
+   "name": "validate",
+   "command": "python -m evaluation.supplementary validate",
+   "purpose": "configuration validation against the runtime's real defaults; runtime and pack identity; no model call"
+  },
+  {
+   "name": "matrix",
+   "command": "python -m evaluation.supplementary matrix",
+   "purpose": "the applicability matrix"
+  },
+  {
+   "name": "plan",
+   "command": "python -m evaluation.supplementary plan --cases CASES.json [--reuse PROBE.json] [--out PLAN.json]",
+   "purpose": "the live, derived and offline evaluations the population requires, and a planning bound for the request cap"
+  },
+  {
+   "name": "preflight",
+   "command": "python -m evaluation.supplementary preflight [--model-url URL] [--embed-url URL] [--dsn DSN]",
+   "purpose": "read-only: model listings, GPU snapshot, database identity and read-only role, resources"
+  },
+  {
+   "name": "run",
+   "command": "python -m evaluation.supplementary run --authorized-by WHO --chat pkg.mod:factory --simulator pkg.mod:Class --dsn DSN --cases CASES.json --systems A1,A3,A4,C0,C1,C2 --ledger LEDGER.jsonl --cap N",
+   "purpose": "LIVE: the independent evaluator's campaign; refuses without --authorized-by; resumable; hard cap on wire attempts"
+  },
+  {
+   "name": "replay",
+   "command": "python -m evaluation.supplementary replay --ledger LEDGER.jsonl --dsn DSN [--scorer pkg.mod:Class] --out replay.json",
+   "purpose": "A0, A1, A2 outcomes derived from one live A1 attempt; no model call"
+  },
+  {
+   "name": "retrieval-dev",
+   "command": "python -m evaluation.supplementary retrieval-dev --assets DIR --embedder synthetic|openai [--authorized-by WHO] --out R.json",
+   "purpose": "E12 on exposed development material; a live embedder needs --authorized-by"
+  },
+  {
+   "name": "graph-dev",
+   "command": "python -m evaluation.supplementary graph-dev --assets DIR --out G.json",
+   "purpose": "E13 discovery, validation variants, mutation controls, scope probe, graph scale; no model call"
+  },
+  {
+   "name": "reuse-replay",
+   "command": "python -m evaluation.supplementary reuse-replay --assets DIR --out U.json",
+   "purpose": "E14 mixtures 0 to 100 percent, environment controls, oracle correctness, path costs; scripted model"
+  },
+  {
+   "name": "state-replay",
+   "command": "python -m evaluation.supplementary state-replay --out S.json",
+   "purpose": "E15 stale approval and stale artifacts, versioned against history-only behind the outer boundary; scripted model"
+  },
+  {
+   "name": "scale",
+   "command": "python evaluation/supplementary/scaleprobe.py --dim 2048 --out scale.json",
+   "purpose": "dense search mechanism cost; standalone; faiss when available (the Anaconda interpreter)"
+  },
+  {
+   "name": "verify",
+   "command": "python -m evaluation.supplementary verify [--manifest FILE]",
+   "purpose": "checks that every evaluator file and the runtime are exactly what the manifest recorded (exit 1 otherwise): the evaluator's acceptance of the freeze"
+  },
+  {
+   "name": "smoke",
+   "command": "python -m evaluation.supplementary smoke",
+   "purpose": "every deterministic path once, with test doubles"
+  },
+  {
+   "name": "manifest",
+   "command": "python -m evaluation.supplementary manifest --out SUPPLEMENTARY_COMPARATOR_MANIFEST.json",
+   "purpose": "this file"
+  }
+ ],
+ "resource_requirements": {
+  "retrieval_bm25_bm25f": "CPU only; milliseconds per request; no index beyond the runtime's own",
+  "retrieval_dense_hybrid": "one embedding per table document (100 for the original database) and one per query (plus one per expansion step); a 2048-dimension float32 index of 100 tables is 0.8 MiB; development parameter selection over the exposed workloads is about 100 documents + 350 scenario messages + 300 Dataset A questions, a few hundred short texts in batches of 16; the embedding service is shared and its GPU is busy (preflight records the conditions); no model is downloaded or fine-tuned",
+  "scale_probe": "numpy; 50,000 x 2048 float32 vectors need about 400 MiB; faiss is optional and present only in the Anaconda interpreter",
+  "replay_and_controls": "a disposable PostgreSQL (the runtime's own loader), about a second to start; no GPU",
+  "live_campaign": "owned by the independent evaluator: the model endpoint, the cap, the cases, the simulator and the scorer"
+ },
+ "isolation_limitations": [
+  "A0 and A1 differ from A2 in what they decide, not in what they may do: all three execute through the runtime's governed session (PostgreSQL dry run, approval, read-only role, statement timeout, row cap). Approval binding and the verification report cannot change the result of an unaltered statement, so their value is measured by the deterministic controls, not by the live comparison.",
+  "A0 has no semantic static checks, but the gateway's dry run still refuses statements PostgreSQL cannot plan; those are counted as gateway rejections, not as governance decisions.",
+  "A0 and A2 are derived from A1 receipts. A live A0 or A2 attempt is not exactly repeatable even at temperature 0 on a shared server; the derivation is checked, not assumed.",
+  "A3 and A4 differ only by verified executable reuse. Where no template can match, they are the same run; the harness schedules A4 only where the reuse probe says a template could apply (and always for recurring cases).",
+  "The runtime's model client retries transient errors twice by default. The evaluator sets transport retries to 0 (an evaluator deviation from the shipped client behaviour, applied to every arm) so that the request ledger counts wire attempts exactly; a nonzero setting is allowed and every attempt is then counted.",
+  "Dense and hybrid retrieval use exact in-memory search over one document per table. Their latency is not the performance of a production vector database, and no production vector database was tried. Dense results depend on the embedding model, which is the only one available here and is served from a shared GPU.",
+  "Parameters of the dense and hybrid rankers are set on exposed development material (Dataset A and the development split of B and C) and frozen before the independent workload; those workloads were used throughout earlier development, so development numbers are not held-out evidence.",
+  "Graph validation variants are filters on the runtime checker's findings. They show what the checker would have flagged, on controls built from the declared graph or mutated from exposed gold SQL; they are not measurements of model-written SQL until the evaluator's proposals are replayed through them.",
+  "The retrieval case-level gold (required tables) of the independent population is the evaluator's; the harness never sees it. A required-table label is a judgement about analytical need, and a declared path is not proof that a join is appropriate or that it preserves the grain.",
+  "C0 and C1 carry the runtime's own consulting guidance without the typed-action protocol; a different prompt could do better or worse. They are a fair, not an exhaustive, conversational baseline.",
+  "C2's history-only state is isolated by a shadow versioned workspace and an outer boundary. It measures how often the unsafe proposal would have occurred, never whether it can execute: nothing stale ever runs in any arm.",
+  "Reuse mixtures are controlled eligibility shares, a sensitivity axis, not estimates of how often analysts recur. The matcher's perfect behaviour on constructed variants is a property of the literal-matching policy, not evidence about natural requests.",
+  "Per-hit costs recorded by an earlier campaign are used in a projection only when the pack digest, model and defaults are identical to the current run; otherwise the projection needs the evaluator's live measurement.",
+  "GPU memory of the embedding service cannot be attributed on a shared GPU; the harness records a snapshot of the conditions, not the service's footprint."
+ ],
+ "interfaces": {
+  "CaseInput": "case_id, category, turns, meta (public metadata only)",
+  "UserSimulator": "next_message(transcript, case, turn_idx), on_proposal(proposal, case)",
+  "Scorer": "score(case_id, arm, publication) -> {correct: bool|None, ...}"
+ },
+ "python": {
+  "version": "3.12.3",
+  "executable_note": "tests run in the NL2SQL venv (numpy 2.x, psycopg, sqlglot, openai); scaleprobe also runs in the Anaconda interpreter (numpy 1.26, faiss)"
+ },
+ "evaluator_files": {
+  "evaluation/supplementary/__init__.py": "dbdfa81b0691349838daa9a6fa410737bdae21c866e93e36cbb6ca2c7099ed47",
+  "evaluation/supplementary/__main__.py": "9752e2bd8041c04755e693358160070435c5359157c80ec39f980d76eebf46b0",
+  "evaluation/supplementary/configs.py": "2e619e8aba37f053213467d20f92a4a63b689415f5cc4ca024aef7a32e11930e",
+  "evaluation/supplementary/consult.py": "10e74c5ff71d5e522d4b572cc27b4f72e114c3423870c3278f92c183abc813f2",
+  "evaluation/supplementary/devdata.py": "67997e79b2281cb4806fba4031e5d54df4d4fbfeb7c5a9134ca305303df4065d",
+  "evaluation/supplementary/doubles.py": "bea50a30dc0cdae6f5cdc91c617b15a47e1f93d00fc2c3a5566089fdd4150c05",
+  "evaluation/supplementary/graphlab.py": "ced93dd26ba2b6e8414e6abe12abed8b26e11b0acb92136e749bf7b4b0345b6a",
+  "evaluation/supplementary/identity.py": "d2db910d30f239817d150c4a0df84b48b27994b011819a6f9708c1b663f96917",
+  "evaluation/supplementary/ledger.py": "8fb948b1819c13330b0daba1ea7fe45e3d7dc1ce5f39e1f788ae07b20a3bd8b5",
+  "evaluation/supplementary/manifest.py": "db8a3b8ce8641d3ab3c7dca7d9ce83c53601b1e499480c938f8898c47ebbaedb",
+  "evaluation/supplementary/plan.py": "00c7601c640758a21672f0f01758c485f01f0c46e39714e8de16d6d42238023c",
+  "evaluation/supplementary/preflight.py": "92bda99eb5b7c6f6fc32cb57e167bf43c13f0c38c29b3573c1a4f93617d2b16e",
+  "evaluation/supplementary/protocols.py": "71dfb59aebaa5f5852f298f27f1864eb2ae1636fd77607c1ac8d79deb04aa9ec",
+  "evaluation/supplementary/replay.py": "74c832cd291e5c2db0025b4ad71f6a6c212a0e490bf82dc6450f89884676bc6b",
+  "evaluation/supplementary/retrieval.py": "42020a07ef15e1341b53f2f138e10c0dc7f7f1a8c2aca316efb3cecd379c903f",
+  "evaluation/supplementary/reuse.py": "c5b8ce9ca8036331ba8316504f697fea39626f7535f7309c454003875fafafbc",
+  "evaluation/supplementary/scaleprobe.py": "d0e027f4c6227b8e4249c2d9a4e317e4e766eb32b8b5f480f977997eecff4489",
+  "evaluation/supplementary/smoke.py": "f3d862c90f4267a3fe407f841cc0e60bb11f1a8f563cd2431255604ccf125f17",
+  "evaluation/supplementary/systems.py": "ecfbec72187ba54d20c4ed54e99f0956a6c75e64aa8a9e3920af393dbda82d0f",
+  "evaluation/supplementary/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evaluation/supplementary/tests/conftest.py": "cd6403d336e58576f581c04d9dac30a071e423a56541133e10e1bfca86313f96",
+  "evaluation/supplementary/tests/fakes.py": "6463532ab28ceb06accd28fd9e71efee9e202c5917f2927050bdb868aeca173b",
+  "evaluation/supplementary/tests/test_configs_identity.py": "efca4797833eb0666438bd98be203cbb7755f88522fd944200d7986e87eb2bca",
+  "evaluation/supplementary/tests/test_consult_plan_cli.py": "2f09a0f47375ed9d9b219e80073405a294c9db633d29fa40389bd6fb79f7cdd3",
+  "evaluation/supplementary/tests/test_entry_points.py": "4ad38383e7e472255cdb9150760959205e817911c8e2f690237c79e717aaa0b8",
+  "evaluation/supplementary/tests/test_graphlab.py": "b8a17bdbbae7d2b20deb6f269f7ab6c4927915aaea957f9b66f554c9ce8ee36e",
+  "evaluation/supplementary/tests/test_ledger_systems.py": "90907d3e4af3482ccae2b1d8d3c3ab721c1e712ffaa6dea113333257a3174349",
+  "evaluation/supplementary/tests/test_replay.py": "d4d30e02e06f6b7d9b81dd4945ce7d93c3ffad14865ad8ac4bc218d706d25bf9",
+  "evaluation/supplementary/tests/test_retrieval.py": "80b7ee1132ad9c195f4c37091ca6f543432e0712b806169a8098039f0e7e3cdd",
+  "evaluation/supplementary/tests/test_reuse.py": "9221340da58000f4b8b5676089c2e8afe2bddcf45516be4d8c671bafdec16c1c"
+ }
+}

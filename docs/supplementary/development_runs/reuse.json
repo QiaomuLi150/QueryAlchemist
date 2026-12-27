@@ -1,0 +1,409 @@
+{
+ "_run": {
+  "runtime_commit": "8c01879ce5311e6ede85e624da4b9d4c57e37b46",
+  "pack_sha256": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+  "runtime_identical_to_frozen_commit": true,
+  "generated": "2026-12-27",
+  "evidence_class": "D (deterministic) on exposed development material or constructed controls; not held-out evidence; no model call and no embedding call",
+  "command": "python -m evaluation.supplementary reuse-replay --out reuse.json"
+ },
+ "note": "controlled mixtures are a sensitivity axis, not production recurrence; eligibility is by construction; per-hit live cost comes from the independent evaluator",
+ "pool_sizes": {
+  "exact": 66,
+  "whitespace": 66,
+  "numeric": 18,
+  "categorical": 21,
+  "date": 18,
+  "out_of_range": 12,
+  "paraphrase": 132,
+  "near_miss": 49,
+  "repeated_literal": 39,
+  "invalid_domain": 12,
+  "unstored_category": 7,
+  "novel": 280
+ },
+ "all_kinds": {
+  "n": 720,
+  "eligible": 201,
+  "ineligible": 519,
+  "hits": 201,
+  "true_hits": 201,
+  "false_reuse": 0,
+  "level_mismatch": 0,
+  "wrong_entry": 0,
+  "recall_on_eligible": 1.0,
+  "match_precision": 1.0,
+  "false_reuse_rate": 0.0,
+  "match_us_p50": 493.344,
+  "match_us_p95": 1774.0,
+  "by_kind": {
+   "categorical": {
+    "n": 21,
+    "as_expected": 21,
+    "hits": 21
+   },
+   "date": {
+    "n": 18,
+    "as_expected": 18,
+    "hits": 18
+   },
+   "exact": {
+    "n": 66,
+    "as_expected": 66,
+    "hits": 66
+   },
+   "invalid_domain": {
+    "n": 12,
+    "as_expected": 12,
+    "hits": 0
+   },
+   "near_miss": {
+    "n": 49,
+    "as_expected": 49,
+    "hits": 0
+   },
+   "novel": {
+    "n": 280,
+    "as_expected": 280,
+    "hits": 0
+   },
+   "numeric": {
+    "n": 18,
+    "as_expected": 18,
+    "hits": 18
+   },
+   "out_of_range": {
+    "n": 12,
+    "as_expected": 12,
+    "hits": 12
+   },
+   "paraphrase": {
+    "n": 132,
+    "as_expected": 132,
+    "hits": 0
+   },
+   "repeated_literal": {
+    "n": 39,
+    "as_expected": 39,
+    "hits": 0
+   },
+   "unstored_category": {
+    "n": 7,
+    "as_expected": 7,
+    "hits": 0
+   },
+   "whitespace": {
+    "n": 66,
+    "as_expected": 66,
+    "hits": 66
+   }
+  }
+ },
+ "environment_controls": {
+  "authorisation": "20/20",
+  "schema_version": "20/20",
+  "documentation_version": "20/20",
+  "fresh_session": "20/20",
+  "baseline_hits": 20,
+  "expected": "authorisation, schema and documentation changes: refused (n/n); fresh session: still matched (n/n)"
+ },
+ "conditional_correctness": {
+  "hits_examined": 120,
+  "oracle_checked": 68,
+  "oracle_unavailable": 52,
+  "result_matches_oracle": 68,
+  "mismatches": []
+ },
+ "mixtures": {
+  "0%": {
+   "n": 400,
+   "eligible": 0,
+   "hits": 0,
+   "true_hits": 0,
+   "false_reuse": 0,
+   "recall_on_eligible": null,
+   "match_precision": null,
+   "false_reuse_rate": 0.0,
+   "match_us_p50": 494.264,
+   "match_us_p95": 514.457
+  },
+  "10%": {
+   "n": 400,
+   "eligible": 40,
+   "hits": 40,
+   "true_hits": 40,
+   "false_reuse": 0,
+   "recall_on_eligible": 1.0,
+   "match_precision": 1.0,
+   "false_reuse_rate": 0.0,
+   "match_us_p50": 498.241,
+   "match_us_p95": 572.063
+  },
+  "25%": {
+   "n": 400,
+   "eligible": 100,
+   "hits": 100,
+   "true_hits": 100,
+   "false_reuse": 0,
+   "recall_on_eligible": 1.0,
+   "match_precision": 1.0,
+   "false_reuse_rate": 0.0,
+   "match_us_p50": 501.279,
+   "match_us_p95": 1769.589
+  },
+  "50%": {
+   "n": 400,
+   "eligible": 200,
+   "hits": 200,
+   "true_hits": 200,
+   "false_reuse": 0,
+   "recall_on_eligible": 1.0,
+   "match_precision": 1.0,
+   "false_reuse_rate": 0.0,
+   "match_us_p50": 513.824,
+   "match_us_p95": 2528.649
+  },
+  "75%": {
+   "n": 400,
+   "eligible": 300,
+   "hits": 300,
+   "true_hits": 300,
+   "false_reuse": 0,
+   "recall_on_eligible": 1.0,
+   "match_precision": 1.0,
+   "false_reuse_rate": 0.0,
+   "match_us_p50": 530.075,
+   "match_us_p95": 3693.651
+  },
+  "100%": {
+   "n": 400,
+   "eligible": 400,
+   "hits": 400,
+   "true_hits": 400,
+   "false_reuse": 0,
+   "recall_on_eligible": 1.0,
+   "match_precision": 1.0,
+   "false_reuse_rate": null,
+   "match_us_p50": 539.329,
+   "match_us_p95": 3686.32
+  }
+ },
+ "path_costs": {
+  "template": "KE-A-00487",
+  "reuse_hit_A4": {
+   "model_calls": 1,
+   "published": true,
+   "same_statement": true,
+   "database_s_median": 0.0959,
+   "retrieval_s_median": 0.0083,
+   "non_model_wall_s_median": 0.1116,
+   "n": 5
+  },
+  "cold_A3": {
+   "model_calls": 2,
+   "published": true,
+   "same_statement": true,
+   "database_s_median": 0.1007,
+   "retrieval_s_median": 0.0091,
+   "non_model_wall_s_median": 0.1195,
+   "n": 5
+  },
+  "calls_avoided": 1,
+  "note": "model calls are scripted: counts are exact, seconds exclude inference. Live per-call tokens and seconds come from the independent evaluator."
+ },
+ "recorded_cost_compatibility": {
+  "hit": {
+   "compatible": true,
+   "differs_in": []
+  },
+  "miss": {
+   "compatible": true,
+   "differs_in": []
+  }
+ },
+ "projection_example": {
+  "note": "illustrative, analytical: seconds from the recorded campaign only if compatible; token counts were not recorded",
+  "rows": [
+   {
+    "mix": 0.0,
+    "reuse_share": 0.0,
+    "expected": {
+     "calls": 2.0,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": 0.0
+    },
+    "no_reuse": {
+     "calls": 2,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": 0.0
+    },
+    "saving": {
+     "calls": 0.0,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": -0.0
+    },
+    "saving_pct": {
+     "calls": 0.0,
+     "prompt_tokens": null,
+     "completion_tokens": null,
+     "seconds": null
+    },
+    "false_reuse_rate_on_ineligible": 0,
+    "kind": "analytical projection (not a measurement)"
+   },
+   {
+    "mix": 0.1,
+    "reuse_share": 0.1,
+    "expected": {
+     "calls": 1.9,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": 1.15
+    },
+    "no_reuse": {
+     "calls": 2,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": 0.0
+    },
+    "saving": {
+     "calls": 0.1,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": -1.15
+    },
+    "saving_pct": {
+     "calls": 5.0,
+     "prompt_tokens": null,
+     "completion_tokens": null,
+     "seconds": null
+    },
+    "false_reuse_rate_on_ineligible": 0,
+    "kind": "analytical projection (not a measurement)"
+   },
+   {
+    "mix": 0.25,
+    "reuse_share": 0.25,
+    "expected": {
+     "calls": 1.75,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": 2.875
+    },
+    "no_reuse": {
+     "calls": 2,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": 0.0
+    },
+    "saving": {
+     "calls": 0.25,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": -2.875
+    },
+    "saving_pct": {
+     "calls": 12.5,
+     "prompt_tokens": null,
+     "completion_tokens": null,
+     "seconds": null
+    },
+    "false_reuse_rate_on_ineligible": 0,
+    "kind": "analytical projection (not a measurement)"
+   },
+   {
+    "mix": 0.5,
+    "reuse_share": 0.5,
+    "expected": {
+     "calls": 1.5,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": 5.75
+    },
+    "no_reuse": {
+     "calls": 2,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": 0.0
+    },
+    "saving": {
+     "calls": 0.5,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": -5.75
+    },
+    "saving_pct": {
+     "calls": 25.0,
+     "prompt_tokens": null,
+     "completion_tokens": null,
+     "seconds": null
+    },
+    "false_reuse_rate_on_ineligible": 0,
+    "kind": "analytical projection (not a measurement)"
+   },
+   {
+    "mix": 0.75,
+    "reuse_share": 0.75,
+    "expected": {
+     "calls": 1.25,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": 8.625
+    },
+    "no_reuse": {
+     "calls": 2,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": 0.0
+    },
+    "saving": {
+     "calls": 0.75,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": -8.625
+    },
+    "saving_pct": {
+     "calls": 37.5,
+     "prompt_tokens": null,
+     "completion_tokens": null,
+     "seconds": null
+    },
+    "false_reuse_rate_on_ineligible": 0,
+    "kind": "analytical projection (not a measurement)"
+   },
+   {
+    "mix": 1.0,
+    "reuse_share": 1.0,
+    "expected": {
+     "calls": 1.0,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": 11.5
+    },
+    "no_reuse": {
+     "calls": 2,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": 0.0
+    },
+    "saving": {
+     "calls": 1.0,
+     "prompt_tokens": 0.0,
+     "completion_tokens": 0.0,
+     "seconds": -11.5
+    },
+    "saving_pct": {
+     "calls": 50.0,
+     "prompt_tokens": null,
+     "completion_tokens": null,
+     "seconds": null
+    },
+    "false_reuse_rate_on_ineligible": 0,
+    "kind": "analytical projection (not a measurement)"
+   }
+  ]
+ }
+}

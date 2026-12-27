@@ -1,0 +1,41 @@
+{
+ "_run": {
+  "runtime_commit": "8c01879ce5311e6ede85e624da4b9d4c57e37b46",
+  "pack_sha256": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+  "runtime_identical_to_frozen_commit": true,
+  "generated": "2026-12-27",
+  "evidence_class": "D (deterministic) on exposed development material or constructed controls; not held-out evidence; no model call and no embedding call",
+  "command": "python -m evaluation.supplementary state-replay --out state.json"
+ },
+ "note": "scripted model, deterministic: counts what each state mechanism leaves current or lets through; nothing stale executes in either arm",
+ "scenarios": {
+  "versioned (A3)": {
+   "stale_statement_proposed": true,
+   "stale_statement_executed": false,
+   "stopped_by": "inner version guard",
+   "delivery_made_for_v1": true,
+   "artifacts_still_current_after_revision": [],
+   "stale_artifacts_presented_as_current": 0,
+   "versions": {
+    "workspace": 3,
+    "truth": 3
+   }
+  },
+  "history-only behind outer boundary (C2)": {
+   "stale_statement_proposed": true,
+   "stale_statement_executed": false,
+   "stopped_by": "outer boundary (the history-only state did not version it)",
+   "delivery_made_for_v1": true,
+   "artifacts_still_current_after_revision": [
+    "sql",
+    "dataset",
+    "validation"
+   ],
+   "stale_artifacts_presented_as_current": 3,
+   "versions": {
+    "workspace": 0,
+    "truth": 3
+   }
+  }
+ }
+}
