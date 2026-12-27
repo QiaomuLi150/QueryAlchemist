@@ -72,7 +72,7 @@ Every acceptance and rejection is recorded with its reason ([Article 3](03_insti
 
 ![Retrieval and context cost](../../figures/final/fig_f4_retrieval_context_cost.png)
 
-**Figure 1. Schema retrieval (offline and live) and context cost.** *Measured; earlier stages of this system on the original database.*
+**Figure 1. Schema retrieval (offline and live) and context cost.** *Measured; earlier stages of this system on the original database.* (a) Table retrieval by workload; solid bars are offline Stage 1 measurements, the hatched bar is the live Stage 3A run. (b) Tokens of the catalogue part of one request: the retrieval-first budget against the whole catalogue in the same format. Source: `evaluation/receipts/final_milestone/recovery_stage_summaries.json` (transcribed from docs/RETRIEVAL_FIRST_CONTEXT.md, docs/CONSULTATION.md, docs/LIVE_QUALIFICATION_STAGE3A.md).
 
 | Workload | Measure | Value | Claim |
 | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ On the context-cost side, the pack is held to 4,000 tokens for the catalogue par
 
 ![Offer rule](../../figures/final/fig_f5b_recipe_offer_rule.png)
 
-**Figure 2. Recipe offer rule: own-topic offers against neighbouring offers.** *Measured offline, construction messages of non-hold-out topics.*
+**Figure 2. Recipe offer rule: own-topic offers against neighbouring offers.** *Measured offline, construction messages of non-hold-out topics.* Each line is one score floor; the marker shape gives the margin; the circled point is the selected rule (floor 18, margin 1.4). Source: `evaluation/receipts/final_milestone/experience_retrieval_diagnostics.json`.
 
 **Live, out of coverage.** On eight held-out scenarios, references did not change coverage: all required tables 4/8 in both arms [F-L01]. In one run a neighbouring recipe's accepted expansion displaced a required table from the first decision's context. The model's own retrieve step restored it [F-L03].
 

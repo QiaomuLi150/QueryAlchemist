@@ -50,6 +50,8 @@
 
 ![Quality and discipline](../../figures/final/fig_f12_quality_cost_latency.png)
 
+**Figure 1. Quality and discipline against baselines (counts; n = 20 and 10).** (a) Outcome of each of the 20 unseen requests; the whisker is the Wilson 95% interval of the correct share. (b) Discipline against the chat baseline, 5 requests each, with Wilson 95% intervals. Source: independent evaluation of the frozen candidate 7249200 (aggregates transcribed from its reports; not a measurement of the corrected candidate); `evaluation/receipts/independent/fig_f12_quality_cost_latency.json`.
+
 ## Environment of the independent runs
 Qwen3.8-27B (bfloat16) on a shared vLLM server, 16,384-token window, `max_num_seqs` 4, temperature 0, strict JSON schema, `max_tokens` 3,000, no embeddings. 297 of 800 permitted requests used (297 ok, 0 timeouts, 0 errors); 879,716 prompt and 88,646 completion tokens; request latency median 21.3 s, P95 85.0 s, maximum 153.2 s [I-R01]. Grading: SQL equality, execution, reuse, tokens, latency and authorization are deterministic; the E4 rubric and E3 mismatch decompositions were scored by an independent agent (not a human), blinded to the arm.
 
@@ -86,6 +88,8 @@ With and without the `JOINS`/`PATHS` text block, inline foreign-key hints kept, 
 
 ![Ablation](../../figures/final/fig_f5_kg_ablation.png)
 
+**Figure 2. Relationship text block: identical outcomes (18 pairs; +37.4% prompt tokens).** Dots are the share correct per question family, with Wilson 95% intervals. Source: independent evaluation of the frozen candidate 7249200 (aggregates transcribed from its reports; not a measurement of the corrected candidate); `evaluation/receipts/independent/fig_f5_kg_ablation.json`.
+
 ## E6 Institutional experience
 **E6-A, compact pack against raw Q&A, 80 queries** [I-E6A]: 192 against 10,490 entries; 676 KB against 7.22 MB; median 6.5 against 12.9 ms; 46 against 28 families in the top results; fewer noisy tables (4.8 against 8.2); build 44.8 s against 0.24 s.
 
@@ -95,21 +99,29 @@ With and without the `JOINS`/`PATHS` text block, inline foreign-key hints kept, 
 
 ![Reference injection](../../figures/final/fig_f6b_experience_in_coverage.png)
 
+**Figure 3. Reference injection by request type (24 pairs, executable reuse off): downstream benefit not established.** Share of the requests of each type that received the entry, with Wilson 95% intervals. Source: independent evaluation of the frozen candidate 7249200 (aggregates transcribed from its reports; not a measurement of the corrected candidate); `evaluation/receipts/independent/fig_f6b_experience_in_coverage.json`.
+
 **E6-C, executable reuse.** *Offline, 66 templates* [I-E6C-off, I-E6C-safety]: 51 eligible; all three templates of five families (categorical distribution, cohort size filter, monthly volume, segment metric, top segment) were refused, because output aliases had been recorded as physical columns. Of the working templates: numeric L2 6/6, categorical L2 7/7, out-of-domain values rejected 26/26, near misses 35/35, semantic changes 6/6, paraphrases reused 0/19, revoked or stale schema and documentation digests 5/5 each; corpus concrete coverage 75/10,000. *Live, 6 matched pairs* [I-E6C-live]: all 4 eligible questions reused (2 L1, 2 L2), 0 of 2 false reuse, exact match with a fresh single-use approval; on the 4 hits calls 8 to 4 (-50%), prompt tokens -37.0%, completion tokens -21.3%, processing time -23.7%.
 
 **Corrected candidate** [C-T01, C-T02]: 66/66 eligible through the real consultation path, 66/66 statements equal the independent reference, 66/66 delivered after a fresh approval; 15 entries changed, 177 byte-identical [C-P01].
 
 ![Verified reuse](../../figures/final/fig_f8_verified_reuse.png)
 
+**Figure 4. Verified reuse, five questions (the final-milestone live run, one run per cell).** (a) Model calls and (b) tokens per question; the label over each D2 bar is the reuse level. 0 false reuse observed; latency not compared (shared-server contention). Source: `evaluation/receipts/final_milestone/live_qualification.json`.
+
 ## E7 Metadata scale [I-E7]
 Metadata-only catalogues of 100, 500, 1,000 and 5,000 tables, 60 real tasks: median retrieval 6.2, 20.2, 43.7 and 218.9 ms (P95 23.8 to 357.5 ms); context 2.7K to 2.5K tokens; complete-table recall 0.967, 0.917, 0.917, 0.917.
 
 ![Metadata scaling](../../figures/final/fig_f9_metadata_scaling.png)
 
+**Figure 5. Retrieval latency against catalogue size (metadata only; context stays near 2.5K tokens).** The band spans the median to the P95. Source: independent evaluation of the frozen candidate 7249200 (aggregates transcribed from its reports; not a measurement of the corrected candidate); `evaluation/receipts/independent/fig_f9_metadata_scaling.json`.
+
 ## E8 Data scale and governance overhead [I-E8]
 Populated PostgreSQL at 10,000, 100,000 and 1,000,000 rows; per-scale independent reference matched at every scale. Direct median 0.28, 1.26 and 10.28 ms; governed (static checks, dry run, approval binding, read-only execution) 71.3, 73.7 and 82.4 ms, a flat fixed overhead; verification P95 0.23, 0.86 and 4.11 ms.
 
 ![Database scaling](../../figures/final/fig_f10_database_scaling.png)
+
+**Figure 6. Governed execution overhead against row volume (flat); verification stays cheap.** Source: independent evaluation of the frozen candidate 7249200 (aggregates transcribed from its reports; not a measurement of the corrected candidate); `evaluation/receipts/independent/fig_f10_database_scaling.json`.
 
 ## E9 Concurrency
 **Scripted model, real PostgreSQL** [I-E9i]: 2.62, 4.04, 4.02 and 3.90 sessions per second at 1, 4, 8 and 16, no errors, principals isolated: it saturates near 4 sessions per second of single-process overhead.
@@ -117,6 +129,8 @@ Populated PostgreSQL at 10,000, 100,000 and 1,000,000 rows; per-scale independen
 **Live, full system** [I-E9L], three levels on the shared server: 0.0552, 0.1023 and 0.1396 sessions per second at 1, 2 and 4 (1.85 and 2.53 times); all sessions succeeded; 18 to 29 s each. **Preliminary:** three points, GPU-bound, no capacity claim.
 
 ![Live concurrency](../../figures/final/fig_f11_concurrency.png)
+
+**Figure 7. Live throughput of the full system (3 points; GPU-bound; scripted infrastructure is 2.6 to 4.0 sessions/s, not plotted).** The dashed line is linear scaling of the one-session rate, for reference. Source: independent evaluation of the frozen candidate 7249200 (aggregates transcribed from its reports; not a measurement of the corrected candidate); `evaluation/receipts/independent/fig_f11_concurrency.json`.
 
 ## E10 Reliability and verification [I-E10, I-E10M]
 Adapted control set 8/8. A deadline aborted a request at 0.401 s with the session intact and the late reply discarded. A client raising a bare `TimeoutError` escaped the turn (finding W0-01). Of 82 template candidates, 16 were rejected for timestamp semantics and 66 admitted; **221 of 283 mutants detected (78.1%)**, 62 not (33 `only_non_null_rows`, 8 `truncated_input`, 5 `flip_comparison`, 4 `count_star_for_distinct`, 4 `count_column_for_distinct`, 3 `shift_number`, 3 `shift_number_far`, 1 `min_to_max`, 1 `max_to_min`); an earlier summary said 279.
@@ -134,6 +148,8 @@ A separate campaign by the same independent evaluator, on 36 newly written seale
 
 ![Confirmation: extraction](../../figures/final/fig_f13_confirmation_extraction.png)
 
+**Figure 8. Confirmation of the corrected candidate: 16 new SQL requests, release defaults against direct SQL (counts).** Outcome of each of the 16 requests; the whisker is the Wilson 95% interval of the correct share. Source: independent confirmation of the corrected candidate 8c01879 (aggregates transcribed from its hand-off; separate from the 7249200 campaign); `evaluation/receipts/independent/fig_f13_confirmation_extraction.json`.
+
 **Multi-turn consultation, 8 new cases, structured system against a chat baseline [I-CONF-C2].** SQL-eligible strict match 3/4 against 2/4; forced SQL on non-SQL requests 0/4 against 1/4; governed profiling on two degenerate-data traps 2/2 against 0/2; revision invalidation with a matching revised result 2/2; calls 20 against 12; prompt tokens 53,589 against 22,218. One structured-arm miss chose a wrong grain (45 rows instead of 3) while keeping its own output contract: **spec-to-SQL consistency does not catch request-to-specification errors.**
 
 **References enabled against disabled, 12 new cases, reuse off [I-CONF-B1, I-CONF-B2].** With the corrected policy: off-domain leaks 0 of 5 offline and 0 of 2 live (the first candidate: 5 of 6); the relevant recipe retrieved in 5 of 6 (one wrong neighbour); one of two pattern requests exact; no recipe leaked on novel combinations. Calls 14 against 15, prompt tokens 47,931 against 56,103 (+17.1%), completion tokens +11.8%, **downstream SQL match 0/2 against 0/2**. The selection is fixed; a benefit is still not shown; **references stay opt-in**. On 6 cases the compact pack used 9 calls and 35,747 prompt tokens against 10 and 37,443 for a raw Q&A index, with no off-domain noise against injected noise (SQL match 0/2 in both). The evaluator also notes that one of three offline covered paraphrases returned no recipe: the cost of the tighter floor.
@@ -141,6 +157,8 @@ A separate campaign by the same independent evaluator, on 36 newly written seale
 **Strict relationship diagnostic, 6 relationship-critical cases [I-CONF-D1].** One case solved in each of three context variants: no foreign-key text on the corrected build (8,928 prompt tokens), the first candidate's block removed (9,439), and its full pack (12,795). Only the first arm was run on the corrected build; the other two were reused from the first campaign, with the retrieval context verified byte-identical. Removing the text did not lower accuracy and saved 30% of the prompt tokens, in this sample of six. It measures prompt text, not the deterministic graph, which still powers path validation, parallel-key advisories, expansion gating and the static checks.
 
 ![Confirmation: strict relationship diagnostic](../../figures/final/fig_f14_confirmation_strict_kg.png)
+
+**Figure 9. Strict relationship diagnostic (6 cases, 1 solved in every arm): prompt tokens by context variant.** Source: independent confirmation of the corrected candidate 8c01879 (aggregates transcribed from its hand-off; separate from the 7249200 campaign); the last two arms were reused from the 7249200 campaign; `evaluation/receipts/independent/fig_f14_confirmation_strict_kg.json`.
 
 **Reliability [I-CONF-E1, I-CONF-D2].** A client's bare `TimeoutError` is handled as `model_unavailable`; a 0.35 s deadline aborted at 0.351 s with the late reply discarded; the authorization probe leaked nothing; the previously refused context-budget case now executes (100 of 100 rows); 0 of 134 requests overflowed the request limit; 91 targeted tests pass, and the full-suite receipt shows 2,186 passed, 3 skipped, 1 expected failure.
 
