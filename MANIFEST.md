@@ -1,10 +1,10 @@
 # Manifest: what is in this repository, and what was left out
 
-## Final candidate (2.0.0, unreleased)
+## Version 2.0.0
 
 | Path | What it is |
 | --- | --- |
-| `app/consultation_app.py`, `nl2sql/consultation/`, `nl2sql/retrieval/`, `nl2sql/knowledge/`, `nl2sql/original_db/`, `nl2sql/qa/` | the runtime of the final candidate (frozen at `7249200`) |
+| `app/consultation_app.py`, `nl2sql/consultation/`, `nl2sql/retrieval/`, `nl2sql/knowledge/`, `nl2sql/original_db/`, `nl2sql/qa/` | the runtime of version 2.0.0 (frozen at `8c01879`, the independently confirmed correction of the first candidate `7249200`) |
 | `nl2sql/knowledge/data/` | the institutional pack (SHA-256 `15a41e58…`; the independently evaluated pack was `3ca039c9…`), its manifest and compression report |
 | `evaluation/original_assets/` | the original synthetic database fixture and its hash |
 | `scripts/build_knowledge.py`, `nl2sql/knowledge/construct/` | the offline knowledge construction |

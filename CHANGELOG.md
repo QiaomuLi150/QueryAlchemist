@@ -1,10 +1,10 @@
 # Changelog
 
-Each entry is the text of its GitHub release. The v1.3.0 text is also kept on its own in [`docs/release/RELEASE_NOTES_v1.3.0.md`](docs/release/RELEASE_NOTES_v1.3.0.md), ready to paste into the release page.
+Each entry follows the text of its GitHub release (the 2.0.0 release page carries a shorter adaptation of its entry). The v1.3.0 text is also kept on its own in [`docs/release/RELEASE_NOTES_v1.3.0.md`](docs/release/RELEASE_NOTES_v1.3.0.md), ready to paste into the release page.
 
-## Unreleased: 2.0.0 candidate (not tagged; independent confirmation of the corrected build complete; awaiting owner approval)
+## 2.0.0 (2026-12-27)
 
-A different system from 1.x: the target is the original synthetic 100-table consumer-credit database, and the product is an experience-augmented, knowledge-grounded AI data consultant. Two builds matter: `7249200` (pack `3ca039c9…`) was independently evaluated; the corrected release candidate (pack `15a41e58…`, see [`docs/evidence/RELEASE_CORRECTION.md`](docs/evidence/RELEASE_CORRECTION.md)) fixes what that evaluation found.
+A different system from 1.x: the target is the original synthetic 100-table consumer-credit database, and the product is an experience-augmented, knowledge-grounded AI data consultant. Two builds matter: `7249200` (pack `3ca039c9…`) was independently evaluated; the corrected build (commit `8c01879`, pack `15a41e58…`, see [`docs/evidence/RELEASE_CORRECTION.md`](docs/evidence/RELEASE_CORRECTION.md)) fixes what that evaluation found and is the runtime released as 2.0.0.
 
 ### What changed
 - **Original database.** The verified 100-table fixture (10,000 synthetic rows, 140 foreign keys) is the target, loaded into a disposable PostgreSQL with a read-only role.

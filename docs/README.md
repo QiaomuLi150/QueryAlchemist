@@ -1,8 +1,8 @@
 # Documentation index
 
-The root [README](../README.md) is the shortest way in. Pages describing the **final candidate** (commit `7249200`) come first. Pages about earlier versions follow under **History**; each carries a banner saying so.
+The root [README](../README.md) is the shortest way in. Pages describing **version 2.0.0** (runtime commit `8c01879`, the independently confirmed correction of the first candidate `7249200`) come first. Pages about earlier versions follow under **History**; each carries a banner saying so.
 
-## Final candidate
+## Version 2.0.0
 
 | Read | For |
 | --- | --- |

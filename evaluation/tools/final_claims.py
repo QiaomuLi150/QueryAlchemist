@@ -146,7 +146,7 @@ def claims():
         "established (tests)", "tests/test_knowledge_verification.py", "python -m pytest tests/test_knowledge_verification.py", "", "eligible", "no")
     add("F-M04", FINAL, "reliability controls (approval ownership, staleness, column redaction, CTE fan-out, integer division, negative literals, tamper)", "8 controls", "Stage 2 candidate (2 of 8)",
         "controls passed", "8 / 8 (runner adapted to the read-only admission policy)", "private", "independent runner", "the original runner assumes user-confirmed admission and cannot run unadapted",
-        "pending: independent evaluator to confirm and publish", "no")
+        "confirmed independently on 7249200 (I-E10, adapted controls 8/8); published in v2.0.0", "no")
     # ---------------------------------------------------------------- recovery stages on the original database (historical versions of this system)
     add("R-01", "Stage 1 (92f43b2), original database", "schema retrieval", "Dataset A as written (names its tables)", "plain BM25", "table recall (BM25F / BM25)", "99.93% / 99.91%",
         "docs/RETRIEVAL_FIRST_CONTEXT.md", "QA_ORIGINAL_ASSETS_DIR=... python evaluation/tools/retrieval_diagnostics.py", "questions name their tables: shows grounding, not discovery", "eligible as summary; raw receipts private", "no")
@@ -180,7 +180,7 @@ def claims():
     ir = "evaluation/receipts/independent/independent_aggregates_7249200.json"
     icmd = "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository"
     ilim = "independent aggregate of 7249200; not a measurement of the corrected candidate"
-    ipub = "eligible after owner approval of wording (release decision 6)"
+    ipub = "published in v2.0.0"
 
     def iadd(cid, exp, workload, comparator, metric, value, limit=""):
         add(cid, IND, exp, workload, comparator, metric, value, ir, icmd, (limit + "; " if limit else "") + ilim, ipub, "transcribed")
@@ -205,7 +205,7 @@ def claims():
     iadd("I-E6B", "reference ablation, executable reuse off", "24 matched pairs", "references off", "covered recipes injected; uncovered requests with an irrelevant playbook; calls; action changes",
          f"{b6['covered_recipe']['injected']}/{b6['covered_recipe']['n']}; {b6['uncovered']['irrelevant_playbooks']}/{b6['uncovered']['n']}; {b6['calls']['with']} vs {b6['calls']['without']}; {b6['action_changes']}", "downstream benefit not established")
     off, lv = I["I-E6C_offline"], I["I-E6C_live"]
-    iadd("I-E6C-off", "template eligibility, offline", "66 shipped templates", "none", "eligible for exact reuse; families blocked", f"{off['l1_exact_eligible']}/{off['templates']}; {', '.join(off['broken_families'])}", "defect: output aliases recorded as physical columns (corrected in the release candidate: see C-T01)")
+    iadd("I-E6C-off", "template eligibility, offline", "66 shipped templates", "none", "eligible for exact reuse; families blocked", f"{off['l1_exact_eligible']}/{off['templates']}; {', '.join(off['broken_families'])}", "defect: output aliases recorded as physical columns (corrected in v2.0.0: see C-T01)")
     iadd("I-E6C-safety", "reuse safety, offline", "66 templates", "none", "out-of-domain rejected; near misses; semantic changes; paraphrases reused", f"{off['domain_violations_rejected']}; {off['near_misses_rejected']}; {off['semantic_changes_rejected']}; {off['paraphrases_reused']}")
     iadd("I-E6C-live", "executable reuse, live", "6 matched pairs (4 eligible, 2 negative)", "reuse off", "hits; false reuse; call / prompt-token / completion-token / wall reduction on hits",
          f"{lv['hits']}/{lv['eligible']}; {lv['false_reuse']}; {lv['reductions_pct']['calls']}% / {lv['reductions_pct']['prompt_tokens']}% / {lv['reductions_pct']['completion_tokens']}% / {lv['reductions_pct']['wall']}%", "4 eligible questions")
@@ -220,7 +220,7 @@ def claims():
     p9l = I["I-E9_live"]["points"]
     iadd("I-E9L", "live concurrency, full system", "1, 2, 4 sessions on the shared server", "concurrency 1", "sessions per second; speed-up", "; ".join(f"{x['c']}: {x['sessions_per_s']}" for x in p9l) + "; 2.53x at 4", "three points; preliminary; GPU-bound; no capacity claim")
     m = I["I-E10"]["mutants"]
-    iadd("I-E10", "reliability controls and deadlines", "adapted control set; deadline controls", "none", "controls passed; deadline abort; bare TimeoutError", f"{I['I-E10']['adapted_controls']}; {I['I-E10']['deadline_abort_s']} s with the late reply discarded; one escape (corrected in the release candidate: see C-X02)")
+    iadd("I-E10", "reliability controls and deadlines", "adapted control set; deadline controls", "none", "controls passed; deadline abort; bare TimeoutError", f"{I['I-E10']['adapted_controls']}; {I['I-E10']['deadline_abort_s']} s with the late reply discarded; one escape (corrected in v2.0.0: see C-X02)")
     iadd("I-E10M", "mutation controls of the template verification", "66 accepted templates", "none", "mutants detected / applicable; undetected", f"{m['detected']} / {m['applicable']} ({m['detected_pct']}%); {m['undetected']}", "the denominator is 283 (an earlier summary said 279)")
     iadd("I-W05", "historical exposure", "Dataset A; B and C final-test splits", "none", "status", f"{I['I-W05']['dataset_a']}; {I['I-W05']['bc_final_test']}", "none of these is held-out evidence for the system")
     # ---------------------------------------------------------------- the release corrections (corrected candidate; development material and tests)
@@ -282,7 +282,7 @@ def claims():
     cver = "corrected candidate 8c01879 (pack 15a41e58), independent confirmation (aggregates transcribed)"
     cr = "evaluation/receipts/independent/independent_aggregates_8c01879.json"
     cnone = "none: aggregates transcribed from the independent evaluation's hand-off; its harness and sealed cases are not part of this repository"
-    cpub = "eligible after owner approval of wording (release decision 6)"
+    cpub = "published in v2.0.0"
     cnote = "independent aggregate of the corrected candidate only, never pooled with the 7249200 campaign; no default or threshold was tuned on it"
     if conf is None:
         for k, name in [("A", "template eligibility and reuse"), ("B", "references enabled against disabled"), ("C", "extraction, projection and consultation"), ("D", "retrieval and strict relationship diagnostic"), ("E", "reliability")]:
@@ -332,8 +332,8 @@ def render(rows):
     w = csv.DictWriter(buf, fieldnames=FIELDS, lineterminator="\n")
     w.writeheader()
     w.writerows(rows)
-    md = ["# Evidence-to-claim matrix (final candidate)", "", "Generated by `evaluation/tools/final_claims.py` (`--check` verifies it). `recomputed: yes` means the value was recomputed from a shipped file when this file was written.",
-          "Historical rows describe other versions or other data and are never evidence about the final candidate. Pending rows are placeholders for the independent evaluation.", "",
+    md = ["# Evidence-to-claim matrix (v2.0.0)", "", "Generated by `evaluation/tools/final_claims.py` (`--check` verifies it). `recomputed: yes` means the value was recomputed from a shipped file when this file was written.",
+          "Historical rows describe other versions or other data and are never evidence about version 2.0.0.", "",
           "| " + " | ".join(FIELDS) + " |", "|" + "---|" * len(FIELDS)]
     md += ["| " + " | ".join(str(r[f]).replace("|", "/") for f in FIELDS) + " |" for r in rows]
     return buf.getvalue(), json.dumps(rows, indent=1) + "\n", "\n".join(md) + "\n"

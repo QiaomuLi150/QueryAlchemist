@@ -1,6 +1,6 @@
 # Scalability report
 
-**Status.** Scale was measured by the independent evaluation on the frozen candidate **7249200** (aggregates transcribed here; claim ids `I-*` in [../evidence/FINAL_CLAIMS.md](../evidence/FINAL_CLAIMS.md)). The corrected release candidate changes none of the scaling mechanisms except two bounded ones named below, and has not been re-measured at scale: its scale results are **not** claimed. Earlier versions' results (v1.x on a seven-table sample) are history and do not transfer.
+**Status.** Scale was measured by the independent evaluation on the frozen candidate **7249200** (aggregates transcribed here; claim ids `I-*` in [../evidence/FINAL_CLAIMS.md](../evidence/FINAL_CLAIMS.md)). The corrected candidate (the build released as v2.0.0) changes none of the scaling mechanisms except two bounded ones named below, and has not been re-measured at scale: its scale results are **not** claimed. Earlier versions' results (v1.x on a seven-table sample) are history and do not transfer.
 
 "Scalability" is six different quantities here. They are reported separately; scripted infrastructure benchmarks are not model throughput.
 

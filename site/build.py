@@ -22,6 +22,13 @@ SITE = "https://qiaomuli150.github.io/QueryAlchemist/"          # where the Page
 AUTHOR = ("QiaomuLi150", "https://github.com/QiaomuLi150")
 ARTICLES = ["01_inside_queryalchemist.md", "02_enterprise_scale_knowledge_discovery.md", "03_institutional_experience_and_trusted_reuse.md", "04_governed_analytical_execution.md"]
 PAGE = {f: f.replace("_", "-").removesuffix(".md") + ".html" for f in ARTICLES}
+# Pages of the version 1.3 series whose addresses the 2.0.0 series no longer uses. Each keeps a short notice at its old address (with a delayed redirect to
+# the series index), so an old link still lands somewhere honest. The article text itself is archived under docs/articles/v1_3_edition.
+LEGACY = {
+    "02-scaling-the-data-plane.html": ("Scaling Governed Analytics to Ten Million Records", "02_scaling_the_data_plane.md"),
+    "03-high-concurrency-llm-analytics.html": ("Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery", "03_high_concurrency_llm_analytics.md"),
+    "04-versioned-intent-contracts.html": ("When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts", "04_versioned_intent_contracts.md"),
+}
 ACCENT = ["#257de0", "#00a37f", "#d27b00", "#c8312b"]
 MD = MarkdownIt("commonmark", {"html": True, "typographer": False}).enable("table").enable("strikethrough")
 
@@ -105,7 +112,7 @@ def render(body):
     return h
 
 
-def page(title, description, image, body, canonical):
+def page(title, description, image, body, canonical, head_extra=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -118,7 +125,7 @@ def page(title, description, image, body, canonical):
 <meta property="og:type" content="article">
 <meta property="og:image" content="{SITE}{image}">
 <link rel="canonical" href="{SITE}{canonical}">
-<meta name="twitter:card" content="summary_large_image">
+{head_extra}<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -179,13 +186,25 @@ def main():
 <div class="grid">{grid}</div>
 </main>"""
     (OUT / "index.html").write_text(page("QueryAlchemist Engineering", intro, "assets/docs/articles/figures/covers/article1_card_1200x627.png", index, "index.html"))
+    for name, (old_title, md) in LEGACY.items():
+        notice = f"""<main class="index">
+<p class="kicker">This address has moved</p>
+<h1>{html.escape(old_title)}</h1>
+<p class="standfirst">This article belonged to the version 1.3 series. Version 2.0.0 replaced that series with the four articles below, so this page no longer carries the text.</p>
+<p>The original article is kept in the repository: <a href="{REPO}/blob/main/docs/articles/v1_3_edition/{md}">read the archived version 1.3 text on GitHub</a>. Its numbers describe version 1.3, not 2.0.0.
+You will be taken to the <a href="index.html">series index</a> in a few seconds.</p>
+<div class="grid">{grid}</div>
+</main>"""
+        (OUT / name).write_text(page(old_title, "This article belonged to the version 1.3 series and has been replaced by the 2.0.0 series.",
+                                     "assets/docs/articles/figures/covers/article1_card_1200x627.png", notice, "index.html",
+                                     head_extra='<meta http-equiv="refresh" content="12; url=index.html">\n'))
     for rel in sorted(copied):
         dst = OUT / "assets" / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / rel, dst)
     (OUT / ".nojekyll").write_text("")
     check()
-    print(f"wrote {OUT.relative_to(ROOT)}: index.html, {len(ARTICLES)} articles, {len(copied)} images")
+    print(f"wrote {OUT.relative_to(ROOT)}: index.html, {len(ARTICLES)} articles, {len(LEGACY)} notice pages, {len(copied)} images")
 
 
 def check():

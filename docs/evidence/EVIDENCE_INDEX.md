@@ -1,7 +1,7 @@
 # Evidence index
 
 > [!NOTE]
-> **Final candidate.** The evidence of the final candidate is in [FINAL_CLAIMS.md](FINAL_CLAIMS.md) (CSV and JSON beside it): `I-*` rows are the independent evaluation of `7249200` (transcribed from `evaluation/receipts/independent/`), `C-*` rows are checks of the corrected release candidate (`evaluation/receipts/release_correction/`, record in [RELEASE_CORRECTION.md](RELEASE_CORRECTION.md)), and `I-CONF-*` rows are its independent confirmation (`evaluation/receipts/independent/independent_aggregates_8c01879.json`). Everything else on this page indexes v1.x evidence.
+> **Version 2.0.0.** The evidence of version 2.0.0 is in [FINAL_CLAIMS.md](FINAL_CLAIMS.md) (CSV and JSON beside it): `I-*` rows are the independent evaluation of `7249200` (transcribed from `evaluation/receipts/independent/`), `C-*` rows are checks of the corrected candidate `8c01879` (`evaluation/receipts/release_correction/`, record in [RELEASE_CORRECTION.md](RELEASE_CORRECTION.md)), and `I-CONF-*` rows are its independent confirmation (`evaluation/receipts/independent/independent_aggregates_8c01879.json`). Everything else on this page indexes v1.x evidence.
 
 
 Maps each public figure and number to its register entry, raw receipt, generator and check. Every path exists in this repository; SHA-256 values are of the files as shipped. `python evaluation/tools/verify_figures.py` re-checks every figure against the receipts (pixel-to-data inversion, recomputation of values from the raw records, stack sums, labels, tested ranges).

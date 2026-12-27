@@ -18,7 +18,7 @@ QueryAlchemist helps an analyst go from a modelling objective to a modelling-rea
 It is a **production-oriented system design prototype** on a synthetic 100-table consumer-credit database. It is not a deployed multi-tenant service, and it is not a universal NL2SQL system.
 
 > [!NOTE]
-> **Status.** The system was independently evaluated at commit `7249200` (institutional pack SHA-256 `3ca039c9…`): 297 live requests on new sealed cases, with favourable and unfavourable results alike (below). That evaluation found a metadata defect and several smaller issues, which this release candidate corrects in a bounded pass ([release correction record](docs/evidence/RELEASE_CORRECTION.md); corrected pack `15a41e58…`). **The corrected candidate was then independently confirmed in a separate campaign** (134 live requests on 36 new sealed cases, none failed): a pass with one minor contract bug and no new safety, authorization, cache-integrity or state-integrity violation. No measurement of one version is carried to the other, the two campaigns are never pooled, and every number below is labelled.
+> **Status.** The system was independently evaluated at commit `7249200` (institutional pack SHA-256 `3ca039c9…`): 297 live requests on new sealed cases, with favourable and unfavourable results alike (below). That evaluation found a metadata defect and several smaller issues, which version 2.0.0 corrects in a bounded pass ([release correction record](docs/evidence/RELEASE_CORRECTION.md); corrected pack `15a41e58…`). **The corrected candidate was then independently confirmed in a separate campaign** (134 live requests on 36 new sealed cases, none failed): a pass with one minor contract bug and no new safety, authorization, cache-integrity or state-integrity violation. No measurement of one version is carried to the other, the two campaigns are never pooled, and every number below is labelled.
 
 ![Architecture](figures/final/fig_f1_architecture.png)
 
@@ -47,7 +47,7 @@ Execution is governed:
 - execution is read-only;
 - every delivered dataset carries a per-property verification report, in which semantic fidelity is always `unestablished`.
 
-Every turn runs under a 240-second deadline, at most four model calls and six retrieval operations.
+**Release defaults** (the configuration that was independently confirmed, runtime `8c01879`): experience references **off** (opt-in; when switched on they use the selection policy `release_correction_v1`), verified-template reuse **on**, deterministic clause loop **off**, output contract **on**. Every turn runs under a 240-second deadline, at most four model calls, six retrieval operations and one repair.
 
 Full description: [System design](docs/SYSTEM_DESIGN.md) · [Decision register (23 decisions)](docs/ARCHITECTURE_DECISIONS.md) · [Technical interview guide](docs/TECHNICAL_INTERVIEW_GUIDE.md) · [Institutional knowledge](docs/KNOWLEDGE.md).
 

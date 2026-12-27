@@ -1,6 +1,6 @@
 # Architecture decision register
 
-Twenty-three decisions behind the corrected release candidate (see [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) for the system, [TECHNICAL_INTERVIEW_GUIDE.md](TECHNICAL_INTERVIEW_GUIDE.md) for the study guide, and [evidence/FINAL_CLAIMS.md](evidence/FINAL_CLAIMS.md) for every number with its source).
+Twenty-three decisions behind the corrected candidate, released as v2.0.0 (see [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) for the system, [TECHNICAL_INTERVIEW_GUIDE.md](TECHNICAL_INTERVIEW_GUIDE.md) for the study guide, and [evidence/FINAL_CLAIMS.md](evidence/FINAL_CLAIMS.md) for every number with its source).
 
 ## How to read an entry
 
@@ -17,7 +17,7 @@ Every entry answers the same ten questions, in this order: **Requirement** (what
 | **Requirement** | A hard product constraint (a window size, a database, an owner rule). The decision follows from it. |
 | **Hypothesis / default** | An engineering judgement or a chosen setting with no comparison behind it. Said plainly. |
 
-**Version labels.** Three versions appear. **7249200** is the frozen candidate that was independently evaluated (297 live requests, plus offline suites). **Corrected candidate** is 7249200 plus the bounded release corrections (identity in [release/PUBLICATION_PREPARATION.md](release/PUBLICATION_PREPARATION.md)); it was checked on development material and by tests, and then **independently confirmed in a separate campaign** (134 live requests on 36 new cases; `I-CONF-*` rows), whose results are cited per decision as *confirmation*. **v1.x** is the earlier, different system. A measurement of one version is never carried to another: where a decision changed, both are stated.
+**Version labels.** Three versions appear. **7249200** is the frozen candidate that was independently evaluated (297 live requests, plus offline suites). **Corrected candidate** (runtime commit `8c01879`, pack `15a41e58…`; the build released as v2.0.0) is 7249200 plus the bounded release corrections (identity in [release/PUBLICATION_PREPARATION.md](release/PUBLICATION_PREPARATION.md)); it was checked on development material and by tests, and then **independently confirmed in a separate campaign** (134 live requests on 36 new cases; `I-CONF-*` rows), whose results are cited per decision as *confirmation*. **v1.x** is the earlier, different system. A measurement of one version is never carried to another: where a decision changed, both are stated.
 
 **Independent evidence** is cited as `I-*` rows of the matrix (`I-CONF-*` for the corrected candidate; the two campaigns are never pooled). Those aggregates were produced by a separate reviewer with its own held-out cases and are transcribed, not recomputed, here.
 

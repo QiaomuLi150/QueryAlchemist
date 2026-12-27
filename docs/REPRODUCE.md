@@ -1,6 +1,6 @@
 # Reproducing QueryAlchemist
 
-This guide covers the **corrected release candidate** (institutional pack SHA-256 `15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d`; identities in [release/PUBLICATION_PREPARATION.md](release/PUBLICATION_PREPARATION.md)). The independently evaluated candidate was commit `7249200`, tree `97dee2f1`, pack `3ca039c9e32c364e5a8113054176578841056498a2c7fce6979d8f63937b0abe`; to reproduce its pack, check out that commit. The v1.x reproduction tiers follow at the end, as history.
+This guide covers **version 2.0.0**, the corrected candidate (runtime commit `8c01879`, institutional pack SHA-256 `15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d`; identities in [release/PUBLICATION_PREPARATION.md](release/PUBLICATION_PREPARATION.md)). The independently evaluated candidate was commit `7249200`, tree `97dee2f1`, pack `3ca039c9e32c364e5a8113054176578841056498a2c7fce6979d8f63937b0abe`; to reproduce its pack, check out that commit. The v1.x reproduction tiers follow at the end, as history.
 
 ## 1. Environment
 

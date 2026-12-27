@@ -1,6 +1,6 @@
 # Institutional analytical knowledge (experience RAG)
 
-> **Version.** This page describes the corrected release candidate (pack `15a41e58…`). Where it differs from the independently evaluated candidate `7249200` (pack `3ca039c9…`), the difference is stated; see the [release correction record](evidence/RELEASE_CORRECTION.md).
+> **Version.** This page describes version 2.0.0, the corrected candidate (pack `15a41e58…`). Where it differs from the independently evaluated candidate `7249200` (pack `3ca039c9…`), the difference is stated; see the [release correction record](evidence/RELEASE_CORRECTION.md).
 
 QueryAlchemist is a consultant for consumer-credit modelling on one database, not a universal Text-to-SQL system. Three sources of knowledge work together at run time:
 
