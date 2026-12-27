@@ -1,0 +1,94 @@
+{
+ "_run": {
+  "runtime_commit": "8c01879ce5311e6ede85e624da4b9d4c57e37b46",
+  "pack_sha256": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+  "runtime_identical_to_frozen_commit": true,
+  "generated": "2026-12-27",
+  "evidence_class": "D (deterministic) on exposed development material or constructed controls; not held-out evidence; no model call and no embedding call",
+  "command": "python evaluation/supplementary/scaleprobe.py --dim 2048 --sizes 100,1000,5000,20000 --queries 30 --structure clustered --out scale_clustered.json  (Anaconda interpreter, faiss)"
+ },
+ "kind": "mechanism cost on random unit vectors; not retrieval quality, not a production vector database",
+ "faiss": true,
+ "rows": [
+  {
+   "n_documents": 100,
+   "dim": 2048,
+   "structure": "clustered",
+   "index_bytes_exact": 819200,
+   "exact": {
+    "search_ms_p50": 0.0287,
+    "search_ms_p95": 0.7143
+   },
+   "hnsw": {
+    "build_s": 0.005,
+    "search_ms_p50": 0.0535,
+    "search_ms_p95": 0.0681,
+    "recall_vs_exact@20": 1.0,
+    "M": 32,
+    "efSearch": 128,
+    "approx_index_bytes": 844800
+   },
+   "maxrss_mib": 40.0
+  },
+  {
+   "n_documents": 1000,
+   "dim": 2048,
+   "structure": "clustered",
+   "index_bytes_exact": 8192000,
+   "exact": {
+    "search_ms_p50": 0.0792,
+    "search_ms_p95": 0.9
+   },
+   "hnsw": {
+    "build_s": 0.122,
+    "search_ms_p50": 0.1496,
+    "search_ms_p95": 0.3307,
+    "recall_vs_exact@20": 1.0,
+    "M": 32,
+    "efSearch": 128,
+    "approx_index_bytes": 8448000
+   },
+   "maxrss_mib": 71.5
+  },
+  {
+   "n_documents": 5000,
+   "dim": 2048,
+   "structure": "clustered",
+   "index_bytes_exact": 40960000,
+   "exact": {
+    "search_ms_p50": 0.1691,
+    "search_ms_p95": 0.2072
+   },
+   "hnsw": {
+    "build_s": 0.302,
+    "search_ms_p50": 0.9273,
+    "search_ms_p95": 1.571,
+    "recall_vs_exact@20": 1.0,
+    "M": 32,
+    "efSearch": 128,
+    "approx_index_bytes": 42240000
+   },
+   "maxrss_mib": 214.8
+  },
+  {
+   "n_documents": 20000,
+   "dim": 2048,
+   "structure": "clustered",
+   "index_bytes_exact": 163840000,
+   "exact": {
+    "search_ms_p50": 0.5918,
+    "search_ms_p95": 4.0339
+   },
+   "hnsw": {
+    "build_s": 1.513,
+    "search_ms_p50": 0.9991,
+    "search_ms_p95": 1.1894,
+    "recall_vs_exact@20": 1.0,
+    "M": 32,
+    "efSearch": 128,
+    "approx_index_bytes": 168960000
+   },
+   "maxrss_mib": 757.2
+  }
+ ]
+}

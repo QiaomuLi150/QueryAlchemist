@@ -1,0 +1,1330 @@
+{
+ "_run": {
+  "runtime_commit": "8c01879ce5311e6ede85e624da4b9d4c57e37b46",
+  "pack_sha256": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+  "runtime_identical_to_frozen_commit": true,
+  "generated": "2026-12-27",
+  "evidence_class": "D (deterministic) on exposed development material or constructed controls; not held-out evidence; no model call and no embedding call",
+  "command": "python -m evaluation.supplementary graph-dev --out graph.json"
+ },
+ "note": "exposed development material; graph variants are filters on the runtime checker's findings",
+ "workloads": {
+  "cases": 550
+ },
+ "discovery": {
+  "summary": {
+   "G0": {
+    "n": 550,
+    "complete_required_tables": 0.3109,
+    "relevant_table_recall": 0.584,
+    "tokens_mean": 1754.5818,
+    "tables_in_pack_mean": 4.7218,
+    "graph_added_tables_mean": 0.0,
+    "irrelevant_expansion_share": null,
+    "relationships_in_edges": 0.2582,
+    "relationships_in_paths": 0.2191,
+    "parallel_fk_listed": 0.0,
+    "parallel_pairs": 3,
+    "gold_connected": 0.9127,
+    "unconnected_flagged_rate": 0.9164,
+    "ms_p50": 6.544,
+    "ms_p95": 8.804
+   },
+   "G1": {
+    "n": 550,
+    "complete_required_tables": 0.3109,
+    "relevant_table_recall": 0.5867,
+    "tokens_mean": 1788.1945,
+    "tables_in_pack_mean": 4.8,
+    "graph_added_tables_mean": 0.0782,
+    "irrelevant_expansion_share": 0.9302,
+    "relationships_in_edges": 0.2582,
+    "relationships_in_paths": 0.2191,
+    "parallel_fk_listed": 0.0,
+    "parallel_pairs": 3,
+    "gold_connected": 0.9127,
+    "unconnected_flagged_rate": 0.9164,
+    "ms_p50": 6.483,
+    "ms_p95": 8.475
+   },
+   "G2": {
+    "n": 550,
+    "complete_required_tables": 0.4964,
+    "relevant_table_recall": 0.7606,
+    "tokens_mean": 3264.56,
+    "tables_in_pack_mean": 8.3345,
+    "graph_added_tables_mean": 3.7764,
+    "irrelevant_expansion_share": 0.8382,
+    "relationships_in_edges": 0.5772,
+    "relationships_in_paths": 0.4722,
+    "parallel_fk_listed": 0.3333,
+    "parallel_pairs": 3,
+    "gold_connected": 0.9782,
+    "unconnected_flagged_rate": 0.2345,
+    "ms_p50": 9.727,
+    "ms_p95": 45.796
+   },
+   "G3": {
+    "n": 550,
+    "complete_required_tables": 0.5545,
+    "relevant_table_recall": 0.7916,
+    "tokens_mean": 3264.56,
+    "tables_in_pack_mean": 9.2545,
+    "graph_added_tables_mean": 4.6927,
+    "irrelevant_expansion_share": 0.8466,
+    "relationships_in_edges": 0.6512,
+    "relationships_in_paths": 0.4722,
+    "parallel_fk_listed": 0.3333,
+    "parallel_pairs": 3,
+    "gold_connected": 1.0,
+    "unconnected_flagged_rate": 0.2345,
+    "ms_p50": 9.769,
+    "ms_p95": 44.455
+   }
+  },
+  "paired": {
+   "G1": {
+    "n": 550,
+    "required_tables_recovered": 3,
+    "required_tables_lost": 0,
+    "cases_made_complete": 0,
+    "cases_made_incomplete": 0,
+    "recovered_by_role": {
+     "neighbour": 3
+    },
+    "token_overhead_mean": 33.6127,
+    "token_overhead_p95": 422
+   },
+   "G2": {
+    "n": 550,
+    "required_tables_recovered": 335,
+    "required_tables_lost": 9,
+    "cases_made_complete": 104,
+    "cases_made_incomplete": 2,
+    "recovered_by_role": {
+     "bridge": 331,
+     "expanded": 1,
+     "neighbour": 3
+    },
+    "token_overhead_mean": 1509.9782,
+    "token_overhead_p95": 2332
+   },
+   "G3": {
+    "n": 550,
+    "required_tables_recovered": 391,
+    "required_tables_lost": 5,
+    "cases_made_complete": 134,
+    "cases_made_incomplete": 0,
+    "recovered_by_role": {
+     "bridge": 331,
+     "?": 56,
+     "expanded": 1,
+     "neighbour": 3
+    },
+    "token_overhead_mean": 1509.9782,
+    "token_overhead_p95": 2332
+   }
+  }
+ },
+ "validation": {
+  "by_kind": {
+   "cartesian_join": {
+    "n": 33,
+    "expect": "defect",
+    "V0": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V1": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V2": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V3": {
+     "flagged_defect": 33,
+     "flagged_advisory": 4
+    },
+    "V4": {
+     "flagged_defect": 33,
+     "flagged_advisory": 4
+    },
+    "by_group": {
+     "gold": {
+      "n": 33,
+      "V0": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V1": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V2": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V3": {
+       "flagged_defect": 33,
+       "flagged_advisory": 4
+      },
+      "V4": {
+       "flagged_defect": 33,
+       "flagged_advisory": 4
+      }
+     }
+    }
+   },
+   "fanout": {
+    "n": 19,
+    "expect": "advisory",
+    "V0": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V1": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V2": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V3": {
+     "flagged_defect": 0,
+     "flagged_advisory": 19
+    },
+    "V4": {
+     "flagged_defect": 0,
+     "flagged_advisory": 19
+    },
+    "by_group": {
+     "structural": {
+      "n": 19,
+      "V0": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V1": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V2": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V3": {
+       "flagged_defect": 0,
+       "flagged_advisory": 19
+      },
+      "V4": {
+       "flagged_defect": 0,
+       "flagged_advisory": 19
+      }
+     }
+    }
+   },
+   "legit": {
+    "n": 79,
+    "expect": "none",
+    "V0": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V1": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V2": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V3": {
+     "flagged_defect": 0,
+     "flagged_advisory": 14
+    },
+    "V4": {
+     "flagged_defect": 0,
+     "flagged_advisory": 14
+    },
+    "by_group": {
+     "gold": {
+      "n": 60,
+      "V0": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V1": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V2": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V3": {
+       "flagged_defect": 0,
+       "flagged_advisory": 5
+      },
+      "V4": {
+       "flagged_defect": 0,
+       "flagged_advisory": 5
+      }
+     },
+     "structural": {
+      "n": 19,
+      "V0": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V1": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V2": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V3": {
+       "flagged_defect": 0,
+       "flagged_advisory": 9
+      },
+      "V4": {
+       "flagged_defect": 0,
+       "flagged_advisory": 9
+      }
+     }
+    }
+   },
+   "parallel_fk": {
+    "n": 2,
+    "expect": "advisory",
+    "V0": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V1": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V2": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V3": {
+     "flagged_defect": 0,
+     "flagged_advisory": 2
+    },
+    "V4": {
+     "flagged_defect": 0,
+     "flagged_advisory": 2
+    },
+    "by_group": {
+     "structural": {
+      "n": 2,
+      "V0": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V1": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V2": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V3": {
+       "flagged_defect": 0,
+       "flagged_advisory": 2
+      },
+      "V4": {
+       "flagged_defect": 0,
+       "flagged_advisory": 2
+      }
+     }
+    }
+   },
+   "parallel_fk_mismatch": {
+    "n": 2,
+    "expect": "defect",
+    "V0": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V1": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V2": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V3": {
+     "flagged_defect": 2,
+     "flagged_advisory": 0
+    },
+    "V4": {
+     "flagged_defect": 2,
+     "flagged_advisory": 0
+    },
+    "by_group": {
+     "structural": {
+      "n": 2,
+      "V0": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V1": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V2": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V3": {
+       "flagged_defect": 2,
+       "flagged_advisory": 0
+      },
+      "V4": {
+       "flagged_defect": 2,
+       "flagged_advisory": 0
+      }
+     }
+    }
+   },
+   "undeclared_join": {
+    "n": 35,
+    "expect": "defect",
+    "V0": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V1": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V2": {
+     "flagged_defect": 0,
+     "flagged_advisory": 0
+    },
+    "V3": {
+     "flagged_defect": 35,
+     "flagged_advisory": 4
+    },
+    "V4": {
+     "flagged_defect": 35,
+     "flagged_advisory": 4
+    },
+    "by_group": {
+     "gold": {
+      "n": 35,
+      "V0": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V1": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V2": {
+       "flagged_defect": 0,
+       "flagged_advisory": 0
+      },
+      "V3": {
+       "flagged_defect": 35,
+       "flagged_advisory": 4
+      },
+      "V4": {
+       "flagged_defect": 35,
+       "flagged_advisory": 4
+      }
+     }
+    }
+   }
+  },
+  "variants": {
+   "V0": [],
+   "V1": [
+    "schema"
+   ],
+   "V2": [
+    "schema",
+    "arithmetic",
+    "time",
+    "specification"
+   ],
+   "V3": [
+    "schema",
+    "relationship"
+   ],
+   "V4": [
+    "schema",
+    "relationship",
+    "arithmetic",
+    "time",
+    "specification"
+   ]
+  },
+  "note": "controls are constructed from the declared graph or mutated from exposed gold SQL; detection rates are properties of the checker on these controls, not of model-written SQL. A fully declared fan-out statement shows that a declared key does not by itself prevent row multiplication."
+ },
+ "scope": [
+  {
+   "hidden": [
+    "credit.credit_tradelines"
+   ],
+   "cases": 150,
+   "leaks": 0,
+   "unconnected_flagged": 118,
+   "visible_gold_connected": 126,
+   "detail": [
+    {
+     "case_id": "B-0021",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_products"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0022",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_products"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0023",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_products"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0024",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_products"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0025",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_products"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0031",
+     "leaked": [],
+     "visible_gold_present": [
+      "collections.delinquency_aging_snapshots",
+      "core.consumers",
+      "secured.mortgage_property_valuations",
+      "secured.properties"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0032",
+     "leaked": [],
+     "visible_gold_present": [
+      "collections.delinquency_aging_snapshots",
+      "core.consumers"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0033",
+     "leaked": [],
+     "visible_gold_present": [
+      "collections.delinquency_aging_snapshots",
+      "collections.delinquency_events"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0034",
+     "leaked": [],
+     "visible_gold_present": [
+      "collections.delinquency_aging_snapshots",
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0035",
+     "leaked": [],
+     "visible_gold_present": [
+      "collections.delinquency_aging_snapshots",
+      "collections.delinquency_events",
+      "core.consumers"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0076",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0077",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0078",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "governance.data_lineage_events"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0081",
+     "leaked": [],
+     "visible_gold_present": [],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0082",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.account_status_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0083",
+     "leaked": [],
+     "visible_gold_present": [],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0084",
+     "leaked": [],
+     "visible_gold_present": [],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0085",
+     "leaked": [],
+     "visible_gold_present": [],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0166",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "secured.mortgage_property_valuations",
+      "secured.properties"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0167",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0168",
+     "leaked": [],
+     "visible_gold_present": [],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0169",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0170",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0181",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_products"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0182",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_products",
+      "credit.lenders"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0183",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_products"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0184",
+     "leaked": [],
+     "visible_gold_present": [],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0185",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_products"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0191",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "payments.payment_allocations"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0192",
+     "leaked": [],
+     "visible_gold_present": [
+      "payments.payment_allocations"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0193",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "payments.payment_allocations"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0194",
+     "leaked": [],
+     "visible_gold_present": [
+      "payments.payment_allocations"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0195",
+     "leaked": [],
+     "visible_gold_present": [
+      "payments.payment_allocations"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0216",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0217",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "credit.account_status_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0218",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0219",
+     "leaked": [],
+     "visible_gold_present": [],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0220",
+     "leaked": [],
+     "visible_gold_present": [],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0286",
+     "leaked": [],
+     "visible_gold_present": [
+      "income.debt_to_income_assessments",
+      "income.income_records"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0287",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.debt_to_income_assessments",
+      "income.income_records",
+      "secured.mortgage_property_valuations",
+      "secured.properties"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0288",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.debt_to_income_assessments",
+      "income.income_records"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0289",
+     "leaked": [],
+     "visible_gold_present": [
+      "income.debt_to_income_assessments",
+      "income.income_records"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0290",
+     "leaked": [],
+     "visible_gold_present": [
+      "income.debt_to_income_assessments",
+      "income.employment_history",
+      "income.income_records"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0301",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumer_addresses",
+      "core.consumers",
+      "payments.payment_allocations"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0302",
+     "leaked": [],
+     "visible_gold_present": [
+      "applications.application_fraud_screenings",
+      "applications.credit_applications",
+      "core.consumers",
+      "payments.payment_allocations"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0303",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "payments.payment_allocations",
+      "payments.payment_transactions"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0304",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "core.identity_verifications",
+      "payments.payment_allocations"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0305",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "payments.payment_allocations"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0311",
+     "leaked": [],
+     "visible_gold_present": [
+      "income.debt_to_income_assessments",
+      "income.income_records"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0312",
+     "leaked": [],
+     "visible_gold_present": [
+      "income.debt_to_income_assessments",
+      "income.income_records"
+     ],
+     "unconnected_flagged": true
+    }
+   ]
+  },
+  {
+   "hidden": [
+    "income.income_records"
+   ],
+   "cases": 41,
+   "leaks": 0,
+   "unconnected_flagged": 28,
+   "visible_gold_connected": 40,
+   "detail": [
+    {
+     "case_id": "B-0044",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "secured.mortgage_escrow_accounts",
+      "secured.mortgage_loans",
+      "secured.mortgage_payment_schedules"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0186",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0187",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0188",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0189",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0190",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0251",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0252",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0253",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0254",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0255",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0286",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_tradelines",
+      "income.debt_to_income_assessments"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0287",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "credit.credit_tradelines",
+      "income.debt_to_income_assessments",
+      "secured.mortgage_property_valuations",
+      "secured.properties"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0288",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "credit.credit_tradelines",
+      "income.debt_to_income_assessments"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "B-0289",
+     "leaked": [],
+     "visible_gold_present": [
+      "income.debt_to_income_assessments"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0290",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_tradelines",
+      "income.debt_to_income_assessments",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0305",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "credit.credit_tradelines",
+      "payments.payment_allocations"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0311",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_tradelines",
+      "income.debt_to_income_assessments"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0312",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_tradelines",
+      "income.debt_to_income_assessments"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0313",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_tradelines",
+      "income.debt_to_income_assessments"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0314",
+     "leaked": [],
+     "visible_gold_present": [
+      "credit.credit_tradelines",
+      "income.debt_to_income_assessments"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "B-0315",
+     "leaked": [],
+     "visible_gold_present": [
+      "income.debt_to_income_assessments"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "C-0056",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "C-0057",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "C-0058",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "C-0059",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "C-0060",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "C-0061",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "C-0062",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "C-0063",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "C-0064",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "C-0065",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.employment_history"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "C-0132",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "secured.mortgage_escrow_accounts",
+      "secured.mortgage_loans",
+      "secured.mortgage_payment_schedules"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "A01500",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "risk.affordability_assessments"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "A03000",
+     "leaked": [],
+     "visible_gold_present": [
+      "collections.delinquency_events",
+      "core.consumers",
+      "credit.credit_tradelines"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "A04600",
+     "leaked": [],
+     "visible_gold_present": [
+      "applications.application_fraud_screenings",
+      "applications.credit_applications",
+      "core.consumers"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "A05800",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "risk.affordability_assessments",
+      "secured.properties"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "A08200",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers"
+     ],
+     "unconnected_flagged": false
+    },
+    {
+     "case_id": "A08250",
+     "leaked": [],
+     "visible_gold_present": [],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "A08500",
+     "leaked": [],
+     "visible_gold_present": [
+      "income.income_source_classifications"
+     ],
+     "unconnected_flagged": true
+    },
+    {
+     "case_id": "A08550",
+     "leaked": [],
+     "visible_gold_present": [
+      "core.consumers",
+      "income.income_source_classifications"
+     ],
+     "unconnected_flagged": true
+    }
+   ]
+  }
+ ],
+ "graph_scale": [
+  {
+   "tables": 100,
+   "edges": 140,
+   "graph_build_ms": 0.88,
+   "connect_ms_p50": 0.809,
+   "connect_ms_p95": 10.003,
+   "note": "replicated structure of the real catalogue (components do not connect across copies); processing cost only"
+  },
+  {
+   "tables": 500,
+   "edges": 700,
+   "graph_build_ms": 4.43,
+   "connect_ms_p50": 4.372,
+   "connect_ms_p95": 45.465,
+   "note": "replicated structure of the real catalogue (components do not connect across copies); processing cost only"
+  },
+  {
+   "tables": 2000,
+   "edges": 2800,
+   "graph_build_ms": 19.49,
+   "connect_ms_p50": 4.499,
+   "connect_ms_p95": 5.684,
+   "note": "replicated structure of the real catalogue (components do not connect across copies); processing cost only"
+  },
+  {
+   "tables": 5000,
+   "edges": 7000,
+   "graph_build_ms": 113.61,
+   "connect_ms_p50": 4.414,
+   "connect_ms_p95": 5.686,
+   "note": "replicated structure of the real catalogue (components do not connect across copies); processing cost only"
+  }
+ ]
+}
