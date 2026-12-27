@@ -32,7 +32,7 @@ Documentation changes are confined to documentation, `figures/final/`, `evaluati
 | Third-party data | no Home Credit data; the v1.x schema mirrors names of a public dataset (attribution in `DATA_PROVENANCE.md`) | unchanged from v1.3.0 |
 | Live receipts | aggregate only: no prompts, model replies, SQL text of model replies, gold table lists or dataset text | clear |
 | Licence | Apache-2.0; runtime dependencies are permissive (see `requirements.txt`); `cairosvg`, `cairocffi` (optional, figures) are LGPL/MIT-CMU and not required | unchanged; no legal review performed |
-| AI-assistance disclosure | kept in the README: developed with AI coding assistants; model-based review and evaluation are not human peer review or third-party replication | kept |
+| AI-assistance disclosure | removed from the README on 2026-12-27 (PR #37); no longer stated in the repository | removed (owner decision) |
 | Endorsement | no institution is named or implied | clear |
 | Generated artifacts and size | tree about 27 MB, `.git` about 25 MB; largest files: the fixture (3.0 MB), the pack (0.66 MB), the new figures (1.8 MB with SVGs). `_site/` and caches are ignored | acceptable; dropping the SVGs would save 0.7 MB |
 | Obsolete documentation | v1.x pages carry a "Historical (v1.x)" banner; stage records carry superseded-settings notes; the v1.3.0 articles moved to `docs/articles/v1_3_edition/` with links repaired | done |
