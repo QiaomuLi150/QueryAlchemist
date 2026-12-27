@@ -1,6 +1,6 @@
 # Supplementary comparator design (E11 to E16)
 
-**Status.** Frozen evaluator design for the final supplementary system-design study. It describes evaluator-only harnesses; it changes nothing in the published system. The independent evaluator builds the cases, accepts or rejects the fairness of every comparator below, runs the live campaign and scores it. **This document is unchanged by the results**: the independent evaluator has since run the frozen harness (commit `788524a`) and returned aggregate receipts, recorded in the companion documents.
+**Status.** Frozen evaluator design for the final supplementary system-design study. It describes evaluator-only harnesses; it changes nothing in the published system. The independent evaluator builds the cases, accepts or rejects the fairness of every comparator below, runs the live campaign and scores it. **This document is unchanged by the results**: the independent evaluator has since run the frozen harness (commit `788524a`) and returned aggregate receipts, recorded in the companion documents. Identity: the frozen evaluator is commit `788524a` (tree `e0aa49fc…`); the manifest was generated before that commit existed, so its `checkout_head` field records the checkout it was generated in (`cf4345a`) while its 30 evaluator file hashes are those of `788524a` (see the [README](README.md)).
 
 ## 0. What this is, and what it is not
 
@@ -219,7 +219,7 @@ All run from the repository root with the runtime's offline environment (a dispo
 | --- | --- | --- |
 | `validate` · `verify` · `matrix` · `plan` · `manifest` | identity, freeze verification, applicability, plan, this manifest | seconds |
 | `smoke` | every deterministic path once, with test doubles | about 10 s |
-| `python -m pytest evaluation/supplementary/tests -q` | 109 tests | about 35 s |
+| `python -m pytest evaluation/supplementary/tests -q` | 109 tests (108 need only the offline environment; one needs `QA_ORIGINAL_ASSETS_DIR`, see the test report) | about 35 s without that test, about 60 s with it |
 | `graph-dev --out G.json` | E13 on 550 exposed cases and 170 controls | about 35 s |
 | `reuse-replay --out U.json` | E14 on 720 constructed requests | about 15 s |
 | `state-replay --out S.json` | E15 stale-state scenarios | about 5 s |

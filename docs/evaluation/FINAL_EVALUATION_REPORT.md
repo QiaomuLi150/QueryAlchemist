@@ -84,7 +84,7 @@ Ten requests, blinded rubric out of 32: 24.4 against 23.3 (difference +1.1, boot
 ## E5 Relationship grounding [I-E5]
 With and without the `JOINS`/`PATHS` text block, inline foreign-key hints kept, 18 matched pairs: 11/18 against 11/18, no discordant pair; the block adds 37.4% prompt tokens and 19.8% latency. Both arms scored 0/4 on fan-out questions; the fan-out wins in E2 came from the structured workflow, not from the block.
 
-**Reading.** The block is redundant for accuracy given the inline hints. The graph services (bridges, feasibility, undeclared-join and parallel-key checks, fan-out notes, expansion validation) were not ablated and are retained. A compact block or no block is a candidate change; a `strict_no_fk` variant was not run.
+**Reading.** The block is redundant for accuracy given the inline hints. The graph services (bridges, feasibility, undeclared-join and parallel-key checks, fan-out notes, expansion validation) were not ablated and are retained. A compact block or no block is a candidate change; a `strict_no_fk` variant was not run in this first campaign (the confirmation campaign ran one on 6 cases, prompt text only: [I-CONF-D1], below).
 
 ![Ablation](../../figures/final/fig_f5_kg_ablation.png)
 

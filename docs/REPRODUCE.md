@@ -63,6 +63,7 @@ The turn limits (240 s deadline, 4 model calls, 6 retrieval operations, 1 repair
 ```bash
 make test                                                      # offline suite; 2,186 passed, 3 skipped, 1 expected failure on the corrected candidate (2,134 on 7249200)
 QA_ORIGINAL_ASSETS_DIR=... make test                           # also runs the asset-dependent tests
+QA_ORIGINAL_ASSETS_DIR=... python -m pytest evaluation/supplementary/tests -q   # the supplementary evaluator's 109 tests (not part of make test); 108 need only the offline environment, one needs the assets (see docs/supplementary/SUPPLEMENTARY_COMPARATOR_TEST_REPORT.md)
 make lint
 python evaluation/tools/final_claims.py --check                # every recomputable claim against the shipped pack and receipts
 python evaluation/tools/check_article_trace.py                 # the v1.3.0 article trace (historical)

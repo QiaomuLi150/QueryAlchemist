@@ -723,7 +723,7 @@
   "value": "11/18 vs 11/18; 0 vs 0; +37.4%",
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
-  "limitation": "no accuracy change; strict_no_fk not run; independent aggregate of 7249200; not a measurement of the corrected candidate",
+  "limitation": "no accuracy change at n = 18 (no discordant pair), inline foreign-key hints kept; a strict no-foreign-key-text variant was not run in this campaign (the confirmation campaign ran one on 6 cases, prompt text only: I-CONF-D1); independent aggregate of 7249200; not a measurement of the corrected candidate",
   "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
@@ -1298,21 +1298,21 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
   "limitation": "transport retries 0 (the shipped client retries twice); shared GPUs 37 to 100 percent utilised; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
   "claim_id": "I-SUP-E11a",
   "version": "v2.0.0 (runtime 8c01879, pack 15a41e58) with supplementary harness 788524a, independent evaluation (aggregates transcribed)",
   "experiment": "incremental architecture: direct validated SQL against the typed consultation",
-  "workload": "40 fully specified extraction requests",
-  "comparator": "A1 direct validated SQL (A3 is A4 here: no template applied to any request)",
-  "metric": "published; computational match (duplicated key columns counted / not counted); strict match; wrong values; not published; calls; prompt tokens; wall seconds (A1 / A3)",
-  "value": "40 / 35; 32 / 32 (discordant 2:2, exact McNemar p = 1.0) and 32 / 27; 6 / 2; 8 / 3; 0 / 5; 40 / 75; 89820 / 202613; 844.5 / 2300.6",
+  "workload": "40 fully specified extraction requests (all attempts in every denominator)",
+  "comparator": "A1 direct validated SQL (A3 is A4 here: no template applied to any request, so the code paths are the same apart from the template lookup)",
+  "metric": "published; strict match; relaxed computational match (discordant, exact McNemar p); computational match counting duplicated key columns (CORR-01) as failures; wrong values; not published; calls; prompt tokens; wall seconds (A1 / A3)",
+  "value": "40 / 35; 6 / 2; 32 / 32 (discordant 2:2, p = 1.0); 32 / 27; 8 / 3; 0 / 5; 40 / 75; 89820 / 202613; 844.5 / 2300.6",
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
-  "limitation": "not distinguishable on computational correctness; the typed layer's value on single-shot extraction is not shown; the strict tier understates both arms (output names were not prescribed); the duplicated-column variant was not tested for significance; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "limitation": "the three correctness tiers are not interchangeable; equal observed counts under the relaxed tier are not distinguishable at this resolution and are not evidence of equivalence; the strict tier understates both arms (output names were not prescribed); the CORR-01 tier was not tested for significance; the typed path's lower wrong-value rate among its deliveries is a conditional rate, not tested; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
@@ -1325,8 +1325,8 @@
   "value": "0; 0; 0; 0",
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
-  "limitation": "on this strong-model extraction slice the static checks and abstention changed nothing; every wrong result was semantic and passed the checks; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "limitation": "deterministic replay (class D) of 40 statements one model proposed live: nothing fired, so the three settings coincide here; says nothing about weaker models; every wrong result was semantic and passed the checks; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
@@ -1340,7 +1340,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
   "limitation": "reproduces the documented limitation [I-CONF-C3]; not fixed in v2.0.0 (owner decision); independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
@@ -1353,8 +1353,8 @@
   "value": "0.7614 / 0.9432 / 0.8636 / 0.9659 / 0.9091 / 0.9659 / 0.8636 / 0.9545",
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
-  "limitation": "no generative call; parameters were frozen on development material and not re-selected; absolute levels are not comparable with the development numbers; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "limitation": "no generative call; parameters were frozen on development material and not re-selected; absolute levels are not comparable with the development numbers; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; no generative model call, so the one-model caveat does not apply; ranking or coverage, not downstream correctness; slice sizes as stated",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
@@ -1367,13 +1367,13 @@
   "value": "R0+G vs R0 16:0 (p=3.1e-5); R3 vs R0 9:0 (p=0.0039); R4 vs R0+G 1:0 (p=1.0); R2+G vs R0+G 2:0 (p=0.5); R1+G vs R0+G 3:1 (p=0.625); tokens 2846 / 2780 / 3214 / 3294",
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
-  "limitation": "the graph recovers the tables a hybrid ranker adds: hybrid is better without the graph and not distinguishable with it, at +15.7 percent tokens; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "limitation": "graph assistance and a hybrid ranker each raise coverage over BM25 alone; hybrid on top of the graph is not distinguishable at +15.7 percent tokens; which tables each configuration recovered was not recorded, so their overlap is unknown; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; no generative model call, so the one-model caveat does not apply; ranking or coverage, not downstream correctness; slice sizes as stated",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
   "claim_id": "I-SUP-E12c",
-  "version": "v2.0.0 (runtime 8c01879, pack 15a41e58) with supplementary harness 788524a, independent evaluation (aggregates transcribed)",
+  "version": "v2.0.0 (runtime 8c01879, pack 15a41e58); the independent evaluator's standalone offline scripts, not harness 788524a code paths (aggregates transcribed)",
   "experiment": "retrieval alternatives, local encoder on exposed material",
   "workload": "350 development scenarios; 126 masked multi-hop questions",
   "comparator": "BM25F",
@@ -1381,8 +1381,8 @@
   "value": "0.229 / 0.474 / 0.371 / 0.351 / 0.531; 0.135 / 0.643 / 0.635",
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
-  "limitation": "exposed development material and a different (CPU) encoder: not held-out evidence and never pooled with the live-embedder run; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "limitation": "exposed development material and a different (CPU) encoder: not held-out evidence and never pooled with the live-embedder run; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; no generative model call, so the one-model caveat does not apply; ranking or coverage, not downstream correctness; slice sizes as stated",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
@@ -1395,8 +1395,8 @@
   "value": "0.7667 / 0.8167 / 0.9667; 14 / 1 / 12; +952.1; 0.8889; 0 of 5 informative probes",
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
-  "limitation": "retrieval-level coverage, not end-to-end correctness; connectivity is not relevance; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "limitation": "retrieval-level coverage, not end-to-end correctness; connectivity is not relevance; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; no generative model call, so the one-model caveat does not apply; ranking or coverage, not downstream correctness; slice sizes as stated",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
@@ -1409,8 +1409,8 @@
   "value": "10/10; 0/59 / 6/59; 1/75 / 20/75",
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
-  "limitation": "the checker is structural, not semantic: most business-logic mutants pass; advisories fire on some valid statements; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "limitation": "the checker is structural, not semantic: most business-logic mutants pass; advisories fire on some valid statements; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; no generative model call, so the one-model caveat does not apply; ranking or coverage, not downstream correctness; slice sizes as stated",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
@@ -1424,7 +1424,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
   "limitation": "the precision of the live advisories was not adjudicated; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
@@ -1438,12 +1438,12 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
   "limitation": "n = 8: not distinguishable; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
   "claim_id": "I-SUP-E14a",
-  "version": "v2.0.0 (runtime 8c01879, pack 15a41e58) with supplementary harness 788524a, independent evaluation (aggregates transcribed)",
+  "version": "v2.0.0 (runtime 8c01879, pack 15a41e58); the independent evaluator's standalone offline scripts, not harness 788524a code paths (aggregates transcribed)",
   "experiment": "executable reuse, offline gates",
   "workload": "66 shipped templates against the live catalogue",
   "comparator": "none",
@@ -1451,8 +1451,8 @@
   "value": "66/66; 66/66 / 66/66 / 66/66; 7/7; 0.568 / 3.193",
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
-  "limitation": "independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "limitation": "independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; no generative model call, so the one-model caveat does not apply; ranking or coverage, not downstream correctness; slice sizes as stated",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
@@ -1466,7 +1466,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
   "limitation": "four hits on a shared host: descriptive; natural recurrence rate unknown; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
@@ -1479,8 +1479,22 @@
   "value": "0: 0.0; 10: 5.0; 25: 12.5; 50: 25.0; 75: 37.5; 100: 50.0",
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
-  "limitation": "a projection, NOT a measurement and not a natural recurrence rate; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "limitation": "a projection, NOT a measurement and not a natural recurrence rate; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; an analytical projection or arithmetic on the receipt's values, not a measurement",
+  "publication": "published in the supplementary study documents and the decision register",
+  "recomputed": "transcribed"
+ },
+ {
+  "claim_id": "I-SUP-E14d",
+  "version": "v2.0.0 (runtime 8c01879, pack 15a41e58) with supplementary harness 788524a, independent evaluation (aggregates transcribed)",
+  "experiment": "reuse break-even, arithmetic on the receipt's values",
+  "workload": "the live saving per hit (4 eligible requests) and the matcher time over the 66 templates (offline)",
+  "comparator": "reuse off",
+  "metric": "break-even eligible share p = t_match / (t_cold - t_hit): model calls and tokens; wall time at the mean and maximum match time",
+  "value": "calls and tokens: 0 (the matcher makes no model call); wall time: 0.0056 percent at the mean match time (0.568 ms) and 0.0315 percent at the maximum (3.193 ms), with t_cold - t_hit = 10.14 s",
+  "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
+  "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
+  "limitation": "recomputed arithmetic, not a new measurement; assumes every eligible request hits; the matcher is paid by every lookup; an extrapolation to more templates is not a measurement; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; an analytical projection or arithmetic on the receipt's values, not a measurement",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
@@ -1488,27 +1502,27 @@
   "version": "v2.0.0 (runtime 8c01879, pack 15a41e58) with supplementary harness 788524a, independent evaluation (aggregates transcribed)",
   "experiment": "structured consultation against a tool-equipped conversation, answerable partial requests",
   "workload": "10 SQL-eligible partial requests",
-  "comparator": "C1 conversation with governed profiling and read-only SQL (no repair loop)",
+  "comparator": "C1 conversation: one governed SQL statement per turn, one-table governed profiling, no repair loop",
   "metric": "published; computational match; strict; wrong values; profiling; calls (C1 / C3); paired comp",
   "value": "7 / 5; 5 / 4; 1 / 1; 2 / 1; 5 / 0; 18 / 29; 1:2 (p=1.0)",
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
   "limitation": "not distinguishable; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
   "claim_id": "I-SUP-E15b",
   "version": "v2.0.0 (runtime 8c01879, pack 15a41e58) with supplementary harness 788524a, independent evaluation (aggregates transcribed)",
   "experiment": "behaviour on requests that call for no dataset query",
-  "workload": "10 partial and 10 exploratory requests",
-  "comparator": "C1 conversation with tools",
-  "metric": "forced dataset SQL; governed profiling; calls (partial: C1 / C3; exploratory: C1 / C3)",
-  "value": "0 and 0 / 0 and 0; 10 and 9 / 1 and 1; 10 and 10 / 16 and 11; C0 without tools: 0 profiling of 4 against C1 4",
+  "workload": "10 partial and 10 exploratory requests (20 that call for no dataset query; 30 consultation cases in all)",
+  "comparator": "C1 conversation: one governed SQL statement per turn, one-table governed profiling, no repair loop",
+  "metric": "forced dataset SQL; governed profiling over the 20 that call for none, over all 20 partial, over all 30 consultation cases; calls (partial: C1 / C3; exploratory: C1 / C3); C0 without tools",
+  "value": "0 / 0 of 20; 19/20 vs 2/20; 15/20 vs 1/20; 24/30 vs 2/30; 10 and 10 / 16 and 11; C0 without tools: 0 profiling of 4 against C1 4",
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
   "limitation": "behaviour counts only: whether profiling was appropriate and the quality of the replies were NOT graded (UNAVAILABLE (C1 workspace messages not persisted by harness; zero fabricated scores)); independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
@@ -1522,7 +1536,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
   "limitation": "four live cases; nothing stale executed in any arm; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  },
  {
@@ -1536,7 +1550,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository",
   "limitation": "no human peer review, legal clearance or production-readiness claim is made; independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice",
-  "publication": "published in v2.0.0 documentation (draft study; register updated)",
+  "publication": "published in the supplementary study documents and the decision register",
   "recomputed": "transcribed"
  }
 ]
