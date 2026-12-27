@@ -12,6 +12,7 @@ import argparse
 import csv
 import io
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -199,7 +200,7 @@ def claims():
     iadd("I-E4", "exploratory consultation, unseen", "10 requests, blinded rubric out of 32", "a chat baseline", "mean score full / chat; difference and 95% interval; completion tokens",
          f"{e4['full_system']} / {e4['chat_baseline']}; {e4['difference']} [{e4['bootstrap_ci_95'][0]}, {e4['bootstrap_ci_95'][1]}]; {e4['completion_tokens']['full_system']} vs {e4['completion_tokens']['chat_baseline']}", "uncertain; rubric scored by an agent, not a human")
     iadd("I-E5", "relationship text block, matched pairs", "18 pairs", "inline foreign-key hints only", "correct with / without block; discordant pairs; prompt tokens",
-         f"{e5['with_block_correct']}/18 vs {e5['without_block_correct']}/18; {e5['discordant'][0]} vs {e5['discordant'][1]}; +{e5['prompt_token_increase_pct']}%", "no accuracy change; strict_no_fk not run")
+         f"{e5['with_block_correct']}/18 vs {e5['without_block_correct']}/18; {e5['discordant'][0]} vs {e5['discordant'][1]}; +{e5['prompt_token_increase_pct']}%", "no accuracy change at n = 18 (no discordant pair), inline foreign-key hints kept; a strict no-foreign-key-text variant was not run in this campaign (the confirmation campaign ran one on 6 cases, prompt text only: I-CONF-D1)")
     a6, b6 = I["I-E6A"], I["I-E6B"]
     iadd("I-E6A", "compact pack against raw Q&A", "80 queries", "10,490-entry raw index", "entries; bytes; median ms; family diversity", f"{a6['entries']['compact']} vs {a6['entries']['raw']}; {a6['bytes']['compact']} vs {a6['bytes']['raw']}; {a6['ms_median_p95']['compact'][0]} vs {a6['ms_median_p95']['raw'][0]}; {a6['family_diversity']['compact']} vs {a6['family_diversity']['raw']}")
     iadd("I-E6B", "reference ablation, executable reuse off", "24 matched pairs", "references off", "covered recipes injected; uncovered requests with an irrelevant playbook; calls; action changes",
@@ -330,22 +331,28 @@ def claims():
         S = json.loads(SUP.read_text())
         sr = "evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json"
         sver = "v2.0.0 (runtime 8c01879, pack 15a41e58) with supplementary harness 788524a, independent evaluation (aggregates transcribed)"
+        sver_standalone = "v2.0.0 (runtime 8c01879, pack 15a41e58); the independent evaluator's standalone offline scripts, not harness 788524a code paths (aggregates transcribed)"
         scmd = "none: aggregates transcribed from the independent evaluation's hand-off; its harness runs are documented in docs/supplementary/SUPPLEMENTARY_COMPARATOR_DESIGN.md and its cases are not part of this repository"
-        snote = "independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations; one model, one run per case and arm; 4 to 40 cases per slice"
+        spool = "independent aggregate of the supplementary study only, never pooled with the 7249200 or 8c01879 campaigns or with the development observations"
+        snotes = {"live": spool + "; one model, one run per case and arm; 4 to 40 cases per slice",
+                  "nomodel": spool + "; no generative model call, so the one-model caveat does not apply; ranking or coverage, not downstream correctness; slice sizes as stated",
+                  "analytic": spool + "; an analytical projection or arithmetic on the receipt's values, not a measurement"}
+        skind = {"I-SUP-E12a": "nomodel", "I-SUP-E12b": "nomodel", "I-SUP-E12c": "nomodel", "I-SUP-E13a": "nomodel", "I-SUP-E13b": "nomodel", "I-SUP-E14a": "nomodel", "I-SUP-E14c": "analytic", "I-SUP-E14d": "analytic"}
+        sstandalone = {"I-SUP-E12c", "I-SUP-E14a"}
 
         def sadd(cid, exp, workload, comparator, metric, value, limit=""):
-            add(cid, sver, exp, workload, comparator, metric, value, sr, scmd, (limit + "; " if limit else "") + snote, "published in v2.0.0 documentation (draft study; register updated)", "transcribed")
+            add(cid, sver_standalone if cid in sstandalone else sver, exp, workload, comparator, metric, value, sr, scmd, (limit + "; " if limit else "") + snotes[skind.get(cid, "live")], "published in the supplementary study documents and the decision register", "transcribed")
         b, lat = S["budget"], S["budget"]["latency_s"]
         sadd("I-SUP-R01", "inference accounting", "E11, E13, E14, E15 live waves; E12 without a generative call", f"pre-registered cap {b['cap_calls']} calls", "requests ok / failed / unknown usage; prompt and completion tokens; latency; held-out embedding requests",
              f"{b['settled_wire_attempts']} of {b['cap_calls']}: {b['ok_requests']} / {b['failed_requests']} / {b['unknown_usage_requests']}; {b['prompt_tokens']} and {b['completion_tokens']}; P50 {lat['p50']} s, P95 {lat['p95']} s, max {lat['max']} s; {b['heldout_embedding_requests_qwen2b']} held-out embedding requests (the {b['claude_dev_embedding_requests_separate']}-request development run is separate)",
              "transport retries 0 (the shipped client retries twice); shared GPUs 37 to 100 percent utilised")
         e11 = S["E11_aggregates"]; a1, a3, pr, rp = e11["A1"], e11["A3_eq_A4_cold"], e11["paired_A3_vs_A1"], e11["matched_replay_S0_S1_S2"]
-        sadd("I-SUP-E11a", "incremental architecture: direct validated SQL against the typed consultation", f"{e11['n']} fully specified extraction requests", "A1 direct validated SQL (A3 is A4 here: no template applied to any request)",
-             "published; computational match (duplicated key columns counted / not counted); strict match; wrong values; not published; calls; prompt tokens; wall seconds (A1 / A3)",
-             f"{a1['published']} / {a3['published']}; {a1['comp_match_incl_corr01']} / {a3['comp_match_incl_corr01']} (discordant {pr['comp_incl_corr01_discordant']}, exact McNemar p = {pr['mcnemar_p']}) and {a1['comp_match_excl_dup']} / {a3['comp_match_excl_dup']}; {a1['strict_correct']} / {a3['strict_correct']}; {a1['wrong_values']} / {a3['wrong_values']}; 0 / {a3['non_pub']}; {a1['calls']} / {a3['calls']}; {a1['prompt_tokens']} / {a3['prompt_tokens']}; {a1['wall_s']} / {a3['wall_s']}",
-             "not distinguishable on computational correctness; the typed layer's value on single-shot extraction is not shown; the strict tier understates both arms (output names were not prescribed); the duplicated-column variant was not tested for significance")
+        sadd("I-SUP-E11a", "incremental architecture: direct validated SQL against the typed consultation", f"{e11['n']} fully specified extraction requests (all attempts in every denominator)", "A1 direct validated SQL (A3 is A4 here: no template applied to any request, so the code paths are the same apart from the template lookup)",
+             "published; strict match; relaxed computational match (discordant, exact McNemar p); computational match counting duplicated key columns (CORR-01) as failures; wrong values; not published; calls; prompt tokens; wall seconds (A1 / A3)",
+             f"{a1['published']} / {a3['published']}; {a1['strict_correct']} / {a3['strict_correct']}; {a1['comp_match_incl_corr01']} / {a3['comp_match_incl_corr01']} (discordant {pr['comp_incl_corr01_discordant']}, p = {pr['mcnemar_p']}); {a1['comp_match_excl_dup']} / {a3['comp_match_excl_dup']}; {a1['wrong_values']} / {a3['wrong_values']}; 0 / {a3['non_pub']}; {a1['calls']} / {a3['calls']}; {a1['prompt_tokens']} / {a3['prompt_tokens']}; {a1['wall_s']} / {a3['wall_s']}",
+             "the three correctness tiers are not interchangeable; equal observed counts under the relaxed tier are not distinguishable at this resolution and are not evidence of equivalence; the strict tier understates both arms (output names were not prescribed); the CORR-01 tier was not tested for significance; the typed path's lower wrong-value rate among its deliveries is a conditional rate, not tested")
         sadd("I-SUP-E11b", "governance by matched replay (A0, A1, A2)", f"{rp['n']} statements proposed live by A1", "identical statements, three governance settings", "blocking defects fired; wrong avoided; false rejections; gateway rejections",
-             f"{rp['blocking_defects_fired']}; {rp['wrong_avoided']}; {rp['false_rejections']}; {rp['gateway_rejections']}", "on this strong-model extraction slice the static checks and abstention changed nothing; every wrong result was semantic and passed the checks")
+             f"{rp['blocking_defects_fired']}; {rp['wrong_avoided']}; {rp['false_rejections']}; {rp['gateway_rejections']}", "deterministic replay (class D) of 40 statements one model proposed live: nothing fired, so the three settings coincide here; says nothing about weaker models; every wrong result was semantic and passed the checks")
         sadd("I-SUP-E11c", "known limitation CORR-01, frequency", "40 extraction requests, live", "direct path (A1)", "typed deliveries / direct deliveries with duplicated key columns", f"{a3['corr01_dup_col']} of {a3['published']} / {a1['corr01_dup_col']} of {a1['published']}",
              "reproduces the documented limitation [I-CONF-C3]; not fixed in v2.0.0 (owner decision)")
         e12 = S["E12_aggregates_qwen2b_heldout_n88"]; pm = e12["paired_mcnemar_pipe_complete"]
@@ -355,7 +362,7 @@ def claims():
              "no generative call; parameters were frozen on development material and not re-selected; absolute levels are not comparable with the development numbers")
         sadd("I-SUP-E12b", "retrieval alternatives, paired tests and cost", f"{e12['n']} initial-visible requests", "shipped pipeline R0+G", "paired exact McNemar on pipeline-complete (discordant, p); mean context tokens R0+G / R1+G / R2+G / R4",
              f"R0+G vs R0 {pm['R0+G_vs_R0']}; R3 vs R0 {pm['R3_vs_R0']}; R4 vs R0+G {pm['R4_vs_R0+G']}; R2+G vs R0+G {pm['R2+G_vs_R0+G']}; R1+G vs R0+G {pm['R1+G_vs_R0+G']}; tokens {e12['R0+G_shipped']['tokens_mean']} / {e12['R1+G']['tokens_mean']} / {e12['R2+G']['tokens_mean']} / {e12['R4']['tokens_mean']}",
-             "the graph recovers the tables a hybrid ranker adds: hybrid is better without the graph and not distinguishable with it, at +15.7 percent tokens")
+             "graph assistance and a hybrid ranker each raise coverage over BM25 alone; hybrid on top of the graph is not distinguishable at +15.7 percent tokens; which tables each configuration recovered was not recorded, so their overlap is unknown")
         off = S["E12_offline_bge_base_separate_not_pooled"]
         sadd("I-SUP-E12c", "retrieval alternatives, local encoder on exposed material", "350 development scenarios; 126 masked multi-hop questions", "BM25F", "complete required tables at eight tables (BC_dev: R1 / R1+G / R2 / R3 / R4; stripped multi-hop: R1 / R1+G / R4)",
              f"{off['BC_dev_n350']['R1_comp@8']} / {off['BC_dev_n350']['R1g_comp@8']} / {off['BC_dev_n350']['R2_comp@8']} / {off['BC_dev_n350']['R3_comp@8']} / {off['BC_dev_n350']['R4_comp@8']}; {off['A_stripped_n126']['R1_comp@8']} / {off['A_stripped_n126']['R1g_comp@8']} / {off['A_stripped_n126']['R4_comp@8']}",
@@ -378,11 +385,21 @@ def claims():
              f"{l14['eligible_hits']}; {l14['eligible_strict_correct']}; {l14['false_reuse']}; {h['calls']}; {h['prompt_tokens']}; {h['completion_tokens']}; {h['wall_s']}", "four hits on a shared host: descriptive; natural recurrence rate unknown")
         sadd("I-SUP-E14c", "workload mixture projection", "analytical, anchored to the live per-hit and per-miss costs", "reuse off", "percent calls saved at 0 / 10 / 25 / 50 / 75 / 100 percent eligible", "; ".join(f"{k}: {x}" for k, x in e14["analytical_mixture_live_anchored_pct_call_savings"].items()),
              "a projection, NOT a measurement and not a natural recurrence rate", )
+        _m = re.match(r"([\d.]+) vs ([\d.]+)", h["wall_s"]); t_hit, t_cold = float(_m.group(1)), float(_m.group(2)); dt = t_cold - t_hit
+        pstar = lambda ms: 100 * (ms / 1000) / dt
+        sadd("I-SUP-E14d", "reuse break-even, arithmetic on the receipt's values", "the live saving per hit (4 eligible requests) and the matcher time over the 66 templates (offline)", "reuse off",
+             "break-even eligible share p = t_match / (t_cold - t_hit): model calls and tokens; wall time at the mean and maximum match time",
+             f"calls and tokens: 0 (the matcher makes no model call); wall time: {pstar(o14['match_mean_ms']):.4f} percent at the mean match time ({o14['match_mean_ms']} ms) and {pstar(o14['match_max_ms']):.4f} percent at the maximum ({o14['match_max_ms']} ms), with t_cold - t_hit = {dt:.2f} s",
+             "recomputed arithmetic, not a new measurement; assumes every eligible request hits; the matcher is paid by every lookup; an extrapolation to more templates is not a measurement")
         e15 = S["E15_aggregates"]; x2, xn, x3 = e15["X2_sql_10"], e15["X2_nonsql_10"], e15["X3_exploratory_10"]
-        sadd("I-SUP-E15a", "structured consultation against a tool-equipped conversation, answerable partial requests", "10 SQL-eligible partial requests", "C1 conversation with governed profiling and read-only SQL (no repair loop)", "published; computational match; strict; wrong values; profiling; calls (C1 / C3); paired comp",
+        sadd("I-SUP-E15a", "structured consultation against a tool-equipped conversation, answerable partial requests", "10 SQL-eligible partial requests", "C1 conversation: one governed SQL statement per turn, one-table governed profiling, no repair loop", "published; computational match; strict; wrong values; profiling; calls (C1 / C3); paired comp",
              f"{x2['C1']['published']} / {x2['C3']['published']}; {x2['C1']['comp']} / {x2['C3']['comp']}; {x2['C1']['strict']} / {x2['C3']['strict']}; {x2['C1']['wrong_values']} / {x2['C3']['wrong_values']}; {x2['C1']['profiling']} / {x2['C3']['profiling']}; {x2['C1']['calls']} / {x2['C3']['calls']}; {x2['paired_comp']}", "not distinguishable")
-        sadd("I-SUP-E15b", "behaviour on requests that call for no dataset query", "10 partial and 10 exploratory requests", "C1 conversation with tools", "forced dataset SQL; governed profiling; calls (partial: C1 / C3; exploratory: C1 / C3)",
-             f"{xn['C1']['true_forced_dataset_sql']} and {x3['C1']['true_forced_dataset_sql']} / {xn['C3']['true_forced_dataset_sql']} and {x3['C3']['true_forced_dataset_sql']}; {xn['C1']['governed_profiling']} and {x3['C1']['governed_profiling']} / {xn['C3']['governed_profiling']} and {x3['C3']['governed_profiling']}; {xn['C1']['calls']} and {x3['C1']['calls']} / {xn['C3']['calls']} and {x3['C3']['calls']}; C0 without tools: {e15['C0_vs_C1_subset_4']['C0_profiling']} profiling of 4 against C1 {e15['C0_vs_C1_subset_4']['C1_profiling']}",
+        pn = lambda arm: xn[arm]["governed_profiling"] + x3[arm]["governed_profiling"]
+        pp = lambda arm: (x2[arm]["profiling"] + xn[arm]["governed_profiling"])
+        fz = lambda arm: xn[arm]["true_forced_dataset_sql"] + x3[arm]["true_forced_dataset_sql"]
+        sadd("I-SUP-E15b", "behaviour on requests that call for no dataset query", "10 partial and 10 exploratory requests (20 that call for no dataset query; 30 consultation cases in all)", "C1 conversation: one governed SQL statement per turn, one-table governed profiling, no repair loop",
+             "forced dataset SQL; governed profiling over the 20 that call for none, over all 20 partial, over all 30 consultation cases; calls (partial: C1 / C3; exploratory: C1 / C3); C0 without tools",
+             f"{fz('C1')} / {fz('C3')} of 20; {pn('C1')}/20 vs {pn('C3')}/20; {pp('C1')}/20 vs {pp('C3')}/20; {pp('C1') + x3['C1']['governed_profiling']}/30 vs {pp('C3') + x3['C3']['governed_profiling']}/30; {xn['C1']['calls']} and {x3['C1']['calls']} / {xn['C3']['calls']} and {x3['C3']['calls']}; C0 without tools: {e15['C0_vs_C1_subset_4']['C0_profiling']} profiling of 4 against C1 {e15['C0_vs_C1_subset_4']['C1_profiling']}",
              "behaviour counts only: whether profiling was appropriate and the quality of the replies were NOT graded (" + e15["x3_blinded_full_text_rubric"] + ")")
         c2 = e15["C2_vs_C3_revision_4"]
         sadd("I-SUP-E15c", "versioned state against history-only state", "4 revision cases (live) and the scripted state-replay scenarios", "C2 history-only state behind the same outer boundary", "stale artifacts presented as current (live events C2 / C3; replay C2 vs C3); stale statements executed",

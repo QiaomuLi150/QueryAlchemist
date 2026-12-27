@@ -60,7 +60,7 @@ Mixtures of 400 requests at 0, 10, 25, 50, 75 and 100 percent eligible: 0, 40, 1
 
 ## 7. Projection (illustrative; analytical, not a measurement)
 
-Inputs: the replayed recall (1.0, by construction), the recorded confirmation-campaign costs (hit: 1 call, 11.5 s midpoint; miss: 2 calls, seconds not recorded, so the seconds line of a miss is not given), and the replayed matcher latency. With calls only, the expected model calls per request fall linearly from 2.0 at 0 percent eligible to 1.0 at 100 percent: saving = eligible share × recall × 1 call per request, minus nothing measurable for the matcher. **That is a statement about the eligible share, not about production.** Seconds and tokens stay empty until the evaluator's live per-hit and per-miss measurements are merged.
+Inputs: the replayed recall (1.0, by construction), the recorded confirmation-campaign costs (hit: 1 call, 11.5 s midpoint; miss: 2 calls, seconds not recorded, so the seconds line of a miss is not given), and the replayed matcher latency. With calls only, the expected model calls per request fall linearly from 2.0 at 0 percent eligible to 1.0 at 100 percent: saving = eligible share × recall × 1 call per request; the matcher adds no model call, but it does add processing time on every lookup (§8.5). **That is a statement about the eligible share, not about production.** Seconds and tokens stay empty until the evaluator's live per-hit and per-miss measurements are merged.
 
 ## 8. Results
 
@@ -76,7 +76,7 @@ Model: Qwen3.8-27B BF16, temperature 0, transport retries 0; 22 of 35 budgeted l
 | revoked column refused | **66/66** | one required or key column denied to the principal |
 | categorical value outside the stored set refused | **7/7** | every template with a single string slot |
 
-(Run against the raw JSON metadata instead of the live catalogue the schema check refused 0 of 66: the digest binds live `information_schema` types, so it fails closed. Reported as a configuration pitfall, not a defect.)
+(Run against the raw JSON metadata instead of the live catalogue, the schema check refused **66 of 66** templates and accepted none (0 of 66 exact matches): the digest binds live `information_schema` types, so it fails closed. Reported as a configuration pitfall, not a defect.)
 
 ### 8.2 Ten independent recurring-request controls (offline gate, then live)
 
@@ -91,7 +91,9 @@ Model: Qwen3.8-27B BF16, temperature 0, transport retries 0; 22 of 35 budgeted l
 | repeated literal constraint | miss | miss | clarification | n/a |
 | value outside the slot's domain | miss | miss | published (cold path) | n/a |
 | revoked column | miss | miss (`col_revoked`) | completed without a dataset | n/a |
-| changed schema or documentation digest | miss | miss (`schema_changed`) | published (cold path) | n/a |
+| stale digest (see the note below) | miss | miss | published (cold path) | n/a |
+
+The tenth control carries different labels in the evaluator's two reports. Its offline gate table lists a changed **schema** digest (`schema_changed`: a column's data type altered); its live table lists a changed **documentation** digest (a table's introduction text altered). These are different mutations, both fail closed, and both are covered for all 66 templates offline (§8.1: 66/66 each). The aggregates do not say which mutation the live control applied, so no claim is made about it, and the gate result does not depend on the label.
 
 Gate decisions **10/10 as expected: 0 false hits, 0 missed eligible hits.** Live: **0 of 6 ineligible requests reused** (false reuse 0). One recurring case was replaced before any model output because its template was not parameterised (disclosed).
 
@@ -105,9 +107,9 @@ Gate decisions **10/10 as expected: 0 false hits, 0 missed eligible hits.** Live
 | wall time | 31.11 s | **20.97 s** | **−32.6%** (−10.14 s) | [−12.94, −7.34] s |
 | correct against the database oracle (strict) | 1 of 4 (3 of 4 computational) | **4 of 4** | p = 0.25 | |
 
-Four cases on a shared host: descriptive, and the saving is the model call, as the scripted replay (§6) predicted: the new approval, read-only execution and verification a hit still performs cost about the same as the cold path's. A hit returns the verified template's statement, so its correctness is the template's by construction; the cold path's one wrong statement is a model error. The savings agree in direction with the earlier campaign (calls −50%, prompt tokens −37%); **not pooled**. On cold misses A3 and A4 take identical code paths: **the matcher costs under 3.2 ms and nothing else**.
+Four cases on a shared host: descriptive, and the saving is the model call, as the scripted replay (§6) predicted: the new approval, read-only execution and verification a hit still performs cost about the same as the cold path's. A hit returns the verified template's statement, so its correctness is the template's by construction; the cold path's one wrong statement is a model error. The savings agree in direction with the earlier campaign (calls −50%, prompt tokens −37%); **not pooled**. On a cold miss A3 and A4 take the same code path apart from the matcher lookup, which makes no model call and took at most 3.2 ms (mean 0.57 ms).
 
-### 8.4 Projection anchored to the live costs (analytical, **not** a measurement and **not** natural recurrence)
+### 8.4 Projection anchored to the live costs (an analytical projection, **not** a measurement and **not** natural recurrence)
 
 Inputs, all from this run: hit 1.00 call, 3,253 prompt tokens, 20.97 s; cold 2.00 calls, 5,619 prompt tokens, 31.11 s (the same four cases, so matched). Per 100 requests:
 
@@ -120,8 +122,21 @@ Inputs, all from this run: hit 1.00 call, 3,253 prompt tokens, 20.97 s; cold 2.0
 | 75% | 200 to 125 (37.5%) | 561,875 to 384,444 (31.6%) | 3,111 to 2,351 (24.4%) |
 | 100% | 200 to 100 (50.0%) | 561,875 to 325,300 (42.1%) | 3,111 to 2,097 (32.6%) |
 
-The saving is linear in the eligible share by construction. The cold cost of 2.0 calls is that of the four hit-eligible cases; extraction requests cost 1.9 calls cold (E11), so the figure is a fair but not exact cold cost for other categories.
+The table leaves out the matcher's own time (about 0.06 s per 100 requests at the mean match time, 0.3 s at the maximum), which would make the 0% row a slight net cost. The saving is linear in the eligible share by construction. The cold cost of 2.0 calls is that of the four hit-eligible cases; extraction requests cost 1.9 calls cold (E11), so the figure is a fair but not exact cold cost for other categories.
 
 ### 8.5 Reading against §5
 
-Reuse is **not free**: a hit still takes a new approval, a read-only execution and verification, and the matcher runs on every lookup. Here the matcher (mean 0.57 ms, maximum 3.2 ms) is negligible against a per-hit saving of one model call (−42% prompt tokens, about 10 seconds), so **any positive eligible share saves; there is no break-even to cross**. What is still unknown is how often an analyst's wording equals a verified one: with literal matching, paraphrases are misses by design (the controls confirm 0 false reuse and 0 paraphrase hits). The saving per hit is large compared with the model's own variation in these four cases, but four is few.
+Reuse is **not free**: a hit still takes a new approval, a read-only execution and verification, and the matcher runs on **every** lookup, hit or miss. Savings in model calls and tokens must be read apart from savings in processing time.
+
+- **Model calls and tokens.** The matcher makes no model call and uses no token, so the break-even eligible share is **0**: every eligible request that hits saves a call and tokens (live, 4 hits: 1 call and 2,366 prompt tokens each).
+- **Processing time.** Every request pays the matcher's time and only eligible requests save time, so reuse saves time when `p × (t_cold − t_hit) > t_match`, that is, above the eligible share **`p_break_even = t_match / (t_cold − t_hit)`** (assuming every eligible request hits). With the live saving of 10.14 s per hit (31.11 s cold against 20.97 s; 95% interval lower bound 7.34 s):
+
+| matcher time per lookup | share at a 10.14 s saving | share at the interval's lower bound, 7.34 s |
+| --- | ---: | ---: |
+| mean, 66 templates (0.568 ms) | 0.0056% | 0.0077% |
+| maximum, 66 templates (3.193 ms) | 0.0315% | 0.0435% |
+| 75 ms: **an extrapolation** to 10,000 templates (linear in the number of templates; not measured) | 0.74% | 1.0% |
+
+In the scripted replay (§6) a hit's non-model path took 7 ms longer than a cold one (0.124 s against 0.117 s); that difference is already inside the measured live hit time, but charged to every request as well it would give 0.069% at a 10.14 s saving. The break-even is therefore **nonzero but negligible** on processing time at this catalogue's size, and it grows linearly with the number of templates.
+
+What is still unknown is how often an analyst's wording equals a verified one: with literal matching, paraphrases are misses by design (the controls confirm 0 false reuse and 0 paraphrase hits). The saving per hit is large compared with the model's own variation in these four cases, but four is few. The controlled mixtures and the 10,000-template figure are analytical projections, not measurements.
