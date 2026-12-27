@@ -49,7 +49,7 @@ It is an **evaluator-engineering** deliverable. Nothing here alters `nl2sql/`, `
 | `consult.py` | E15 conversational and history-only comparators, shadow state, outer boundary | `Consultation`, `Workspace`, the consulting prompt |
 | `plan.py`, `preflight.py`, `scaleprobe.py`, `manifest.py`, `smoke.py`, `__main__.py` | applicability, read-only preflight, dense-search mechanism cost, manifest, smoke, CLI | |
 
-About 3,500 lines of evaluator code and 1,100 lines of tests (108 tests); the runtime was not touched.
+About 3,500 lines of evaluator code and 1,100 lines of tests (109 tests); the runtime was not touched.
 
 ## 3. E11: incremental architecture (A0 to A4)
 
@@ -121,7 +121,7 @@ Dense score to anchor score (`z` or `cosine`), anchor fraction, and the hybrid p
 
 The only embedding model available is the shared `Qwen/Qwen3-VL-Embedding-2B` (2048 dimensions, 8,192-token context) behind an OpenAI-compatible endpoint; every GPU on the machine was at 33 to 100 percent utilisation when this was checked, so capacity is not assumed. `OpenAIEmbedder` records model, version, dimension, normalisation, hardware, request count, tokens and per-call latency, never retries, enforces a request cap and **refuses to send anything without `authorized_by`**. A persistent cache pays for each distinct text once (duplicates inside a batch are embedded once; a test found and fixed the opposite). No model is downloaded, trained or fine-tuned, and nothing on the shared service is started, stopped or reconfigured.
 
-Measured with the test double on the exposed development workloads (350 scenario messages and 300 masked Dataset A questions): 100 table documents (7 requests at a batch of 16), 650 case questions embedded in one batched pass (41 requests) and about 130 distinct single-text expansion queries that retrieval itself makes (130 requests, cached afterwards): **about 180 requests and 880 short texts for the nine standard configurations**, and more for the parameter-selection grid, whose anchor choices change which expansion strings occur. The command line caps requests at 400 by default and reports `embedding_budget`. **This is the live development request that needs the owner's authorisation** (§9): it is small for a 2B embedding model, but the service is shared and busy, so it is asked for rather than assumed.
+Measured with the test double on the exposed development workloads (350 scenario messages and 300 masked Dataset A questions): 100 table documents (7 requests at a batch of 16), 650 case questions embedded in one batched pass (41 requests) and about 130 distinct single-text expansion queries that retrieval itself makes (130 requests, cached afterwards): **about 180 requests and 880 short texts for the nine standard configurations**, and more for the parameter-selection grid, whose anchor choices change which expansion strings occur. The command line caps requests at 400 by default and reports `embedding_budget`. **The owner authorised these development calls on 2026-12-27; they were made and the parameters frozen** (§4.4; actually 305 requests for the selection plus 194 lost to a cache bug, fixed, 499 in all): it is small for a 2B embedding model, but the service is shared and busy, so it is asked for rather than assumed.
 
 Dense search here is an **exact in-memory matrix product**. `scaleprobe.py` (standalone, numpy; faiss in the Anaconda interpreter) reports the mechanism cost as the catalogue grows, with exact and HNSW search on synthetic vectors, in a clustered structure (default) and an i.i.d. random worst case. Its numbers say nothing about retrieval quality and are not production vector-database performance. Measured: at 100 documents of 2048 dimensions an exact search takes about 0.03 ms; at 20,000 it takes about 0.6 ms; HNSW (M 32, efSearch 128) was slower than exact at every size tried up to 20,000 on clustered vectors, with recall of about 1.0 (faiss graph construction is multithreaded and not exactly reproducible, so build times and recall vary slightly between runs). At this catalogue's scale approximate search has nothing to offer; the probe shows where that would change.
 
@@ -204,7 +204,7 @@ For the full population the plan is: A1 live on 70 cases, A3 live on 100, A4 liv
 2. **Verify the freeze and validate**: `python -m evaluation.supplementary verify` (every evaluator file and the runtime are exactly what the manifest recorded; exit 1 otherwise) and `validate` (identity and configurations); `preflight --model-url … --embed-url … --dsn …` (read-only).
 3. **Probe reuse on your own texts**: build `reuse.ReuseProbe(engine, repo)`, call `.match(text)` for each analyst turn, and pass `{case_id: bool}` to `plan --reuse`.
 4. **Plan**: `plan --cases CASES.json [--reuse PROBE.json] [--repeats N]`.
-5. **Run**: `run --authorized-by WHO --chat pkg.mod:factory --simulator pkg.mod:Class [--scorer pkg.mod:Class] --dsn READ_ONLY_DSN --cases CASES.json --systems A1,A3,A4,C0,C1,C2 --ledger LEDGER.jsonl --cap N`. Resumable: a finished (case, arm, attempt) is skipped; the cap stops the run cleanly (`budget_stopped`). `C3` and `C4` are not run separately.
+5. **Run** (retrieval parameters: use `retrieval.load_frozen` on the frozen file; do not re-select): `run --authorized-by WHO --chat pkg.mod:factory --simulator pkg.mod:Class [--scorer pkg.mod:Class] --dsn READ_ONLY_DSN --cases CASES.json --systems A1,A3,A4,C0,C1,C2 --ledger LEDGER.jsonl --cap N`. Resumable: a finished (case, arm, attempt) is skipped; the cap stops the run cleanly (`budget_stopped`). `C3` and `C4` are not run separately.
 6. **Replay**: `replay --ledger LEDGER.jsonl --dsn DSN --arm A1 --scorer pkg.mod:Class` gives A0, A1 and A2.
 7. **Offline experiments on your references**: use `retrieval.evaluate`, `graphlab.discovery` and `validation_matrix`, `reuse.replay` with your own `RetrievalCase`s and proposals; the `*-dev` commands show the shapes on exposed material.
 8. **Receipt schema**: one JSON line per attempt in the ledger (`kind: attempt`), with `identity`, `config_digest`, `turns`, `requests` (every attempt at the wire), `totals`, `timing`, `proposals`, `statements`, `publications` (rows go to a sidecar file), `events`, `notes`.
@@ -219,12 +219,12 @@ All run from the repository root with the runtime's offline environment (a dispo
 | --- | --- | --- |
 | `validate` · `verify` · `matrix` · `plan` · `manifest` | identity, freeze verification, applicability, plan, this manifest | seconds |
 | `smoke` | every deterministic path once, with test doubles | about 10 s |
-| `python -m pytest evaluation/supplementary/tests -q` | 108 tests | about 35 s |
+| `python -m pytest evaluation/supplementary/tests -q` | 109 tests | about 35 s |
 | `graph-dev --out G.json` | E13 on 550 exposed cases and 170 controls | about 35 s |
 | `reuse-replay --out U.json` | E14 on 720 constructed requests | about 15 s |
 | `state-replay --out S.json` | E15 stale-state scenarios | about 5 s |
 | `retrieval-dev --embedder synthetic --out R.json` | E12 mechanics (test double: R0 and R1 are real, dense and hybrid are not evidence) | about 80 s |
-| `retrieval-dev --embedder openai --authorized-by WHO --embed-cache C.npz [--select --freeze P.json]` | E12 with the shared embedding service | **needs the owner's authorisation**; about 180 requests of at most 16 texts for the standard configurations, more for `--select` |
+| `retrieval-dev --embedder openai --authorized-by WHO --embed-cache C.npz [--select --freeze P.json]` | E12 with the shared embedding service | authorised 2026-12-27 and done once; about 180 requests of at most 16 texts for the standard configurations, about 300 more for `--select` |
 | `python evaluation/supplementary/scaleprobe.py --dim 2048 --structure clustered\|random` | dense search mechanism cost | seconds; the Anaconda interpreter adds HNSW |
 | `run …` | the live campaign | the evaluator's |
 

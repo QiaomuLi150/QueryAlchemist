@@ -10,8 +10,8 @@
    "pack_sha256": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
    "pack_expected": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
    "runtime_identical_to_frozen_commit": true,
-   "checkout_head": "6a765a94902109472fcc56d6d940e028c2eb765b",
-   "checkout_tree": "336aded20b770f3059fbf8cc7535a38fddb74107"
+   "checkout_head": "cf4345a3673dad194aef85e55bd7ced21062c8c0",
+   "checkout_tree": "89a4ee58cdb76f13ac7475252ab75b382191860d"
   },
   "note": "the runtime is the published v2.0.0 runtime, unchanged; every comparator is built from its components"
  },
@@ -326,7 +326,7 @@
  },
  "evaluator_files": {
   "evaluation/supplementary/__init__.py": "dbdfa81b0691349838daa9a6fa410737bdae21c866e93e36cbb6ca2c7099ed47",
-  "evaluation/supplementary/__main__.py": "565beed34326681548f315aaafd68bc399088eb95e6ebcc2b0a31c8270dab794",
+  "evaluation/supplementary/__main__.py": "9752e2bd8041c04755e693358160070435c5359157c80ec39f980d76eebf46b0",
   "evaluation/supplementary/configs.py": "2e619e8aba37f053213467d20f92a4a63b689415f5cc4ca024aef7a32e11930e",
   "evaluation/supplementary/consult.py": "10e74c5ff71d5e522d4b572cc27b4f72e114c3423870c3278f92c183abc813f2",
   "evaluation/supplementary/devdata.py": "67997e79b2281cb4806fba4031e5d54df4d4fbfeb7c5a9134ca305303df4065d",
@@ -353,7 +353,7 @@
   "evaluation/supplementary/tests/test_graphlab.py": "b8a17bdbbae7d2b20deb6f269f7ab6c4927915aaea957f9b66f554c9ce8ee36e",
   "evaluation/supplementary/tests/test_ledger_systems.py": "90907d3e4af3482ccae2b1d8d3c3ab721c1e712ffaa6dea113333257a3174349",
   "evaluation/supplementary/tests/test_replay.py": "d4d30e02e06f6b7d9b81dd4945ce7d93c3ffad14865ad8ac4bc218d706d25bf9",
-  "evaluation/supplementary/tests/test_retrieval.py": "ea067bdf057ec27497021f24e562c099dbfb7f8ff0502d36905cdf9572d14b96",
+  "evaluation/supplementary/tests/test_retrieval.py": "80b7ee1132ad9c195f4c37091ca6f543432e0712b806169a8098039f0e7e3cdd",
   "evaluation/supplementary/tests/test_reuse.py": "9221340da58000f4b8b5676089c2e8afe2bddcf45516be4d8c671bafdec16c1c"
  }
 }

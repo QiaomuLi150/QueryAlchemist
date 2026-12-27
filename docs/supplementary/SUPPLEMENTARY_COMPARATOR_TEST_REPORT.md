@@ -4,7 +4,7 @@ Evaluator-only harnesses for E11 to E15 ([design](SUPPLEMENTARY_COMPARATOR_DESIG
 
 ## Result
 
-**108 tests, 108 passed, 0 failed, 0 skipped, 32.9 s of test time.** Lint clean under the repository's CI rules (`ruff --select E9,F63,F7,F82,F401,F841,F811`). The deterministic smoke command passes 11 of 11 checks. **No file of the runtime, its tests, the requirements, the workflows, the receipts or the pack differs from the base commit (published `main`, 6a765a9).** No model call and no embedding call was made.
+**109 tests, 109 passed, 0 failed, 0 skipped, 59.7 s of test time.** Lint clean under the repository's CI rules (`ruff --select E9,F63,F7,F82,F401,F841,F811`). The deterministic smoke command passes 11 of 11 checks. **No file of the runtime, its tests, the requirements, the workflows, the receipts or the pack differs from the base commit (published `main`, 6a765a9).** No model call and no embedding call was made.
 
 Environment: Python 3.12.3, numpy 2.5.5, psycopg 3.3.9, sqlglot 30.33.0, openai 3.57.0, pandas 3.1.1, pytest 9.2.0; the runtime's disposable PostgreSQL with the original database loaded once per session; a scripted model; a hashing embedder (test double). The runtime's own suite is not part of this run and was not changed.
 
@@ -20,7 +20,7 @@ Command: `python -m pytest evaluation/supplementary/tests -q` from the repositor
 | `test_graphlab.py` | 9 | 0 | G0 adds nothing through the graph; G2 equals the published retrieval and G1 lies between; scope probe has no leaks; relationship validation detects what schema checks cannot and never refuses a legitimate statement; mutations produce the defect they name; parallel keys; graph scale |
 | `test_ledger_systems.py` | 21 | 0 | the request cap counts wire attempts; no hidden retry; resumable ledger; per-arm caps; concurrent requests; failure classes; timers; A0 to A4 behave as defined; A0 and A1 make the same first request; A4 equals A3 where no template applies; a finished attempt is skipped |
 | `test_replay.py` | 11 | 0 | stage decisions; the outcome labels keep gains, costs and rejections apart; derived A2 equals a live A2 on the same statements; validation variants are filters |
-| `test_retrieval.py` | 19 | 0 | metrics on known rankings (including a missing required table); embedder determinism, cache, authorisation guard and request cap without a network; selection rule and tamper-evident freeze; R0+G reproduces the runtime's context exactly; RRF over the stated pools; graph is a separate switch; document fields; both evaluation layers |
+| `test_retrieval.py` | 20 | 0 | metrics on known rankings (including a missing required table); embedder determinism, cache, authorisation guard and request cap without a network; selection rule and tamper-evident freeze; R0+G reproduces the runtime's context exactly; RRF over the stated pools; graph is a separate switch; document fields; both evaluation layers |
 | `test_reuse.py` | 10 | 0 | each kind has the outcome the policy gives it; domain is type, sign and ceiling; environment controls; reused statements equal the oracle; mixtures have the stated share and are reproducible; hit path 1 call against 2; projection arithmetic; recorded costs only under identical configuration; live merge |
 
 ## Smoke command
@@ -43,13 +43,15 @@ Command: `python -m pytest evaluation/supplementary/tests -q` from the repositor
 
 ## Defects the tests found in the harness while it was being built
 
-The checks were useful: five real defects in the evaluator itself were found and fixed before the freeze, each now pinned by a test or by a stronger assertion.
+The checks were useful: six real defects in the evaluator itself were found and fixed before the freeze, each now pinned by a test or by a stronger assertion.
 
 1. **A required table absent from a ranking counted as found whenever K exceeded the ranking's length** (rank was set to length + 1). Missing tables now have infinite rank and `complete_at` is `None`. (Not reachable with full 100-table rankings, but a metric that can be wrong is not acceptable.)
 2. **Duplicate texts inside one embedding batch were embedded twice** by the cache wrapper: wasted load on a shared embedding service. Each distinct uncached text is now embedded once.
 3. **Query texts were embedded one request each**, which would have meant hundreds of requests on the shared service. The development command now embeds every case question in one batched pass; the request count was measured (about 180 for the nine standard configurations) instead of estimated, after an estimate of 47 was found to be wrong by a factor of four.
 4. **Two mis-labelled controls.** A mutant that joined a table to a CTE built from itself was labelled "undeclared join" (it is a self-comparison the declared-key check does not address), and "legitimate" fan-out controls included parent and child tables linked by several declared keys (for which the checker is right to say the key used is not established). The generators now exclude both, and the per-group breakdown keeps gold-derived and graph-derived controls apart.
 5. **The out-of-range reuse control was wrong about the policy**: a type-valid value beyond the data's range is accepted (the policy's domain is type, sign and a magnitude ceiling). It became an eligible kind, and genuine invalid-domain controls were built from the domain rules.
+
+6. **The retrieval development command never saved its embedding cache**, found on the first live run: 194 paid-for requests on the shared embedding service were lost. The command now saves the cache even when a cap or an error stops it (test: `test_the_retrieval_dev_command_persists_the_embedding_cache_even_when_the_cap_stops_it`).
 
 ## What these tests do not cover
 

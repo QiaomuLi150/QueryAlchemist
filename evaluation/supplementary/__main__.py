@@ -96,6 +96,14 @@ def cmd_retrieval_dev(a):
     from . import retrieval as R
     assets = Path(a.assets or ID.assets_dir())
     emb = _embedder(a)
+    try:
+        return _retrieval_dev(a, assets, emb, D, C, R)
+    finally:
+        if hasattr(emb, "flush"):
+            emb.flush()                                         # every paid-for embedding is kept, also when a cap or an error stops the run
+
+
+def _retrieval_dev(a, assets, emb, D, C, R):
     with dev_db() as (db, tables, samples, cons):
         ids = {t["table_id"] for t in tables}
         cases = D.scenarios(assets) + D.dataset_a(assets, ids, a.n_a, mask=True) + (D.dataset_a(assets, ids, a.n_named, mask=False) if a.n_named else [])

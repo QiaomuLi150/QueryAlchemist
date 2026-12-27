@@ -1,0 +1,178 @@
+{
+ "frozen_at": "2026-12-27T04:36:58Z",
+ "configs": {
+  "R2": {
+   "name": "R2",
+   "title": "Dense embedding",
+   "ranker": "dense",
+   "graph": false,
+   "pool_lexical": 20,
+   "pool_dense": 20,
+   "rrf_k": 60,
+   "dense_score": "z",
+   "anchor_rel": 0.3,
+   "anchor_k": 5,
+   "embed_columns": false,
+   "search": "exact"
+  },
+  "R3": {
+   "name": "R3",
+   "title": "Hybrid (BM25 + dense, reciprocal rank fusion)",
+   "ranker": "hybrid",
+   "graph": false,
+   "pool_lexical": 20,
+   "pool_dense": 20,
+   "rrf_k": 60,
+   "dense_score": "z",
+   "anchor_rel": 0.3,
+   "anchor_k": 5,
+   "embed_columns": false,
+   "search": "exact"
+  },
+  "R4": {
+   "name": "R4",
+   "title": "Hybrid with graph-assisted expansion",
+   "ranker": "hybrid",
+   "graph": true,
+   "pool_lexical": 20,
+   "pool_dense": 20,
+   "rrf_k": 60,
+   "dense_score": "z",
+   "anchor_rel": 0.3,
+   "anchor_k": 5,
+   "embed_columns": false,
+   "search": "exact"
+  }
+ },
+ "selection": {
+  "R2": {
+   "chosen": {
+    "anchor_rel": 0.7,
+    "dense_score": "cosine",
+    "pool_lexical": 20,
+    "pool_dense": 20
+   },
+   "summary": {
+    "n": 650,
+    "mrr": 0.7411,
+    "recall@1": 0.2776,
+    "recall@3": 0.4819,
+    "recall@5": 0.5804,
+    "recall@10": 0.6773,
+    "complete@5": 0.3169,
+    "complete@10": 0.4138,
+    "ndcg@5": 0.5582,
+    "ndcg@10": 0.6004,
+    "pipeline_complete": 0.5031,
+    "pipeline_table_fraction": 0.7611,
+    "column_coverage": 0.7262,
+    "tokens_mean": 3425.0554,
+    "tokens_p95": 3980,
+    "tables_in_pack_mean": 8.9292,
+    "irrelevant_tables_mean": 6.9446,
+    "insufficiency_precision": 0.5043,
+    "insufficiency_recall": 0.548,
+    "fallback_rate": 0.0,
+    "pipeline_ms_p50": 18.114,
+    "pipeline_ms_p95": 42.783
+   },
+   "candidates": 8,
+   "within_token_limit": 8,
+   "rule": "Pre-registered, on exposed development material only: among grid points, keep those whose mean pipeline tokens are at most 1.10 times the published pipeline's (R0 with graph services); choose the one with the highest complete required-table coverage of the final pack; break ties by fewer tokens, then by the smaller anchor_rel. The chosen values are written to a frozen parameter file before the independent workload is run and are not changed afterwards."
+  },
+  "R3": {
+   "chosen": {
+    "anchor_rel": 0.3,
+    "dense_score": "z",
+    "pool_lexical": 10,
+    "pool_dense": 10
+   },
+   "summary": {
+    "n": 650,
+    "mrr": 0.7759,
+    "recall@1": 0.3212,
+    "recall@3": 0.5339,
+    "recall@5": 0.625,
+    "recall@10": 0.7226,
+    "complete@5": 0.3554,
+    "complete@10": 0.4508,
+    "ndcg@5": 0.6055,
+    "ndcg@10": 0.6478,
+    "pipeline_complete": 0.5185,
+    "pipeline_table_fraction": 0.7794,
+    "column_coverage": 0.7744,
+    "tokens_mean": 3355.0062,
+    "tokens_p95": 3974,
+    "tables_in_pack_mean": 8.5723,
+    "irrelevant_tables_mean": 6.5492,
+    "insufficiency_precision": 0.4585,
+    "insufficiency_recall": 0.4058,
+    "fallback_rate": 0.0,
+    "pipeline_ms_p50": 10.907,
+    "pipeline_ms_p95": 46.233
+   },
+   "candidates": 24,
+   "within_token_limit": 24,
+   "rule": "Pre-registered, on exposed development material only: among grid points, keep those whose mean pipeline tokens are at most 1.10 times the published pipeline's (R0 with graph services); choose the one with the highest complete required-table coverage of the final pack; break ties by fewer tokens, then by the smaller anchor_rel. The chosen values are written to a frozen parameter file before the independent workload is run and are not changed afterwards."
+  },
+  "R4": {
+   "chosen": {
+    "anchor_rel": 0.3,
+    "dense_score": "z",
+    "pool_lexical": 10,
+    "pool_dense": 10
+   },
+   "summary": {
+    "n": 650,
+    "mrr": 0.7759,
+    "recall@1": 0.3212,
+    "recall@3": 0.5339,
+    "recall@5": 0.625,
+    "recall@10": 0.7226,
+    "complete@5": 0.3554,
+    "complete@10": 0.4508,
+    "ndcg@5": 0.6055,
+    "ndcg@10": 0.6478,
+    "pipeline_complete": 0.5185,
+    "pipeline_table_fraction": 0.7794,
+    "column_coverage": 0.7744,
+    "tokens_mean": 3355.0062,
+    "tokens_p95": 3974,
+    "tables_in_pack_mean": 8.5723,
+    "irrelevant_tables_mean": 6.5492,
+    "insufficiency_precision": 0.4585,
+    "insufficiency_recall": 0.4058,
+    "fallback_rate": 0.0,
+    "pipeline_ms_p50": 10.81,
+    "pipeline_ms_p95": 46.207
+   },
+   "candidates": 24,
+   "within_token_limit": 24,
+   "rule": "Pre-registered, on exposed development material only: among grid points, keep those whose mean pipeline tokens are at most 1.10 times the published pipeline's (R0 with graph services); choose the one with the highest complete required-table coverage of the final pack; break ties by fewer tokens, then by the smaller anchor_rel. The chosen values are written to a frozen parameter file before the independent workload is run and are not changed afterwards."
+  }
+ },
+ "embedder": {
+  "name": "Qwen/Qwen3-VL-Embedding-2B",
+  "version": "",
+  "dim": 2048,
+  "normalised": true,
+  "tokenizer": "",
+  "hardware": "shared GPU (not isolated)",
+  "evidence_grade": "live",
+  "requests": 305,
+  "texts": 989,
+  "prompt_tokens": 49056,
+  "url": "http://localhost:8001/v1",
+  "authorized_by": "owner, 2026-12-27 (development embedding calls for E12 parameters)",
+  "max_requests": 450,
+  "batch": 16,
+  "cache_hits": 44598,
+  "cache_misses": 989
+ },
+ "development_workloads": {
+  "development_scenarios": 350,
+  "dataset_a_masked": 300,
+  "dataset_a_named": 0
+ },
+ "digest": "3382f33a4777dd19"
+}

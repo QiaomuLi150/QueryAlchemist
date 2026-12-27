@@ -104,7 +104,7 @@ After the independent receipts arrive, the register and the interview guide are 
 | experiment | companion | status |
 | --- | --- | --- |
 | E11 incremental architecture | [INCREMENTAL_ARCHITECTURE_ANALYSIS](INCREMENTAL_ARCHITECTURE_ANALYSIS.md) | PENDING the independent receipts |
-| E12 retrieval alternatives | [RETRIEVAL_ALTERNATIVES](RETRIEVAL_ALTERNATIVES.md) | PENDING; development parameters need the owner's authorisation for live embedding calls |
+| E12 retrieval alternatives | [RETRIEVAL_ALTERNATIVES](RETRIEVAL_ALTERNATIVES.md) | PENDING the independent population; development parameters set with the live embedder and frozen |
 | E13 graph services | [GRAPH_SERVICE_EVALUATION](GRAPH_SERVICE_EVALUATION.md) | PENDING; deterministic development observations recorded |
 | E14 workload efficiency | [WORKLOAD_EFFICIENCY_REPORT](WORKLOAD_EFFICIENCY_REPORT.md) | PENDING the live ten-case workload; deterministic replay recorded |
 | E15 consultation and state | [INCREMENTAL_ARCHITECTURE_ANALYSIS](INCREMENTAL_ARCHITECTURE_ANALYSIS.md) §6 | PENDING; deterministic state scenarios recorded |

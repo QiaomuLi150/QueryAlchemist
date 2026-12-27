@@ -183,3 +183,19 @@ def test_resource_meter_records_time_and_memory():
     with R.ResourceMeter() as m:
         _ = [0] * 100000
     assert m.result["wall_s"] >= 0 and m.result["peak_python_alloc_mib"] >= 0 and isinstance(m.result["gpu_before"], list)
+
+
+def test_the_retrieval_dev_command_persists_the_embedding_cache_even_when_the_cap_stops_it(db, tmp_path, monkeypatch):
+    """Found live: paid-for embeddings were lost because the command never flushed the cache."""
+    from evaluation.supplementary import __main__ as M
+    cache = tmp_path / "c.npz"
+
+    class Stop(R.SyntheticEmbedder):
+        def _encode(self, texts, kind):
+            if self.requests > 0:
+                raise R.BudgetExhausted("cap")
+            return super()._encode(texts, kind)
+    monkeypatch.setattr(M, "_embedder", lambda a: R.CachedEmbedder(Stop(32), cache))
+    with pytest.raises(R.BudgetExhausted):
+        M.main(["retrieval-dev", "--embedder", "synthetic", "--n-a", "5", "--out", str(tmp_path / "o.json")])
+    assert cache.exists() and len(R.CachedEmbedder(R.SyntheticEmbedder(32), cache).store) > 0
