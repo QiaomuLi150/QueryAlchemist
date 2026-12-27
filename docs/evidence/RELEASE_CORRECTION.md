@@ -1,10 +1,10 @@
 # Release correction record
 
-The bounded correction pass between the independently evaluated candidate and the release candidate. It fixes what the independent evaluation found, changes nothing else, and says for each change what was checked and what was not.
+The bounded correction pass between the independently evaluated candidate and the build released as v2.0.0. It fixes what the independent evaluation found, changes nothing else, and says for each change what was checked and what was not.
 
 ## 1. Identity
 
-| | Frozen candidate (independently evaluated) | Corrected release candidate |
+| | Frozen candidate (independently evaluated) | Corrected candidate (released as v2.0.0) |
 | --- | --- | --- |
 | Commit | `7249200c966fbfa262d3ba97643790ae54513405` | the commit that contains this file (a file cannot hold the hash of its own commit; the hash and tree are recorded in [release/PUBLICATION_PREPARATION.md](../release/PUBLICATION_PREPARATION.md) and in the hand-off) |
 | Tree | `97dee2f1d464526bf29e07117d2fa2465663fd3c` | recorded with the commit |

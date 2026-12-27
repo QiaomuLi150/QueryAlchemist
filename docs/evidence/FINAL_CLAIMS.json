@@ -430,7 +430,7 @@
   "evidence": "private",
   "reproduce": "independent runner",
   "limitation": "the original runner assumes user-confirmed admission and cannot run unadapted",
-  "publication": "pending: independent evaluator to confirm and publish",
+  "publication": "confirmed independently on 7249200 (I-E10, adapted controls 8/8); published in v2.0.0",
   "recomputed": "no"
  },
  {
@@ -626,7 +626,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -640,7 +640,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "small n; independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -654,7 +654,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "exposed development scenarios; independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -668,7 +668,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "Dataset A is historically exposed; independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -682,7 +682,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "no accuracy difference; fewer wrong publications at 2.1x the calls; n = 20; independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -696,7 +696,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "misses were extra or omitted columns and a parallel-key advisory; n = 10; independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -710,7 +710,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "uncertain; rubric scored by an agent, not a human; independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -724,7 +724,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "no accuracy change; strict_no_fk not run; independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -738,7 +738,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -752,7 +752,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "downstream benefit not established; independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -765,8 +765,8 @@
   "value": "51/66; categorical_distribution, cohort_size_filter, monthly_volume, segment_metric, top_segment",
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
-  "limitation": "defect: output aliases recorded as physical columns (corrected in the release candidate: see C-T01); independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "limitation": "defect: output aliases recorded as physical columns (corrected in v2.0.0: see C-T01); independent aggregate of 7249200; not a measurement of the corrected candidate",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -780,7 +780,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -794,7 +794,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "4 eligible questions; independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -808,7 +808,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "metadata only; the extra tables are not real data; independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -822,7 +822,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "per-scale oracle matched at every scale; independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -836,7 +836,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "measures the application, not a model; independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -850,7 +850,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "three points; preliminary; GPU-bound; no capacity claim; independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -860,11 +860,11 @@
   "workload": "adapted control set; deadline controls",
   "comparator": "none",
   "metric": "controls passed; deadline abort; bare TimeoutError",
-  "value": "8/8; 0.401 s with the late reply discarded; one escape (corrected in the release candidate: see C-X02)",
+  "value": "8/8; 0.401 s with the late reply discarded; one escape (corrected in v2.0.0: see C-X02)",
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -878,7 +878,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "the denominator is 283 (an earlier summary said 279); independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -892,7 +892,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_7249200.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's reports; the evaluation's own harness and sealed cases are not part of this repository",
   "limitation": "none of these is held-out evidence for the system; independent aggregate of 7249200; not a measurement of the corrected candidate",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -1130,7 +1130,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_8c01879.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness and sealed cases are not part of this repository",
   "limitation": "independent aggregate of the corrected candidate only, never pooled with the 7249200 campaign; no default or threshold was tuned on it",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -1144,7 +1144,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_8c01879.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness and sealed cases are not part of this repository",
   "limitation": "independent aggregate of the corrected candidate only, never pooled with the 7249200 campaign; no default or threshold was tuned on it",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -1158,7 +1158,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_8c01879.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness and sealed cases are not part of this repository",
   "limitation": "independent aggregate of the corrected candidate only, never pooled with the 7249200 campaign; no default or threshold was tuned on it",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -1172,7 +1172,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_8c01879.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness and sealed cases are not part of this repository",
   "limitation": "7 live cases; independent aggregate of the corrected candidate only, never pooled with the 7249200 campaign; no default or threshold was tuned on it",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -1186,7 +1186,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_8c01879.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness and sealed cases are not part of this repository",
   "limitation": "downstream SQL match 0/2 in both arms: no benefit shown; references stay opt-in; independent aggregate of the corrected candidate only, never pooled with the 7249200 campaign; no default or threshold was tuned on it",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -1200,7 +1200,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_8c01879.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness and sealed cases are not part of this repository",
   "limitation": "n = 6; independent aggregate of the corrected candidate only, never pooled with the 7249200 campaign; no default or threshold was tuned on it",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -1214,7 +1214,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_8c01879.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness and sealed cases are not part of this repository",
   "limitation": "tie on strict match; conditional correctness of delivered 11/14; one cause of a miss is CORR-01; independent aggregate of the corrected candidate only, never pooled with the 7249200 campaign; no default or threshold was tuned on it",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -1228,7 +1228,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_8c01879.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness and sealed cases are not part of this repository",
   "limitation": "n = 8; one structured-arm miss chose a wrong grain while keeping its own output contract: the contract does not check the request-to-specification step; independent aggregate of the corrected candidate only, never pooled with the 7249200 campaign; no default or threshold was tuned on it",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -1242,7 +1242,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_8c01879.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness and sealed cases are not part of this repository",
   "limitation": "not fixed, by the owner's decision: the proposed one-line fix would change the confirmed runtime and needs separate qualification; independent aggregate of the corrected candidate only, never pooled with the 7249200 campaign; no default or threshold was tuned on it",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -1256,7 +1256,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_8c01879.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness and sealed cases are not part of this repository",
   "limitation": "only the first arm was run on the corrected build; the other two were reused from the 7249200 campaign (context verified byte-identical); n = 6; measures prompt text, not the deterministic graph; independent aggregate of the corrected candidate only, never pooled with the 7249200 campaign; no default or threshold was tuned on it",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -1270,7 +1270,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_8c01879.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness and sealed cases are not part of this repository",
   "limitation": "independent aggregate of the corrected candidate only, never pooled with the 7249200 campaign; no default or threshold was tuned on it",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  },
  {
@@ -1284,7 +1284,7 @@
   "evidence": "evaluation/receipts/independent/independent_aggregates_8c01879.json",
   "reproduce": "none: aggregates transcribed from the independent evaluation's hand-off; its harness and sealed cases are not part of this repository",
   "limitation": "independent aggregate of the corrected candidate only, never pooled with the 7249200 campaign; no default or threshold was tuned on it",
-  "publication": "eligible after owner approval of wording (release decision 6)",
+  "publication": "published in v2.0.0",
   "recomputed": "transcribed"
  }
 ]

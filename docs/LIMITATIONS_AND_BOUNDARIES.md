@@ -1,6 +1,6 @@
-# Known limitations and boundaries (corrected release candidate)
+# Known limitations and boundaries (v2.0.0)
 
-Candidate `7249200` (pack `3ca039c9…`) was independently evaluated; the **corrected release candidate** (pack `15a41e58…`, [release correction record](evidence/RELEASE_CORRECTION.md)) is that candidate plus bounded corrections, checked on development material and tests, with its independent confirmation pending. Each limitation is disclosed. Those corrected in the release candidate are marked. Claim ids refer to [evidence/FINAL_CLAIMS.md](evidence/FINAL_CLAIMS.md).
+Candidate `7249200` (pack `3ca039c9…`) was independently evaluated; the **corrected candidate** (runtime commit `8c01879`, pack `15a41e58…`, [release correction record](evidence/RELEASE_CORRECTION.md)) is that candidate plus bounded corrections, checked on development material and tests and then independently confirmed in a separate campaign ([final evaluation report](evaluation/FINAL_EVALUATION_REPORT.md)). It is the build released as v2.0.0. Each limitation is disclosed. Those corrected in the corrected candidate are marked. Claim ids refer to [evidence/FINAL_CLAIMS.md](evidence/FINAL_CLAIMS.md).
 
 ## Correctness
 1. **Semantic fidelity of arbitrary SQL is unestablished.** Every delivered dataset reports `semantic_fidelity: unestablished`. Execution success, the static checks and the per-property report are structural evidence, not evidence of meaning.

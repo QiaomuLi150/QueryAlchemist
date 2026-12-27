@@ -1,4 +1,4 @@
-# The AI Data Consultant on the original database (final candidate)
+# The AI Data Consultant on the original database (v2.0.0)
 
 *Reference for the consultation controller. The full design is in [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md); retrieval figures quoted here are Stage 1-2 measurements on the same database.*
 

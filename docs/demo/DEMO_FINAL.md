@@ -1,4 +1,4 @@
-# Demonstration workflows (corrected release candidate)
+# Demonstration workflows (v2.0.0)
 
 Two modes, never to be confused:
 

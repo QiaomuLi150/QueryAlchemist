@@ -332,7 +332,7 @@ Traceability record for the revised articles in this folder (2026-12-23; extende
 | 2 | 5.6 | threading**: the cheapest fix, measured here at 2.5 to | scripted model, offline (data plane) | evaluation/evidence/ep2 (runs_*.jsonl); evaluation/data/NUMBERS.json |
 | 2 | 1.0 | at the whole population. 4. **Export** as delivered size grows: | scripted model, offline | evaluation/evidence/ep2 and ep3a receipts, derived in evaluation/data/NUMBERS.json |
 | 2 | 22 | population of the filter plan. Executing the approved statement was | scripted model, offline | evaluation/evidence/ep2 and ep3a receipts, derived in evaluation/data/NUMBERS.json |
-| 2 | 10,027,398 | subject of [Article 3](Article 3). It does not show behaviour beyond | scripted model, offline (data plane) | evaluation/evidence/ep2 (runs_*.jsonl); evaluation/data/NUMBERS.json |
+| 2 | 10,027,398 | subject of Article 3. It does not show behaviour beyond | scripted model, offline (data plane) | evaluation/evidence/ep2 (runs_*.jsonl); evaluation/data/NUMBERS.json |
 | 2 | 211,318 | 3). It does not show behaviour beyond 10,027,398 aggregate rows or | scripted model, offline | evaluation/evidence/ep2 and ep3a receipts, derived in evaluation/data/NUMBERS.json |
 | 2 | 5.1 | caption of figure a2_src | derived from sealed numbers | derived: smallest governed-over-direct ratio at the largest tier, among the cells recorded in NUMBERS.json ep2.governed_over_direct |
 | 2 | 10.8 | caption of figure a2_src | derived from sealed numbers | derived: largest governed-over-direct ratio at the largest tier, among the recorded cells |

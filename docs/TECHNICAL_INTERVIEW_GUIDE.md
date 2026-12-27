@@ -4,7 +4,7 @@ A study guide for explaining QueryAlchemist's design, defending its decisions an
 
 **Read it with** [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) (the system), [ARCHITECTURE_DECISIONS.md](ARCHITECTURE_DECISIONS.md) (each decision's alternatives, costs and evidence class) and [evidence/FINAL_CLAIMS.md](evidence/FINAL_CLAIMS.md) (every number with its source).
 
-**Version labels.** *7249200* is the independently evaluated candidate. The *corrected candidate* is 7249200 plus the bounded release corrections (listed in section 13). There are **two separate independent campaigns, never pooled**: 297 live requests on 7249200, and then 134 live requests on the corrected candidate (`8c01879`, 36 new cases, defaults fixed in advance). Development checks of the corrected candidate (on exposed material and tests) are marked as such.
+**Version labels.** *7249200* is the independently evaluated candidate. The *corrected candidate* (runtime commit `8c01879`, the build released as v2.0.0) is 7249200 plus the bounded release corrections (listed in section 13). There are **two separate independent campaigns, never pooled**: 297 live requests on 7249200, and then 134 live requests on the corrected candidate (`8c01879`, 36 new cases, defaults fixed in advance). Development checks of the corrected candidate (on exposed material and tests) are marked as such.
 
 **Contents**
 1. [A 90-second introduction](#1-a-90-second-introduction)
