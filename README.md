@@ -32,9 +32,14 @@
 
 **Scope.** A design prototype on an artificial database, evaluated with one model (Qwen3.8-27B on vLLM) on small case sets that an automated, model-based process wrote and scored; no person graded them. It is not a deployed service, and it never claims that a delivered query means what the analyst intended: the analyst's approval is the control for meaning ([limitations](docs/LIMITATIONS_AND_BOUNDARIES.md)).
 
-![System architecture](figures/architecture/arch_01_system_overview.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="figures/architecture/readme/overview-dark.png">
+    <img alt="System overview: offline knowledge construction; one consultation turn (gather context, decide, act, SQL from a verified template or the model); governed execution (static checks, approval, read-only run, verify, export)" src="figures/architecture/readme/overview-light.png" width="100%">
+  </picture>
+</p>
 
-*Design diagram, no measurement. Orange: a model reasons. Blue: deterministic code. Green: offline construction. Grey: the analyst decides. Purple: authoritative database. Dashed: off by default (experience references).*
+*Design diagram, no measurement: one consultation turn in steps 1 to 8. Experience references, off by default, are left out here; the [six detailed diagrams](figures/architecture/README.md) show every component and switch.*
 
 ## Quick start
 
@@ -69,7 +74,7 @@ A data scientist building a credit model needs more than a query. They choose a 
 
 ## System architecture
 
-As the diagram at the top of this page shows, a model-free build offline distils 10,490 construction cases into a read-only pack of 192 verified entries. Online, one consultation turn gathers a budgeted context (BM25 over the principal's authorised catalogue plus a relational graph over declared keys), takes **one typed decision** from the model, and carries it out with deterministic code under a 240 s deadline, at most 4 model calls, 6 retrieval operations and 1 repair. Every statement is checked, shown, approved once, executed read-only and verified. It is one model-driven controller with deterministic services around it, not a multi-agent system. More diagrams: [the sequence of a turn](figures/architecture/arch_02_online_sequence.png), [knowledge construction](figures/architecture/arch_03_knowledge_construction.png), [retrieval and the graph](figures/architecture/arch_04_schema_retrieval_graph.png), [verified reuse](figures/architecture/arch_05_verified_reuse.png), [versioned state](figures/architecture/arch_06_versioned_state.png) ([notes](figures/architecture/README.md)).
+As the diagram at the top of this page shows, a model-free build offline distils 10,490 construction cases into a read-only pack of 192 verified entries. Online, one consultation turn gathers a budgeted context (BM25 over the principal's authorised catalogue plus a relational graph over declared keys), takes **one typed decision** from the model, and carries it out with deterministic code under a 240 s deadline, at most 4 model calls, 6 retrieval operations and 1 repair. Every statement is checked, shown, approved once, executed read-only and verified. It is one model-driven controller with deterministic services around it, not a multi-agent system. More diagrams: [the detailed overview](figures/architecture/arch_01_system_overview.png), [the sequence of a turn](figures/architecture/arch_02_online_sequence.png), [knowledge construction](figures/architecture/arch_03_knowledge_construction.png), [retrieval and the graph](figures/architecture/arch_04_schema_retrieval_graph.png), [verified reuse](figures/architecture/arch_05_verified_reuse.png), [versioned state](figures/architecture/arch_06_versioned_state.png) ([notes](figures/architecture/README.md)).
 
 **Defaults of the released configuration:** BM25 is the shipped ranker; verified-template reuse **on**; experience references **off** (opt-in); the deterministic clause loop **off**; output contract **on**.
 
