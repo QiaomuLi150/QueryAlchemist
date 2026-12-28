@@ -1,0 +1,461 @@
+{
+ "cases": [
+  {
+   "eligible": true,
+   "id": "Q02-1",
+   "model_sql": "SELECT t.tradeline_id, t.credit_limit, t.interest_rate FROM credit.credit_tradelines t WHERE t.credit_limit > 10000 ORDER BY t.tradeline_id",
+   "reference": {
+    "columns": [
+     "tradeline_id",
+     "credit_limit",
+     "interest_rate"
+    ],
+    "result_sha256": "a912c9c1cbe982ca384e955f345ccf4dc833edd93a79f56a80d19fd56db1c5f9",
+    "rows": 71
+   },
+   "reference_sql": "SELECT tradeline_id, credit_limit, interest_rate FROM credit.credit_tradelines WHERE credit_limit - 10000 > 0 ORDER BY 1",
+   "request": "I need one row per credit account for the accounts whose limit is above 10000, with the limit and the interest rate.",
+   "scenario": "Q02",
+   "spec": {
+    "features": [
+     {
+      "definition": "the account's credit limit",
+      "name": "credit_limit",
+      "sources": [
+       "credit.credit_tradelines.credit_limit"
+      ]
+     },
+     {
+      "definition": "the account's interest rate",
+      "name": "interest_rate",
+      "sources": [
+       "credit.credit_tradelines.interest_rate"
+      ]
+     }
+    ],
+    "filters": [
+     "credit limit above 10000"
+    ],
+    "grain": "one row per credit account",
+    "grain_key": [
+     "credit.credit_tradelines.tradeline_id"
+    ],
+    "objective": "profile accounts with a large credit limit",
+    "population": "credit accounts with a limit above 10000",
+    "tables": [],
+    "target": {
+     "description": "",
+     "source": ""
+    },
+    "time_constraints": [],
+    "title": "High-limit credit accounts"
+   }
+  },
+  {
+   "eligible": true,
+   "id": "Q02-2",
+   "model_sql": "SELECT c.consumer_id, c.customer_tier, c.reporting_region FROM core.consumers c ORDER BY c.consumer_id",
+   "reference": {
+    "columns": [
+     "consumer_id",
+     "customer_tier",
+     "reporting_region"
+    ],
+    "result_sha256": "a646f0f49250d7fb6853376a107fb681b48501695374310a31b5b092550f9aaf",
+    "rows": 100
+   },
+   "reference_sql": "SELECT consumer_id, customer_tier, reporting_region FROM core.consumers ORDER BY consumer_id",
+   "request": "Give me every consumer once, with their customer tier and reporting region.",
+   "scenario": "Q02",
+   "spec": {
+    "features": [
+     {
+      "definition": "the consumer's customer tier",
+      "name": "customer_tier",
+      "sources": [
+       "core.consumers.customer_tier"
+      ]
+     },
+     {
+      "definition": "the consumer's reporting region",
+      "name": "reporting_region",
+      "sources": [
+       "core.consumers.reporting_region"
+      ]
+     }
+    ],
+    "filters": [],
+    "grain": "one row per consumer",
+    "grain_key": [
+     "core.consumers.consumer_id"
+    ],
+    "objective": "describe consumers by tier and region",
+    "population": "all consumers",
+    "tables": [],
+    "target": {
+     "description": "",
+     "source": ""
+    },
+    "time_constraints": [],
+    "title": "Consumer tier and region"
+   }
+  },
+  {
+   "eligible": true,
+   "id": "Q02-3",
+   "model_sql": "SELECT s.score_snapshot_id, s.credit_score, s.recent_inquiry_count FROM risk.credit_score_snapshots s WHERE s.credit_score >= 700 ORDER BY s.score_snapshot_id",
+   "reference": {
+    "columns": [
+     "score_snapshot_id",
+     "credit_score",
+     "recent_inquiry_count"
+    ],
+    "result_sha256": "a1c7b5482a9eeeb7d0a5deda4235acfa1c7c974d3f163b5fdd2eb9bb21032a4d",
+    "rows": 42
+   },
+   "reference_sql": "SELECT score_snapshot_id, credit_score, recent_inquiry_count FROM risk.credit_score_snapshots WHERE NOT (credit_score < 700) ORDER BY 1",
+   "request": "List the credit score snapshots with a score of at least 700, with the score and the number of recent inquiries.",
+   "scenario": "Q02",
+   "spec": {
+    "features": [
+     {
+      "definition": "the snapshot's credit score",
+      "name": "credit_score",
+      "sources": [
+       "risk.credit_score_snapshots.credit_score"
+      ]
+     },
+     {
+      "definition": "recent inquiries at the snapshot",
+      "name": "recent_inquiry_count",
+      "sources": [
+       "risk.credit_score_snapshots.recent_inquiry_count"
+      ]
+     }
+    ],
+    "filters": [
+     "credit score of at least 700"
+    ],
+    "grain": "one row per score snapshot",
+    "grain_key": [
+     "risk.credit_score_snapshots.score_snapshot_id"
+    ],
+    "objective": "look at snapshots with a strong score",
+    "population": "score snapshots with a score of at least 700",
+    "tables": [],
+    "target": {
+     "description": "",
+     "source": ""
+    },
+    "time_constraints": [],
+    "title": "Strong credit score snapshots"
+   }
+  },
+  {
+   "eligible": true,
+   "id": "Q03-1",
+   "model_sql": "SELECT t.tradeline_id, t.credit_limit, COALESCE(d.m, 0) AS max_days_past_due, (d.m IS NOT NULL) AS has_delinquency FROM credit.credit_tradelines t LEFT JOIN (SELECT tradeline_id, MAX(days_past_due) AS m FROM collections.delinquency_events GROUP BY tradeline_id) d ON d.tradeline_id = t.tradeline_id ORDER BY t.tradeline_id",
+   "reference": {
+    "columns": [
+     "tradeline_id",
+     "credit_limit",
+     "max_days_past_due",
+     "has_delinquency"
+    ],
+    "result_sha256": "b9fc12f600bced07a11b2f6dd57c2820e5b79801a115bac51b547b5866bc5a1d",
+    "rows": 100
+   },
+   "reference_sql": "SELECT t.tradeline_id, t.credit_limit, COALESCE((SELECT MAX(d.days_past_due) FROM collections.delinquency_events d WHERE d.tradeline_id = t.tradeline_id), 0) AS max_days_past_due, EXISTS (SELECT 1 FROM collections.delinquency_events d WHERE d.tradeline_id = t.tradeline_id) AS has_delinquency FROM credit.credit_tradelines t ORDER BY 1",
+   "request": "For each credit account give the limit, the largest days past due on any delinquency event of the account, and a flag for whether it ever had one.",
+   "scenario": "Q03",
+   "spec": {
+    "features": [
+     {
+      "definition": "the account's credit limit",
+      "name": "credit_limit",
+      "sources": [
+       "credit.credit_tradelines.credit_limit"
+      ]
+     },
+     {
+      "definition": "the most days past due on any delinquency event of the account",
+      "name": "max_days_past_due",
+      "sources": [
+       "collections.delinquency_events.days_past_due"
+      ]
+     }
+    ],
+    "filters": [],
+    "grain": "one row per credit account",
+    "grain_key": [
+     "credit.credit_tradelines.tradeline_id"
+    ],
+    "objective": "early delinquency risk on credit accounts",
+    "population": "all credit accounts",
+    "tables": [],
+    "target": {
+     "description": "the account has a delinquency event",
+     "source": "collections.delinquency_events.delinquency_id"
+    },
+    "time_constraints": [],
+    "title": "Delinquency per credit account"
+   }
+  },
+  {
+   "eligible": true,
+   "id": "Q03-2",
+   "model_sql": "SELECT t.tradeline_id, COALESCE(SUM(p.payment_amount), 0) AS total_paid, COUNT(p.payment_id) AS payment_count FROM credit.credit_tradelines t LEFT JOIN payments.payment_transactions p ON p.tradeline_id = t.tradeline_id GROUP BY t.tradeline_id ORDER BY t.tradeline_id",
+   "reference": {
+    "columns": [
+     "tradeline_id",
+     "total_paid",
+     "payment_count"
+    ],
+    "result_sha256": "b9d3958bb53088e5cf2495fad21ee296e4ed1ed011ae4080c4a023f570b82f9a",
+    "rows": 100
+   },
+   "reference_sql": "SELECT t.tradeline_id, COALESCE((SELECT SUM(p.payment_amount) FROM payments.payment_transactions p WHERE p.tradeline_id = t.tradeline_id), 0) AS total_paid, (SELECT COUNT(*) FROM payments.payment_transactions p WHERE p.tradeline_id = t.tradeline_id) AS payment_count FROM credit.credit_tradelines t ORDER BY 1",
+   "request": "For each credit account give the total amount paid and the number of payments made on it, counting accounts with no payments as zero.",
+   "scenario": "Q03",
+   "spec": {
+    "features": [
+     {
+      "definition": "the sum of the account's payment amounts",
+      "name": "total_paid",
+      "sources": [
+       "payments.payment_transactions.payment_amount"
+      ]
+     },
+     {
+      "definition": "the number of payments on the account",
+      "name": "payment_count",
+      "sources": [
+       "payments.payment_transactions.payment_id"
+      ]
+     }
+    ],
+    "filters": [],
+    "grain": "one row per credit account",
+    "grain_key": [
+     "credit.credit_tradelines.tradeline_id"
+    ],
+    "objective": "payment behaviour per account",
+    "population": "all credit accounts",
+    "tables": [],
+    "target": {
+     "description": "",
+     "source": ""
+    },
+    "time_constraints": [],
+    "title": "Payments per credit account"
+   }
+  },
+  {
+   "eligible": true,
+   "id": "Q03-3",
+   "model_sql": "SELECT c.consumer_id, c.customer_tier, MAX(s.credit_score) AS best_score FROM core.consumers c LEFT JOIN risk.credit_score_snapshots s ON s.consumer_id = c.consumer_id GROUP BY c.consumer_id, c.customer_tier ORDER BY c.consumer_id",
+   "reference": {
+    "columns": [
+     "consumer_id",
+     "customer_tier",
+     "best_score"
+    ],
+    "result_sha256": "fcd136064bcbec2d22fdf72ba34fd35598e6b8b4a38edac11f93652eb1cb60ea",
+    "rows": 100
+   },
+   "reference_sql": "SELECT c.consumer_id, c.customer_tier, (SELECT MAX(s.credit_score) FROM risk.credit_score_snapshots s WHERE s.consumer_id = c.consumer_id) AS best_score FROM core.consumers c ORDER BY 1",
+   "request": "For each consumer give the customer tier and the best credit score they ever had, leaving the score empty for consumers without a snapshot.",
+   "scenario": "Q03",
+   "spec": {
+    "features": [
+     {
+      "definition": "the consumer's customer tier",
+      "name": "customer_tier",
+      "sources": [
+       "core.consumers.customer_tier"
+      ]
+     },
+     {
+      "definition": "the highest credit score among the consumer's snapshots",
+      "name": "best_score",
+      "sources": [
+       "risk.credit_score_snapshots.credit_score"
+      ]
+     }
+    ],
+    "filters": [],
+    "grain": "one row per consumer",
+    "grain_key": [
+     "core.consumers.consumer_id"
+    ],
+    "objective": "score level by consumer",
+    "population": "all consumers",
+    "tables": [],
+    "target": {
+     "description": "",
+     "source": ""
+    },
+    "time_constraints": [],
+    "title": "Best score per consumer"
+   }
+  },
+  {
+   "eligible": false,
+   "first_sql": "SELECT t.tradeline_id, t.tradeline_id, t.credit_limit FROM credit.credit_tradelines t ORDER BY t.tradeline_id",
+   "id": "CORR-T2-1",
+   "model_sql": "SELECT t.tradeline_id, t.credit_limit FROM credit.credit_tradelines t ORDER BY t.tradeline_id",
+   "reference": {
+    "columns": [
+     "tradeline_id",
+     "credit_limit"
+    ],
+    "result_sha256": "7f4b1405991b3abe81c6d6d73f0546a1048c56ddc8b67f9ef99d6fb83f3ce5bc",
+    "rows": 100
+   },
+   "reference_sql": "SELECT tradeline_id, credit_limit FROM credit.credit_tradelines ORDER BY 1",
+   "request": "One row per credit account with the account identifier carried as a feature and the credit limit.",
+   "scenario": "Q02",
+   "spec": {
+    "features": [
+     {
+      "definition": "the account identifier as a feature",
+      "name": "tradeline_id",
+      "sources": [
+       "credit.credit_tradelines.tradeline_id"
+      ]
+     },
+     {
+      "definition": "the account's credit limit",
+      "name": "credit_limit",
+      "sources": [
+       "credit.credit_tradelines.credit_limit"
+      ]
+     }
+    ],
+    "filters": [],
+    "grain": "one row per credit account",
+    "grain_key": [
+     "credit.credit_tradelines.tradeline_id"
+    ],
+    "objective": "check the contract",
+    "population": "all credit accounts",
+    "tables": [],
+    "target": {
+     "description": "",
+     "source": ""
+    },
+    "time_constraints": [],
+    "title": "Identifier as a feature"
+   }
+  }
+ ],
+ "registration": {
+  "id": "R2-T2-CASES-2",
+  "mode": "T2 (scripted endpoint through the real client) and T1",
+  "rules": {
+   "eligible": "the cases with eligible true are the Q02 and Q03 cases (6)",
+   "retry": "an infrastructure re-run is allowed once, only for an endpoint failure; it never replaces a scored outcome and counts as a wire attempt",
+   "row_hash": "oracles.rows_hash: cells canonicalised by oracles.canon_cell, joined by 0x1F, rows by 0x1E, SHA-256, rows in the query's order",
+   "scoring": "three tiers per case: strict, relaxed computational, computational counting repeated columns as failure; every attempt counts; no outcome is repaired or re-run"
+  },
+  "supersedes": {
+   "file": "cases_t2_v1.json",
+   "id": "R2-T2-CASES-1",
+   "reason": "the first run of the scenario tests against registration 1 showed that three Q03 reference statements left their output columns unnamed, so the strict tier (exact output names) could not be scored; registration 2 only names those columns in the reference statements, with the specification's feature names; no request, no specification, no scripted statement and no result hash changed",
+   "sha256": "19154936e266fe22d278c8a81be2838b27b2ee2a82c5e33f07039e6563d396f4"
+  }
+ },
+ "reuse_hits": [
+  {
+   "entry": "KE-A-00487",
+   "id": "Q06-hit-1",
+   "kind": "exact",
+   "reference": {
+    "columns": [
+     "minimum_value",
+     "maximum_value"
+    ],
+    "result_sha256": "1aafc23561c4ba18a7191f64276d685ba0e03bb388712652f991a79ca701d1d6",
+    "rows": 1
+   },
+   "reference_sql": "SELECT MIN(a.effective_year) AS minimum_value, MAX(a.effective_year) AS maximum_value FROM core.household_memberships a",
+   "request": "What are the minimum and maximum effective year observed for household memberships?"
+  },
+  {
+   "entry": "KE-A-00499",
+   "id": "Q06-hit-2",
+   "kind": "exact",
+   "reference": {
+    "columns": [
+     "record_count"
+    ],
+    "result_sha256": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+    "rows": 1
+   },
+   "reference_sql": "SELECT COUNT(*) AS record_count FROM core.household_memberships a",
+   "request": "How many records in household memberships are available for portfolio analysis?"
+  },
+  {
+   "entry": "KE-A-00508",
+   "id": "Q06-hit-3",
+   "kind": "exact",
+   "reference": {
+    "columns": [
+     "earliest_date",
+     "latest_date"
+    ],
+    "result_sha256": "6d699624e6f320c80d285ff45445997ae5ab3e68e01cab634485a61330761f1c",
+    "rows": 1
+   },
+   "reference_sql": "SELECT MIN(a.demographic_as_of_date) AS earliest_date, MAX(a.demographic_as_of_date) AS latest_date FROM core.consumer_demographics a",
+   "request": "What is the earliest and latest demographic as of date captured for consumer demographics?"
+  },
+  {
+   "entry": "KE-A-01726",
+   "id": "Q06-hit-4",
+   "kind": "typed",
+   "reference": {
+    "columns": [
+     "above_threshold_count"
+    ],
+    "result_sha256": "d6d824abba4afde81129c71dea75b8100e96338da5f416d2f69088f1960cb091",
+    "rows": 1
+   },
+   "reference_sql": "SELECT COUNT(*) AS above_threshold_count FROM credit.account_terms a WHERE a.grace_period_days > 1",
+   "request": "How many records in account terms have grace period days greater than 1?",
+   "value": "1"
+  },
+  {
+   "entry": "KE-A-03249",
+   "id": "Q06-hit-5",
+   "kind": "typed",
+   "reference": {
+    "columns": [
+     "threshold_prevalence_pct"
+    ],
+    "result_sha256": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+    "rows": 1
+   },
+   "reference_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN a.operating_since_year >= 1 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 2) AS threshold_prevalence_pct FROM collections.collection_agencies a",
+   "request": "What percentage of collection agencies observations has operating since year at least 1?",
+   "value": "1"
+  }
+ ],
+ "reuse_negatives": [
+  {
+   "id": "Q06-neg-1",
+   "kind": "near_miss",
+   "request": "What are the minimum and maximum effective year observed for household memberships? Please keep it approximate."
+  },
+  {
+   "id": "Q06-neg-2",
+   "kind": "paraphrase",
+   "request": "Tell me, for the whole portfolio, the figure that answers this: what are the minimum and maximum effective year observed for household memberships?"
+  },
+  {
+   "id": "Q06-neg-3",
+   "kind": "out_of_domain",
+   "request": "How many records in account terms have grace period days greater than -7?"
+  }
+ ]
+}

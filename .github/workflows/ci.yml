@@ -7,7 +7,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,12 +17,30 @@ jobs:
           cache-dependency-path: requirements*.txt
       - name: Install
         run: pip install -r requirements-dev.txt
+      - name: Check the installation (pip check, exact pins, runtime imports)
+        run: make check-install
       - name: Lint (errors only)
         run: make lint
-      - name: Tests (embedded PostgreSQL; no model, no browser)
+      - name: Tests and the exact skip guard (embedded PostgreSQL; no model, no browser)
         run: make test
-      - name: Smoke (app against the fake LLM)
+      - name: Consultation application, served process (scripted demo model; two page sessions)
+        run: make smoke-consultation
+      - name: Smoke of the earlier single-question application (fake LLM; not the consultation application)
         run: make smoke
+  runtime-only:
+    # The runtime must run from requirements.txt alone: no pytest, no ruff.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the runtime only and check it
+        run: |
+          python -m venv /tmp/rt
+          /tmp/rt/bin/pip install -r requirements.txt
+          /tmp/rt/bin/python scripts/check_install.py --runtime-only
   audit:
     # Known vulnerabilities in the pinned runtime and test dependencies (and what they pull in), from the PyPI advisory database.
     # An ignored advisory needs a reason here and is reviewed when a fix is released.

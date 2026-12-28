@@ -5,6 +5,7 @@ import sqlite3
 
 import pytest
 
+from nl2sql.consultation import contract as CT
 from nl2sql.consultation.controller import Consultation
 from nl2sql.experience import xrepo as X
 from nl2sql.experience.service import ExperienceService, canon_spec, family, request_text
@@ -110,7 +111,7 @@ def test_a_verified_experience_is_reused_exactly_with_a_new_approval_and_fresh_v
     assert X.get(exp.by_run[rid])["state"] == "CACHE_ADMITTED"
     c2, s2, exp2 = make(db, tmp_path, repo=tmp_path / "xrepo.sqlite")                       # a new consultation and session over the same experience
     r = ask_again(c2, s2, {**SPEC_DELINQ, "title": "A different title", "tables": ["whatever.derived"]})
-    assert not s2.calls("sql") and r.run_id and c2.pending[r.run_id]["sql"] == SQL_GOOD                    # the model was not asked to write SQL
+    assert not s2.calls("sql") and r.run_id and c2.pending[r.run_id]["sql"] == CT.in_key_order(SQL_GOOD, SPEC_DELINQ)                    # the model was not asked to write SQL
     assert "reused from experience" in r.text and "has **not** run" in r.text and c2.session.runs[r.run_id].state == "awaiting_approval"
     assert r.run_id != rid and c2.session.runs[r.run_id].approval.session_id != c.session.session_id        # a NEW approval of this session: nothing carried over
     assert c2.session.runs[r.run_id].publication is None and r.run_id not in c2.delivered                  # no rows were reused

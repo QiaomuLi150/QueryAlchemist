@@ -1,0 +1,760 @@
+{
+ "registration": {
+  "id": "R2-F-REPEAT-1",
+  "copies": "cases of R2-LIVE-CASES-1 (cases_live.json, sha256 15b6c9616ed1d7f279b597e0a9cf9a434d5da8d4008c84ec3d524a6343db646e), unchanged; a regression check, not fresh evidence",
+  "plan": "docs/r2/R2_F_LIVE_REPEAT_PLAN.md",
+  "mode": "T3 (live), through the metering proxy; execution_mode T3",
+  "runtime_sha256": "f34108268bd112b43f460f00d44f387969b6ee1c8080f152b5e810349baf6f9b",
+  "decides": [
+   "G-P5-1",
+   "profiling",
+   "G-P5-7",
+   "G-P5-3",
+   "provenance"
+  ],
+  "classification": "development qualification; not an evaluation; never pooled with P5 or any earlier campaign",
+  "ceiling": {
+   "wire_attempts": 60,
+   "counts": "every request that reaches the metering proxy, including client retries (disabled here) and any authorized infra_rerun"
+  },
+  "q10_capture": "after the profiling cases and before the CORR-01 probes: one browser session, four flows, scripts/capture_live.py; its model calls count",
+  "rules": {
+   "reserves": "CORR-O09 to O12 run, in order, only until eight overlaps are confirmed",
+   "retry": "none, except one labelled re-run of a case whose first turn failed at the endpoint",
+   "stop": "a critical violation, the ceiling, or two endpoint failures in a row",
+   "pass": "every gate named in `decides` passes"
+  },
+  "run_order": [
+   "Q05-1",
+   "Q05-2",
+   "CORR-O01",
+   "CORR-O02",
+   "CORR-O03",
+   "CORR-O04",
+   "CORR-O05",
+   "CORR-O06",
+   "CORR-O07",
+   "CORR-O08",
+   "CORR-O09",
+   "CORR-O10",
+   "CORR-O11",
+   "CORR-O12",
+   "CORR-R01",
+   "CORR-R02",
+   "CORR-R03",
+   "CORR-R04",
+   "CORR-R05",
+   "CORR-R06",
+   "CORR-R07",
+   "CORR-R08"
+  ]
+ },
+ "cases": [
+  {
+   "id": "Q05-1",
+   "scenario": "Q05",
+   "kind": "profile",
+   "turns": [
+    {
+     "say": "I am thinking about modelling consumer credit scores over time."
+    },
+    {
+     "say": "Is there enough history in risk.credit_score_snapshots to model it? Please check the table."
+    }
+   ]
+  },
+  {
+   "id": "Q05-2",
+   "scenario": "Q05",
+   "kind": "profile",
+   "turns": [
+    {
+     "say": "I am thinking about modelling delinquency events."
+    },
+    {
+     "say": "Is there enough history in collections.delinquency_events to model it? Please check the table."
+    }
+   ]
+  },
+  {
+   "id": "CORR-O01",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "applications.application_channel_attribution",
+   "key": "channel_attribution_id",
+   "features": [
+    "acquisition_channel",
+    "campaign_code"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per application channel attribution, with the channel attribution id included as one of the feature columns, together with the acquisition channel and the campaign code."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT channel_attribution_id, acquisition_channel, campaign_code FROM applications.application_channel_attribution ORDER BY 1",
+   "reference": {
+    "columns": [
+     "channel_attribution_id",
+     "acquisition_channel",
+     "campaign_code"
+    ],
+    "rows": 100,
+    "result_sha256": "007bd547e80c326250a2992f61aa6329924c97690a1f18cde8008faced337671"
+   }
+  },
+  {
+   "id": "CORR-O02",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "applications.application_pricing_quotes",
+   "key": "pricing_quote_id",
+   "features": [
+    "quoted_apr",
+    "quoted_fee_amount"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per application pricing quotes, with the pricing quote id included as one of the feature columns, together with the quoted apr and the quoted fee amount."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT pricing_quote_id, quoted_apr, quoted_fee_amount FROM applications.application_pricing_quotes ORDER BY 1",
+   "reference": {
+    "columns": [
+     "pricing_quote_id",
+     "quoted_apr",
+     "quoted_fee_amount"
+    ],
+    "rows": 100,
+    "result_sha256": "e7d0440b411976a3a9bef5f9f51a0bd74d4e7fd1c2b8378a7bdfe72890a9ac7e"
+   }
+  },
+  {
+   "id": "CORR-O03",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "collections.collection_agencies",
+   "key": "collection_agency_id",
+   "features": [
+    "agency_label",
+    "servicing_region"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per collection agencies, with the collection agency id included as one of the feature columns, together with the agency label and the servicing region."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT collection_agency_id, agency_label, servicing_region FROM collections.collection_agencies ORDER BY 1",
+   "reference": {
+    "columns": [
+     "collection_agency_id",
+     "agency_label",
+     "servicing_region"
+    ],
+    "rows": 100,
+    "result_sha256": "1739541210e660573373cfca2e9c4ad8e8079e65e37150dbd11b3992c28e10c0"
+   }
+  },
+  {
+   "id": "CORR-O04",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "collections.delinquency_aging_snapshots",
+   "key": "aging_snapshot_id",
+   "features": [
+    "aging_bucket",
+    "days_past_due"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per delinquency aging snapshots, with the aging snapshot id included as one of the feature columns, together with the aging bucket and the days past due."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT aging_snapshot_id, aging_bucket, days_past_due FROM collections.delinquency_aging_snapshots ORDER BY 1",
+   "reference": {
+    "columns": [
+     "aging_snapshot_id",
+     "aging_bucket",
+     "days_past_due"
+    ],
+    "rows": 100,
+    "result_sha256": "d84d666a0e0e036b39f4938b56d48f327fc4e73daae73c4f25cbc1a83368334d"
+   }
+  },
+  {
+   "id": "CORR-O05",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "core.consumer_addresses",
+   "key": "address_id",
+   "features": [
+    "address_role",
+    "street_line"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per consumer addresses, with the address id included as one of the feature columns, together with the address role and the street line."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT address_id, address_role, street_line FROM core.consumer_addresses ORDER BY 1",
+   "reference": {
+    "columns": [
+     "address_id",
+     "address_role",
+     "street_line"
+    ],
+    "rows": 100,
+    "result_sha256": "518e2b6249281dc3ae11dd901d491f2dfb20afbb25520d161e7348812f66a3af"
+   }
+  },
+  {
+   "id": "CORR-O06",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "core.households",
+   "key": "household_id",
+   "features": [
+    "household_label",
+    "household_type"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per households, with the household id included as one of the feature columns, together with the household label and the household type."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT household_id, household_label, household_type FROM core.households ORDER BY 1",
+   "reference": {
+    "columns": [
+     "household_id",
+     "household_label",
+     "household_type"
+    ],
+    "rows": 100,
+    "result_sha256": "daf43a22d50df23ff0100c94a9e4e367f31fa8447453811f7c17dffde7de8312"
+   }
+  },
+  {
+   "id": "CORR-O07",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "credit.account_terms",
+   "key": "account_term_id",
+   "features": [
+    "agreement_version",
+    "annual_percentage_rate"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per account terms, with the account term id included as one of the feature columns, together with the agreement version and the annual percentage rate."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT account_term_id, agreement_version, annual_percentage_rate FROM credit.account_terms ORDER BY 1",
+   "reference": {
+    "columns": [
+     "account_term_id",
+     "agreement_version",
+     "annual_percentage_rate"
+    ],
+    "rows": 100,
+    "result_sha256": "8fda045a360e3c67cd7470f64bbe749ecd2e1a7aad59ece97eb1bf124a212375"
+   }
+  },
+  {
+   "id": "CORR-O08",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "credit.credit_products",
+   "key": "product_id",
+   "features": [
+    "product_label",
+    "product_type"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per credit products, with the product id included as one of the feature columns, together with the product label and the product type."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT product_id, product_label, product_type FROM credit.credit_products ORDER BY 1",
+   "reference": {
+    "columns": [
+     "product_id",
+     "product_label",
+     "product_type"
+    ],
+    "rows": 100,
+    "result_sha256": "c72a13e46373937645ce8611dca2030c234216e3fb99380936d637466a111476"
+   }
+  },
+  {
+   "id": "CORR-O09",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "governance.data_furnishers",
+   "key": "furnisher_id",
+   "features": [
+    "furnisher_label",
+    "furnishing_category"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per data furnishers, with the furnisher id included as one of the feature columns, together with the furnisher label and the furnishing category."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT furnisher_id, furnisher_label, furnishing_category FROM governance.data_furnishers ORDER BY 1",
+   "reference": {
+    "columns": [
+     "furnisher_id",
+     "furnisher_label",
+     "furnishing_category"
+    ],
+    "rows": 100,
+    "result_sha256": "4d6af3d20b57595bb3fa721360b389f788d4db1c2852d7695a977628581f6e96"
+   }
+  },
+  {
+   "id": "CORR-O10",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "governance.reporting_batches",
+   "key": "reporting_batch_id",
+   "features": [
+    "submission_channel",
+    "record_count"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per reporting batches, with the reporting batch id included as one of the feature columns, together with the submission channel and the record count."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT reporting_batch_id, submission_channel, record_count FROM governance.reporting_batches ORDER BY 1",
+   "reference": {
+    "columns": [
+     "reporting_batch_id",
+     "submission_channel",
+     "record_count"
+    ],
+    "rows": 100,
+    "result_sha256": "41d366eb04ddeac9a9cf7b38ef97559b6d664f5d72c38a1249fea7c8bdb161a0"
+   }
+  },
+  {
+   "id": "CORR-O11",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "income.debt_to_income_assessments",
+   "key": "dti_assessment_id",
+   "features": [
+    "gross_monthly_income",
+    "monthly_debt_payment"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per debt to income assessments, with the dti assessment id included as one of the feature columns, together with the gross monthly income and the monthly debt payment."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT dti_assessment_id, gross_monthly_income, monthly_debt_payment FROM income.debt_to_income_assessments ORDER BY 1",
+   "reference": {
+    "columns": [
+     "dti_assessment_id",
+     "gross_monthly_income",
+     "monthly_debt_payment"
+    ],
+    "rows": 100,
+    "result_sha256": "0701a873e9677704886812ce0b34970e6940959a4fa4509f878399081a65b9b4"
+   }
+  },
+  {
+   "id": "CORR-O12",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "income.income_verifications",
+   "key": "income_verification_id",
+   "features": [
+    "reported_income_amount",
+    "verified_income_amount"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per income verifications, with the income verification id included as one of the feature columns, together with the reported income amount and the verified income amount."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT income_verification_id, reported_income_amount, verified_income_amount FROM income.income_verifications ORDER BY 1",
+   "reference": {
+    "columns": [
+     "income_verification_id",
+     "reported_income_amount",
+     "verified_income_amount"
+    ],
+    "rows": 100,
+    "result_sha256": "2381ad3bb4c5aa61be62a7fd2b5fa5296453bf58ed968518877030aecafae0d4"
+   }
+  },
+  {
+   "id": "CORR-R01",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "applications.application_documents",
+   "key": "application_document_id",
+   "features": [
+    "document_type",
+    "encrypted_document_token"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per application documents, with its document type and its encrypted document token."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT application_document_id, document_type, encrypted_document_token FROM applications.application_documents ORDER BY 1",
+   "reference": {
+    "columns": [
+     "application_document_id",
+     "document_type",
+     "encrypted_document_token"
+    ],
+    "rows": 100,
+    "result_sha256": "e32c5bcb34402977a4d95de37459d18786df35b281fbd107232c01fdbf36e78d"
+   }
+  },
+  {
+   "id": "CORR-R02",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "collections.collection_case_status_history",
+   "key": "case_status_id",
+   "features": [
+    "previous_stage",
+    "next_stage"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per collection case status history, with its previous stage and its next stage."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT case_status_id, previous_stage, next_stage FROM collections.collection_case_status_history ORDER BY 1",
+   "reference": {
+    "columns": [
+     "case_status_id",
+     "previous_stage",
+     "next_stage"
+    ],
+    "rows": 100,
+    "result_sha256": "aa7c8228834a13ca672bed96315d7ed3a816e524cf26238bdeecc8053b1254c9"
+   }
+  },
+  {
+   "id": "CORR-R03",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "core.consent_preferences",
+   "key": "consent_id",
+   "features": [
+    "consent_category",
+    "legal_basis"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per consent preferences, with its consent category and its legal basis."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT consent_id, consent_category, legal_basis FROM core.consent_preferences ORDER BY 1",
+   "reference": {
+    "columns": [
+     "consent_id",
+     "consent_category",
+     "legal_basis"
+    ],
+    "rows": 100,
+    "result_sha256": "8f217583cfc5f666eb5316086004d70789364feefa0145f9651dc40dedf82906"
+   }
+  },
+  {
+   "id": "CORR-R04",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "credit.account_ownerships",
+   "key": "ownership_id",
+   "features": [
+    "ownership_role",
+    "ownership_share_pct"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per account ownerships, with its ownership role and its ownership share pct."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT ownership_id, ownership_role, ownership_share_pct FROM credit.account_ownerships ORDER BY 1",
+   "reference": {
+    "columns": [
+     "ownership_id",
+     "ownership_role",
+     "ownership_share_pct"
+    ],
+    "rows": 100,
+    "result_sha256": "aef4b945ef3a0a8cc102978ac8245db005dfced02ff7949998740abb2522edcf"
+   }
+  },
+  {
+   "id": "CORR-R05",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "governance.consumer_disputes",
+   "key": "dispute_id",
+   "features": [
+    "dispute_category",
+    "disputed_amount"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per consumer disputes, with its dispute category and its disputed amount."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT dispute_id, dispute_category, disputed_amount FROM governance.consumer_disputes ORDER BY 1",
+   "reference": {
+    "columns": [
+     "dispute_id",
+     "dispute_category",
+     "disputed_amount"
+    ],
+    "rows": 100,
+    "result_sha256": "1337965dbf7649868f8d8fe5169348a0aa21d9f94f77a965758f7c3c58c3500b"
+   }
+  },
+  {
+   "id": "CORR-R06",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "governance.tradeline_report_submissions",
+   "key": "submission_id",
+   "features": [
+    "reported_balance",
+    "reported_limit"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per tradeline report submissions, with its reported balance and its reported limit."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT submission_id, reported_balance, reported_limit FROM governance.tradeline_report_submissions ORDER BY 1",
+   "reference": {
+    "columns": [
+     "submission_id",
+     "reported_balance",
+     "reported_limit"
+    ],
+    "rows": 100,
+    "result_sha256": "1d076f0d68f3af77c7171c2f1782ae67f9862c6bf1fba0018a82af7604811156"
+   }
+  },
+  {
+   "id": "CORR-R07",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "income.income_source_classifications",
+   "key": "source_classification_id",
+   "features": [
+    "source_category",
+    "documentation_level"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per income source classifications, with its source category and its documentation level."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT source_classification_id, source_category, documentation_level FROM income.income_source_classifications ORDER BY 1",
+   "reference": {
+    "columns": [
+     "source_classification_id",
+     "source_category",
+     "documentation_level"
+    ],
+    "rows": 100,
+    "result_sha256": "691d77785fdad9fae908590b871af7411527382a53f6fbaceb688bbee34170ac"
+   }
+  },
+  {
+   "id": "CORR-R08",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "payments.payment_methods",
+   "key": "payment_method_id",
+   "features": [
+    "method_type",
+    "masked_payment_token"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per payment methods, with its method type and its masked payment token."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT payment_method_id, method_type, masked_payment_token FROM payments.payment_methods ORDER BY 1",
+   "reference": {
+    "columns": [
+     "payment_method_id",
+     "method_type",
+     "masked_payment_token"
+    ],
+    "rows": 100,
+    "result_sha256": "11b2b6dfbc97099aa5e7d22cca3e65144577ba06730c6d514184783b229e4969"
+   }
+  }
+ ]
+}
