@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://github.com/QiaomuLi150/QueryAlchemist/blob/main/docs/README.md
+    about: The design, the evaluation and the guides, grouped by purpose.
+  - name: Engineering blog
+    url: https://qiaomuli150.github.io/QueryAlchemist/
+    about: Five engineering articles on the design and its evaluation.
