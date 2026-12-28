@@ -4,7 +4,7 @@
 
 *What has to be true before a model-written statement may touch data, what a delivered dataset can honestly claim, and how a turn ends on a slow shared server.*
 
-<sub>About 11 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [System design](../SYSTEM_DESIGN.md)</sub>
+<sub>About 8 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [System design](../SYSTEM_DESIGN.md)</sub>
 
 <table><tr><td>
 

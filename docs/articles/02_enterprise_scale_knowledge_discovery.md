@@ -4,7 +4,7 @@
 
 *When the catalogue no longer fits the prompt, how does a consultant find the right tables, connect them correctly, and know what it has not found?*
 
-<sub>About 11 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [System design](../SYSTEM_DESIGN.md)</sub>
+<sub>About 7 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [System design](../SYSTEM_DESIGN.md)</sub>
 
 <table><tr><td>
 
@@ -17,7 +17,7 @@
 </td></tr></table>
 
 > [!NOTE]
-> **Evidence note.** Values come from earlier stages of this system on the same original database (Stages 1 to 3A; claim ids R-*) and from offline diagnostics of the final candidate (F-R*). No metadata-scaling measurement of the final candidate exists yet: it is pending. Private development work on catalogues of up to 5,000 invented tables is design history and is not restated as evidence.
+> **Evidence note.** Values come from earlier stages of this system on the same original database (Stages 1 to 3A; claim ids `R-*`) and from offline diagnostics of the final candidate (`F-R*`). Its metadata scaling and its held-out retrieval recall come from the held-out evaluation [I-E7], [I-E1] (see the limitations), and a later held-out study of v2.0.0 compared rankers and graph services directly (see the results). Private development work on catalogues of up to 5,000 invented tables is design history and is not restated as evidence.
 
 ## The problem
 
@@ -101,11 +101,13 @@ On the context-cost side, the pack is held to 4,000 tokens for the catalogue par
 
 **Figure 2. Recipe offer rule: own-topic offers against neighbouring offers.** *Measured offline, construction messages of non-hold-out topics.* Each line is one score floor; the marker shape gives the margin; the circled point is the selected rule (floor 18, margin 1.4). Source: `evaluation/receipts/final_milestone/experience_retrieval_diagnostics.json`.
 
+**Held-out, v2.0.0 (a separate study, [Article 5](05_evaluating_architectural_complexity.md)).** On 88 held-out requests the retrieved pack was complete for 76.14% of requests with BM25 alone and 94.32% with the graph services of the shipped pipeline (16 discordant requests in favour, none against) [I-SUP-E12a], [I-SUP-E12b]. In a separate 60-case experiment with no model call, graph assistance raised complete required-table coverage from 46/60 to 58/60, at +952 mean context tokens [I-SUP-E13a]. These measure table discovery, not downstream SQL correctness.
+
 **Live, out of coverage.** On eight held-out scenarios, references did not change coverage: all required tables 4/8 in both arms [F-L01]. In one run a neighbouring recipe's accepted expansion displaced a required table from the first decision's context. The model's own retrieve step restored it [F-L03].
 
 ## Trade-offs
 
-- **BM25 against dense retrieval.** It is deterministic and offline, with no embedding service, and the cost is paraphrase recall. Dense retrieval was not compared on this database; that is an open alternative, not a rejected one.
+- **BM25 against dense retrieval.** It is deterministic and offline, with no embedding service, and the cost is paraphrase recall. A later held-out study compared dense and hybrid retrieval on this database. With the graph services on, neither showed a benefit over the shipped BM25 pipeline (hybrid 1:0, p = 1.0, at +15.7% tokens); without the graph, hybrid beat BM25 (9:0, p = 0.0039) [I-SUP-E12b]. On this catalogue the graph, not the ranker, closed the gap.
 - **Declared keys only.** Relationships that exist in the data but not in the constraints are invisible. The gain is that undeclared and cartesian joins are defects the checks can stop.
 - **Bounded loops.** A turn never spends more than six retrieval operations, so a hard objective can end with an honest "insufficient" rather than more searching.
 - **Graph-validated expansion.** It checks existence and connectivity, not relevance.

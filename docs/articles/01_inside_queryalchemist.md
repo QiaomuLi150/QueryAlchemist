@@ -4,7 +4,7 @@
 
 *How a consultation turns a modelling objective into a governed dataset, which parts are deterministic and which depend on a language model, and what has and has not been shown.*
 
-<sub>About 14 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [System design](../SYSTEM_DESIGN.md)</sub>
+<sub>About 7 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [System design](../SYSTEM_DESIGN.md)</sub>
 
 <table><tr><td>
 
@@ -49,7 +49,7 @@ The decisions behind each choice, with evidence labels, are in [the decision reg
 
 ![Architecture](../../figures/final/fig_f1_architecture.png)
 
-**Figure 1. Offline construction, online consultation, governed execution.** *Design diagram, no measurement.* Colour shows who acts: the analyst (grey), the model (orange), deterministic code (blue), state (purple), the offline authority (green).
+**Figure 1. Offline construction, online consultation, governed execution.** *Design diagram, no measurement.* Colour shows who acts: the analyst (grey), the model (orange), deterministic code (blue), state (purple), the offline authority (green). The diagram draws the experience retrieval (step 3 below) as a box; in the released configuration it is off.
 
 **Offline**, with no model, a build analyses the 10,000 reference statements of Dataset A and the construction scenarios of Datasets B and C. It verifies a small set of executable templates against an independent oracle and writes a 192-entry institutional pack that the application can only read ([Article 3](03_institutional_experience_and_trusted_reuse.md)).
 
@@ -57,7 +57,7 @@ The decisions behind each choice, with evidence labels, are in [the decision reg
 
 1. Re-read the authorised catalogue. A changed grant voids everything built on the old one.
 2. Gather schema context by bounded progressive retrieval, within a 4,000-token budget.
-3. Retrieve at most one recipe, one playbook and one computation pattern. Ground them in the current scope. Accept a recipe's tables only if the PK/FK graph connects them ([Article 2](02_enterprise_scale_knowledge_discovery.md)).
+3. Only when experience references are switched on (they are **off by default** in the released configuration, because they did not show a benefit): retrieve at most one recipe, one playbook and one computation pattern. Ground them in the current scope. Accept a recipe's tables only if the PK/FK graph connects them ([Article 2](02_enterprise_scale_knowledge_discovery.md)).
 4. Ask the model for **one typed decision**: reply, ask, retrieve, recommend, specify, extract, lookup, guide or profile.
 5. Carry it out in code, and record what happened in a versioned workspace ([Article 4](04_governed_analytical_execution.md)).
 
@@ -79,7 +79,7 @@ The decisions behind each choice, with evidence labels, are in [the decision reg
 
 The model chose `specify` with `proceed=true`. Code grounded the specification, computed feasibility from the graph, and asked the model to write the statement; the analyst saw it, approved it, and the dataset was verified. Live, this took one turn, two model calls and no question. The 100 rows equalled an independently written reference [F-L08]. In a second run from the Streamlit page the same request produced a specification and stopped there; the analyst would say "extract" [F-L12].
 
-**Partially specified.** The decision prompt asks the model to find what the data offers first, then ask one focused question only the analyst can settle (grain, population, target, window), keeping what is settled. Discoverable facts ("which table holds income verification?") are retrieved or profiled, never asked of the analyst. Live evidence is first-turn only: on four held-out partial scenarios the model recommended or replied and asked nothing [F-L01]. Multi-turn behaviour awaits the held-out evaluation.
+**Partially specified.** The decision prompt asks the model to find what the data offers first, then ask one focused question only the analyst can settle (grain, population, target, window), keeping what is settled. Discoverable facts ("which table holds income verification?") are retrieved or profiled, never asked of the analyst. Live evidence is first-turn only: on four held-out partial scenarios the model recommended or replied and asked nothing [F-L01]. The later held-out confirmation measured multi-turn consultations: 3 of 4 SQL-eligible requests matched strictly, against 2 of 4 for a chat baseline [I-CONF-C2].
 
 **Exploratory.** The model recommends two or three directions, each with tables. Code drops tables that do not exist (and says so) and computes connectivity per direction. On four held-out exploratory scenarios no statement was forced [F-L01]. When availability is the question, `profile` gives a governed count:
 
@@ -98,6 +98,7 @@ The model chose `specify` with `proceed=true`. Code grounded the specification, 
 | Exploratory consultation quality | held-out, blinded model grading: 24.4 against 23.3 of 32, interval includes zero: **uncertain** | [I-E4] |
 | The corrected build | template metadata defect fixed (66 of 66 eligible), output contract, pinning, opt-in references; **confirmed on 36 new held-out cases** (134 requests): extraction tied direct SQL (11/16 each) with 3 against 5 wrong publications; multi-turn 3/4 against 2/4; references again without a benefit; one minor bug (`CORR-01`) left as a documented limitation | [C-T01], [I-CONF-A1], [I-CONF-C1], [I-CONF-C2], [I-CONF-B1], [I-CONF-C3] |
 | Deadline ends turns with integrity | live 12 s turn ended at 12.0 s, session usable | [F-L11] |
+| Which layers earn their cost (v2.0.0, a separate held-out study, [Article 5](05_evaluating_architectural_complexity.md)) | graph services raised complete schema coverage from 76.14% to 94.32% of 88 requests; the typed layer showed no accuracy gain on 40 extraction requests at 2.26 times the prompt tokens; a conversation with governed tools ran governed profiling on 24 of 30 consultation cases against 2 of 30 | [I-SUP-E12a], [I-SUP-E11a], [I-SUP-E15a], [I-SUP-E15b] |
 
 ## Failure analysis
 
