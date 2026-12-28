@@ -1,0 +1,72 @@
+{
+ "registration": "R2-T2-CASES-2",
+ "execution_mode": "T2",
+ "cases": [
+  {
+   "case": "Q02-1",
+   "scenario": "Q02",
+   "eligible": true,
+   "strict": true,
+   "relaxed_computational": true,
+   "computational_counting_repeated_columns_as_failure": true,
+   "rows": 71,
+   "wire_attempts": 3,
+   "execution_mode": "T2"
+  },
+  {
+   "case": "Q02-2",
+   "scenario": "Q02",
+   "eligible": true,
+   "strict": true,
+   "relaxed_computational": true,
+   "computational_counting_repeated_columns_as_failure": true,
+   "rows": 100,
+   "wire_attempts": 3,
+   "execution_mode": "T2"
+  },
+  {
+   "case": "Q02-3",
+   "scenario": "Q02",
+   "eligible": true,
+   "strict": true,
+   "relaxed_computational": true,
+   "computational_counting_repeated_columns_as_failure": true,
+   "rows": 42,
+   "wire_attempts": 3,
+   "execution_mode": "T2"
+  },
+  {
+   "case": "Q03-1",
+   "scenario": "Q03",
+   "eligible": true,
+   "strict": true,
+   "relaxed_computational": true,
+   "computational_counting_repeated_columns_as_failure": true,
+   "rows": 100,
+   "wire_attempts": 3,
+   "execution_mode": "T2"
+  },
+  {
+   "case": "Q03-2",
+   "scenario": "Q03",
+   "eligible": true,
+   "strict": true,
+   "relaxed_computational": true,
+   "computational_counting_repeated_columns_as_failure": true,
+   "rows": 100,
+   "wire_attempts": 3,
+   "execution_mode": "T2"
+  },
+  {
+   "case": "Q03-3",
+   "scenario": "Q03",
+   "eligible": true,
+   "strict": true,
+   "relaxed_computational": true,
+   "computational_counting_repeated_columns_as_failure": true,
+   "rows": 100,
+   "wire_attempts": 3,
+   "execution_mode": "T2"
+  }
+ ]
+}

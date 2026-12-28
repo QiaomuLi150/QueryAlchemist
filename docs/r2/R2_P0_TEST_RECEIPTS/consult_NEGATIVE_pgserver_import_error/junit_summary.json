@@ -1,0 +1,295 @@
+{
+ "collected_testcases": 190,
+ "totals": {
+  "skipped": 131,
+  "passed": 59
+ },
+ "test_time_s_sum": 1.0,
+ "skip_reasons": [
+  {
+   "reason": "no PostgreSQL binaries",
+   "count": 130,
+   "tests": [
+    "tests.test_consultation_app::test_the_page_runs_the_whole_workflow_on_the_original_database",
+    "tests.test_consultation_app::test_every_model_request_of_the_page_workflow_was_bounded",
+    "tests.test_consultation_a::test_open_ended_objective_gets_grounded_recommendations",
+    "tests.test_consultation_a::test_a_clarifying_question_ends_the_turn_and_is_recorded",
+    "tests.test_consultation_a::test_the_model_can_ask_for_more_and_only_valid_requests_are_honoured",
+    "tests.test_consultation_a::test_retrieval_stops_with_a_reason_and_never_loops",
+    "tests.test_consultation_a::test_nothing_further_to_retrieve_is_a_stated_limitation",
+    "tests.test_consultation_a::test_the_turn_call_cap_and_bad_output_stop_cleanly",
+    "tests.test_consultation_a::test_decompose_and_progressive_budget",
+    "tests.test_consultation_a::test_a_grounded_specification_is_feasible_with_paths_computed_by_code",
+    "tests.test_consultation_a::test_an_unsupported_specification_is_refused_not_repaired",
+    "tests.test_consultation_a::test_a_specification_needing_unconnected_tables_is_unsupported_for_that_principal",
+    "tests.test_consultation_a::test_revising_the_specification_invalidates_what_was_built_on_it",
+    "tests.test_consultation_a::test_the_gateway_refuses_a_context_that_names_the_catalogue",
+    "tests.test_consultation_a::test_every_decision_request_is_small_and_names_only_its_pack",
+    "tests.test_consultation_b::test_a_consultation_runs_from_objective_to_exported_dataset",
+    "tests.test_consultation_b::test_a_three_table_extraction_uses_the_declared_intermediate_relation",
+    "tests.test_consultation_b::test_flexible_sql_is_not_limited_to_operators_and_its_defects_are_reported",
+    "tests.test_consultation_b::test_an_undeclared_join_is_repaired_once_and_the_repair_is_what_is_offered",
+    "tests.test_consultation_b::test_a_statement_that_still_has_defects_is_not_offered_for_approval",
+    "tests.test_consultation_b::test_unverified_statements_can_be_allowed_but_stay_flagged",
+    "tests.test_consultation_b::test_static_checks_cover_identifiers_joins_arithmetic_and_time",
+    "tests.test_consultation_b::test_approval_is_single_use_and_bound_to_the_specification_version",
+    "tests.test_consultation_b::test_a_different_principal_cannot_use_the_approval",
+    "tests.test_consultation_b::test_a_changed_grant_voids_pending_work_and_narrows_what_can_be_retrieved",
+    "tests.test_consultation_b::test_objectives_the_principal_cannot_support_are_declined_before_any_sql",
+    "tests.test_consultation_b::test_a_side_question_is_answered_by_its_own_governed_query_without_touching_the_dataset",
+    "tests.test_consultation_b::test_guidance_is_labelled_and_built_from_a_profile_not_from_rows_or_the_catalogue",
+    "tests.test_consultation_b::test_every_model_request_in_a_full_consultation_is_bounded",
+    "tests.test_consultation_c::test_execution_success_alone_never_makes_a_reusable_experience",
+    "tests.test_consultation_c::test_a_confirmation_counts_only_for_the_principal_who_gave_it",
+    "tests.test_consultation_c::test_a_defective_delivery_is_not_recorded",
+    "tests.test_consultation_c::test_a_verified_experience_is_reused_exactly_with_a_new_approval_and_fresh_verification",
+    "tests.test_consultation_c::test_the_hit_is_rechecked_against_the_current_catalogue_before_it_is_offered",
+    "tests.test_consultation_c::test_a_changed_numeric_parameter_is_bound_safely_and_needs_a_new_approval",
+    "tests.test_consultation_c::test_near_misses_are_rejected_not_reused",
+    "tests.test_consultation_c::test_category_values_must_exist_in_the_column",
+    "tests.test_consultation_c::test_a_changed_grant_or_scope_makes_older_experience_stale",
+    "tests.test_consultation_c::test_another_principal_cannot_see_the_experience",
+    "tests.test_consultation_c::test_changed_documented_semantics_make_older_experience_unusable",
+    "tests.test_consultation_c::test_a_tampered_record_fails_its_integrity_check",
+    "tests.test_consultation_c::test_keys_distinguish_what_matters",
+    "tests.test_consultation_audit::test_no_path_of_a_full_consultation_renders_the_whole_catalogue",
+    "tests.test_consultation_audit::test_the_consultation_sources_never_reference_the_whole_catalogue_renderers",
+    "tests.test_consultation_audit::test_the_consultation_never_uses_the_engine_arms_or_the_seven_table_consultant",
+    "tests.test_knowledge_controller::test_confirming_a_definition_records_intent_and_admits_nothing",
+    "tests.test_knowledge_controller::test_a_wrong_population_statement_cannot_become_reusable_by_confirmation",
+    "tests.test_knowledge_controller::test_the_online_repository_object_has_no_admission_method_the_application_can_reach",
+    "tests.test_knowledge_controller::test_references_are_retrieved_grounded_and_the_expansion_is_graph_validated",
+    "tests.test_knowledge_controller::test_a_restricted_principal_gets_neither_the_unavailable_tables_nor_their_names",
+    "tests.test_knowledge_controller::test_an_expansion_candidate_without_a_declared_key_path_is_rejected",
+    "tests.test_knowledge_controller::test_a_fully_specified_request_goes_from_specification_to_a_statement_for_approval_in_one_turn",
+    "tests.test_knowledge_controller::test_proceed_is_ignored_when_the_specification_is_not_feasible",
+    "tests.test_knowledge_controller::test_an_exploratory_consultation_ends_with_recommendations_and_no_statement",
+    "tests.test_knowledge_controller::test_a_revised_specification_voids_the_earlier_statement_and_its_approval",
+    "tests.test_knowledge_controller::test_profiling_is_a_governed_statement_the_application_builds_and_the_analyst_approves",
+    "tests.test_knowledge_controller::test_profiling_a_table_the_principal_cannot_read_is_refused_without_naming_it_further",
+    "tests.test_knowledge_controller::test_the_deadline_ends_the_turn_keeps_the_session_and_discards_a_late_reply",
+    "tests.test_knowledge_controller::test_the_deadline_is_shared_by_every_step_and_is_not_reset_by_a_retry",
+    "tests.test_knowledge_controller::test_a_timeout_is_never_reported_as_a_clarification",
+    "tests.test_knowledge_controller::test_model_calls_and_retrieval_operations_are_capped_per_turn",
+    "tests.test_knowledge_controller::test_the_default_limits_are_the_registered_ones",
+    "tests.test_knowledge_controller::test_the_model_client_never_waits_or_retries_past_the_turn_deadline",
+    "tests.test_knowledge_controller::test_the_workspace_keeps_feasibility_assumptions_references_and_evidence_and_voids_them_with_the_requirement",
+    "tests.test_knowledge_reuse::test_l1_exact_reuse_needs_no_sql_call_a_new_approval_and_returns_the_same_rows",
+    "tests.test_knowledge_reuse::test_l2_parameterised_reuse_binds_only_the_typed_value",
+    "tests.test_knowledge_reuse::test_a_near_miss_is_not_reused_and_the_model_writes_the_sql",
+    "tests.test_knowledge_reuse::test_an_out_of_domain_value_is_a_miss",
+    "tests.test_knowledge_reuse::test_the_two_switches_are_independent",
+    "tests.test_knowledge_reuse::test_a_principal_without_the_table_never_gets_the_template",
+    "tests.test_knowledge_reuse::test_a_changed_schema_or_documentation_version_blocks_reuse",
+    "tests.test_knowledge_reuse::test_reuse_is_matched_on_the_analysts_own_words_not_on_the_models_rewording",
+    "tests.test_knowledge_template_eligibility::test_all_66_original_templates_are_eligible_and_correct",
+    "tests.test_knowledge_template_eligibility::test_the_five_previously_blocked_families_are_restored",
+    "tests.test_knowledge_verification::test_a_correct_reference_statement_is_accepted_with_evidence",
+    "tests.test_knowledge_verification::test_a_wrong_operator_is_rejected_at_a_stored_value_even_if_the_original_threshold_hides_it",
+    "tests.test_knowledge_verification::test_a_statement_that_counts_the_wrong_thing_is_rejected_on_every_condition",
+    "tests.test_knowledge_verification::test_a_statement_equal_on_the_original_data_but_not_on_a_perturbed_copy_is_rejected",
+    "tests.test_knowledge_verification::test_a_question_no_oracle_parses_is_not_verified",
+    "tests.test_release_correction_context::test_the_control_reproduces_the_displacement_under_the_frozen_inclusion_order",
+    "tests.test_release_correction_context::test_required_tables_are_pinned_in_place_and_both_survive",
+    "tests.test_release_correction_context::test_pinning_is_order_independent_and_idempotent",
+    "tests.test_release_correction_context::test_without_required_tables_nothing_changes_and_unrequired_tables_are_still_dropped_by_the_budget",
+    "tests.test_release_correction_context::test_a_table_outside_the_scope_is_never_pinned_or_added",
+    "tests.test_release_correction_projection::test_the_sql_step_is_told_the_agreed_columns",
+    "tests.test_release_correction_projection::test_an_off_contract_statement_is_repaired_once_with_the_exact_problem_and_nothing_is_trimmed_afterwards",
+    "tests.test_release_correction_projection::test_a_statement_that_stays_off_contract_after_the_one_repair_is_refused_not_offered",
+    "tests.test_release_correction_projection::test_an_omitted_column_after_a_revision_is_caught_before_approval",
+    "tests.test_release_correction_projection::test_requests_without_an_established_projection_are_not_constrained",
+    "tests.test_release_correction_timeout::test_a_bare_timeout_mid_consultation_ends_the_turn_cleanly_and_keeps_what_was_agreed",
+    "tests.test_release_correction_timeout::test_a_slow_client_that_then_times_out_is_a_deadline_not_a_provider_error_and_its_late_reply_is_discarded",
+    "tests.test_retrieval_stage1::test_the_snapshot_is_the_authoritative_original",
+    "tests.test_retrieval_stage1::test_the_loaded_database_has_the_original_structure",
+    "tests.test_retrieval_stage1::test_a_variant_json_is_refused",
+    "tests.test_retrieval_stage1::test_packaged_metadata_is_the_projection_of_the_snapshot",
+    "tests.test_retrieval_stage1::test_the_loader_refuses_unsafe_database_names",
+    "tests.test_retrieval_stage1::test_evaluation_assets_are_verified_by_hash_when_present",
+    "tests.test_retrieval_stage1::test_all_100_tables_are_accessible_and_the_role_cannot_write",
+    "tests.test_retrieval_stage1::test_every_declared_foreign_key_is_an_exact_edge",
+    "tests.test_retrieval_stage1::test_parallel_foreign_keys_stay_distinct",
+    "tests.test_retrieval_stage1::test_multi_hop_paths_need_their_intermediate_tables",
+    "tests.test_retrieval_stage1::test_walking_to_the_children_is_a_fanout_risk",
+    "tests.test_retrieval_stage1::test_cardinality_comes_from_constraints_only",
+    "tests.test_retrieval_stage1::test_no_relationship_is_inferred_from_similar_names",
+    "tests.test_retrieval_stage1::test_a_key_into_a_table_outside_the_scope_does_not_exist",
+    "tests.test_retrieval_stage1::test_bm25f_uses_aliases_and_field_weights",
+    "tests.test_retrieval_stage1::test_relevant_metadata_is_retrieved_for_representative_requests[Average utilization of revolving tradelines by consumer tier-need0]",
+    "tests.test_retrieval_stage1::test_relevant_metadata_is_retrieved_for_representative_requests[How many delinquency events occurred for each lender?-need1]",
+    "tests.test_retrieval_stage1::test_relevant_metadata_is_retrieved_for_representative_requests[How many payment transactions were posted for each lender?-need2]",
+    "tests.test_retrieval_stage1::test_relevant_metadata_is_retrieved_for_representative_requests[Credit score snapshots and income verification for consumers-need3]",
+    "tests.test_retrieval_stage1::test_known_miss_payment_amounts_by_lender_bm25f",
+    "tests.test_retrieval_stage1::test_the_default_ranker_is_plain_bm25_and_bm25f_stays_selectable",
+    "tests.test_retrieval_stage1::test_intermediate_relations_for_multi_hop_joins_are_in_the_context",
+    "tests.test_retrieval_stage1::test_the_context_respects_the_token_budget_by_the_same_counter",
+    "tests.test_retrieval_stage1::test_the_ranker_is_a_policy_choice",
+    "tests.test_retrieval_stage1::test_the_catalogue_is_never_placed_in_the_context_silently",
+    "tests.test_retrieval_stage1::test_explicit_full_baseline_is_recorded_and_refused_when_it_does_not_fit",
+    "tests.test_retrieval_stage1::test_controlled_fallback_is_recorded_and_only_when_it_fits",
+    "tests.test_retrieval_stage1::test_progressive_retrieval_includes_a_table_already_in_use",
+    "tests.test_retrieval_stage1::test_context_fingerprints_identify_catalogue_scope_and_selection",
+    "tests.test_retrieval_stage1::test_every_retrieval_is_observable",
+    "tests.test_retrieval_stage1::test_no_unauthorised_metadata_in_adversarial_requests",
+    "tests.test_retrieval_stage1::test_a_documented_sentence_naming_an_unreadable_table_is_replaced",
+    "tests.test_retrieval_stage1::test_denied_columns_disappear_everywhere",
+    "tests.test_retrieval_stage1::test_revocation_changes_what_the_engine_can_retrieve",
+    "tests.test_retrieval_stage1::test_the_engine_arm_generates_from_the_retrieved_context",
+    "tests.test_retrieval_stage1::test_the_registry_exposes_the_arm_and_the_environment_switch_selects_it",
+    "tests.test_retrieval_stage1::test_the_pack_interface_is_what_stage_two_integrates_with",
+    "tests.test_retrieval_stage1::test_question_bank_diagnostic_smoke",
+    "tests.test_retrieval_stage1::test_tables_the_conversation_needs_survive_budget_pressure"
+   ]
+  },
+  {
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "count": 1,
+   "tests": [
+    "tests.test_knowledge_pack::test_the_construction_never_read_the_reserved_splits"
+   ]
+  }
+ ],
+ "xfailed": [],
+ "failures_and_errors": [],
+ "consultation_specific_files": {
+  "files": 17,
+  "present_in_run": [
+   "test_consultation_app",
+   "test_consultation_a",
+   "test_consultation_b",
+   "test_consultation_c",
+   "test_consultation_audit",
+   "test_knowledge_controller",
+   "test_knowledge_pack",
+   "test_knowledge_reuse",
+   "test_knowledge_sql_lineage",
+   "test_knowledge_template_eligibility",
+   "test_knowledge_verification",
+   "test_release_correction_context",
+   "test_release_correction_projection",
+   "test_release_correction_references",
+   "test_release_correction_retrieval",
+   "test_release_correction_timeout",
+   "test_retrieval_stage1"
+  ],
+  "totals": {
+   "skipped": 131,
+   "passed": 59
+  },
+  "per_file": {
+   "test_consultation_app": {
+    "skipped": 2
+   },
+   "test_consultation_a": {
+    "skipped": 13
+   },
+   "test_consultation_b": {
+    "skipped": 14
+   },
+   "test_consultation_c": {
+    "skipped": 13
+   },
+   "test_consultation_audit": {
+    "skipped": 3
+   },
+   "test_knowledge_controller": {
+    "skipped": 19
+   },
+   "test_knowledge_pack": {
+    "passed": 15,
+    "skipped": 1
+   },
+   "test_knowledge_reuse": {
+    "passed": 6,
+    "skipped": 8
+   },
+   "test_knowledge_sql_lineage": {
+    "passed": 15
+   },
+   "test_knowledge_template_eligibility": {
+    "skipped": 2
+   },
+   "test_knowledge_verification": {
+    "skipped": 5
+   },
+   "test_release_correction_context": {
+    "skipped": 5
+   },
+   "test_release_correction_projection": {
+    "passed": 8,
+    "skipped": 5
+   },
+   "test_release_correction_references": {
+    "passed": 8
+   },
+   "test_release_correction_retrieval": {
+    "passed": 6
+   },
+   "test_release_correction_timeout": {
+    "passed": 1,
+    "skipped": 2
+   },
+   "test_retrieval_stage1": {
+    "skipped": 39
+   }
+  }
+ },
+ "per_file_all": {
+  "test_consultation_a": {
+   "skipped": 13
+  },
+  "test_consultation_app": {
+   "skipped": 2
+  },
+  "test_consultation_audit": {
+   "skipped": 3
+  },
+  "test_consultation_b": {
+   "skipped": 14
+  },
+  "test_consultation_c": {
+   "skipped": 13
+  },
+  "test_knowledge_controller": {
+   "skipped": 19
+  },
+  "test_knowledge_pack": {
+   "passed": 15,
+   "skipped": 1
+  },
+  "test_knowledge_reuse": {
+   "passed": 6,
+   "skipped": 8
+  },
+  "test_knowledge_sql_lineage": {
+   "passed": 15
+  },
+  "test_knowledge_template_eligibility": {
+   "skipped": 2
+  },
+  "test_knowledge_verification": {
+   "skipped": 5
+  },
+  "test_release_correction_context": {
+   "skipped": 5
+  },
+  "test_release_correction_projection": {
+   "passed": 8,
+   "skipped": 5
+  },
+  "test_release_correction_references": {
+   "passed": 8
+  },
+  "test_release_correction_retrieval": {
+   "passed": 6
+  },
+  "test_release_correction_timeout": {
+   "passed": 1,
+   "skipped": 2
+  },
+  "test_retrieval_stage1": {
+   "skipped": 39
+  }
+ }
+}

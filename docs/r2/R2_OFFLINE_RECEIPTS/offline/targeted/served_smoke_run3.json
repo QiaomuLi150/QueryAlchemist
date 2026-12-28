@@ -1,0 +1,43 @@
+{
+ "execution_mode": "T1",
+ "mode_label": "scripted demo model",
+ "tmp_root": "<short temporary directory>",
+ "tmp_root_chars": 16,
+ "failures": [],
+ "command": "python -m streamlit run app/consultation_app.py --server.headless true --server.port <free> --browser.gatherUsageStats false",
+ "health_seconds": 0.626,
+ "health_is_not_readiness": "the page sessions below decide readiness",
+ "sessions": [
+  {
+   "seconds": 3.789,
+   "exceptions": [],
+   "script_finished": 0,
+   "asserted_text": [
+    "AI Data Consultant",
+    "Original synthetic consumer-credit database: verified (100 tables, 950 columns, 10,000 rows, 140 foreign keys) | model: scripted demo model (not a language model) (T1)",
+    "192 entries (A/pattern: 86, A/template: 66, B/recipe: 28, C/playbook: 12). Nothing you do here adds to it: it is built and verified offline."
+   ]
+  },
+  {
+   "seconds": 3.785,
+   "exceptions": [],
+   "script_finished": 0,
+   "asserted_text": [
+    "AI Data Consultant",
+    "Original synthetic consumer-credit database: verified (100 tables, 950 columns, 10,000 rows, 140 foreign keys) | model: scripted demo model (not a language model) (T1)",
+    "192 entries (A/pattern: 86, A/template: 66, B/recipe: 28, C/playbook: 12). Nothing you do here adds to it: it is built and verified offline."
+   ]
+  }
+ ],
+ "first_page_seconds_from_launch": 4.642,
+ "during_run": [
+  "consultation-27c3ijv3",
+  "orig-db-y08hitd1"
+ ],
+ "exit_code": 0,
+ "stop_seconds": 0.865,
+ "orphan_postgres_processes": [],
+ "leftovers": [],
+ "server_log_tail": "2026-12-28 01:11:56.423 Uvicorn server started on 127.0.0.1:43337\n\n  You can now view your Streamlit app in your browser.\n\n  URL: http://127.0.0.1:43337\n\n  Stopping...\n",
+ "passed": true
+}

@@ -12,6 +12,9 @@
 | `evaluation/receipts/final_milestone/` | publication-safe aggregate receipts |
 | `evaluation/tools/{final_claims,make_final_figures,experience_retrieval_diagnostics}.py` | the evidence matrix, figures and offline diagnostics |
 | `docs/SYSTEM_DESIGN.md`, `docs/ARCHITECTURE_DECISIONS.md`, `docs/articles/` | design documentation |
+| `docs/design/`, `docs/evaluation/EVALUATION_OVERVIEW.md`, `docs/demo/DEMONSTRATION_GUIDE.md` | the design story, requirement-to-evidence map, weaknesses and proposed future design, evaluation overview, quick start and demonstration guide |
+| `docs/repository/`, `evaluation/tools/{runtime_dependency_map,check_docs}.py` | repository inventory, runtime dependency map (generated and checked), restructuring plan, overhaul report |
+| `figures/architecture/`, `evaluation/tools/make_architecture_diagrams.py` | the six architecture diagrams and their generator |
 | Left out | the evaluation datasets (hashes only), raw live records (prompts, model replies, dataset text), the independent evaluation's sealed material |
 
 Reading paths: [README.md](README.md), then [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md), then [docs/articles/](docs/articles/README.md), then [docs/evidence/FINAL_CLAIMS.md](docs/evidence/FINAL_CLAIMS.md).

@@ -1,0 +1,653 @@
+{
+ "what": "offline replay of the 32 eligible P5 statements on the public database; diagnostic only, no recorded score is changed",
+ "rows": [
+  {
+   "id": "Q02-1",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": true,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "tradeline_id",
+    "credit_limit",
+    "interest_rate"
+   ],
+   "delivered_columns": [
+    "tradeline_id",
+    "credit_limit",
+    "interest_rate"
+   ]
+  },
+  {
+   "id": "Q02-2",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": true,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "consumer_id",
+    "customer_tier",
+    "reporting_region"
+   ],
+   "delivered_columns": [
+    "consumer_id",
+    "customer_tier",
+    "reporting_region"
+   ]
+  },
+  {
+   "id": "Q02-3",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": true,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "score_snapshot_id",
+    "credit_score",
+    "recent_inquiry_count"
+   ],
+   "delivered_columns": [
+    "score_snapshot_id",
+    "credit_score",
+    "recent_inquiry_count"
+   ]
+  },
+  {
+   "id": "Q03-1",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_wrong",
+   "recorded_relaxed": false,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": false,
+   "replay_position_dependent_relaxed": false,
+   "column_names_equal_reference": false,
+   "reference_columns": [
+    "tradeline_id",
+    "credit_limit",
+    "max_days_past_due",
+    "has_delinquency"
+   ],
+   "delivered_columns": [
+    "tradeline_id",
+    "credit_limit",
+    "max_days_past_due",
+    "ever_delinquent"
+   ]
+  },
+  {
+   "id": "Q03-2",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_wrong",
+   "recorded_relaxed": false,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": false,
+   "replay_position_dependent_relaxed": false,
+   "column_names_equal_reference": false,
+   "reference_columns": [
+    "tradeline_id",
+    "total_paid",
+    "payment_count"
+   ],
+   "delivered_columns": [
+    "tradeline_id",
+    "total_amount_paid",
+    "number_of_payments"
+   ]
+  },
+  {
+   "id": "Q03-3",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": false,
+   "reference_columns": [
+    "consumer_id",
+    "customer_tier",
+    "best_score"
+   ],
+   "delivered_columns": [
+    "consumer_id",
+    "customer_tier",
+    "best_credit_score"
+   ]
+  },
+  {
+   "id": "R2L-S1",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": true,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "declaration_id",
+    "declared_annual_income",
+    "other_income_amount"
+   ],
+   "delivered_columns": [
+    "declaration_id",
+    "declared_annual_income",
+    "other_income_amount"
+   ]
+  },
+  {
+   "id": "R2L-S2",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_wrong",
+   "recorded_relaxed": false,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": false,
+   "replay_position_dependent_relaxed": false,
+   "column_names_equal_reference": false,
+   "reference_columns": [
+    "demographic_id",
+    "household_size",
+    "age_band"
+   ],
+   "delivered_columns": [
+    "demographic_id",
+    "consumer_id",
+    "age_band",
+    "household_size",
+    "education_band",
+    "residence_type",
+    "urbanicity_segment",
+    "demographic_as_of_date",
+    "profile_source"
+   ]
+  },
+  {
+   "id": "R2L-S3",
+   "first_action": "lookup",
+   "recorded_outcome": "not_delivered",
+   "recorded_relaxed": null,
+   "recorded_strict": null,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "bank_summary_id",
+    "average_daily_balance",
+    "total_monthly_inflows"
+   ],
+   "delivered_columns": [
+    "bank_summary_id",
+    "average_daily_balance",
+    "total_monthly_inflows"
+   ]
+  },
+  {
+   "id": "R2L-J1",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": false,
+   "column_names_equal_reference": false,
+   "reference_columns": [
+    "application_id",
+    "max_anomaly_score",
+    "has_child"
+   ],
+   "delivered_columns": [
+    "application_id",
+    "max_anomaly_score",
+    "has_fraud_screening"
+   ]
+  },
+  {
+   "id": "R2L-J2",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": false,
+   "column_names_equal_reference": false,
+   "reference_columns": [
+    "lender_id",
+    "total_proposed_limit",
+    "child_count"
+   ],
+   "delivered_columns": [
+    "lender_id",
+    "total_proposed_limit",
+    "offer_count"
+   ]
+  },
+  {
+   "id": "R2L-J3",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": false,
+   "column_names_equal_reference": false,
+   "reference_columns": [
+    "employment_id",
+    "job_family",
+    "max_gross_pay_amount"
+   ],
+   "delivered_columns": [
+    "employment_id",
+    "job_family",
+    "max_gross_pay"
+   ]
+  },
+  {
+   "id": "R3L-S1",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": true,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "collection_payment_id",
+    "recovered_amount",
+    "payment_channel"
+   ],
+   "delivered_columns": [
+    "collection_payment_id",
+    "recovered_amount",
+    "payment_channel"
+   ]
+  },
+  {
+   "id": "R3L-J1",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": false,
+   "reference_columns": [
+    "statement_id",
+    "max_principal_balance",
+    "has_child"
+   ],
+   "delivered_columns": [
+    "statement_id",
+    "max_principal_balance",
+    "has_balance_record"
+   ]
+  },
+  {
+   "id": "R3L-S2",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": true,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "recovery_workflow_id",
+    "contact_attempts",
+    "treatment_strategy"
+   ],
+   "delivered_columns": [
+    "recovery_workflow_id",
+    "contact_attempts",
+    "treatment_strategy"
+   ]
+  },
+  {
+   "id": "R3L-J2",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": false,
+   "column_names_equal_reference": false,
+   "reference_columns": [
+    "risk_assessment_id",
+    "total_current_drawn_amount",
+    "child_count"
+   ],
+   "delivered_columns": [
+    "risk_assessment_id",
+    "total_current_drawn_amount",
+    "ead_record_count"
+   ]
+  },
+  {
+   "id": "R3L-S3",
+   "first_action": "lookup",
+   "recorded_outcome": "not_delivered",
+   "recorded_relaxed": null,
+   "recorded_strict": null,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "residency_id",
+    "residence_duration_months",
+    "occupancy_type"
+   ],
+   "delivered_columns": [
+    "residency_id",
+    "residence_duration_months",
+    "occupancy_type"
+   ]
+  },
+  {
+   "id": "R3L-J3",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": true,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "auto_loan_id",
+    "original_principal",
+    "max_payment_amount"
+   ],
+   "delivered_columns": [
+    "auto_loan_id",
+    "original_principal",
+    "max_payment_amount"
+   ]
+  },
+  {
+   "id": "R3L-S4",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": true,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "limit_record_id",
+    "approved_limit",
+    "previous_limit"
+   ],
+   "delivered_columns": [
+    "limit_record_id",
+    "approved_limit",
+    "previous_limit"
+   ]
+  },
+  {
+   "id": "R3L-J4",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": false,
+   "column_names_equal_reference": false,
+   "reference_columns": [
+    "vehicle_id",
+    "max_wholesale_value",
+    "has_child"
+   ],
+   "delivered_columns": [
+    "vehicle_id",
+    "max_wholesale_value",
+    "has_valuation_flag"
+   ]
+  },
+  {
+   "id": "R3L-S5",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": true,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "benefit_record_id",
+    "benefit_monthly_amount",
+    "benefit_type"
+   ],
+   "delivered_columns": [
+    "benefit_record_id",
+    "benefit_monthly_amount",
+    "benefit_type"
+   ]
+  },
+  {
+   "id": "R3L-J5",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": false,
+   "column_names_equal_reference": false,
+   "reference_columns": [
+    "mortgage_loan_id",
+    "total_escrow_balance",
+    "child_count"
+   ],
+   "delivered_columns": [
+    "mortgage_loan_id",
+    "total_escrow_balance",
+    "escrow_record_count"
+   ]
+  },
+  {
+   "id": "R3L-S6",
+   "first_action": "lookup",
+   "recorded_outcome": "not_delivered",
+   "recorded_relaxed": null,
+   "recorded_strict": null,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "income_record_id",
+    "gross_annual_income",
+    "net_monthly_income"
+   ],
+   "delivered_columns": [
+    "income_record_id",
+    "gross_annual_income",
+    "net_monthly_income"
+   ]
+  },
+  {
+   "id": "R3L-J6",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": true,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": false,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "property_id",
+    "property_token",
+    "max_original_principal"
+   ],
+   "delivered_columns": [
+    "property_id",
+    "property_token",
+    "max_original_principal"
+   ]
+  },
+  {
+   "id": "R3L-S7",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": true,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "allocation_id",
+    "principal_applied",
+    "interest_applied"
+   ],
+   "delivered_columns": [
+    "allocation_id",
+    "principal_applied",
+    "interest_applied"
+   ]
+  },
+  {
+   "id": "R3L-J7",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": false,
+   "column_names_equal_reference": false,
+   "reference_columns": [
+    "telecom_account_id",
+    "max_utility_on_time_ratio",
+    "has_child"
+   ],
+   "delivered_columns": [
+    "telecom_account_id",
+    "max_utility_on_time_ratio",
+    "has_service_payment_features"
+   ]
+  },
+  {
+   "id": "R3L-S8",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": true,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "utilization_snapshot_id",
+    "observed_balance",
+    "observed_limit"
+   ],
+   "delivered_columns": [
+    "utilization_snapshot_id",
+    "observed_balance",
+    "observed_limit"
+   ]
+  },
+  {
+   "id": "R3L-J8",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": false,
+   "column_names_equal_reference": false,
+   "reference_columns": [
+    "telecom_bill_id",
+    "total_paid_amount",
+    "child_count"
+   ],
+   "delivered_columns": [
+    "telecom_bill_id",
+    "total_paid_amount",
+    "payment_count"
+   ]
+  },
+  {
+   "id": "R3L-S9",
+   "first_action": "lookup",
+   "recorded_outcome": "not_delivered",
+   "recorded_relaxed": null,
+   "recorded_strict": null,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "factor_contribution_id",
+    "contribution_points",
+    "factor_name"
+   ],
+   "delivered_columns": [
+    "factor_contribution_id",
+    "contribution_points",
+    "factor_name"
+   ]
+  },
+  {
+   "id": "R3L-J9",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_wrong",
+   "recorded_relaxed": false,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": false,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "telecom_provider_id",
+    "provider_label",
+    "max_monthly_plan_fee"
+   ],
+   "delivered_columns": [
+    "telecom_provider_id",
+    "provider_label",
+    "max_monthly_plan_fee"
+   ]
+  },
+  {
+   "id": "R3L-S10",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": true,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": true,
+   "column_names_equal_reference": true,
+   "reference_columns": [
+    "mortgage_schedule_id",
+    "scheduled_principal",
+    "scheduled_interest"
+   ],
+   "delivered_columns": [
+    "mortgage_schedule_id",
+    "scheduled_principal",
+    "scheduled_interest"
+   ]
+  },
+  {
+   "id": "R3L-J10",
+   "first_action": "specify",
+   "recorded_outcome": "delivered_correct",
+   "recorded_relaxed": true,
+   "recorded_strict": false,
+   "replay_same_rows_as_reference_any_order": true,
+   "replay_position_dependent_relaxed": false,
+   "column_names_equal_reference": false,
+   "reference_columns": [
+    "utility_account_id",
+    "max_consumption_units",
+    "has_child"
+   ],
+   "delivered_columns": [
+    "utility_account_id",
+    "max_consumption_units",
+    "has_billing_record"
+   ]
+  }
+ ]
+}

@@ -1,5 +1,8 @@
 # Engineering decision records
 
+> [!NOTE]
+> **Historical (v1.x).** These nine records describe the earlier seven-table consultant (`nl2sql/consultant/`). The decisions of the current system (v2.0.0) are the 23 entries of the [decision register](../ARCHITECTURE_DECISIONS.md).
+
 Retrospective records of the main design decisions and the alternatives that were investigated and rejected or narrowed. Each cites the evidence it rests on; none is a claim of general superiority.
 
 | ADR | Decision |

@@ -1,0 +1,64 @@
+{
+ "schema": "r2-p5-freeze-manifest-3",
+ "status": "PREPARED FOR THE THIRD LIVE RUN (amendment R2-PA-3); NOT AUTHORIZED; NO LIVE REQUEST HAS BEEN MADE UNDER IT",
+ "candidate_code_commit": "1e49111eaf4181dc58780effdc02964f4adab664",
+ "runtime_code_sha256": "ca1dff408f4d4b9ed53dca96f07d414615095159e12fa116c8f242a486a36f05",
+ "pack_digest": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+ "tooling": {
+  "branch": "r2/p5-amendment-3",
+  "code_commit": "3c919bdc77b1a408edba4ee463535b165da3a8ea",
+  "code_tree": "cddda0d4cf6aec249f6365721565b3414c2b90a5",
+  "previous_run_tooling_commit": "105af3c332421f202120d4f497974e61676eec08",
+  "changed_since_run_2": [
+   "evaluation/qualification/live_runner.py",
+   "tests/test_r2_live_runner.py"
+  ],
+  "added_since_run_2": [
+   "evaluation/qualification/author_live_cases_3.py",
+   "evaluation/qualification/cases_live3.json",
+   "evaluation/qualification/cases_live3.sha256"
+  ],
+  "file_sha256": {
+   "evaluation/qualification/live_runner.py": "08e86d9fcba7be4a6723bc408670df4b5a190e08fdf1637ab385bd0c8a9d29fa",
+   "evaluation/qualification/ledger_proxy.py": "319f9157e17cac62f2cc80bda20612abea6e76b69240725b20a64852c4f1fa48",
+   "evaluation/qualification/oracles.py": "3bce8a94b5cb8325d1acbcd3717d8713104bb499e5df65eec1455e1f35b76ccb",
+   "evaluation/qualification/cases_live.json": "15b6c9616ed1d7f279b597e0a9cf9a434d5da8d4008c84ec3d524a6343db646e",
+   "evaluation/qualification/cases_live.sha256": "e68628f5ac2f28a7117af0bd79adbf01d3064b4e2686ade2985b9a1a64c233d7",
+   "evaluation/qualification/cases_live2.json": "11a5e1d595987edde80d3f06114498c556a32752efca6129f15faa4bb86019f2",
+   "evaluation/qualification/cases_live2.sha256": "a64b88f05629e42c6cc99da8babc7cc5d85a612f7e4e088f685063157ca4f5a9",
+   "evaluation/qualification/author_live_cases_3.py": "fb04b9f9612b1a704635e5014f8b9733a9ab9529c86714253ccc7527be856b9e",
+   "evaluation/qualification/cases_live3.json": "5a7050d6e1f47a25ff0d8169bdd906e84f7b77ee5f4b19b67766decaa93a3460",
+   "evaluation/qualification/cases_live3.sha256": "14a60be66ae352c4e2a0311b74d4959243fa4196653c776e6342269764955ccb",
+   "scripts/capture_live.py": "3f39c8d495ff11adfdea697a15558909dd3c61daee710a95c8498e540ffed54d",
+   "tests/test_r2_live_runner.py": "4bb67657ebf91388c780066f8ce57749f2182fc0616428c58104521d7c6bfa02",
+   "tests/test_r2_ledger_proxy.py": "ed9344605e1767b985eb1ef1642862f22c7f99dd1be5cac3d44c888595bd253a"
+  }
+ },
+ "registrations": {
+  "R2-LIVE-CASES-1": "unchanged, sha256 15b6c9616ed1d7f2\u2026",
+  "R2-LIVE-CASES-2": "unchanged, sha256 11a5e1d595987edd\u2026",
+  "R2-LIVE-CASES-3": "sha256 5a7050d6e1f47a25ff0d8169bdd906e84f7b77ee5f4b19b67766decaa93a3460"
+ },
+ "prior_runs": {
+  "run_1": {
+   "branch": "r2/p5-live-results",
+   "commit": "68a8f2a23d44168f6210dc14b023507cf5336502",
+   "result": "G-P5-2 4/6 failed; clarification not exercised"
+  },
+  "run_2": {
+   "branch": "r2/p5-amendment-2",
+   "commit": "c63811f",
+   "result": "G-P5-2 4/6 failed; clarification 3/4 passed; reviewer gate waived by the owner"
+  }
+ },
+ "proposed_third_run": {
+  "endpoint": "http://127.0.0.1:8011/v1",
+  "model": "edumas-qwen38-bf16",
+  "max_model_len": 16384,
+  "ceiling": 80,
+  "expected_wire_attempts": "about 40 (20 cases at 2 attempts each)",
+  "expected_minutes": "about 12",
+  "api_key": "unset"
+ },
+ "authorization": "requires the owner's approval of the window and ceiling, and either the independent reviewer's READY for this exact tooling commit or the owner's explicit waiver of that gate"
+}

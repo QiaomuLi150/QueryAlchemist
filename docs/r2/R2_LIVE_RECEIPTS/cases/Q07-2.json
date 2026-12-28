@@ -1,0 +1,83 @@
+{
+ "id": "Q07-2",
+ "scenario": "Q07",
+ "kind": "revision",
+ "eligible": false,
+ "turns": [
+  {
+   "say_sha256": "920c80e9143927f0",
+   "say_chars": 112,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 40.3,
+   "reply_sha256": "a829ad98537c7e1f",
+   "reply_chars": 1463
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "say_sha256": "9d2ceed0cdd646e5",
+   "say_chars": 54,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": false,
+   "model_requests": 1,
+   "wire_attempts": 1,
+   "seconds": 37.2,
+   "reply_sha256": "1d0b2ca1012b85df",
+   "reply_chars": 1082
+  },
+  {
+   "say_sha256": "f1cf2fd5c8689512",
+   "say_chars": 7,
+   "action": "extract",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 19.2,
+   "reply_sha256": "dc8ceee5799fcc13",
+   "reply_chars": 563
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "stale_candidates": 1,
+ "stale_checked": true,
+ "stale_approvals_refused": true,
+ "model_requests_by_path": {
+  "decide": 3,
+  "sql": 2
+ },
+ "delivery_belongs_to_new_version": true,
+ "added_feature_present": true,
+ "tiers": {
+  "strict": true,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "provenance_problems": [],
+ "outcome": "revision_ok",
+ "wire_attempts": 5,
+ "seconds": 97.0,
+ "tokens": {
+  "prompt": 17877,
+  "completion": 1255
+ }
+}

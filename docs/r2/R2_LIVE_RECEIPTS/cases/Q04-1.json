@@ -1,0 +1,51 @@
+{
+ "id": "Q04-1",
+ "scenario": "Q04",
+ "kind": "clarification",
+ "eligible": false,
+ "turns": [
+  {
+   "say_sha256": "9ff36b70d7dca483",
+   "say_chars": 52,
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": false,
+   "model_requests": 1,
+   "wire_attempts": 1,
+   "seconds": 61.1,
+   "reply_sha256": "0c8f45e50bb764aa",
+   "reply_chars": 2532
+  },
+  {
+   "say_sha256": "35f5d2f73161877b",
+   "say_chars": 86,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": false,
+   "model_requests": 1,
+   "wire_attempts": 1,
+   "seconds": 49.1,
+   "reply_sha256": "53ab4d80e7d1f3ef",
+   "reply_chars": 1228
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 2
+ },
+ "asked": false,
+ "question_ok": false,
+ "statement_before_answer": false,
+ "outcome": "did_not_ask",
+ "wire_attempts": 2,
+ "seconds": 110.5,
+ "tokens": {
+  "prompt": 5419,
+  "completion": 1461
+ }
+}

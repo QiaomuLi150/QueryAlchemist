@@ -1,0 +1,83 @@
+2026-12-27 23:15:46.111 Uvicorn server started on 127.0.0.1:49539
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:49539
+
+2026-12-27 23:15:49.866 Uncaught app execution
+Traceback (most recent call last):
+  File "<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/streamlit/runtime/scriptrunner/exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/streamlit/runtime/scriptrunner/script_runner.py", line 936, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<P0>/subject/app/consultation_app.py", line 53, in <module>
+    db, identity, work = runtime()
+                         ^^^^^^^^^
+  File "<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/streamlit/runtime/caching/cache_utils.py", line 762, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/streamlit/runtime/caching/cache_utils.py", line 823, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/streamlit/runtime/caching/cache_utils.py", line 887, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<P0>/subject/app/consultation_app.py", line 36, in runtime
+    db = stack.enter_context(original_database())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 526, in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<P0>/subject/nl2sql/original_db/loader.py", line 98, in original_database
+    yield load_original(admin, dbname, json_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<P0>/subject/nl2sql/original_db/loader.py", line 52, in load_original
+    with psycopg.connect(admin_dsn, autocommit=True) as a:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/psycopg/connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+psycopg.OperationalError: connection is bad: Unix-domain socket path "<SCRATCH>/p0_env/tmp/orig-db-c1305l3u/socket/.s.PGSQL.5432" is too long (maximum 107 bytes)
+2026-12-27 23:16:36.236 Uncaught app execution
+Traceback (most recent call last):
+  File "<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/streamlit/runtime/scriptrunner/exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/streamlit/runtime/scriptrunner/script_runner.py", line 936, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<P0>/subject/app/consultation_app.py", line 53, in <module>
+    db, identity, work = runtime()
+                         ^^^^^^^^^
+  File "<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/streamlit/runtime/caching/cache_utils.py", line 762, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/streamlit/runtime/caching/cache_utils.py", line 823, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/streamlit/runtime/caching/cache_utils.py", line 887, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<P0>/subject/app/consultation_app.py", line 36, in runtime
+    db = stack.enter_context(original_database())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 526, in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<P0>/subject/nl2sql/original_db/loader.py", line 98, in original_database
+    yield load_original(admin, dbname, json_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<P0>/subject/nl2sql/original_db/loader.py", line 52, in load_original
+    with psycopg.connect(admin_dsn, autocommit=True) as a:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/psycopg/connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+psycopg.OperationalError: connection is bad: Unix-domain socket path "<SCRATCH>/p0_env/tmp/orig-db-gnzi6t6m/socket/.s.PGSQL.5432" is too long (maximum 107 bytes)
+  Stopping...

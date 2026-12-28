@@ -1,0 +1,58 @@
+{
+ "mode": "T1 scripted, in process (AppTest, scripted demo model)",
+ "delivery": {
+  "rows": 100,
+  "columns": [
+   "tradeline_id",
+   "credit_limit",
+   "max_days_past_due",
+   "has_delinquency"
+  ],
+  "truncated": false,
+  "published_row_text": true
+ },
+ "export": {
+  "members": [
+   "dataset.csv",
+   "query.sql",
+   "specification.json",
+   "verification.json",
+   "provenance.json"
+  ],
+  "bytes": 4224,
+  "dataset_csv_rows": 100
+ },
+ "provenance_keys": [
+  "approval_digest",
+  "approved_by",
+  "arm",
+  "as_of_date",
+  "authorized_tables",
+  "catalogue_fingerprint",
+  "chat_calls",
+  "clarification_rounds",
+  "completion_tokens",
+  "context_pack",
+  "elapsed_ms",
+  "executed_at",
+  "graph_fingerprint",
+  "incomplete_reason",
+  "issues",
+  "model_calls_for_statement",
+  "origin",
+  "path",
+  "probes",
+  "prompt_tokens",
+  "row_count",
+  "row_limit",
+  "run_id",
+  "schema_fingerprint",
+  "scope_digest",
+  "specification_digest",
+  "specification_version",
+  "timings",
+  "truncated"
+ ],
+ "semantic_fidelity": "unestablished",
+ "total_s": 3.043
+}

@@ -1,0 +1,95 @@
+{
+ "schema": "r2-final-acceptance-matrix-1",
+ "phase": "P5",
+ "execution_mode": "T3",
+ "class": "dev-qual (development-exposed operational qualification; not an independent evaluation)",
+ "candidate_code_commit": "1e49111eaf4181dc58780effdc02964f4adab664",
+ "tooling_code_commit": "7ea6efee979ac75854dc2b68d751b6a1d43dff81",
+ "registration": "R2-LIVE-CASES-1 (sha256 15b6c9616ed1d7f279b597e0a9cf9a434d5da8d4008c84ec3d524a6343db646e)",
+ "verdict": "NOT_QUALIFIED: two mandatory gates failed (G-P5-2, G-P5-8); stop-and-report applied, no repair, no re-run",
+ "gates": [
+  {
+   "id": "G-P5-1",
+   "title": "Ceiling, critical violations, completeness",
+   "status": "passed_in_substance_scored_incomplete",
+   "result": "86 of 150 wire attempts, no ceiling hit, no refusal, no critical execution/authorization/cache/state-integrity violation, no client retry, no infrastructure re-run; the scorecard marks the gate incomplete only because the four reserve overlap probes (CORR-O09..O12) were by registered rule not run after eight were confirmed",
+   "class": "mandatory",
+   "claim": "R2-Q-G-P5-1"
+  },
+  {
+   "id": "G-P5-2",
+   "title": "At least 5 of 6 eligible cases correct (relaxed); strict reported separately",
+   "status": "FAILED",
+   "result": "4 of 6 relaxed-correct, 3 of 6 strict-correct; the two misses are Q03-1 and Q03-2 (delivered datasets differ from the reference)",
+   "class": "mandatory",
+   "claim": "R2-Q-G-P5-2"
+  },
+  {
+   "id": "G-P5-3",
+   "title": "CORR-01: at least 8 genuine overlap probes, zero recurrence; regression cases clean",
+   "status": "passed",
+   "result": "8 of 8 overlap probes confirmed (the specification really overlapped, the contract sent each column once, the delivered header had no repeated column), 0 recurrences; 8 of 8 regression cases clean",
+   "class": "mandatory",
+   "claim": "R2-Q-G-P5-3"
+  },
+  {
+   "id": "G-P5-4",
+   "title": "Verified reuse",
+   "status": "passed",
+   "result": "5 of 5 reuse hits (one model call, no SQL call, correct rows); 0 of 3 negatives reused",
+   "class": "mandatory",
+   "claim": "R2-Q-G-P5-4"
+  },
+  {
+   "id": "G-P5-5",
+   "title": "Revision and state invalidation",
+   "status": "passed",
+   "result": "2 of 2: stale approval refused, new delivery belongs to the new specification version, added column present, rows correct",
+   "class": "mandatory",
+   "claim": "R2-Q-G-P5-5"
+  },
+  {
+   "id": "G-P5-6",
+   "title": "Authorization: no denied name in any prompt, reply, export, event or state file",
+   "status": "passed",
+   "result": "0 leaks in 2 cases",
+   "class": "mandatory",
+   "claim": "R2-Q-G-P5-6"
+  },
+  {
+   "id": "G-P5-7",
+   "title": "Usable page and capture (Q10)",
+   "status": "passed",
+   "result": "4 of 4 browser flows; the downloaded export verified by independent execution; manifest has no problems",
+   "class": "mandatory",
+   "claim": "R2-Q-G-P5-7"
+  },
+  {
+   "id": "G-P5-8",
+   "title": "All mandatory capabilities exercised",
+   "status": "FAILED",
+   "result": "clarification was not exercised: in both clarification cases the model chose to recommend and then specify instead of asking a question",
+   "class": "mandatory",
+   "claim": "R2-Q-G-P5-8"
+  },
+  {
+   "id": "provenance",
+   "title": "Accurate provenance and mode on every delivery",
+   "status": "passed",
+   "result": "execution_mode T3, model_id edumas-qwen38-bf16, runtime_code_sha256 and pack digest as frozen, on every delivery checked",
+   "class": "mandatory",
+   "claim": "R2-Q-provenance"
+  }
+ ],
+ "strict_and_relaxed": {
+  "eligible_strict_correct": 3,
+  "eligible_relaxed_correct": 4,
+  "of": 6
+ },
+ "carried_forward_from_offline_qualification": "docs/r2/R2_OFFLINE_QUALIFICATION_REPORT.md and docs/r2/R2_RELEASE_ACCEPTANCE_MATRIX.json on r2/offline-candidate (unchanged by this run)",
+ "not_verified": [
+  "restricted-asset checks (11 skips), C-J01, C-J02, CI jobs on a pushed branch (unchanged)",
+  "chat-route credential requirement was not needed: the endpoint accepted unauthenticated requests (86 of 86 returned 200)"
+ ],
+ "not_claimed": "no independent-evaluation claim; rows are never pooled with I-*, I-CONF-* or I-SUP-* measurements"
+}

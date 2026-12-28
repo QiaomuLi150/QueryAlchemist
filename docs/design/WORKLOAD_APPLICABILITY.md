@@ -1,0 +1,21 @@
+# Where QueryAlchemist applies: what was measured, what is arithmetic, what must be measured first
+
+This page answers one practical question: for a workload like mine, what do I know? It reuses only evidence that already exists in the repository (claim ids point into the [evidence matrix](../evidence/FINAL_CLAIMS.csv); the [evaluation overview](../evaluation/EVALUATION_OVERVIEW.md) explains each) and says plainly what is missing. It adds no measurement.
+
+Three labels are used. **Measured**: observed on the build named. **Arithmetic**: computed from measured numbers, not observed. **Unknown**: no evidence; measure it first in a new environment.
+
+| Dimension | What the repository shows | Label | What to measure first |
+|---|---|---|---|
+| **Catalogue size** | Retrieval keeps the model's context near 2.5 thousand tokens from 100 to 5,000 metadata-only tables, with a median retrieval time of 6.2 to 218.9 ms [I-E7, first candidate]. The consultation itself was run on one artificial database of 100 tables, 950 columns and 140 declared foreign keys. | measured for retrieval on metadata; the consultation on 100 tables only | your own schema: table and column naming, declared keys (the graph uses declared keys only), and whether retrieval finds the tables a request needs |
+| **Row volume** | The database has 10,000 rows, about 100 per table. Delivered datasets are capped at 1,000 published rows and the statement timeout is 15 s. Deterministic scale tests of the data path (E-P2, E-P3-A) matched an independent oracle on every delivered dataset [see the comprehensive evaluation]. | measured for the data path at the tested sizes; nothing for large tables | statement run time and the row cap on your largest relevant tables |
+| **Concurrency** | Streamlit gives each browser session its own consultation, workspace and saved-state directory, and the sessions share one disposable database (the R2 offline tests show two sessions do not cross). A provider-only replay at 1 to 8 clients and scripted workflows exist; no concurrent live consultation was measured. | scripted only | the number of simultaneous analysts you expect, with a real model and your database |
+| **Model class** | One 27-billion-parameter model (Qwen3.8-27B, served by vLLM) at temperature 0, one run per case. Strict JSON-schema output and a 16,384-token window are required (see [MODEL_REQUIREMENTS](../guide/MODEL_REQUIREMENTS.md)). | measured for one model | the same cases on yours; nothing transfers |
+| **Latency** | About 8 tokens per second per stream on a shared server [R-07, Stage 3A] and a median of about 21.6 s per request (P95 about 71 s) on a shared, loaded host [I-SUP-R01]. A turn is bounded at 240 s and 4 model calls. The disposable database needs a few seconds to start (R2 baseline, loaded host). | measured on shared hardware; no dedicated-host figure | end-to-end turn time on the hardware you will use |
+| **Tokens and cost** | Reference cost per request about 2,700 prompt and 250 completion tokens [I-SUP-R01]. A money cost was never computed (no price was fixed). | measured in tokens; **unknown in money** | price per token of your endpoint times the token counts, per turn |
+| **Recurrence of requests (reuse)** | Reuse of independently verified templates costs about half a millisecond to match and is break-even at an eligible share of 0.0056% to 0.0315% for time [I-SUP-E14a, I-SUP-E14d]. The projected saving (5% of calls at 10% eligible) is arithmetic [I-SUP-E14c]. | arithmetic; **the natural recurrence rate is unknown** | the share of your requests that equal a verified template |
+| **Other databases** | Only the shipped synthetic database. The loader has no external-database setting. | unknown | a separate porting effort |
+| **Real users** | None. The independent cases were written and scored by an automated, model-based process. | unknown | a study with analysts |
+
+## Reading it honestly
+
+The repository shows that the mechanism works on its own database with one model, and that the governance boundaries (approval, read-only execution, authorization, a bounded turn) held in every test and run recorded. It does not show how the system behaves with another model, another database, many users, or a request mix of your own. A workload that differs on any row above should be measured on that row before anything is promised.

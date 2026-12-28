@@ -1,0 +1,2 @@
+attempt 1 used TMPDIR=<SCRATCH>/p0_env/tmp
+socket path length in attempt 1: 161 bytes (the Unix-domain limit is 107 usable bytes)

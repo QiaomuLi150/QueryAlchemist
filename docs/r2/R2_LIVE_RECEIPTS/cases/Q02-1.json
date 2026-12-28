@@ -1,0 +1,71 @@
+{
+ "id": "Q02-1",
+ "scenario": "Q02",
+ "kind": "extraction",
+ "eligible": true,
+ "turns": [
+  {
+   "say_sha256": "418d6b1f5cff45d6",
+   "say_chars": 116,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 43.7,
+   "reply_sha256": "44f8f522e1870c76",
+   "reply_chars": 1436
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "delivered_correct",
+ "tiers": {
+  "strict": true,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "rows": 71,
+ "reference_rows": 71,
+ "columns": [
+  "tradeline_id",
+  "credit_limit",
+  "interest_rate"
+ ],
+ "export": {
+  "ok": true,
+  "problems": [],
+  "csv": {
+   "header": [
+    "tradeline_id",
+    "credit_limit",
+    "interest_rate"
+   ],
+   "header_unique": true,
+   "non_empty": true,
+   "rectangular": true,
+   "rows": 71
+  }
+ },
+ "provenance_problems": [],
+ "wire_attempts": 2,
+ "seconds": 43.9,
+ "tokens": {
+  "prompt": 6655,
+  "completion": 562
+ }
+}

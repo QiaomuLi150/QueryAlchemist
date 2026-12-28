@@ -1,0 +1,52 @@
+{
+ "id": "Q05-2",
+ "scenario": "Q05",
+ "kind": "profile",
+ "eligible": false,
+ "turns": [
+  {
+   "say_sha256": "0429e0be9da9d642",
+   "say_chars": 49,
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": false,
+   "model_requests": 1,
+   "wire_attempts": 1,
+   "seconds": 56.0,
+   "reply_sha256": "cdf8021a29a0d523",
+   "reply_chars": 2161
+  },
+  {
+   "say_sha256": "4307c115391dd82a",
+   "say_chars": 94,
+   "action": "profile",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 1,
+   "wire_attempts": 1,
+   "seconds": 16.3,
+   "reply_sha256": "85d2a15f17fab086",
+   "reply_chars": 1583
+  }
+ ],
+ "critical": [],
+ "notes": [
+  "approval of e44b7cca did not deliver: Profile of collections.delinquency_events (read-only, approved, run once): 100 row(s).\nDates run from 2024-01-01 to 2025"
+ ],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 2
+ },
+ "evidence_recorded": 1,
+ "profile_matches_independent_recomputation": true,
+ "outcome": "profile_ok",
+ "wire_attempts": 2,
+ "seconds": 72.6,
+ "tokens": {
+  "prompt": 7632,
+  "completion": 978
+ }
+}

@@ -1,0 +1,28 @@
+.venv/bin/python -m pytest tests/test_consultation_*.py tests/test_knowledge_*.py tests/test_release_correction_*.py tests/test_retrieval_stage1.py tests/test_corr01_output_contract.py tests/test_r2_p2_operational.py -q -rs --junitxml=<QUAL>/receipts/onboarding/test_fast_junit.xml
+.................F...................................................... [ 31%]
+s......................................sssss............................ [ 63%]
+............s.............x.................s........................... [ 94%]
+............                                                             [100%]
+=================================== FAILURES ===================================
+_ test_the_consultation_never_uses_the_engine_arms_or_the_seven_table_consultant _
+
+    def test_the_consultation_never_uses_the_engine_arms_or_the_seven_table_consultant():
+        for f in (ROOT / "consultation").glob("*.py"):
+            text = f.read_text()
+            imports = re.findall(r"^\s*(?:from|import)\s+(\S+)", text, re.M)
+>           assert [i for i in imports if "consultant" in i] in ([], ["..consultant.workspace"]), (f.name, imports)                    # only the generic versioned workspace is shared
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: ('identity.py', ['__future__', 'os', '..', '..consultant.provenance'])
+E           assert ['..consultant.provenance'] in ([], ['..consultant.workspace'])
+
+tests/test_consultation_audit.py:65: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_knowledge_pack.py:126: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:45: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:53: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:61: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:68: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:75: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_retrieval_stage1.py:101: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_retrieval_stage1.py:439: QA_ORIGINAL_ASSETS_DIR not set
+1 failed, 218 passed, 8 skipped, 1 xfailed in 101.95s (0:01:41)

@@ -1,4 +1,4 @@
-"""Builds the engineering blog (a static site for GitHub Pages) from the four articles in docs/articles.
+"""Builds the engineering blog (a static site for GitHub Pages) from the five articles in docs/articles.
 
     pip install markdown-it-py        # the only dependency (MIT)
     python site/build.py              # writes _site/ ; open _site/index.html
@@ -20,7 +20,8 @@ OUT = ROOT / "_site"
 REPO = "https://github.com/QiaomuLi150/QueryAlchemist"
 SITE = "https://qiaomuli150.github.io/QueryAlchemist/"          # where the Pages workflow publishes it
 AUTHOR = ("QiaomuLi150", "https://github.com/QiaomuLi150")
-ARTICLES = ["01_inside_queryalchemist.md", "02_enterprise_scale_knowledge_discovery.md", "03_institutional_experience_and_trusted_reuse.md", "04_governed_analytical_execution.md"]
+ARTICLES = ["01_inside_queryalchemist.md", "02_enterprise_scale_knowledge_discovery.md", "03_institutional_experience_and_trusted_reuse.md", "04_governed_analytical_execution.md",
+            "05_evaluating_architectural_complexity.md"]
 PAGE = {f: f.replace("_", "-").removesuffix(".md") + ".html" for f in ARTICLES}
 # Pages of the version 1.3 series whose addresses the 2.0.0 series no longer uses. Each keeps a short notice at its old address (with a delayed redirect to
 # the series index), so an old link still lands somewhere honest. The article text itself is archived under docs/articles/v1_3_edition.
@@ -29,7 +30,7 @@ LEGACY = {
     "03-high-concurrency-llm-analytics.html": ("Scaling an LLM Analytics System: From Serving Throughput to Correct Dataset Delivery", "03_high_concurrency_llm_analytics.md"),
     "04-versioned-intent-contracts.html": ("When Verified SQL Is Still Wrong: Engineering Versioned Intent Contracts", "04_versioned_intent_contracts.md"),
 }
-ACCENT = ["#257de0", "#00a37f", "#d27b00", "#c8312b"]
+ACCENT = ["#257de0", "#00a37f", "#d27b00", "#c8312b", "#7b5ea7"]
 MD = MarkdownIt("commonmark", {"html": True, "typographer": False}).enable("table").enable("strikethrough")
 
 
@@ -142,7 +143,7 @@ def page(title, description, image, body, canonical, head_extra=""):
 def card(i, f, meta, cls="card"):
     t, stand, mins = meta[f]
     return (f'<a class="{cls}" href="{PAGE[f]}" style="border-color:{ACCENT[i]}">'
-            f'<span class="kicker" style="color:{ACCENT[i]}">Part {i + 1} of 4 · {mins} min read</span><span class="title">{html.escape(t)}</span>'
+            f'<span class="kicker" style="color:{ACCENT[i]}">Part {i + 1} of {len(ARTICLES)} · {mins} min read</span><span class="title">{html.escape(t)}</span>'
             f'<span class="stand">{html.escape(stand)}</span></a>')
 
 
@@ -151,7 +152,7 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copy(Path(__file__).with_name("style.css"), OUT / "style.css")
-    copied = {Path("docs/articles/figures/covers") / f"article{i}_{k}.png" for i in range(1, 5) for k in ("card_1200x627", "cover_1000x420")}
+    copied = {Path("docs/articles/figures/covers") / f"article{i}_{k}.png" for i in range(1, len(ARTICLES) + 1) for k in ("card_1200x627", "cover_1000x420")}
     meta = {}
     for f in ARTICLES:
         text = (ART / f).read_text()
@@ -162,10 +163,10 @@ def main():
         title, stand, body = split_header(text)
         main_html = localise(render(body), copied)
         prev_ = card(i - 1, ARTICLES[i - 1], meta, "card prev") if i > 0 else "<span></span>"
-        next_ = card(i + 1, ARTICLES[i + 1], meta, "card next") if i < 3 else "<span></span>"
+        next_ = card(i + 1, ARTICLES[i + 1], meta, "card next") if i < len(ARTICLES) - 1 else "<span></span>"
         when = updated(ART / f)
         art = f"""<main class="article">
-<p class="kicker" style="color:{ACCENT[i]}">QueryAlchemist engineering series · Part {i + 1} of 4</p>
+<p class="kicker" style="color:{ACCENT[i]}">QueryAlchemist engineering series · Part {i + 1} of {len(ARTICLES)}</p>
 <h1>{html.escape(title)}</h1>
 <p class="standfirst">{html.escape(stand)}</p>
 <div class="byline"><span class="avatar" style="background:{ACCENT[i]}">Q</span><div><a href="{AUTHOR[1]}">{AUTHOR[0]}</a><br>
@@ -176,8 +177,8 @@ def main():
 <section class="series"><h2>More in this series</h2><div class="pair">{prev_}{next_}</div></section>
 </main>"""
         (OUT / PAGE[f]).write_text(page(title, stand, f"assets/docs/articles/figures/covers/article{i + 1}_card_1200x627.png", art, PAGE[f]))
-    intro = ("Four articles on an experience-augmented, knowledge-grounded AI data consultant for consumer-credit modelling: the end-to-end design, "
-             "knowledge discovery at catalogue scale, institutional experience and trusted reuse, and governed analytical execution.")
+    intro = ("Five articles on an experience-augmented, knowledge-grounded AI data consultant for consumer-credit modelling: the end-to-end design, "
+             "knowledge discovery at catalogue scale, institutional experience and trusted reuse, governed analytical execution, and an evaluation of which layers earned their cost.")
     grid = "".join(card(i, f, meta) for i, f in enumerate(ARTICLES))
     index = f"""<main class="index">
 <p class="kicker">QueryAlchemist engineering series</p>
@@ -190,7 +191,7 @@ def main():
         notice = f"""<main class="index">
 <p class="kicker">This address has moved</p>
 <h1>{html.escape(old_title)}</h1>
-<p class="standfirst">This article belonged to the version 1.3 series. Version 2.0.0 replaced that series with the four articles below, so this page no longer carries the text.</p>
+<p class="standfirst">This article belonged to the version 1.3 series. Version 2.0.0 replaced that series with the articles below, so this page no longer carries the text.</p>
 <p>The original article is kept in the repository: <a href="{REPO}/blob/main/docs/articles/v1_3_edition/{md}">read the archived version 1.3 text on GitHub</a>. Its numbers describe version 1.3, not 2.0.0.
 You will be taken to the <a href="index.html">series index</a> in a few seconds.</p>
 <div class="grid">{grid}</div>

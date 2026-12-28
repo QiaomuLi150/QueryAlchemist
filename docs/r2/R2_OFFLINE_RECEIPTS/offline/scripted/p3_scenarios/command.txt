@@ -1,0 +1,1 @@
+<QUAL>/cand/.venv/bin/python -m pytest tests/test_r2_p3_scripted_qualification.py -q -rs -p no:cacheprovider --junitxml=<QUAL>/receipts/offline/scripted/p3.xml

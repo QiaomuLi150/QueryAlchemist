@@ -1,0 +1,67 @@
+{
+ "schema": "r2-final-resource-accounting-run2-1",
+ "run": 2,
+ "registration": "R2-LIVE-CASES-2 (sha256 11a5e1d595987edde80d3f06114498c556a32752efca6129f15faa4bb86019f2)",
+ "amendment": "R2-PA-2",
+ "execution_mode": "T3",
+ "candidate_code_commit": "1e49111eaf4181dc58780effdc02964f4adab664",
+ "tooling_code_commit": "105af3c332421f202120d4f497974e61676eec08",
+ "endpoint": {
+  "url": "http://127.0.0.1:8011/v1",
+  "model_id": "edumas-qwen38-bf16",
+  "snapshot": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "max_model_len": 16384,
+  "api_key": "not used"
+ },
+ "ceiling": 60,
+ "wire_attempts": 22,
+ "by_kind": {
+  "initial": 22,
+  "infra_rerun": 0
+ },
+ "refused_after_ceiling": 0,
+ "incomplete_or_uncertain": 0,
+ "http_status_counts": {
+  "200": 22
+ },
+ "client_retries": 0,
+ "infra_reruns": 0,
+ "tokens": {
+  "prompt": 56180,
+  "completion": 5313
+ },
+ "wall_seconds": 408.3,
+ "window_utc": {
+  "started": "2026-12-28T04:53:47Z"
+ },
+ "cases_run": 10,
+ "cases_registered": 10,
+ "stopped": null,
+ "model_call_latency_ms": {
+  "median": 14063.2,
+  "max": 36249.2,
+  "n": 22
+ },
+ "gpu_before": [
+  "0, 100 %, 47028 MiB",
+  "1, 0 %, 62179 MiB",
+  "2, 100 %, 76969 MiB",
+  "3, 100 %, 61460 MiB",
+  "4, 98 %, 72886 MiB",
+  "5, 69 %, 72237 MiB",
+  "6, 0 %, 72733 MiB",
+  "7, 0 %, 72253 MiB"
+ ],
+ "gpu_after": [
+  "0, 100 %, 47028 MiB",
+  "1, 0 %, 62179 MiB",
+  "2, 100 %, 76963 MiB",
+  "3, 100 %, 61460 MiB",
+  "4, 94 %, 72886 MiB",
+  "5, 100 %, 72241 MiB",
+  "6, 0 %, 72733 MiB",
+  "7, 0 %, 72253 MiB"
+ ],
+ "reviewer_gate": "WAIVED by the owner for this run (explicit instruction in the session); the independent reviewer had not reviewed tooling commit 105af3c or amendment R2-PA-2",
+ "note": "the endpoint is shared and its GPUs were not idle: latencies are not a performance claim"
+}

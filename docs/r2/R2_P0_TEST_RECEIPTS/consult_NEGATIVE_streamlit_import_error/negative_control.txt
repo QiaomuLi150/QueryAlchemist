@@ -1,0 +1,1 @@
+NEGATIVE CONTROL: EXTRA_PYTHONPATH=<P0>/receipts/tools/fakes_streamlit (a stub package that raises ImportError)

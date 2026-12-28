@@ -1,0 +1,41 @@
+{
+ "schema": "r2-final-acceptance-matrix-run2-1",
+ "phase": "P5 second run under amendment R2-PA-2",
+ "execution_mode": "T3",
+ "class": "dev-qual (development-exposed operational qualification; not an independent evaluation)",
+ "candidate_code_commit": "1e49111eaf4181dc58780effdc02964f4adab664",
+ "tooling_code_commit": "105af3c332421f202120d4f497974e61676eec08",
+ "registration": "R2-LIVE-CASES-2",
+ "reviewer_gate": "waived by the owner for this run",
+ "verdict": "NOT_QUALIFIED: G-P5-2 failed again (4 of 6, 5 needed); the clarification part of G-P5-8 passed (3 of 4 asked, 1 needed). Stop and report; no third attempt.",
+ "gates": [
+  {
+   "id": "G-P5-1",
+   "status": "passed",
+   "result": "22 of 60 wire attempts, no critical violation, all 10 cases run, 0 retries, 0 re-runs, all 22 answered HTTP 200"
+  },
+  {
+   "id": "G-P5-2",
+   "status": "FAILED",
+   "result": "relaxed 4/6, strict 1/6. Correct: R2L-S1, R2L-J1, R2L-J2, R2L-J3. Wrong: R2L-S2 (more columns than asked). Not delivered as a dataset: R2L-S3 (the model took the lookup path)"
+  },
+  {
+   "id": "G-P5-8 (clarification part)",
+   "status": "passed",
+   "result": "3 of 4 asked a question with no statement offered in that turn (R2L-C1, C2, C4); R2L-C3 recommended and did not ask"
+  },
+  {
+   "id": "provenance",
+   "status": "passed",
+   "result": "as frozen"
+  }
+ ],
+ "not_in_scope": [
+  "G-P5-3",
+  "G-P5-4",
+  "G-P5-5",
+  "G-P5-6",
+  "G-P5-7 (first-run results stand; see R2_FINAL_ACCEPTANCE_MATRIX.json)"
+ ],
+ "combined_reading": "first run: CORR-01, reuse, revision, authorization, browser session and provenance passed; G-P5-2 and G-P5-8 failed. second run: clarification passed, G-P5-2 failed again. Net: one mandatory gate, G-P5-2, has failed in both runs."
+}

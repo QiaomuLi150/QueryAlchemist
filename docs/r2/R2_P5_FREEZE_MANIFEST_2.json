@@ -1,0 +1,55 @@
+{
+ "schema": "r2-p5-freeze-manifest-2",
+ "status": "PREPARED FOR THE SECOND LIVE RUN (amendment R2-PA-2); NOT AUTHORIZED; NO LIVE REQUEST HAS BEEN MADE UNDER IT",
+ "candidate_code_commit": "1e49111eaf4181dc58780effdc02964f4adab664",
+ "runtime_code_sha256": "ca1dff408f4d4b9ed53dca96f07d414615095159e12fa116c8f242a486a36f05",
+ "pack_digest": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+ "tooling": {
+  "branch": "r2/p5-amendment-2",
+  "code_commit": "105af3c332421f202120d4f497974e61676eec08",
+  "code_tree": "14e450e5e626aee5c2e44a65c3a1038782ba19f9",
+  "first_run_tooling_commit": "7ea6efee979ac75854dc2b68d751b6a1d43dff81",
+  "changed_since_first_run": [
+   "evaluation/qualification/live_runner.py",
+   "tests/test_r2_live_runner.py"
+  ],
+  "added_since_first_run": [
+   "evaluation/qualification/author_live_cases_2.py",
+   "evaluation/qualification/cases_live2.json",
+   "evaluation/qualification/cases_live2.sha256"
+  ],
+  "file_sha256": {
+   "evaluation/qualification/live_runner.py": "47830bd0c6e51a3ed4aaebb368e77d8bbec125f1c2f0cae42b07ee7fd52a690a",
+   "evaluation/qualification/ledger_proxy.py": "319f9157e17cac62f2cc80bda20612abea6e76b69240725b20a64852c4f1fa48",
+   "evaluation/qualification/oracles.py": "3bce8a94b5cb8325d1acbcd3717d8713104bb499e5df65eec1455e1f35b76ccb",
+   "evaluation/qualification/scripted_endpoint.py": "55e7b7fcccccd288cb8a198b08c554ab627b1a65d77c5eacd57872c79cb66eac",
+   "evaluation/qualification/manifest.py": "fb6c26e1be3085762e700e06b30bcd9d4fbb2b594b1fe627bc0ac38c41aadda1",
+   "evaluation/qualification/author_live_cases.py": "8eb0a2c8f64c568cfdf8467cd57dd5560d11907b31141be6947788dd311c9dd1",
+   "evaluation/qualification/cases_live.json": "15b6c9616ed1d7f279b597e0a9cf9a434d5da8d4008c84ec3d524a6343db646e",
+   "evaluation/qualification/cases_live.sha256": "e68628f5ac2f28a7117af0bd79adbf01d3064b4e2686ade2985b9a1a64c233d7",
+   "evaluation/qualification/author_live_cases_2.py": "dc34fe0ffae366c561f840d912604068a4c5895965052826b2fab539e4fcfdae",
+   "evaluation/qualification/cases_live2.json": "11a5e1d595987edde80d3f06114498c556a32752efca6129f15faa4bb86019f2",
+   "evaluation/qualification/cases_live2.sha256": "a64b88f05629e42c6cc99da8babc7cc5d85a612f7e4e088f685063157ca4f5a9",
+   "scripts/capture_live.py": "3f39c8d495ff11adfdea697a15558909dd3c61daee710a95c8498e540ffed54d",
+   "tests/test_r2_live_runner.py": "ce2af4afe215e67a2ab7b3f539bdf7eb863ea61e44215aa7a6b46b755c6eeed0",
+   "tests/test_r2_ledger_proxy.py": "ed9344605e1767b985eb1ef1642862f22c7f99dd1be5cac3d44c888595bd253a"
+  }
+ },
+ "registrations": {
+  "R2-LIVE-CASES-1": "unchanged, sha256 15b6c9616ed1d7f279b597e0a9cf9a434d5da8d4008c84ec3d524a6343db646e (first run, 2026-12-28: G-P5-2 and G-P5-8 failed)",
+  "R2-LIVE-CASES-2": "sha256 11a5e1d595987edde80d3f06114498c556a32752efca6129f15faa4bb86019f2"
+ },
+ "first_run_record": {
+  "branch": "r2/p5-live-results",
+  "commit": "68a8f2a23d44168f6210dc14b023507cf5336502"
+ },
+ "proposed_second_run": {
+  "endpoint": "http://127.0.0.1:8011/v1",
+  "model": "edumas-qwen38-bf16",
+  "max_model_len": 16384,
+  "ceiling": 60,
+  "expected_wire_attempts": "about 30 (10 cases)",
+  "api_key": "unset"
+ },
+ "authorization": "requires the independent reviewer's READY for this exact tooling commit and the owner's approval of the window and ceiling"
+}

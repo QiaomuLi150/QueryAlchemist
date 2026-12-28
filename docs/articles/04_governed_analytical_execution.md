@@ -1,4 +1,4 @@
-<sub>QUERYALCHEMIST ENGINEERING SERIES · PART 4 OF 4</sub>
+<sub>QUERYALCHEMIST ENGINEERING SERIES · PART 4 OF 5</sub>
 
 # Governed Analytical Execution: Specifications, Approval, Verification and Deadlines
 
@@ -17,11 +17,29 @@
 </td></tr></table>
 
 > [!NOTE]
-> **Evidence note.** Mechanisms are established by the offline suite (2,186 passed on the corrected build; 2,134 on the evaluated one) and by live development smoke runs (descriptive). The independent evaluation measured governance overhead and concurrency of the evaluated build [I-E8], [I-E9L]. The corrected build's reliability controls were then independently confirmed on new cases: the bare client timeout is handled, a 0.35 s deadline aborted at 0.351 s with the late reply discarded, no authorization leak, and 0 of 134 live requests timed out [I-CONF-E1], [I-CONF-R01]. Historical v1.x concurrency figures are labelled as such.
+> **Evidence note.** Mechanisms are established by the offline suite (whole package: 2,186 passed on the development host for the corrected build, 2,178 passed with 11 skipped in public CI; 2,134 on the evaluated one) and by live development smoke runs (descriptive). The independent evaluation measured governance overhead and concurrency of the evaluated build [I-E8], [I-E9L]. The corrected build's reliability controls were then independently confirmed on new cases: the bare client timeout is handled, a 0.35 s deadline aborted at 0.351 s with the late reply discarded, no authorization leak, and 0 of 134 live requests timed out [I-CONF-E1], [I-CONF-R01]. Historical v1.x concurrency figures are labelled as such.
 
 ## The problem
 
 A language model writes plausible SQL. Plausible is not enough when a dataset will train a credit model. The statement must use only what this analyst may read, join only on real keys, avoid silent integer division and fan-out, and compute the definition the analyst agreed to. When the analyst changes that definition, everything built on the old one must stop being usable. All of this has to hold on a server producing about eight tokens per second.
+
+## Requirements
+
+- **Nothing runs without the analyst's approval of the exact statement,** and a delivered dataset says what is and is not established, property by property [ADR-20].
+- **What the analyst and the consultant agreed must survive into the SQL:** the columns, their names, the grain and the target [ADR-22].
+- **A changed requirement voids what depended on it:** nothing built on the old one may be approved, exported or used [ADR-13].
+- **Data availability is established before feasibility is claimed:** rows, date coverage and missingness [ADR-14].
+- **A turn must end, with its state intact, within a known time** on a slow, shared model server [ADR-21].
+
+## Alternatives we considered
+
+| Alternative | What it would give | Why it was not selected | Evidence |
+| --- | --- | --- | --- |
+| Execute model SQL once the static checks pass | the simplest path | approval is the control for meaning, and the checks catch only a class of defects: the structural checker blocked none of 59 valid statements and let 74 of 75 semantic mutants through | [I-SUP-E13b] |
+| Keep the conversation transcript as the only state | no state to manage | a transcript cannot mark an approval invalid: history-only state presented stale artifacts as current in 2 of 4 live revision cases, versioned state in 0 | [I-SUP-E15c] |
+| Let the model write the profiling SQL | flexibility | profiling is a fixed computation, so code builds it from the catalogue and removes a class of model SQL errors. This is a determinism argument, not a frequency one: a conversation with governed one-table profiling profiled more often than the typed consultation (24 of 30 cases against 2 of 30) | [ADR-14](../ARCHITECTURE_DECISIONS.md), [I-SUP-E15b] |
+| Trust the model to follow the specification, or check the columns only after execution | no contract to derive | the first independent run found extra or omitted columns in several deliveries. The contract derived from the specification is checked before approval and after execution, and nothing is ever added to or removed from a result; it has its own known defect, CORR-01 | [I-E3], [I-SUP-E11a] |
+| Per-request timeouts only | simplicity | long replies at about 8 tokens per second exceeded them (two decision requests hit the 230 s client timeout). One turn deadline shared by every step, with caps on calls, retrievals and repairs, ended a 12 s turn at 12.0 s | [F-L11], [I-E10] |
 
 ## The governed path
 
@@ -97,7 +115,7 @@ Live, a turn with a 12-second deadline ended at 12.0 s with `failure=deadline`; 
 | Mechanism | Evidence |
 | --- | --- |
 | approval ownership, staleness, column redaction, CTE fan-out, integer division, negative literals, tampered records | eight reliability controls passed with the runner adapted to the read-only admission policy, independently confirmed on the evaluated build [F-M04], [I-E10]; 221 of 283 mutants of the template verification detected [I-E10M] |
-| offline suite | 2,186 passed, 3 skipped, 1 expected failure on the corrected build [C-M01] (2,134 on the evaluated build [F-M01]) |
+| offline suite, **whole package** (it includes the v1.x consultant and the engine arms) | 2,186 passed, 3 skipped, 1 expected failure on the development host with the restricted assets, developer-run on the corrected build [C-M01] and reproduced independently [I-CONF-E1] (2,134 on the evaluated build [F-M01]); in public CI on a clean clone, 2,178 passed, 11 skipped, 1 xfailed. The tests of this article's mechanisms are among the v2.0.0-specific files (`test_consultation_*`, `test_knowledge_controller`, `test_release_correction_*`) |
 | fully specified request, live | strictly equal to an independent reference, 100 rows [F-L08] |
 | revision, profiling, deadline, live | [F-L10], [F-L09], [F-L11] |
 
@@ -107,6 +125,15 @@ Live, a turn with a 12-second deadline ended at 12.0 s with `failure=deadline`; 
 - 0.34, 0.96 and 1.28 correct datasets per minute at concurrency 1, 4 and 8 with a live model [H-04, H-05].
 
 These numbers describe that system. For the final system, independently: governance adds a flat 71 to 82 ms from 10,000 to 1,000,000 rows [I-E8]; a scripted-model infrastructure benchmark saturates near 4 sessions per second [I-E9i]; live, on a shared four-sequence server, throughput was 0.055, 0.102 and 0.140 sessions per second at 1, 2 and 4 concurrent sessions (2.53 times), three points, preliminary and GPU-bound [I-E9L]. These are two different quantities and neither is a capacity claim.
+
+## Trade-offs
+
+- **Governance is cheap next to the model.** It adds a flat 71 to 82 ms from 10,000 to 1,000,000 rows, against a median live request of 21.3 s [I-E8], [I-R01].
+- **The checks did not show an accuracy gain on extraction.** On 40 extraction statements none was withheld and none wrongly rejected [I-SUP-E11b]. They are kept for authorization, structure and profiling; the checker is structural, not semantic.
+- **The output contract can refuse a legitimate helper column,** and its derivation requested a column twice when it was both grain key and feature (CORR-01, 5 of 35 typed deliveries) [I-SUP-E11a]. It does not check the step from request to specification.
+- **Approval keeps a person in the loop, and its worth is that person's reading.** Semantic fidelity stays unestablished however many checks pass.
+- **Bounded turns cut off long, useful replies,** and an abandoned request still costs server time until its own timeout.
+- **Versioned state rests on four live revision cases** and a deterministic replay; it is process-local, with no durable store [I-SUP-E15c].
 
 ## Failure analysis
 
@@ -136,4 +163,4 @@ python evaluation/live/final_s4.py --out DIR --url URL          # revision smoke
 
 ---
 
-**Series:** [Part 1, Inside QueryAlchemist](01_inside_queryalchemist.md) · [Part 2, Enterprise-scale knowledge discovery](02_enterprise_scale_knowledge_discovery.md) · [Part 3, Institutional experience and trusted reuse](03_institutional_experience_and_trusted_reuse.md)
+**Series:** [Part 1, Inside QueryAlchemist](01_inside_queryalchemist.md) · [Part 2, Enterprise-scale knowledge discovery](02_enterprise_scale_knowledge_discovery.md) · [Part 3, Institutional experience and trusted reuse](03_institutional_experience_and_trusted_reuse.md) · [Part 5, Evaluating architectural complexity](05_evaluating_architectural_complexity.md)

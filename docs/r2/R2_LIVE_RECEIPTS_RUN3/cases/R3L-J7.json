@@ -1,0 +1,73 @@
+{
+ "id": "R3L-J7",
+ "scenario": "R3L-relationship",
+ "kind": "extraction",
+ "eligible": true,
+ "turns": [
+  {
+   "say_sha256": "4be2df97722a220a",
+   "say_chars": 231,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 51.2,
+   "reply_sha256": "61d3daf176bc6d5a",
+   "reply_chars": 2699
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "delivered_correct",
+ "tiers": {
+  "strict": false,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "rows": 100,
+ "reference_rows": 100,
+ "columns": [
+  "telecom_account_id",
+  "max_utility_on_time_ratio",
+  "has_service_payment_features"
+ ],
+ "export": {
+  "ok": false,
+  "problems": [
+   "dataset.csv differs from the independent execution of query.sql"
+  ],
+  "csv": {
+   "header": [
+    "telecom_account_id",
+    "max_utility_on_time_ratio",
+    "has_service_payment_features"
+   ],
+   "header_unique": true,
+   "non_empty": true,
+   "rectangular": true,
+   "rows": 100
+  }
+ },
+ "provenance_problems": [],
+ "wire_attempts": 2,
+ "seconds": 51.4,
+ "tokens": {
+  "prompt": 5955,
+  "completion": 684
+ }
+}

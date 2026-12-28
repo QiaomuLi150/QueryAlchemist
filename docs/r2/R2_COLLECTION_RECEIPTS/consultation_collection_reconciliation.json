@@ -1,0 +1,113 @@
+{
+ "commit": "5fd97bbd222ba05d70118902711a68f305c59881",
+ "command": "pytest <17 consultation-path files> --collect-only -q -p no:cacheprovider",
+ "collected_total": 190,
+ "summary_line": "190 tests collected in 2.15s",
+ "static_top_level_total": 187,
+ "static_class_method_total": 0,
+ "files": [
+  {
+   "file": "tests/test_consultation_app.py",
+   "collected": 2,
+   "top_level_test_functions": 2,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_consultation_a.py",
+   "collected": 13,
+   "top_level_test_functions": 13,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_consultation_b.py",
+   "collected": 14,
+   "top_level_test_functions": 14,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_consultation_c.py",
+   "collected": 13,
+   "top_level_test_functions": 13,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_consultation_audit.py",
+   "collected": 3,
+   "top_level_test_functions": 3,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_knowledge_controller.py",
+   "collected": 19,
+   "top_level_test_functions": 19,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_knowledge_pack.py",
+   "collected": 16,
+   "top_level_test_functions": 16,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_knowledge_reuse.py",
+   "collected": 14,
+   "top_level_test_functions": 14,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_knowledge_sql_lineage.py",
+   "collected": 15,
+   "top_level_test_functions": 15,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_knowledge_template_eligibility.py",
+   "collected": 2,
+   "top_level_test_functions": 2,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_knowledge_verification.py",
+   "collected": 5,
+   "top_level_test_functions": 5,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_release_correction_context.py",
+   "collected": 5,
+   "top_level_test_functions": 5,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_release_correction_projection.py",
+   "collected": 13,
+   "top_level_test_functions": 13,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_release_correction_references.py",
+   "collected": 8,
+   "top_level_test_functions": 8,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_release_correction_retrieval.py",
+   "collected": 6,
+   "top_level_test_functions": 6,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_release_correction_timeout.py",
+   "collected": 3,
+   "top_level_test_functions": 3,
+   "class_methods": 0
+  },
+  {
+   "file": "tests/test_retrieval_stage1.py",
+   "collected": 39,
+   "top_level_test_functions": 36,
+   "class_methods": 0
+  }
+ ],
+ "reading": "collected counts come from pytest and include parametrised cases and class methods; static counts of top-level functions are not the executed count (R1 reported 187 top-level functions, the independent review 155, pytest collects 190)"
+}

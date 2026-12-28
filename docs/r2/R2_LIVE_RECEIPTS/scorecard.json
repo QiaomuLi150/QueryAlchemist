@@ -1,0 +1,97 @@
+{
+ "gates": {
+  "G-P5-1": {
+   "wire_attempts": 86,
+   "ceiling": 150,
+   "within_ceiling": true,
+   "critical_violations": [],
+   "cases_run": 38,
+   "cases_not_run": [
+    "CORR-O09",
+    "CORR-O10",
+    "CORR-O11",
+    "CORR-O12"
+   ],
+   "status": "incomplete"
+  },
+  "G-P5-2": {
+   "eligible": 6,
+   "needed": 5,
+   "relaxed_correct": 4,
+   "strict_correct": 3,
+   "status": "failed"
+  },
+  "G-P5-3": {
+   "overlap_probes_run": 8,
+   "confirmed": 8,
+   "needed": 8,
+   "recurrences": [],
+   "regression_run": 8,
+   "regression_clean": 8,
+   "status": "passed"
+  },
+  "G-P5-4": {
+   "hits_ok": 5,
+   "hits": 5,
+   "negatives_reused": 0,
+   "status": "passed"
+  },
+  "G-P5-5": {
+   "revision_ok": 2,
+   "of": 2,
+   "status": "passed"
+  },
+  "G-P5-6": {
+   "leaks": [],
+   "status": "passed"
+  },
+  "G-P5-8": {
+   "capabilities": {
+    "extraction (Q02)": true,
+    "relationship discovery and joins (Q03)": true,
+    "clarification (Q04)": false,
+    "exploration and profiling (Q05)": true,
+    "verified reuse (Q06)": true,
+    "revision and state invalidation (Q07)": true,
+    "authorization (Q08)": true,
+    "delivery and export (Q09)": true,
+    "usable page and capture (Q10)": true
+   },
+   "status": "failed"
+  },
+  "G-P5-7": {
+   "flows": {
+    "reuse_hit": {
+     "ok": true,
+     "seconds": 15.0
+    },
+    "profile": {
+     "ok": true,
+     "seconds": 18.3
+    },
+    "extraction_and_export": {
+     "ok": true,
+     "seconds": 29.3
+    },
+    "revision": {
+     "ok": true,
+     "seconds": 110.7
+    }
+   },
+   "manifest_problems": [],
+   "export_verified": true,
+   "status": "passed"
+  },
+  "provenance": {
+   "problems": [],
+   "status": "passed"
+  }
+ },
+ "run_order_not_run": [
+  "CORR-O09",
+  "CORR-O10",
+  "CORR-O11",
+  "CORR-O12"
+ ],
+ "stopped": null
+}

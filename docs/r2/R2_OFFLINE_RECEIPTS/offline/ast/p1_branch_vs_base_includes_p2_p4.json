@@ -1,0 +1,245 @@
+{
+ "base": "r2/base",
+ "head": "r2/p1-release-engineering",
+ "paths": [
+  "nl2sql",
+  "app",
+  "scripts"
+ ],
+ "identical": [
+  "app/consultant_app.py",
+  "app/qa_app.py",
+  "nl2sql/canon.py",
+  "nl2sql/consultant/__init__.py",
+  "nl2sql/consultant/access.py",
+  "nl2sql/consultant/budget.py",
+  "nl2sql/consultant/canonical.py",
+  "nl2sql/consultant/claims.py",
+  "nl2sql/consultant/compare.py",
+  "nl2sql/consultant/compile.py",
+  "nl2sql/consultant/consultant.py",
+  "nl2sql/consultant/context.py",
+  "nl2sql/consultant/data.py",
+  "nl2sql/consultant/dataset.py",
+  "nl2sql/consultant/discovery.py",
+  "nl2sql/consultant/editing.py",
+  "nl2sql/consultant/evaluate.py",
+  "nl2sql/consultant/facts.py",
+  "nl2sql/consultant/faults.py",
+  "nl2sql/consultant/governance.py",
+  "nl2sql/consultant/groups.py",
+  "nl2sql/consultant/intent.py",
+  "nl2sql/consultant/ledger.py",
+  "nl2sql/consultant/methodology.py",
+  "nl2sql/consultant/provenance.py",
+  "nl2sql/consultant/questions.py",
+  "nl2sql/consultant/registry.py",
+  "nl2sql/consultant/requirements.py",
+  "nl2sql/consultant/routing.py",
+  "nl2sql/consultant/sandbox.py",
+  "nl2sql/consultant/sandbox_worker.py",
+  "nl2sql/consultant/scope.py",
+  "nl2sql/consultant/service.py",
+  "nl2sql/consultant/sqlchecks.py",
+  "nl2sql/consultant/temporal.py",
+  "nl2sql/consultant/trace.py",
+  "nl2sql/consultant/trajectory.py",
+  "nl2sql/consultant/verify.py",
+  "nl2sql/consultant/views.py",
+  "nl2sql/consultant/windows.py",
+  "nl2sql/consultant/wording.py",
+  "nl2sql/consultant/workspace.py",
+  "nl2sql/consultation/__init__.py",
+  "nl2sql/consultation/demo_model.py",
+  "nl2sql/consultation/export.py",
+  "nl2sql/consultation/gateway.py",
+  "nl2sql/consultation/progressive.py",
+  "nl2sql/consultation/prompts.py",
+  "nl2sql/consultation/spec.py",
+  "nl2sql/consultation/sqlcheck.py",
+  "nl2sql/consultation/verify.py",
+  "nl2sql/diag/__init__.py",
+  "nl2sql/diag/arms.py",
+  "nl2sql/diag/arms4.py",
+  "nl2sql/diag/arms6.py",
+  "nl2sql/diag/arms7.py",
+  "nl2sql/diag/d4.py",
+  "nl2sql/diag/d6.py",
+  "nl2sql/diag/d7.py",
+  "nl2sql/experience/__init__.py",
+  "nl2sql/experience/service.py",
+  "nl2sql/experience/xparam.py",
+  "nl2sql/experience/xrepo.py",
+  "nl2sql/knowledge/__init__.py",
+  "nl2sql/knowledge/construct/__init__.py",
+  "nl2sql/knowledge/construct/build.py",
+  "nl2sql/knowledge/construct/corpus.py",
+  "nl2sql/knowledge/construct/oracle.py",
+  "nl2sql/knowledge/construct/recipes.py",
+  "nl2sql/knowledge/construct/sqlstruct.py",
+  "nl2sql/knowledge/construct/verify.py",
+  "nl2sql/knowledge/repository.py",
+  "nl2sql/knowledge/reuse.py",
+  "nl2sql/knowledge/service.py",
+  "nl2sql/m15ir.py",
+  "nl2sql/m20/__init__.py",
+  "nl2sql/m20/adaptive.py",
+  "nl2sql/m20/context.py",
+  "nl2sql/m20/registry.py",
+  "nl2sql/m20/verify.py",
+  "nl2sql/m21/__init__.py",
+  "nl2sql/m21/context_arms.py",
+  "nl2sql/m21/intent.py",
+  "nl2sql/m21/intent_arm.py",
+  "nl2sql/m21/profiling.py",
+  "nl2sql/m21/registry.py",
+  "nl2sql/m21/repair_arms.py",
+  "nl2sql/original_db/__init__.py",
+  "nl2sql/original_db/identity.py",
+  "nl2sql/original_db/metadata.py",
+  "nl2sql/qa/__init__.py",
+  "nl2sql/qa/authorization.py",
+  "nl2sql/qa/charts.py",
+  "nl2sql/qa/config.py",
+  "nl2sql/qa/db.py",
+  "nl2sql/qa/session.py",
+  "nl2sql/qa/sqlguard.py",
+  "nl2sql/retrieval/__init__.py",
+  "nl2sql/retrieval/arms.py",
+  "nl2sql/retrieval/bm25f.py",
+  "nl2sql/retrieval/context.py",
+  "nl2sql/retrieval/docs.py",
+  "nl2sql/retrieval/index.py",
+  "nl2sql/retrieval/interfaces.py",
+  "nl2sql/retrieval/registry.py",
+  "nl2sql/retrieval/relgraph.py",
+  "nl2sql/retrieval/render.py",
+  "nl2sql/retrieval/trace.py",
+  "scripts/build_knowledge.py",
+  "scripts/defect_class.py",
+  "scripts/diag_live.py",
+  "scripts/m22_3/live_check.py",
+  "scripts/profile_report.py",
+  "scripts/qa_fake_llm.py",
+  "scripts/release/demo_offline.py",
+  "scripts/release/journeys.py",
+  "scripts/release/pairwise.py",
+  "scripts/release/scenarios.py",
+  "scripts/run_demo.py",
+  "scripts/usage_ledger.py"
+ ],
+ "changed": {
+  "app/consultation_app.py": {
+   "changed_definitions": [
+    "new_consultation",
+    "runtime"
+   ],
+   "added_definitions": [
+    "assign:(mode, mode_label)",
+    "import:Import(names=[alias(name='shutil')])",
+    "import:ImportFrom(module='nl2sql.consultation', names=[alias(name='identity', asname='IDENT')], level=0)",
+    "stmt11:Expr",
+    "stmt20:Expr",
+    "stmt26:If",
+    "stmt27:AnnAssign",
+    "stmt29:Expr",
+    "stmt30:Expr",
+    "stmt31:With",
+    "stmt32:For",
+    "stmt33:For",
+    "stmt34:For",
+    "stmt35:If"
+   ],
+   "removed_definitions": [
+    "stmt10:Expr",
+    "stmt18:Expr",
+    "stmt24:If",
+    "stmt25:AnnAssign",
+    "stmt26:Expr",
+    "stmt27:Expr",
+    "stmt28:With",
+    "stmt29:For",
+    "stmt30:For",
+    "stmt31:For",
+    "stmt32:If"
+   ]
+  },
+  "nl2sql/__init__.py": {
+   "changed_definitions": [
+    "assign:__version__",
+    "docstring"
+   ],
+   "added_definitions": [],
+   "removed_definitions": []
+  },
+  "nl2sql/consultation/contract.py": {
+   "changed_definitions": [
+    "OutputContract",
+    "from_spec",
+    "projection_findings",
+    "result_property"
+   ],
+   "added_definitions": [
+    "_repeats",
+    "_unique"
+   ],
+   "removed_definitions": []
+  },
+  "nl2sql/consultation/controller.py": {
+   "changed_definitions": [
+    "Consultation"
+   ],
+   "added_definitions": [
+    "import:ImportFrom(names=[alias(name='identity', asname='IDENT')], level=1)"
+   ],
+   "removed_definitions": []
+  },
+  "nl2sql/original_db/loader.py": {
+   "changed_definitions": [
+    "original_database"
+   ],
+   "added_definitions": [
+    "import:Import(names=[alias(name='shutil')])",
+    "import:ImportFrom(module='pgtemp', names=[alias(name='check_socket_path'), alias(name='default_pg_bin'), alias(name='disposable_postgres')], level=2)",
+    "stmt22:If"
+   ],
+   "removed_definitions": [
+    "import:ImportFrom(module='pgtemp', names=[alias(name='default_pg_bin'), alias(name='disposable_postgres')], level=2)",
+    "stmt21:If"
+   ]
+  },
+  "nl2sql/pgtemp.py": {
+   "changed_definitions": [
+    "disposable_postgres"
+   ],
+   "added_definitions": [
+    "TempPathTooLong",
+    "assign:SOCKET_PATH_LIMIT",
+    "assign:SOCKET_SUFFIX",
+    "check_socket_path"
+   ],
+   "removed_definitions": []
+  },
+  "nl2sql/qa/engine.py": {
+   "changed_definitions": [
+    "LLMChat"
+   ],
+   "added_definitions": [],
+   "removed_definitions": []
+  }
+ },
+ "added": [
+  "nl2sql/consultation/identity.py",
+  "scripts/check_install.py",
+  "scripts/check_skips.py",
+  "scripts/consultation_smoke.py"
+ ],
+ "removed": [],
+ "violations": [],
+ "summary": {
+  "identical_files": 120,
+  "changed_files": 7,
+  "added_files": 4,
+  "removed_files": 0
+ }
+}

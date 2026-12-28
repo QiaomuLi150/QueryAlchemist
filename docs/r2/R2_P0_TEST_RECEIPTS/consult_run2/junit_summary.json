@@ -1,0 +1,171 @@
+{
+ "collected_testcases": 190,
+ "totals": {
+  "passed": 181,
+  "skipped": 8,
+  "xfailed": 1
+ },
+ "test_time_s_sum": 85.6,
+ "skip_reasons": [
+  {
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "count": 8,
+   "tests": [
+    "tests.test_knowledge_pack::test_the_construction_never_read_the_reserved_splits",
+    "tests.test_knowledge_verification::test_a_correct_reference_statement_is_accepted_with_evidence",
+    "tests.test_knowledge_verification::test_a_wrong_operator_is_rejected_at_a_stored_value_even_if_the_original_threshold_hides_it",
+    "tests.test_knowledge_verification::test_a_statement_that_counts_the_wrong_thing_is_rejected_on_every_condition",
+    "tests.test_knowledge_verification::test_a_statement_equal_on_the_original_data_but_not_on_a_perturbed_copy_is_rejected",
+    "tests.test_knowledge_verification::test_a_question_no_oracle_parses_is_not_verified",
+    "tests.test_retrieval_stage1::test_evaluation_assets_are_verified_by_hash_when_present",
+    "tests.test_retrieval_stage1::test_question_bank_diagnostic_smoke"
+   ]
+  }
+ ],
+ "xfailed": [
+  {
+   "id": "tests.test_retrieval_stage1::test_known_miss_payment_amounts_by_lender_bm25f",
+   "reason": "known limitation recorded in the Stage 1 report: with the recovered BM25F the phrase 'payment amounts' ranks credit_tradelines and credit_applications above payment_transactions (the shared word 'payment' has a low weight across the payments schema); the plain BM25 of the adaptive context finds it, "
+  }
+ ],
+ "failures_and_errors": [],
+ "consultation_specific_files": {
+  "files": 17,
+  "present_in_run": [
+   "test_consultation_app",
+   "test_consultation_a",
+   "test_consultation_b",
+   "test_consultation_c",
+   "test_consultation_audit",
+   "test_knowledge_controller",
+   "test_knowledge_pack",
+   "test_knowledge_reuse",
+   "test_knowledge_sql_lineage",
+   "test_knowledge_template_eligibility",
+   "test_knowledge_verification",
+   "test_release_correction_context",
+   "test_release_correction_projection",
+   "test_release_correction_references",
+   "test_release_correction_retrieval",
+   "test_release_correction_timeout",
+   "test_retrieval_stage1"
+  ],
+  "totals": {
+   "passed": 181,
+   "skipped": 8,
+   "xfailed": 1
+  },
+  "per_file": {
+   "test_consultation_app": {
+    "passed": 2
+   },
+   "test_consultation_a": {
+    "passed": 13
+   },
+   "test_consultation_b": {
+    "passed": 14
+   },
+   "test_consultation_c": {
+    "passed": 13
+   },
+   "test_consultation_audit": {
+    "passed": 3
+   },
+   "test_knowledge_controller": {
+    "passed": 19
+   },
+   "test_knowledge_pack": {
+    "passed": 15,
+    "skipped": 1
+   },
+   "test_knowledge_reuse": {
+    "passed": 14
+   },
+   "test_knowledge_sql_lineage": {
+    "passed": 15
+   },
+   "test_knowledge_template_eligibility": {
+    "passed": 2
+   },
+   "test_knowledge_verification": {
+    "skipped": 5
+   },
+   "test_release_correction_context": {
+    "passed": 5
+   },
+   "test_release_correction_projection": {
+    "passed": 13
+   },
+   "test_release_correction_references": {
+    "passed": 8
+   },
+   "test_release_correction_retrieval": {
+    "passed": 6
+   },
+   "test_release_correction_timeout": {
+    "passed": 3
+   },
+   "test_retrieval_stage1": {
+    "passed": 36,
+    "skipped": 2,
+    "xfailed": 1
+   }
+  }
+ },
+ "per_file_all": {
+  "test_consultation_a": {
+   "passed": 13
+  },
+  "test_consultation_app": {
+   "passed": 2
+  },
+  "test_consultation_audit": {
+   "passed": 3
+  },
+  "test_consultation_b": {
+   "passed": 14
+  },
+  "test_consultation_c": {
+   "passed": 13
+  },
+  "test_knowledge_controller": {
+   "passed": 19
+  },
+  "test_knowledge_pack": {
+   "passed": 15,
+   "skipped": 1
+  },
+  "test_knowledge_reuse": {
+   "passed": 14
+  },
+  "test_knowledge_sql_lineage": {
+   "passed": 15
+  },
+  "test_knowledge_template_eligibility": {
+   "passed": 2
+  },
+  "test_knowledge_verification": {
+   "skipped": 5
+  },
+  "test_release_correction_context": {
+   "passed": 5
+  },
+  "test_release_correction_projection": {
+   "passed": 13
+  },
+  "test_release_correction_references": {
+   "passed": 8
+  },
+  "test_release_correction_retrieval": {
+   "passed": 6
+  },
+  "test_release_correction_timeout": {
+   "passed": 3
+  },
+  "test_retrieval_stage1": {
+   "passed": 36,
+   "skipped": 2,
+   "xfailed": 1
+  }
+ }
+}

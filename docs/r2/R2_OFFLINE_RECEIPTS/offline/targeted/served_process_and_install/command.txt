@@ -1,0 +1,1 @@
+<QUAL>/cand/.venv/bin/python -m pytest tests/test_r2_p1_release_engineering.py -q -rs -p no:cacheprovider --junitxml=<QUAL>/receipts/offline/targeted/p1.xml

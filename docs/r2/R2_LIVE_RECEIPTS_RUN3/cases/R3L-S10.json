@@ -1,0 +1,71 @@
+{
+ "id": "R3L-S10",
+ "scenario": "R3L-extraction",
+ "kind": "extraction",
+ "eligible": true,
+ "turns": [
+  {
+   "say_sha256": "2187ca59ffb06637",
+   "say_chars": 156,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 42.9,
+   "reply_sha256": "072e9bc421fe04d7",
+   "reply_chars": 1581
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "delivered_correct",
+ "tiers": {
+  "strict": true,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "rows": 50,
+ "reference_rows": 50,
+ "columns": [
+  "mortgage_schedule_id",
+  "scheduled_principal",
+  "scheduled_interest"
+ ],
+ "export": {
+  "ok": true,
+  "problems": [],
+  "csv": {
+   "header": [
+    "mortgage_schedule_id",
+    "scheduled_principal",
+    "scheduled_interest"
+   ],
+   "header_unique": true,
+   "non_empty": true,
+   "rectangular": true,
+   "rows": 50
+  }
+ },
+ "provenance_problems": [],
+ "wire_attempts": 2,
+ "seconds": 43.2,
+ "tokens": {
+  "prompt": 5718,
+  "completion": 565
+ }
+}

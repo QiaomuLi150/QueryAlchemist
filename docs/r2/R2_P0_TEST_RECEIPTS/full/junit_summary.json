@@ -1,0 +1,431 @@
+{
+ "collected_testcases": 2190,
+ "totals": {
+  "passed": 2178,
+  "skipped": 11,
+  "xfailed": 1
+ },
+ "test_time_s_sum": 995.0,
+ "skip_reasons": [
+  {
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "count": 8,
+   "tests": [
+    "tests.test_knowledge_pack::test_the_construction_never_read_the_reserved_splits",
+    "tests.test_knowledge_verification::test_a_correct_reference_statement_is_accepted_with_evidence",
+    "tests.test_knowledge_verification::test_a_wrong_operator_is_rejected_at_a_stored_value_even_if_the_original_threshold_hides_it",
+    "tests.test_knowledge_verification::test_a_statement_that_counts_the_wrong_thing_is_rejected_on_every_condition",
+    "tests.test_knowledge_verification::test_a_statement_equal_on_the_original_data_but_not_on_a_perturbed_copy_is_rejected",
+    "tests.test_knowledge_verification::test_a_question_no_oracle_parses_is_not_verified",
+    "tests.test_retrieval_stage1::test_evaluation_assets_are_verified_by_hash_when_present",
+    "tests.test_retrieval_stage1::test_question_bank_diagnostic_smoke"
+   ]
+  },
+  {
+   "reason": "eval/e2e30/bundle.json is intentionally absent from the clean-source distribution (restricted fixture); see release/EXCLUSIONS.md",
+   "count": 2,
+   "tests": [
+    "tests.test_diag_live::test_packet_is_deterministic_and_bounded",
+    "tests.test_diag_live::test_run_against_stub_endpoint"
+   ]
+  },
+  {
+   "reason": "acceptance catalog generator not available",
+   "count": 1,
+   "tests": [
+    "tests.test_v121_corrections::test_real_20_table_catalog_has_no_calendar_time_and_the_capability_gate_fires"
+   ]
+  }
+ ],
+ "xfailed": [
+  {
+   "id": "tests.test_retrieval_stage1::test_known_miss_payment_amounts_by_lender_bm25f",
+   "reason": "known limitation recorded in the Stage 1 report: with the recovered BM25F the phrase 'payment amounts' ranks credit_tradelines and credit_applications above payment_transactions (the shared word 'payment' has a low weight across the payments schema); the plain BM25 of the adaptive context finds it, "
+  }
+ ],
+ "failures_and_errors": [],
+ "consultation_specific_files": {
+  "files": 17,
+  "present_in_run": [
+   "test_consultation_app",
+   "test_consultation_a",
+   "test_consultation_b",
+   "test_consultation_c",
+   "test_consultation_audit",
+   "test_knowledge_controller",
+   "test_knowledge_pack",
+   "test_knowledge_reuse",
+   "test_knowledge_sql_lineage",
+   "test_knowledge_template_eligibility",
+   "test_knowledge_verification",
+   "test_release_correction_context",
+   "test_release_correction_projection",
+   "test_release_correction_references",
+   "test_release_correction_retrieval",
+   "test_release_correction_timeout",
+   "test_retrieval_stage1"
+  ],
+  "totals": {
+   "passed": 181,
+   "skipped": 8,
+   "xfailed": 1
+  },
+  "per_file": {
+   "test_consultation_app": {
+    "passed": 2
+   },
+   "test_consultation_a": {
+    "passed": 13
+   },
+   "test_consultation_b": {
+    "passed": 14
+   },
+   "test_consultation_c": {
+    "passed": 13
+   },
+   "test_consultation_audit": {
+    "passed": 3
+   },
+   "test_knowledge_controller": {
+    "passed": 19
+   },
+   "test_knowledge_pack": {
+    "passed": 15,
+    "skipped": 1
+   },
+   "test_knowledge_reuse": {
+    "passed": 14
+   },
+   "test_knowledge_sql_lineage": {
+    "passed": 15
+   },
+   "test_knowledge_template_eligibility": {
+    "passed": 2
+   },
+   "test_knowledge_verification": {
+    "skipped": 5
+   },
+   "test_release_correction_context": {
+    "passed": 5
+   },
+   "test_release_correction_projection": {
+    "passed": 13
+   },
+   "test_release_correction_references": {
+    "passed": 8
+   },
+   "test_release_correction_retrieval": {
+    "passed": 6
+   },
+   "test_release_correction_timeout": {
+    "passed": 3
+   },
+   "test_retrieval_stage1": {
+    "passed": 36,
+    "skipped": 2,
+    "xfailed": 1
+   }
+  }
+ },
+ "per_file_all": {
+  "test_consultation_a": {
+   "passed": 13
+  },
+  "test_consultation_app": {
+   "passed": 2
+  },
+  "test_consultation_audit": {
+   "passed": 3
+  },
+  "test_consultation_b": {
+   "passed": 14
+  },
+  "test_consultation_c": {
+   "passed": 13
+  },
+  "test_diag_arms": {
+   "passed": 13
+  },
+  "test_diag_d4": {
+   "passed": 20
+  },
+  "test_diag_d6": {
+   "passed": 14
+  },
+  "test_diag_d7": {
+   "passed": 4
+  },
+  "test_diag_live": {
+   "skipped": 2,
+   "passed": 2
+  },
+  "test_generator_harness": {
+   "passed": 5
+  },
+  "test_knowledge_controller": {
+   "passed": 19
+  },
+  "test_knowledge_pack": {
+   "passed": 15,
+   "skipped": 1
+  },
+  "test_knowledge_reuse": {
+   "passed": 14
+  },
+  "test_knowledge_sql_lineage": {
+   "passed": 15
+  },
+  "test_knowledge_template_eligibility": {
+   "passed": 2
+  },
+  "test_knowledge_verification": {
+   "skipped": 5
+  },
+  "test_llm_retry": {
+   "passed": 13
+  },
+  "test_m20_adaptive": {
+   "passed": 27
+  },
+  "test_m20_context": {
+   "passed": 23
+  },
+  "test_m20_registry": {
+   "passed": 7
+  },
+  "test_m20_verify": {
+   "passed": 54
+  },
+  "test_m20_verify_v2": {
+   "passed": 25
+  },
+  "test_m21_context_arms": {
+   "passed": 10
+  },
+  "test_m21_intent": {
+   "passed": 12
+  },
+  "test_m21_registry": {
+   "passed": 4
+  },
+  "test_m21_repair_arms": {
+   "passed": 69
+  },
+  "test_m22": {
+   "passed": 136
+  },
+  "test_m22_4": {
+   "passed": 36
+  },
+  "test_m22_4r1": {
+   "passed": 27
+  },
+  "test_m22_4r2": {
+   "passed": 20
+  },
+  "test_m22_app": {
+   "passed": 3
+  },
+  "test_m22_authorization": {
+   "passed": 26
+  },
+  "test_m22_certification": {
+   "passed": 23
+  },
+  "test_m22_closeout": {
+   "passed": 16
+  },
+  "test_m22_discovery": {
+   "passed": 8
+  },
+  "test_m22_evaluator": {
+   "passed": 11
+  },
+  "test_m22_export": {
+   "passed": 15
+  },
+  "test_m22_facts": {
+   "passed": 16
+  },
+  "test_m22_grounding": {
+   "passed": 54
+  },
+  "test_m22_identity": {
+   "passed": 11
+  },
+  "test_m22_lifecycle": {
+   "passed": 1
+  },
+  "test_m22_live_driver": {
+   "passed": 7
+  },
+  "test_m22_measures": {
+   "passed": 45
+  },
+  "test_m22_methodology": {
+   "passed": 25
+  },
+  "test_m22_profile_labels": {
+   "passed": 6
+  },
+  "test_m22_projection": {
+   "passed": 35
+  },
+  "test_m22_publication": {
+   "passed": 24
+  },
+  "test_m22_questions": {
+   "passed": 15
+  },
+  "test_m22_registry": {
+   "passed": 24
+  },
+  "test_m22_requirements": {
+   "passed": 49
+  },
+  "test_m22_restore": {
+   "passed": 20
+  },
+  "test_m22_restricted": {
+   "passed": 98
+  },
+  "test_m22_sandbox": {
+   "passed": 66
+  },
+  "test_m22_views": {
+   "passed": 38
+  },
+  "test_m22_windows": {
+   "passed": 73
+  },
+  "test_m23": {
+   "passed": 26
+  },
+  "test_m23r1": {
+   "passed": 46
+  },
+  "test_m23r2": {
+   "passed": 57
+  },
+  "test_m23r3": {
+   "passed": 48
+  },
+  "test_m24_checking": {
+   "passed": 23
+  },
+  "test_m24_context": {
+   "passed": 14
+  },
+  "test_m24_planning": {
+   "passed": 13
+  },
+  "test_m24_workflow": {
+   "passed": 12
+  },
+  "test_m24q": {
+   "passed": 21
+  },
+  "test_m24q_r1": {
+   "passed": 13
+  },
+  "test_m25": {
+   "passed": 93
+  },
+  "test_m26f": {
+   "passed": 86
+  },
+  "test_operator_guard": {
+   "passed": 14
+  },
+  "test_prompt_injection": {
+   "passed": 7
+  },
+  "test_provenance": {
+   "passed": 5
+  },
+  "test_public_tools": {
+   "passed": 2
+  },
+  "test_qa_app": {
+   "passed": 6
+  },
+  "test_qa_concurrency": {
+   "passed": 9
+  },
+  "test_qa_probe_policy": {
+   "passed": 8
+  },
+  "test_qa_profiling": {
+   "passed": 4
+  },
+  "test_qa_session": {
+   "passed": 34
+  },
+  "test_recovery_identifiers": {
+   "passed": 2
+  },
+  "test_release_correction_context": {
+   "passed": 5
+  },
+  "test_release_correction_projection": {
+   "passed": 13
+  },
+  "test_release_correction_references": {
+   "passed": 8
+  },
+  "test_release_correction_retrieval": {
+   "passed": 6
+  },
+  "test_release_correction_timeout": {
+   "passed": 3
+  },
+  "test_release_scenarios": {
+   "passed": 4
+  },
+  "test_retrieval_stage1": {
+   "passed": 36,
+   "skipped": 2,
+   "xfailed": 1
+  },
+  "test_stage3a_controls": {
+   "passed": 7
+  },
+  "test_stage3a_harness": {
+   "passed": 5
+  },
+  "test_stage3a_review_closure": {
+   "passed": 33
+  },
+  "test_stage3a_robustness": {
+   "passed": 4
+  },
+  "test_stage3a_seed_tool": {
+   "passed": 3
+  },
+  "test_stage3a_sqlcheck": {
+   "passed": 14
+  },
+  "test_trace": {
+   "passed": 12
+  },
+  "test_v11_budget": {
+   "passed": 9
+  },
+  "test_v11_caches": {
+   "passed": 8
+  },
+  "test_v11_deadlines": {
+   "passed": 8
+  },
+  "test_v11_final": {
+   "passed": 16
+  },
+  "test_v121_corrections": {
+   "passed": 45,
+   "skipped": 1
+  },
+  "test_v12_governance": {
+   "passed": 56
+  }
+ }
+}

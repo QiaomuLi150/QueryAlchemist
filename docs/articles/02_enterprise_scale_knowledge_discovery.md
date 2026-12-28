@@ -1,4 +1,4 @@
-<sub>QUERYALCHEMIST ENGINEERING SERIES · PART 2 OF 4</sub>
+<sub>QUERYALCHEMIST ENGINEERING SERIES · PART 2 OF 5</sub>
 
 # Enterprise-Scale Knowledge Discovery: Schema Retrieval, Relationship Grounding and Context Budgets
 
@@ -23,7 +23,9 @@
 
 The original database has 100 tables in ten consumer-credit domains, with 950 columns and 140 declared foreign keys. Rendered with introductions, column descriptions and keys, the whole catalogue is 26,660 tokens [R-05]. The served model's window is 16,384 tokens, and after reserving 3,000 for the reply a request may carry 13,384. The earlier version of this project defaulted to the full schema because its target was seven tables; on this database that option does not exist.
 
-Three requirements follow:
+## Requirements
+
+Three requirements follow from those numbers:
 - **Retrieval must find what a vague objective needs.** Analysts do not name tables.
 - **Joins must be real.** Similar column names are not relationships.
 - **The system must know when it has not found enough**, and do something bounded about it.
@@ -135,4 +137,4 @@ python -m pytest tests/test_retrieval_stage1.py tests/test_knowledge_controller.
 
 ---
 
-**Series:** [Part 1, Inside QueryAlchemist](01_inside_queryalchemist.md) · [Part 3, Institutional experience and trusted reuse](03_institutional_experience_and_trusted_reuse.md) · [Part 4, Governed analytical execution](04_governed_analytical_execution.md)
+**Series:** [Part 1, Inside QueryAlchemist](01_inside_queryalchemist.md) · [Part 3, Institutional experience and trusted reuse](03_institutional_experience_and_trusted_reuse.md) · [Part 4, Governed analytical execution](04_governed_analytical_execution.md) · [Part 5, Evaluating architectural complexity](05_evaluating_architectural_complexity.md)

@@ -1,0 +1,76 @@
+........................................................................ [  3%]
+................................................s..s.................... [  6%]
+............s......................................sssss................ [  9%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+...............s.............x.................s........................ [ 91%]
+........................................................................ [ 94%]
+...........................s............................................ [ 97%]
+......................................................                   [100%]
+============================= slowest 30 durations =============================
+24.45s setup    tests/test_knowledge_template_eligibility.py::test_all_66_original_templates_are_eligible_and_correct
+13.08s call     tests/test_m22_lifecycle.py::test_the_whole_consultation_from_open_request_to_restored_dataset
+12.98s call     tests/test_m22_live_driver.py::test_conversation_a_runs_end_to_end_and_records_everything
+6.57s call     tests/test_r2_p1_release_engineering.py::test_the_served_application_renders_verified_content_in_two_concurrent_sessions_and_stops_clean
+6.50s teardown tests/test_m20_verify_v2.py::test_order_keys_resolve_aliases_and_budget_counts_queries
+5.74s call     tests/test_m22_registry.py::test_every_delivery_comes_back_exactly_by_both_routes_in_either_order[oldest first-different plans]
+5.62s call     tests/test_m22_registry.py::test_every_delivery_comes_back_exactly_by_both_routes_in_either_order[newest first-different plans]
+5.33s call     tests/test_r2_p1_release_engineering.py::test_the_install_check_passes_here
+3.84s call     tests/test_m22_registry.py::test_every_delivery_comes_back_exactly_by_both_routes_in_either_order[oldest first-a plan delivered again after another one]
+3.83s call     tests/test_r2_p1_release_engineering.py::test_a_long_temporary_directory_fails_the_smoke_although_health_answers_ok
+3.70s call     tests/test_m22_registry.py::test_every_delivery_comes_back_exactly_by_both_routes_in_either_order[newest first-a plan delivered again after another one]
+3.35s call     tests/test_m22_authorization.py::test_a_dataset_repair_found_after_approval_withholds_the_result_and_needs_its_own_approval
+3.21s call     tests/test_r2_p3_scripted_qualification.py::test_a_late_reply_after_the_turn_deadline_is_rejected_and_the_session_recovers
+3.16s call     tests/test_consultation_c.py::test_near_misses_are_rejected_not_reused
+3.06s call     tests/test_m22_registry.py::test_rebuilding_an_unavailable_delivery_needs_a_fresh_approval
+3.03s call     tests/test_m22_sandbox.py::test_cartesian_products_are_stopped[SELECT a.i FROM dataset a, dataset b, dataset c ORDER BY a.i + b.i + c.i LIMIT 1]
+3.03s call     tests/test_m22_sandbox.py::test_cartesian_products_are_stopped[SELECT COUNT(*) FROM dataset a CROSS JOIN dataset b CROSS JOIN dataset c WHERE a.i + b.i + c.i < 0]
+3.03s call     tests/test_m22_sandbox.py::test_cartesian_products_are_stopped[SELECT COUNT(*) FROM dataset a, dataset b, dataset c]
+2.96s call     tests/test_m22_sandbox.py::test_expensive_expressions_are_bounded[SELECT length(group_concat(a.s || b.s)) FROM dataset a, dataset b]
+2.85s call     tests/test_m22_restore.py::test_previous_is_relative_to_the_dataset_being_looked_at
+2.84s teardown tests/test_m20_verify.py::test_c2_prompt_and_schema_make_no_call
+2.83s call     tests/test_m22_registry.py::test_every_delivery_comes_back_exactly_by_both_routes_in_either_order[oldest first-same plan, same SQL, rows changed between]
+2.68s call     tests/test_m22_registry.py::test_every_delivery_comes_back_exactly_by_both_routes_in_either_order[newest first-same plan, different SQL]
+2.66s call     tests/test_m22_registry.py::test_every_delivery_comes_back_exactly_by_both_routes_in_either_order[newest first-same plan, same SQL, rows unchanged]
+2.62s call     tests/test_m22_sandbox.py::test_expensive_expressions_are_bounded[SELECT median(a.i + b.i) FROM dataset a, dataset b]
+2.61s call     tests/test_m22_registry.py::test_every_delivery_comes_back_exactly_by_both_routes_in_either_order[newest first-same plan, same SQL, rows changed between]
+2.59s call     tests/test_m22_4r1.py::test_a_linking_parent_is_read_only_where_it_links_an_eligible_child
+2.59s call     tests/test_m22_live_driver.py::test_a_source_question_waiting_for_approval_is_approved_and_recorded
+2.58s call     tests/test_m22_restore.py::test_after_a_restart_the_register_survives_but_the_rows_do_not_and_rebuilding_needs_a_fresh_approval
+2.58s call     tests/test_m22_registry.py::test_every_delivery_comes_back_exactly_by_both_routes_in_either_order[oldest first-same plan, different SQL]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_diag_live.py:22: eval/e2e30/bundle.json is intentionally absent from the clean-source distribution (restricted fixture); see release/EXCLUSIONS.md
+SKIPPED [1] tests/test_diag_live.py:47: eval/e2e30/bundle.json is intentionally absent from the clean-source distribution (restricted fixture); see release/EXCLUSIONS.md
+SKIPPED [1] tests/test_knowledge_pack.py:126: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:45: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:53: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:61: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:68: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:75: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_retrieval_stage1.py:101: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_retrieval_stage1.py:439: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_v121_corrections.py:78: acceptance catalog generator not available
+2274 passed, 11 skipped, 1 xfailed in 1012.70s (0:16:52)

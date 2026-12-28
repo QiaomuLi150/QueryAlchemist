@@ -1,0 +1,24 @@
+Command terminated by signal 15
+	Command being timed: "<QUAL>/cand/.venv/bin/python -m pytest tests/test_knowledge_reuse.py tests/test_m22_authorization.py tests/test_qa_session.py tests/test_qa_probe_policy.py tests/test_prompt_injection.py tests/test_consultation_audit.py tests/test_consultation_c.py tests/test_release_correction_references.py tests/test_release_correction_timeout.py tests/test_v11_deadlines.py tests/test_r2_p2_operational.py -q -rs -p no:cacheprovider --junitxml=<QUAL>/receipts/offline/targeted/safety.xml"
+	User time (seconds): 16.71
+	System time (seconds): 1.98
+	Percent of CPU this job got: 44%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:41.94
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 202876
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 8
+	Minor (reclaiming a frame) page faults: 142967
+	Voluntary context switches: 17012
+	Involuntary context switches: 1745
+	Swaps: 0
+	File system inputs: 1552
+	File system outputs: 156040
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

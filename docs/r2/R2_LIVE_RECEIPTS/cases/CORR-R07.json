@@ -1,0 +1,76 @@
+{
+ "id": "CORR-R07",
+ "scenario": "CORR-01",
+ "kind": "corr_regression",
+ "eligible": false,
+ "turns": [
+  {
+   "say_sha256": "99f486514495f592",
+   "say_chars": 103,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 27.8,
+   "reply_sha256": "a69604f08967162d",
+   "reply_chars": 1478
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "delivered_correct",
+ "tiers": {
+  "strict": true,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "rows": 100,
+ "reference_rows": 100,
+ "columns": [
+  "source_classification_id",
+  "source_category",
+  "documentation_level"
+ ],
+ "export": {
+  "ok": true,
+  "problems": [],
+  "csv": {
+   "header": [
+    "source_classification_id",
+    "source_category",
+    "documentation_level"
+   ],
+   "header_unique": true,
+   "non_empty": true,
+   "rectangular": true,
+   "rows": 100
+  }
+ },
+ "provenance_problems": [],
+ "spec_overlap": false,
+ "payload_columns_unique": true,
+ "delivered_columns_unique": true,
+ "repeated_key_column": false,
+ "corr_status": "regression_clean",
+ "wire_attempts": 2,
+ "seconds": 28.1,
+ "tokens": {
+  "prompt": 5553,
+  "completion": 348
+ }
+}

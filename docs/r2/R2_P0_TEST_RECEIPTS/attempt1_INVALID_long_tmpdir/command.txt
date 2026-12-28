@@ -1,0 +1,1 @@
+cd <P0>/subject && <SCRATCH>/p0_env/venv/bin/python -m pytest tests -q -rsxX -p no:cacheprovider --junitxml=<P0>/receipts/test/full/junit.xml --durations=30

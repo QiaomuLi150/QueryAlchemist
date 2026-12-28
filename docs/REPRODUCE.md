@@ -81,6 +81,9 @@ python site/build.py                                           # the article sit
 | Revision smoke, Streamlit smoke | `python evaluation/live/final_s4.py --out DIR`, `python evaluation/live/run_streamlit_final.py --out DIR` | a model |
 | Figures | `python evaluation/tools/make_final_figures.py` | matplotlib |
 | Evidence matrix | `python evaluation/tools/final_claims.py` | — |
+| Architecture diagrams (generate, check) | `python evaluation/tools/make_architecture_diagrams.py [--check]` | matplotlib >= 3.5, **not** in `requirements-dev.txt` (install it separately) |
+| Runtime dependency map (generate, check) | `python -I evaluation/tools/runtime_dependency_map.py [--check]` | — (static, imports nothing) |
+| Documentation links, claim ids, cited tests | `python evaluation/tools/check_docs.py` | — |
 
 Live results cannot be reproduced exactly: the server was shared and decoding was not deterministic across runs. The aggregate receipts are in `evaluation/receipts/final_milestone/`; message text and dataset content are not published.
 

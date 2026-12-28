@@ -1,0 +1,17 @@
+.venv/bin/python -m pytest tests/test_consultation_*.py tests/test_knowledge_*.py tests/test_release_correction_*.py tests/test_retrieval_stage1.py tests/test_corr01_output_contract.py tests/test_r2_p2_operational.py -q -rs --junitxml=<QUAL>/receipts/onboarding/test_fast_junit.xml
+........................................................................ [ 31%]
+s......................................sssss............................ [ 62%]
+............s.............x.................s........................... [ 94%]
+.............                                                            [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_knowledge_pack.py:126: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:45: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:53: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:61: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:68: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:75: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_retrieval_stage1.py:101: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_retrieval_stage1.py:439: QA_ORIGINAL_ASSETS_DIR not set
+220 passed, 8 skipped, 1 xfailed in 102.81s (0:01:42)
+.venv/bin/python scripts/check_skips.py <QUAL>/receipts/onboarding/test_fast_junit.xml
+skip guard: PASS_WITH_NOT_VERIFIED; 8 NOT_VERIFIED (restricted assets), 0 unexpected, 0 infrastructure, 0 failed, 0 mandatory file(s) below their minimum

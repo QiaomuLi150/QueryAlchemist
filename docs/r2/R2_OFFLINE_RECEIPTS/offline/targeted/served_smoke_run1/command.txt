@@ -1,0 +1,1 @@
+<QUAL>/cand/.venv/bin/python scripts/consultation_smoke.py --report <QUAL>/receipts/offline/targeted/served_smoke_run1.json

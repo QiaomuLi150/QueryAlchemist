@@ -1,0 +1,185 @@
+{
+ "schema_version": "r2-p5-freeze-manifest-1",
+ "date": "2026-12-28",
+ "status": "PREPARED; NOT AUTHORIZED; NO LIVE REQUEST HAS BEEN MADE",
+ "gates_before_execution": {
+  "reviewer_ready_for_p5": "pending (the independent reviewer is reviewing the exact candidate and this tooling)",
+  "owner_approval": "pending: the live endpoint, the inference window and the 150-wire-attempt ceiling, in words"
+ },
+ "candidate": {
+  "qualified_code_commit": "1e49111eaf4181dc58780effdc02964f4adab664",
+  "qualified_code_tree": "71a508d5db868bcb34688ef6d980fd40de297d7b",
+  "branch": "r2/offline-candidate",
+  "branch_tip_with_documents": "68511528f05527893584f966a31eba2b94942d0a",
+  "package_version": "2.0.1.dev0",
+  "runtime_code_sha256": "ca1dff408f4d4b9ed53dca96f07d414615095159e12fa116c8f242a486a36f05",
+  "runtime_hash_equal_on_tooling_branch": true,
+  "institutional_pack_sha256": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+  "v2_0_0_tag": {
+   "tag_object": "9e2e3780a55957876ef3c89569227d4f35b036db",
+   "commit": "ca4fb3bac25c3001281a0290181ba8701949cebb",
+   "unchanged": true
+  }
+ },
+ "tooling": {
+  "branch": "r2/p5-readiness-tooling",
+  "code_commit": "7ea6efee979ac75854dc2b68d751b6a1d43dff81",
+  "code_tree": "7904a8c3238310fe6318e473c1523ee7364d41e3",
+  "differs_from_candidate_code_commit_by": [
+   "evaluation/qualification/author_live_cases.py",
+   "evaluation/qualification/cases_live.json",
+   "evaluation/qualification/cases_live.sha256",
+   "evaluation/qualification/ledger_proxy.py",
+   "evaluation/qualification/live_runner.py",
+   "scripts/capture_live.py",
+   "tests/test_r2_ledger_proxy.py",
+   "tests/test_r2_live_runner.py"
+  ],
+  "ast_runtime_comparison": "nl2sql, app and scripts: 132 files AST-identical to 1e49111, 0 changed, 1 added (scripts/capture_live.py)",
+  "file_sha256": {
+   "evaluation/qualification/live_runner.py": "d233bdb6b39070daeafd898ecaa96723dcbfa50af5a46f115f5f4a45e9b49715",
+   "evaluation/qualification/ledger_proxy.py": "319f9157e17cac62f2cc80bda20612abea6e76b69240725b20a64852c4f1fa48",
+   "evaluation/qualification/oracles.py": "3bce8a94b5cb8325d1acbcd3717d8713104bb499e5df65eec1455e1f35b76ccb",
+   "evaluation/qualification/scripted_endpoint.py": "55e7b7fcccccd288cb8a198b08c554ab627b1a65d77c5eacd57872c79cb66eac",
+   "evaluation/qualification/manifest.py": "fb6c26e1be3085762e700e06b30bcd9d4fbb2b594b1fe627bc0ac38c41aadda1",
+   "evaluation/qualification/author_live_cases.py": "8eb0a2c8f64c568cfdf8467cd57dd5560d11907b31141be6947788dd311c9dd1",
+   "evaluation/qualification/cases_live.json": "15b6c9616ed1d7f279b597e0a9cf9a434d5da8d4008c84ec3d524a6343db646e",
+   "evaluation/qualification/cases_live.sha256": "e68628f5ac2f28a7117af0bd79adbf01d3064b4e2686ade2985b9a1a64c233d7",
+   "scripts/capture_live.py": "3f39c8d495ff11adfdea697a15558909dd3c61daee710a95c8498e540ffed54d",
+   "scripts/capture_demo.py": "77b6336807d321f141a0992e71fd58a0003ee36be3f41d65cb14d147c247ca8d",
+   "scripts/check_skips.py": "e98339541790820ce7c01795b20787cd7ce0b840f7249d56800294dd5b55e423",
+   "scripts/consultation_smoke.py": "873a567ec50cedb39cc94051128731ddd1e07cc9f5d5f604e0332aeea3b3c39d",
+   "tests/skip_allowlist.json": "2be82ce480025668c5cf84a58a6be68e1be3a3a248569e0a71a83aa34f31b39d",
+   "tests/test_r2_live_runner.py": "009323be98b268ee517e64baf1bbeab32a05d4e4022f99f43c950d6840ab4d60",
+   "tests/test_r2_ledger_proxy.py": "ed9344605e1767b985eb1ef1642862f22c7f99dd1be5cac3d44c888595bd253a"
+  },
+  "note": "the live run must be made from a checkout of this tooling commit; provenance will then record this commit as runtime_commit, and runtime_code_sha256 (the stronger identity) equals the candidate's",
+  "delta_fix": {
+   "reviewed_code_commit": "e5efd3888b655dd3f9bc08c6718f8409d20542d",
+   "findings": [
+    "LP-01",
+    "LP-02",
+    "LP-03",
+    "LP-06",
+    "B-4",
+    "B-5"
+   ],
+   "case_file_and_protected_paths_unchanged": true,
+   "ceiling_refusal_status": 403
+  }
+ },
+ "case_file": {
+  "id": "R2-LIVE-CASES-1",
+  "sha256": "15b6c9616ed1d7f279b597e0a9cf9a434d5da8d4008c84ec3d524a6343db646e",
+  "cases": 42,
+  "by_kind": {
+   "extraction": 6,
+   "reuse_hit": 5,
+   "reuse_negative": 3,
+   "revision": 2,
+   "clarification": 2,
+   "profile": 2,
+   "authorization": 2,
+   "corr_overlap": 12,
+   "corr_regression": 8
+  },
+  "run_order": [
+   "Q02-1",
+   "Q02-2",
+   "Q02-3",
+   "Q03-1",
+   "Q03-2",
+   "Q03-3",
+   "Q06-hit-1",
+   "Q06-hit-2",
+   "Q06-hit-3",
+   "Q06-hit-4",
+   "Q06-hit-5",
+   "Q06-neg-1",
+   "Q06-neg-2",
+   "Q06-neg-3",
+   "Q07-1",
+   "Q07-2",
+   "Q04-1",
+   "Q04-2",
+   "Q05-1",
+   "Q05-2",
+   "Q08-1",
+   "Q08-2",
+   "CORR-O01",
+   "CORR-O02",
+   "CORR-O03",
+   "CORR-O04",
+   "CORR-O05",
+   "CORR-O06",
+   "CORR-O07",
+   "CORR-O08",
+   "CORR-O09",
+   "CORR-O10",
+   "CORR-O11",
+   "CORR-O12",
+   "CORR-R01",
+   "CORR-R02",
+   "CORR-R03",
+   "CORR-R04",
+   "CORR-R05",
+   "CORR-R06",
+   "CORR-R07",
+   "CORR-R08"
+  ],
+  "eligible": [
+   "Q02-1",
+   "Q02-2",
+   "Q02-3",
+   "Q03-1",
+   "Q03-2",
+   "Q03-3"
+  ],
+  "candidate_named": "1e49111eaf4181dc58780effdc02964f4adab664"
+ },
+ "scoring": {
+  "oracles": "evaluation/qualification/oracles.py",
+  "tiers": [
+   "strict",
+   "relaxed_computational",
+   "computational_counting_repeated_columns_as_failure"
+  ],
+  "floor": "at least 5 of the 6 eligible cases relaxed-computationally correct",
+  "corr01": "at least 8 confirmed overlap probes among CORR-O01..O12 (run in order, stop at 8 confirmed), zero recurrence, 8 clean regression cases",
+  "gates": "live_runner.evaluate"
+ },
+ "ledger": {
+  "proxy": "evaluation/qualification/ledger_proxy.py",
+  "ceiling_wire_attempts": 150,
+  "client_retries": "disabled (LLMChat retries=0)",
+  "infra_rerun": "only with --allow-infra-rerun, labelled and counted"
+ },
+ "endpoint_observation": {
+  "observed_at": "2026-12-28T01:51Z",
+  "url": "http://127.0.0.1:8011/v1",
+  "models_route": "answered HTTP 200 without a credential; no chat or completion request was made",
+  "served_model_name": "edumas-qwen38-bf16",
+  "weights": "Qwen/Qwen3.8-27B snapshot 37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "dtype": "bfloat16",
+  "max_model_len": 16384,
+  "server": "vLLM serve, tensor parallel 1, gpu-memory-utilization 0.75, max-num-seqs 4, max-num-batched-tokens 4096, prefix caching, eager mode, reasoning parser qwen3, default chat-template kwargs enable_thinking=false, image input enabled (4 per prompt)",
+  "up_for": "about 3 days 7 hours",
+  "shared_with": "EduMAS and others (not ours to stop, restart or reconfigure)",
+  "matches_previous_campaigns": "same model family, precision and 16,384-token window as the earlier campaigns; the exact snapshot of the earlier runs is not recorded in the repository evidence, so identity is matched on family, precision and window; the server has been up since about 2026-12-24 or 25, which is consistent with the restart that enabled image input on the owner's request",
+  "authorization_arrangement": "unauthenticated on the models route; whether the chat route needs a key is unverified (it would need an inference request); the plan sets NL2SQL_LLM_API_KEY only if the owner says a key is required"
+ },
+ "resources_observed": {
+  "gpus": "8 GPUs: 6 at 81 to 100 percent utilisation, 2 at 0; memory used 34 to 73 GB of 80 GB; the serving GPU of port 8011 was not identified",
+  "host_load_average": "49.7 / 38.6 / 36.2 (256 logical CPUs)",
+  "tmp_disk_free": "301 GB",
+  "memory_available_gib": 1370,
+  "action_taken": "none; nothing was started, stopped or reconfigured; latencies will be taken on a loaded shared endpoint and are not a performance claim"
+ },
+ "sealed_artifacts": "no sealed evaluation folder was opened; the evaluator, the receipts and the supplementary study are untouched",
+ "r1": {
+  "corrected_candidate": "5228cfa5dad887d1746a988f7e54b60928f0cc1c",
+  "independent_final_acceptance": "PASS (R1-V2, all 8 findings and OG-26 closed)",
+  "in_candidate": true,
+  "final_release_assembly": "the candidate already contains it as an ancestor; the release assembly adopts the candidate branch, not a separate merge"
+ }
+}

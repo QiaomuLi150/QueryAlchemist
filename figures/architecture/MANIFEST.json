@@ -1,0 +1,23 @@
+{
+ "files": {
+  "arch_01_system_overview.pdf": "18364bb81b59b8955af0210be35c324d80a0b292bfc8ea4337a4e49804b5d827",
+  "arch_01_system_overview.png": "35e335abb104d651b1413166be5d2eb820c5bb0825922fbad39d4b40d14ea2dc",
+  "arch_01_system_overview.svg": "6aad0bb0c5885f2e3ed94b3029f7223c173769b753b703270658bb63437fd504",
+  "arch_02_online_sequence.pdf": "54a7a55c1d6142b46d7f9495d350db5c20a1076b93a2a460c030c3f212e174ae",
+  "arch_02_online_sequence.png": "ef3168797dee45ca0f574a677885368acb6c1e924ccd69fb918ef11c6cd0ef95",
+  "arch_02_online_sequence.svg": "0443c9e5e734e70ad4591c8a07460c91198c29583ea7f2f410374e7142d46011",
+  "arch_03_knowledge_construction.pdf": "35d1d75738d78763140ef951139192f32e518df3295562ebab3073f610dec4ae",
+  "arch_03_knowledge_construction.png": "56b1161eb6df612bf470be7bfcebe34b94dff60f0bdbad2abd60d28517d063ff",
+  "arch_03_knowledge_construction.svg": "aec9dbada648d4f3109dfdae3ee9ec94ea16fa058262d0213d0a88b0a2c1de33",
+  "arch_04_schema_retrieval_graph.pdf": "0ccb6f1c27b4fd06b296128cf6267198c40ec25bee7af06a296a3ab6628481f5",
+  "arch_04_schema_retrieval_graph.png": "04f7212a01503acf042487eefbb6a94383c785c3f1448647b1500acdb1f5be35",
+  "arch_04_schema_retrieval_graph.svg": "2e960241182620967087dc5f6af950f648f50d2ded49bffa988c615d4b03fa3d",
+  "arch_05_verified_reuse.pdf": "8f9d2787b24d1fd39181a6d38d9fad99a392e53167a3ee2eead66f34a57df4f7",
+  "arch_05_verified_reuse.png": "d11b2d3e0a678ec69cc2c919b075d135babcfc9745b22ac1923db9b594ffb46c",
+  "arch_05_verified_reuse.svg": "53598270279c5d21de848c78aa2105d453040d67898fb44c3a884f7e73a4bd2c",
+  "arch_06_versioned_state.pdf": "4a606e73e1e9254932149ce12f5354a18b2a4d88a6ef3f53089d57572d3b570b",
+  "arch_06_versioned_state.png": "c9911a6949abff8b14fb50d4c4f7f87e5414ca06cdd01cebe6908181b98fa538",
+  "arch_06_versioned_state.svg": "94830fc28f78cd222f49d0216c5d5aba2a96d6788d15576b8b0dc1d84e9b6bd2"
+ },
+ "font": "Nimbus Sans"
+}

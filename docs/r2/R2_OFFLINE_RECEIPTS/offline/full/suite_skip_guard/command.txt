@@ -1,0 +1,1 @@
+<QUAL>/cand/.venv/bin/python scripts/check_skips.py <QUAL>/receipts/offline/full/junit.xml --report <QUAL>/receipts/offline/full/skip_guard.json

@@ -1,0 +1,12 @@
+{"t": 1798421427.43, "pid": 3812577, "argv0": "consultation_smoke.py", "kind": "lookup", "host": "127.0.0.1", "port": 47963}
+{"t": 1798421427.433, "pid": 3812577, "argv0": "consultation_smoke.py", "kind": "connect", "family": "inet", "host": "127.0.0.1", "port": 47963}
+{"t": 1798421427.636, "pid": 3812577, "argv0": "consultation_smoke.py", "kind": "lookup", "host": "127.0.0.1", "port": 47963}
+{"t": 1798421427.638, "pid": 3812577, "argv0": "consultation_smoke.py", "kind": "connect", "family": "inet", "host": "127.0.0.1", "port": 47963}
+{"t": 1798421427.84, "pid": 3812577, "argv0": "consultation_smoke.py", "kind": "lookup", "host": "127.0.0.1", "port": 47963}
+{"t": 1798421427.842, "pid": 3812577, "argv0": "consultation_smoke.py", "kind": "connect", "family": "inet", "host": "127.0.0.1", "port": 47963}
+{"t": 1798421428.047, "pid": 3812577, "argv0": "consultation_smoke.py", "kind": "lookup", "host": "127.0.0.1", "port": 47963}
+{"t": 1798421428.049, "pid": 3812577, "argv0": "consultation_smoke.py", "kind": "connect", "family": "inet", "host": "127.0.0.1", "port": 47963}
+{"t": 1798421428.251, "pid": 3812577, "argv0": "consultation_smoke.py", "kind": "lookup", "host": "127.0.0.1", "port": 47963}
+{"t": 1798421428.253, "pid": 3812577, "argv0": "consultation_smoke.py", "kind": "connect", "family": "inet", "host": "127.0.0.1", "port": 47963}
+{"t": 1798421428.495, "pid": 3812577, "argv0": "consultation_smoke.py", "kind": "connect", "family": "inet", "host": "127.0.0.1", "port": 47963}
+{"t": 1798421428.497, "pid": 3812577, "argv0": "consultation_smoke.py", "kind": "connect", "family": "inet", "host": "127.0.0.1", "port": 47963}

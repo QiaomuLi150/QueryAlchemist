@@ -1,0 +1,33 @@
+{
+ "health": {
+  "status_and_body": [
+   200,
+   "ok"
+  ],
+  "seconds_from_launch": 0.534,
+  "server_exited_early": null
+ },
+ "stop": {
+  "signal": "SIGTERM",
+  "exit_code": 0,
+  "seconds": 0.664,
+  "had_to_kill": false
+ },
+ "after": {
+  "postgres_processes_of_this_run_still_alive": [],
+  "entries_in_run_tmp": [
+   "orig-db-c1305l3u",
+   "orig-db-drtdxkhy",
+   "orig-db-gnzi6t6m",
+   "orig-db-ohyl00n2",
+   "pytest-of-<user>"
+  ],
+  "entries_left_behind_by_this_run": {
+   "orig-db-c1305l3u": 37.5,
+   "orig-db-gnzi6t6m": 37.5
+  },
+  "orphans_terminated_by_this_script": [],
+  "clean_shutdown_of_processes": true,
+  "temporary_directories_left_behind": true
+ }
+}

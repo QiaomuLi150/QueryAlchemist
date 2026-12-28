@@ -1,0 +1,16 @@
+{
+ "processes_logged": 3,
+ "events": 199,
+ "unix_socket_connects": 0,
+ "inet_connects": 101,
+ "inet_connects_to_non_loopback_hosts": [],
+ "inet_connects_to_known_model_or_embedding_ports(8006,8011,8001,8002)": [],
+ "loopback_ports_contacted": 36,
+ "name_lookups": {
+  "127.0.0.1": 98
+ },
+ "interpreters": {
+  "consultation_smoke.py": 21,
+  "__main__.py": 178
+ }
+}

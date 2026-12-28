@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.423" timestamp="2026-12-27T23:09:49.581173+00:00" hostname="a100"><testcase classname="" name="tests.test_consultation_app" time="0.000"><error message="collection failure">ImportError while importing test module '<P0>/subject/tests/test_consultation_app.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_consultation_app.py:7: in &lt;module&gt;
+    from tests.consultation_support import need_pg
+tests/consultation_support.py:5: in &lt;module&gt;
+    import psycopg
+../receipts/tools/fakes_psycopg/psycopg/__init__.py:1: in &lt;module&gt;
+    raise ImportError('simulated: psycopg is not installed or its binary wheel failed to import (negative control)')
+E   ImportError: simulated: psycopg is not installed or its binary wheel failed to import (negative control)</error></testcase></testsuite></testsuites>

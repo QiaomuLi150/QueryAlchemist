@@ -1,0 +1,1 @@
+architecture diagrams: ok (6 diagrams, no text outside its box, invalidation table read from workspace.py)

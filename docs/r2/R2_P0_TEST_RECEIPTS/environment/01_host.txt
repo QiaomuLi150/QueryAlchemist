@@ -1,0 +1,29 @@
+== date
+2026-12-27T22:45:08Z
+== os
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+Linux 6.8.0-137-generic x86_64
+== cpu
+CPU(s):                                  256
+Model name:                              AMD EPYC 7742 64-Core Processor
+Thread(s) per core:                      2
+Socket(s):                               2
+CPU(s) scaling MHz:                      147%
+== mem
+               total        used        free      shared  buff/cache   available
+Mem:            2015         637          85         412        1718        1377
+== disk (p0 dir)
+<nfs-share>   45T   41T  2.1T  96% <share>
+== python (system)
+<other-project-venv>/bin/python3
+Python 3.12.3
+venv+ensurepip available
+== load
+ 22:45:08 up 136 days,  8:50, 85 users,  load average: 245.97, 174.52, 133.68
+== network: pypi reachable?
+HTTP/2 200 
+== env vars that could change behaviour
+(none set)

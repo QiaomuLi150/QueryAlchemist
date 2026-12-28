@@ -1,0 +1,533 @@
+{
+ "schema_version": "r2-p0-environment-manifest-1",
+ "purpose": "Everything needed to repeat the R2-P0 baseline, and what was observed. Paths are neutral placeholders: <P0> the run directory, <SCRATCH> the session scratch area, <HOME> the home directory.",
+ "baseline": {
+  "commit": "5fd97bbd222ba05d70118902711a68f305c59881",
+  "tree": "f1d465f303bcb25b63332450818d0ef4de2b726a",
+  "describe": "v2.0.0-13-g5fd97bb",
+  "obtained_by": "git clone https://github.com/QiaomuLi150/QueryAlchemist.git subject; git checkout --detach 5fd97bbd222ba05d70118902711a68f305c59881 (a public clone, as an external engineer would)",
+  "origin_main_at_clone_time": "5fd97bbd222ba05d70118902711a68f305c59881",
+  "qualified_runtime_check": {
+   "method": "content-addressed git tree hashes, compared across repositories because 8c01879 lives in the private development history and not in the public clone",
+   "identical_to_8c01879": [
+    "nl2sql",
+    "app",
+    "scripts",
+    "requirements.txt",
+    "requirements-dev.txt",
+    "pyproject.toml",
+    ".streamlit",
+    "nl2sql/knowledge/data"
+   ],
+   "differs_from_8c01879": [
+    "tests",
+    "Makefile",
+    ".github",
+    "requirements-optional.txt"
+   ],
+   "identical_to_v2_0_0_release_commit": [
+    "nl2sql",
+    "app",
+    "scripts",
+    "requirements.txt",
+    "pyproject.toml"
+   ]
+  },
+  "institutional_pack_sha256": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+  "result_transfers_to": {
+   "R1 reviewed candidate d9e5d56": "nl2sql, app, scripts, tests, .github, Makefile, requirements*.txt, pyproject.toml and .streamlit are tree-identical to the baseline",
+   "R1 corrected candidate 5228cfa": "the same ten paths are tree-identical to the baseline"
+  },
+  "subject_checkout_status_after_every_run": "clean (git status --short empty)"
+ },
+ "host": {
+  "os": "Ubuntu 24.04.4 LTS",
+  "kernel": "Linux 6.8.0-137-generic x86_64",
+  "cpu": "AMD EPYC 7742 64-Core Processor, 2 sockets, 2 threads per core, 256 logical CPUs",
+  "memory_gib_total": 2015,
+  "memory_note": "free -g total; a shared machine, so the application and the tests never see more than a small part",
+  "shared": true,
+  "load_average_1_5_15_min_at_start": [
+   245.97,
+   174.52,
+   133.68
+  ],
+  "load_average_note": "recorded once, at the start; not sampled during the runs",
+  "note": "a heavily loaded shared host: every duration below is slower and more variable than on dedicated hardware",
+  "filesystems": {
+   "virtualenv_and_temporary_directory": "local ext4",
+   "subject_checkout_and_receipts": "NFS (nfs4)"
+  },
+  "network_during_install": "PyPI reachable (HTTP/2 200)"
+ },
+ "python": {
+  "interpreter": "/usr/bin/python3.12",
+  "version": "3.12.3",
+  "venv": "a new directory outside every repository and every shared environment",
+  "venv_create_s": 3.36,
+  "pip": "24.0",
+  "isolation": {
+   "PYTHONNOUSERSITE": "1",
+   "PIP_REQUIRE_VIRTUALENV": "1",
+   "HOME": "an empty directory for the runs (no user-level Streamlit configuration is read)",
+   "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "note": "the default python3 on this machine's PATH belonged to an unrelated project's virtualenv; it was not used"
+ },
+ "installation": {
+  "command": "PIP_REQUIRE_VIRTUALENV=1 PYTHONNOUSERSITE=1 <venv>/bin/python -m pip install --no-input --cache-dir <fresh dir> -r requirements-dev.txt",
+  "requirements": [
+   "requirements.txt (10 exact pins)",
+   "requirements-dev.txt (includes requirements.txt; adds pytest 9.2.0 and ruff 0.17.6, 12 exact pins in all)"
+  ],
+  "cold_cache": true,
+  "wall_clock_s": 33.64,
+  "max_rss_kib": 236024,
+  "exit_code": 0,
+  "packages_installed_total": 56,
+  "pins_not_matched_exactly": [],
+  "pip_check": "No broken requirements found",
+  "venv_size_mb": 620,
+  "download_cache_size_mb": 158,
+  "not_installed_by_requirements_dev": [
+   "matplotlib",
+   "markdown-it-py",
+   "playwright"
+  ],
+  "frozen_versions_file": "R2_P0_TEST_RECEIPTS/environment/04_pip_freeze.txt"
+ },
+ "packages_frozen": [
+  "altair==6.4.0",
+  "annotated-types==0.8.0",
+  "anyio==4.16.0",
+  "attrs==26.1.0",
+  "certifi==2026.11.20",
+  "charset-normalizer==3.5.3",
+  "click==8.5.1",
+  "fasteners==0.20",
+  "h11==0.16.0",
+  "httpcore2==2.18.2",
+  "httpx2==2.18.2",
+  "idna==3.22",
+  "iniconfig==2.3.1",
+  "itsdangerous==2.2.0",
+  "Jinja2==3.1.6",
+  "jiter==0.21.0",
+  "jsonschema==4.26.0",
+  "jsonschema-specifications==2025.9.1",
+  "MarkupSafe==3.0.4",
+  "narwhals==2.31.0",
+  "numpy==2.5.5",
+  "openai==3.57.0",
+  "packaging==26.4",
+  "pandas==3.1.1",
+  "pgserver==0.1.4",
+  "pillow==13.0.0",
+  "platformdirs==4.16.0",
+  "pluggy==1.7.0",
+  "protobuf==7.37.1",
+  "psutil==7.2.2",
+  "psycopg==3.3.9",
+  "psycopg-binary==3.3.9",
+  "pyarrow==26.0.1",
+  "pydantic==2.14.4",
+  "pydantic_core==2.50.5",
+  "pydeck==0.9.4",
+  "Pygments==2.21.1",
+  "pytest==9.2.0",
+  "python-dateutil==4.0.0",
+  "python-multipart==0.0.37",
+  "referencing==0.37.0",
+  "requests==2.34.2",
+  "rpds-py==2026.12.2",
+  "ruff==0.17.6",
+  "sniffio==1.3.1",
+  "sqlglot==30.33.0",
+  "starlette==1.11.2",
+  "streamlit==1.67.0",
+  "truststore==0.10.5",
+  "typing-inspection==0.4.5",
+  "typing_extensions==4.16.0",
+  "tzdata==2026.6",
+  "urllib3==2.8.1",
+  "uvicorn==0.58.0",
+  "watchdog==7.1.1",
+  "websockets==17.4"
+ ],
+ "postgresql": {
+  "source": "bundled in the pgserver 0.1.4 wheel",
+  "version": "PostgreSQL 16.2",
+  "tools_present": [
+   "postgres",
+   "initdb",
+   "pg_ctl",
+   "psql"
+  ],
+  "QA_PG_BIN": "unset",
+  "system_postgresql_needed": false,
+  "mode": "a disposable server per process on a private Unix socket in the temporary directory; no TCP port; data loaded at every start"
+ },
+ "required_assets": {
+  "in_the_repository": [
+   "evaluation/original_assets/ (the 100-table fixture and its hashes; verified at every load)",
+   "nl2sql/knowledge/data/ (the pack, hash 15a41e58...)"
+  ],
+  "restricted_and_absent_by_design": [
+   "QA_ORIGINAL_ASSETS_DIR (the four evaluation files)",
+   "eval/e2e30/bundle.json",
+   "the acceptance-catalog generator"
+  ],
+  "effect": "11 tests skip (8 + 2 + 1), listed with reasons in the test receipts"
+ },
+ "environment_variables": {
+  "set_for_the_runs": [
+   "HOME",
+   "TMPDIR",
+   "PYTHONDONTWRITEBYTECODE",
+   "PYTHONNOUSERSITE",
+   "PYTHONPATH",
+   "NET_AUDIT_DIR (instrumentation only)"
+  ],
+  "unset_or_cleared": [
+   "NL2SQL_*",
+   "QA_*",
+   "STREAMLIT_*",
+   "PG*"
+  ],
+  "model_endpoint_configured": false
+ },
+ "constraints_discovered": {
+  "unix_socket_path_limit_bytes": 107,
+  "temp_directory_length": {
+   "served_application_max_chars_estimate": 69,
+   "basis": "TMPDIR + '/orig-db-XXXXXXXX/socket/.s.PGSQL.5432' (38 characters) must fit in 107 bytes",
+   "tests": "TMPDIR + '/pytest-of-<user>/pytest-N/pg0/socket/.s.PGSQL.5432' must fit; a 111-character TMPDIR failed the application and the first test run",
+   "used_in_the_recorded_runs": "/tmp/qa-p0/tmp (14 characters)"
+  }
+ },
+ "instrumentation": {
+  "network_audit": "sitecustomize.py on PYTHONPATH (outside the repository) logs Python-level socket connects and name lookups of every Python process that inherits it; it blocks nothing. It does not see C-level traffic (libpq to the local PostgreSQL) and it is evidence about Python code only.",
+  "junit": "pytest --junitxml; reporting flags -rsxX --durations=30; -p no:cacheprovider"
+ },
+ "reproduce": [
+  "git clone https://github.com/QiaomuLi150/QueryAlchemist.git subject && cd subject && git checkout --detach 5fd97bbd222ba05d70118902711a68f305c59881",
+  "/usr/bin/python3.12 -m venv VENV   # Python 3.12.x only (requires-python >=3.12,<3.13)",
+  "PIP_REQUIRE_VIRTUALENV=1 PYTHONNOUSERSITE=1 VENV/bin/python -m pip install --no-input -r requirements-dev.txt",
+  "mkdir -p /tmp/qa-p0/tmp   # keep TMPDIR short: at most about 57 characters for the tests and 69 for the application (report section 9)",
+  "env -u NL2SQL_LLM_URL -u NL2SQL_LLM_MODEL TMPDIR=/tmp/qa-p0/tmp PYTHONPATH=$PWD VENV/bin/python -m pytest tests -q -rsxX -p no:cacheprovider --junitxml=junit.xml   # expect: 2178 passed, 11 skipped, 1 xfailed",
+  "env -u NL2SQL_LLM_URL TMPDIR=/tmp/qa-p0/tmp VENV/bin/python -m streamlit run app/consultation_app.py --server.headless true --server.port 8599 --browser.gatherUsageStats false   # health: GET /_stcore/health; the page loads the database on the first session"
+ ],
+ "observed": {
+  "suite_full": {
+   "command_recorded_in": "R2_P0_TEST_RECEIPTS/full/command.txt",
+   "pytest_summary_line": "2178 passed, 11 skipped, 1 xfailed in 1004.23s (0:16:44)",
+   "collected": 2190,
+   "totals": {
+    "passed": 2178,
+    "skipped": 11,
+    "xfailed": 1
+   },
+   "exit_code": 0,
+   "pytest_reported_s": 1004.23,
+   "wall_clock_s": 1006.65,
+   "peak_rss_kib_pytest_process": 311924,
+   "equals_public_ci_run_52162354870": true,
+   "network_audit": {
+    "processes_logged": 1,
+    "events": 14,
+    "unix_socket_connects": 0,
+    "inet_connects": 7,
+    "inet_connects_to_non_loopback_hosts": [],
+    "inet_connects_to_known_model_or_embedding_ports(8006,8011,8001,8002)": [],
+    "loopback_ports_contacted": 3,
+    "name_lookups": {
+     "127.0.0.1": 7
+    },
+    "interpreters": {
+     "__main__.py": 14
+    }
+   }
+  },
+  "skip_reasons": [
+   {
+    "count": 8,
+    "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+    "tests": [
+     "tests.test_knowledge_pack::test_the_construction_never_read_the_reserved_splits",
+     "tests.test_knowledge_verification::test_a_correct_reference_statement_is_accepted_with_evidence",
+     "tests.test_knowledge_verification::test_a_wrong_operator_is_rejected_at_a_stored_value_even_if_the_original_threshold_hides_it",
+     "tests.test_knowledge_verification::test_a_statement_that_counts_the_wrong_thing_is_rejected_on_every_condition",
+     "tests.test_knowledge_verification::test_a_statement_equal_on_the_original_data_but_not_on_a_perturbed_copy_is_rejected",
+     "tests.test_knowledge_verification::test_a_question_no_oracle_parses_is_not_verified",
+     "tests.test_retrieval_stage1::test_evaluation_assets_are_verified_by_hash_when_present",
+     "tests.test_retrieval_stage1::test_question_bank_diagnostic_smoke"
+    ]
+   },
+   {
+    "count": 2,
+    "reason": "eval/e2e30/bundle.json is intentionally absent from the clean-source distribution (restricted fixture); see release/EXCLUSIONS.md",
+    "tests": [
+     "tests.test_diag_live::test_packet_is_deterministic_and_bounded",
+     "tests.test_diag_live::test_run_against_stub_endpoint"
+    ]
+   },
+   {
+    "count": 1,
+    "reason": "acceptance catalog generator not available",
+    "tests": [
+     "tests.test_v121_corrections::test_real_20_table_catalog_has_no_calendar_time_and_the_capability_gate_fires"
+    ]
+   }
+  ],
+  "xfailed": [
+   {
+    "id": "tests.test_retrieval_stage1::test_known_miss_payment_amounts_by_lender_bm25f",
+    "reason": "known limitation recorded in the Stage 1 report: with the recovered BM25F the phrase 'payment amounts' ranks credit_tradelines and credit_applications above payment_transactions (the shared word 'payment' has a low weight across the payments schema); the plain BM25 of the adaptive context finds it, "
+   }
+  ],
+  "consultation_specific": {
+   "files": 17,
+   "collected": 190,
+   "totals": {
+    "passed": 181,
+    "skipped": 8,
+    "xfailed": 1
+   },
+   "per_file": {
+    "test_consultation_app": {
+     "passed": 2
+    },
+    "test_consultation_a": {
+     "passed": 13
+    },
+    "test_consultation_b": {
+     "passed": 14
+    },
+    "test_consultation_c": {
+     "passed": 13
+    },
+    "test_consultation_audit": {
+     "passed": 3
+    },
+    "test_knowledge_controller": {
+     "passed": 19
+    },
+    "test_knowledge_pack": {
+     "passed": 15,
+     "skipped": 1
+    },
+    "test_knowledge_reuse": {
+     "passed": 14
+    },
+    "test_knowledge_sql_lineage": {
+     "passed": 15
+    },
+    "test_knowledge_template_eligibility": {
+     "passed": 2
+    },
+    "test_knowledge_verification": {
+     "skipped": 5
+    },
+    "test_release_correction_context": {
+     "passed": 5
+    },
+    "test_release_correction_projection": {
+     "passed": 13
+    },
+    "test_release_correction_references": {
+     "passed": 8
+    },
+    "test_release_correction_retrieval": {
+     "passed": 6
+    },
+    "test_release_correction_timeout": {
+     "passed": 3
+    },
+    "test_retrieval_stage1": {
+     "passed": 36,
+     "skipped": 2,
+     "xfailed": 1
+    }
+   },
+   "run1_s": 93.22,
+   "run1_wall_clock_s": 94.62,
+   "run2_s": 88.02,
+   "run2_wall_clock_s": 89.62,
+   "reproduced_identically": true
+  },
+  "negative_controls_dependencies": {
+   "PostgreSQL binaries absent (QA_PG_BIN to a missing path)": {
+    "exit_code": 0,
+    "totals": {
+     "skipped": 131,
+     "passed": 59
+    },
+    "skip_reasons": [
+     [
+      "no PostgreSQL binaries",
+      130
+     ],
+     [
+      "QA_ORIGINAL_ASSETS_DIR not set",
+      1
+     ]
+    ]
+   },
+   "pgserver import fails": {
+    "exit_code": 0,
+    "totals": {
+     "skipped": 131,
+     "passed": 59
+    }
+   },
+   "psycopg import fails": {
+    "exit_code": 2,
+    "result": "1 error in collection"
+   },
+   "streamlit import fails": {
+    "exit_code": 2,
+    "result": "1 error in collection"
+   }
+  },
+  "scripted_smoke": {
+   "mode": "T1 scripted, in process (AppTest, scripted demo model)",
+   "total_s": 3.043,
+   "timings_s": {
+    "first_run_database_load_and_render_s": 2.452,
+    "recommend_s": 0.061,
+    "specify_s": 0.049,
+    "extract_s": 0.195,
+    "approve_and_run_s": 0.215,
+    "export_s": 0.001,
+    "guide_s": 0.069
+   },
+   "rows_delivered": 100,
+   "export_members": [
+    "dataset.csv",
+    "query.sql",
+    "specification.json",
+    "verification.json",
+    "provenance.json"
+   ],
+   "verification_properties": {
+    "execution": "established",
+    "authorization": "established",
+    "schema_validity": "no_defect",
+    "relationship_validity": "no_defect",
+    "arithmetic": "no_defect",
+    "temporal_handling": "no_defect",
+    "grain": "no_defect",
+    "population": "no_defect",
+    "features": "no_defect",
+    "projection": "no_defect",
+    "semantic_fidelity": "unestablished"
+   },
+   "provenance_keys": [
+    "approval_digest",
+    "approved_by",
+    "arm",
+    "as_of_date",
+    "authorized_tables",
+    "catalogue_fingerprint",
+    "chat_calls",
+    "clarification_rounds",
+    "completion_tokens",
+    "context_pack",
+    "elapsed_ms",
+    "executed_at",
+    "graph_fingerprint",
+    "incomplete_reason",
+    "issues",
+    "model_calls_for_statement",
+    "origin",
+    "path",
+    "probes",
+    "prompt_tokens",
+    "row_count",
+    "row_limit",
+    "run_id",
+    "schema_fingerprint",
+    "scope_digest",
+    "specification_digest",
+    "specification_version",
+    "timings",
+    "truncated"
+   ],
+   "provenance_has_software_version": false,
+   "provenance_has_runtime_commit_or_pack_hash": false,
+   "model_object": "DemoModel",
+   "gateway": {
+    "requests": 6,
+    "paths": [
+     "decide",
+     "guidance",
+     "sql"
+    ],
+    "max_tokens": 4978,
+    "max_tables_named": 13
+   },
+   "python_socket_events": 0
+  },
+  "served_process": {
+   "command": "cd <P0>/subject && <SCRATCH>/p0_env/venv/bin/python -m streamlit run app/consultation_app.py --server.headless true --server.port 58955 --browser.gatherUsageStats false",
+   "health_status_and_body": [
+    200,
+    "ok"
+   ],
+   "health_s_from_launch": 0.531,
+   "cold_session_title_visible_s": 3.902,
+   "warm_session_title_visible_s": 0.918,
+   "exception_banners": [
+    0,
+    0
+   ],
+   "console_errors": [
+    0,
+    0
+   ],
+   "caption": "Original synthetic consumer-credit database: verified (100 tables, 950 columns, 10,000 rows, 140 foreign keys) | model: scripted demo model (not a language model)",
+   "rss_mb": {
+    "before_first_session": 54.8,
+    "after_cold": 200.8,
+    "after_warm": 206.3
+   },
+   "listening": [
+    "127.0.0.1:58955"
+   ],
+   "stop": {
+    "signal": "SIGTERM",
+    "exit_code": 0,
+    "seconds": 0.765,
+    "had_to_kill": false
+   },
+   "orphan_postgres": [],
+   "temporary_directories_left_behind_mb": {
+    "consultation-8h748b1k": 0.0,
+    "orig-db-0r2u_dm5": 49.3
+   }
+  },
+  "served_negative_long_tmpdir": {
+   "tmpdir_chars": 111,
+   "health": [
+    200,
+    "ok"
+   ],
+   "page_exception": "psycopg.OperationalError: connection is bad: Unix-domain socket path \"<SCRATCH>/p0_env/tmp/orig-db-c1305l3u/socket/.s.PGSQL.5432\"",
+   "stop": {
+    "signal": "SIGTERM",
+    "exit_code": 0,
+    "seconds": 0.664,
+    "had_to_kill": false
+   },
+   "temporary_directories_left_behind_mb": {
+    "orig-db-c1305l3u": 37.5,
+    "orig-db-gnzi6t6m": 37.5
+   }
+  },
+  "aborted_or_invalid_attempts_kept": [
+   "test attempt 1: 3 failed, 356 passed, 8 skipped, 85 errors before I interrupted it: a temporary directory path of 111 characters (my configuration; the application has the same limit)",
+   "served attempts 0 and 1: my orchestration script terminated its own shell (tooling bug, fixed); the application had started and answered",
+   "scripted smoke attempt 1: a relative-path error in my script (fixed)"
+  ]
+ }
+}

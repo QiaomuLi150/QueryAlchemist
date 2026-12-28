@@ -1,0 +1,1 @@
+<QUAL>/cand/.venv/bin/python -m pytest tests/test_corr01_output_contract.py tests/test_release_correction_projection.py -q -rs -p no:cacheprovider --junitxml=<QUAL>/receipts/offline/targeted/corr01.xml

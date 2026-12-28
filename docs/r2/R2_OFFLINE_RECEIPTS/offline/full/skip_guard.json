@@ -1,0 +1,70 @@
+{
+ "verdict": "PASS_WITH_NOT_VERIFIED",
+ "tests_in_report": 2286,
+ "failures_or_errors": [],
+ "unexpected_skips": [],
+ "infrastructure_skips": [],
+ "xfail_changed": [],
+ "files_below_minimum_passes": {},
+ "not_verified": [
+  {
+   "nodeid": "tests/test_diag_live.py::test_packet_is_deterministic_and_bounded",
+   "reason": "eval/e2e30/bundle.json is intentionally absent from the clean-source distribution (restricted fixture); see release/EXCLUSIONS.md",
+   "status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_diag_live.py::test_run_against_stub_endpoint",
+   "reason": "eval/e2e30/bundle.json is intentionally absent from the clean-source distribution (restricted fixture); see release/EXCLUSIONS.md",
+   "status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_knowledge_pack.py::test_the_construction_never_read_the_reserved_splits",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_knowledge_verification.py::test_a_correct_reference_statement_is_accepted_with_evidence",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_knowledge_verification.py::test_a_wrong_operator_is_rejected_at_a_stored_value_even_if_the_original_threshold_hides_it",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_knowledge_verification.py::test_a_statement_that_counts_the_wrong_thing_is_rejected_on_every_condition",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_knowledge_verification.py::test_a_statement_equal_on_the_original_data_but_not_on_a_perturbed_copy_is_rejected",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_knowledge_verification.py::test_a_question_no_oracle_parses_is_not_verified",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_retrieval_stage1.py::test_evaluation_assets_are_verified_by_hash_when_present",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_retrieval_stage1.py::test_question_bank_diagnostic_smoke",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_v121_corrections.py::test_real_20_table_catalog_has_no_calendar_time_and_the_capability_gate_fires",
+   "reason": "acceptance catalog generator not available",
+   "status": "NOT_VERIFIED"
+  }
+ ],
+ "allowlisted_now_running": [],
+ "xfails_seen": [
+  "tests/test_retrieval_stage1.py::test_known_miss_payment_amounts_by_lender_bm25f"
+ ]
+}

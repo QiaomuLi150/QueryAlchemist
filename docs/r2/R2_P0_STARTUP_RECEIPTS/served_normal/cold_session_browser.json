@@ -1,0 +1,15 @@
+{
+ "url": "http://127.0.0.1:58955/",
+ "label": "cold_session",
+ "console_errors": [],
+ "page_errors": [],
+ "goto_s": 0.538,
+ "title_visible_s": 3.902,
+ "caption_visible_s": 3.921,
+ "ok": true,
+ "exception_banners": 0,
+ "caption_text": "Original synthetic consumer-credit database: verified (100 tables, 950 columns, 10,000 rows, 140 foreign keys) | model: scripted demo model (not a language model)",
+ "mentions_scripted_model": true,
+ "mentions_live_model": false,
+ "sidebar_pack_line": "192 entries (A/pattern: 86, A/template: 66, B/recipe: 28, C/playbook: 12). Nothing you do here adds to it: it is built and verified offline."
+}

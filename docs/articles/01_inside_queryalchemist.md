@@ -1,4 +1,4 @@
-<sub>QUERYALCHEMIST ENGINEERING SERIES · PART 1 OF 4</sub>
+<sub>QUERYALCHEMIST ENGINEERING SERIES · PART 1 OF 5</sub>
 
 # Inside QueryAlchemist: An Experience-Augmented Consultant for Consumer-Credit Modelling
 
@@ -131,4 +131,4 @@ See [REPRODUCE.md](../REPRODUCE.md).
 
 ---
 
-**Next in the series:** [Part 2, Enterprise-scale knowledge discovery](02_enterprise_scale_knowledge_discovery.md) · [Part 3, Institutional experience and trusted reuse](03_institutional_experience_and_trusted_reuse.md) · [Part 4, Governed analytical execution](04_governed_analytical_execution.md)
+**Next in the series:** [Part 2, Enterprise-scale knowledge discovery](02_enterprise_scale_knowledge_discovery.md) · [Part 3, Institutional experience and trusted reuse](03_institutional_experience_and_trusted_reuse.md) · [Part 4, Governed analytical execution](04_governed_analytical_execution.md) · [Part 5, Evaluating architectural complexity](05_evaluating_architectural_complexity.md)

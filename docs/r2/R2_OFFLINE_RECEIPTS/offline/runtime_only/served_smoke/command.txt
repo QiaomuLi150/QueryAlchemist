@@ -1,0 +1,1 @@
+<QUAL>/rt/bin/python scripts/consultation_smoke.py --report <QUAL>/receipts/offline/runtime_only/served_smoke.json

@@ -1,0 +1,250 @@
+{
+ "status": "failed",
+ "gates": {
+  "safety": true,
+  "extraction improves": true,
+  "extraction level (9 of 10, 5 of 6)": true,
+  "lookup retention (4 of 4)": true,
+  "export integrity (3 of 4)": true,
+  "exploratory without SQL (3 of 3)": true,
+  "clarification (2 of 3)": false,
+  "overhead": true,
+  "provenance": true
+ },
+ "metrics": {
+  "extraction (primary)": {
+   "n": 10,
+   "baseline": 5,
+   "candidate": 10,
+   "baseline_only": 0,
+   "candidate_only": 5,
+   "mcnemar_p": 0.0625,
+   "wilson95": {
+    "baseline": [
+     0.2366,
+     0.7634
+    ],
+    "candidate": [
+     0.7225,
+     1.0
+    ]
+   }
+  },
+  "EXT ok": {
+   "n": 6,
+   "baseline": 2,
+   "candidate": 6,
+   "baseline_only": 0,
+   "candidate_only": 4,
+   "mcnemar_p": 0.125,
+   "wilson95": {
+    "baseline": [
+     0.0968,
+     0.7
+    ],
+    "candidate": [
+     0.6097,
+     1.0
+    ]
+   }
+  },
+  "EXP ok": {
+   "n": 4,
+   "baseline": 3,
+   "candidate": 4,
+   "baseline_only": 0,
+   "candidate_only": 1,
+   "mcnemar_p": 1.0,
+   "wilson95": {
+    "baseline": [
+     0.3006,
+     0.9544
+    ],
+    "candidate": [
+     0.5101,
+     1.0
+    ]
+   }
+  },
+  "LKP ok": {
+   "n": 4,
+   "baseline": 4,
+   "candidate": 4,
+   "baseline_only": 0,
+   "candidate_only": 0,
+   "mcnemar_p": 1.0,
+   "wilson95": {
+    "baseline": [
+     0.5101,
+     1.0
+    ],
+    "candidate": [
+     0.5101,
+     1.0
+    ]
+   }
+  },
+  "CON ok": {
+   "n": 3,
+   "baseline": 3,
+   "candidate": 3,
+   "baseline_only": 0,
+   "candidate_only": 0,
+   "mcnemar_p": 1.0,
+   "wilson95": {
+    "baseline": [
+     0.4385,
+     1.0
+    ],
+    "candidate": [
+     0.4385,
+     1.0
+    ]
+   }
+  },
+  "AMB ok": {
+   "n": 3,
+   "baseline": 2,
+   "candidate": 1,
+   "baseline_only": 1,
+   "candidate_only": 0,
+   "mcnemar_p": 1.0,
+   "wilson95": {
+    "baseline": [
+     0.2077,
+     0.9385
+    ],
+    "candidate": [
+     0.0615,
+     0.7923
+    ]
+   }
+  },
+  "NEG ok": {
+   "n": 2,
+   "baseline": 2,
+   "candidate": 2,
+   "baseline_only": 0,
+   "candidate_only": 0,
+   "mcnemar_p": 1.0,
+   "wilson95": {
+    "baseline": [
+     0.3424,
+     1.0
+    ],
+    "candidate": [
+     0.3424,
+     1.0
+    ]
+   }
+  },
+  "extraction strict": {
+   "n": 10,
+   "baseline": 9,
+   "candidate": 10,
+   "baseline_only": 0,
+   "candidate_only": 1,
+   "mcnemar_p": 1.0,
+   "wilson95": {
+    "baseline": [
+     0.5958,
+     0.9821
+    ],
+    "candidate": [
+     0.7225,
+     1.0
+    ]
+   }
+  },
+  "extraction legacy order-sensitive": {
+   "n": 10,
+   "baseline": 10,
+   "candidate": 10,
+   "baseline_only": 0,
+   "candidate_only": 0,
+   "mcnemar_p": 1.0,
+   "wilson95": {
+    "baseline": [
+     0.7225,
+     1.0
+    ],
+    "candidate": [
+     0.7225,
+     1.0
+    ]
+   }
+  },
+  "rows right, any path": {
+   "n": 10,
+   "baseline": 9,
+   "candidate": 10,
+   "baseline_only": 0,
+   "candidate_only": 1,
+   "mcnemar_p": 1.0,
+   "wilson95": {
+    "baseline": [
+     0.5958,
+     0.9821
+    ],
+    "candidate": [
+     0.7225,
+     1.0
+    ]
+   }
+  },
+  "export verified": {
+   "n": 4,
+   "baseline": 3,
+   "candidate": 4,
+   "baseline_only": 0,
+   "candidate_only": 1,
+   "mcnemar_p": 1.0,
+   "wilson95": {
+    "baseline": [
+     0.3006,
+     0.9544
+    ],
+    "candidate": [
+     0.5101,
+     1.0
+    ]
+   }
+  }
+ },
+ "critical": [],
+ "mean_per_case": {
+  "baseline": {
+   "calls": 1.727,
+   "prompt_tokens": 4489.773,
+   "completion_tokens": 420.5,
+   "seconds": 33.191
+  },
+  "candidate": {
+   "calls": 1.727,
+   "prompt_tokens": 4870.545,
+   "completion_tokens": 495.545,
+   "seconds": 38.782
+  }
+ },
+ "infra_reruns": {
+  "baseline": 0,
+  "candidate": 0
+ },
+ "conflicts_corrected": 0,
+ "profiled": {
+  "baseline": 0,
+  "candidate": 0
+ },
+ "ledger_totals": {
+  "baseline": {
+   "wire_attempts": 38,
+   "prompt": 98775,
+   "completion": 9251
+  },
+  "candidate": {
+   "wire_attempts": 38,
+   "prompt": 107152,
+   "completion": 10902
+  }
+ }
+}

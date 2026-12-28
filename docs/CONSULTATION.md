@@ -8,7 +8,7 @@ One application, `nl2sql/consultation/`, serves the whole consultation over the 
 
 | Step | Where | Who decides |
 | --- | --- | --- |
-| 1 Understand the objective | `controller.send` → one typed model decision per step (reply, ask, retrieve, recommend, specify, extract, lookup, guide, profile) | the model proposes; the controller carries out |
+| 1 Understand the objective | `controller.send` → one typed model decision per step (reply, ask, retrieve, recommend, specify, extract, lookup, guide, profile), which first states what the analyst receives (nothing, an answer, or a dataset); a dataset sent to lookup is corrected once | the model proposes; the controller carries out |
 | 2 Discover through RAG | `progressive.ProgressiveRetriever` over `retrieval.ContextService` | code |
 | 3 Establish feasibility | `spec.assess`: every source column must exist for this principal, the tables must be connected by declared keys, a time requirement needs a date column | code, not the model |
 | 4 Relationships through the graph | `retrieval.RelationalGraph`: exact keys, join paths, bridge tables, fan-out notes | code |

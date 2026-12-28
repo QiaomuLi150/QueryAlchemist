@@ -1,0 +1,1 @@
+NEGATIVE CONTROL: QA_PG_BIN=/nonexistent/pg/bin

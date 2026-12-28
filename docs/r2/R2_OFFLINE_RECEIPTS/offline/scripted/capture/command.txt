@@ -1,0 +1,1 @@
+<SCRATCH>/pwenv/bin/python scripts/capture_demo.py <QUAL>/receipts/offline/demo --app-python <QUAL>/cand/.venv/bin/python

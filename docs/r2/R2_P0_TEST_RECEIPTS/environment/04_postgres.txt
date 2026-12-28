@@ -1,0 +1,6 @@
+QA_PG_BIN env: None
+default_pg_bin(): <SCRATCH>/p0_env/venv/lib/python3.12/site-packages/pgserver/pginstall/bin
+postgres True postgres (PostgreSQL) 16.2
+initdb True initdb (PostgreSQL) 16.2
+pg_ctl True pg_ctl (PostgreSQL) 16.2
+psql True psql (PostgreSQL) 16.2

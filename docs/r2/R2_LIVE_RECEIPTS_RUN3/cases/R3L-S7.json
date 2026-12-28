@@ -1,0 +1,71 @@
+{
+ "id": "R3L-S7",
+ "scenario": "R3L-extraction",
+ "kind": "extraction",
+ "eligible": true,
+ "turns": [
+  {
+   "say_sha256": "b27a21018154a1af",
+   "say_chars": 142,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 40.9,
+   "reply_sha256": "7a5aab1a21244bf0",
+   "reply_chars": 1478
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "delivered_correct",
+ "tiers": {
+  "strict": true,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "rows": 52,
+ "reference_rows": 52,
+ "columns": [
+  "allocation_id",
+  "principal_applied",
+  "interest_applied"
+ ],
+ "export": {
+  "ok": true,
+  "problems": [],
+  "csv": {
+   "header": [
+    "allocation_id",
+    "principal_applied",
+    "interest_applied"
+   ],
+   "header_unique": true,
+   "non_empty": true,
+   "rectangular": true,
+   "rows": 52
+  }
+ },
+ "provenance_problems": [],
+ "wire_attempts": 2,
+ "seconds": 41.2,
+ "tokens": {
+  "prompt": 7272,
+  "completion": 533
+ }
+}

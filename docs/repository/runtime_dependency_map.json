@@ -1,0 +1,1410 @@
+{
+ "consumers_by_package": {
+  "(root)": {
+   "evaluation/l1_harness_v3": 2,
+   "nl2sql.canon": 1,
+   "nl2sql.consultant": 1,
+   "nl2sql.consultation": 1,
+   "nl2sql.diag": 2,
+   "nl2sql.m15ir": 1,
+   "tests": 3
+  },
+  "canon": {
+   "nl2sql.diag": 2
+  },
+  "consultant": {
+   "app": 1,
+   "demo": 1,
+   "evaluation/ep1": 1,
+   "evaluation/experiments": 17,
+   "evaluation/harness": 4,
+   "evaluation/l1_harness_v3": 5,
+   "evaluation/l2_harness_v2": 3,
+   "evaluation/live_runners": 4,
+   "evaluation/supplementary": 1,
+   "evaluation/tools": 1,
+   "nl2sql.consultation": 1,
+   "nl2sql.qa": 1,
+   "nl2sql.retrieval": 1,
+   "scripts": 3,
+   "tests": 53
+  },
+  "consultation": {
+   "app": 1,
+   "evaluation/live": 4,
+   "evaluation/supplementary": 8,
+   "evaluation/tools": 4,
+   "tests": 17
+  },
+  "diag": {
+   "nl2sql.consultant": 3,
+   "nl2sql.m20": 4,
+   "nl2sql.m21": 4,
+   "nl2sql.qa": 2,
+   "nl2sql.retrieval": 1,
+   "tests": 16
+  },
+  "experience": {
+   "evaluation/live": 1,
+   "evaluation/tools": 1,
+   "nl2sql.consultation": 1,
+   "nl2sql.knowledge": 2,
+   "tests": 7
+  },
+  "knowledge": {
+   "app": 1,
+   "evaluation/live": 4,
+   "evaluation/qualification": 1,
+   "evaluation/supplementary": 6,
+   "evaluation/tools": 4,
+   "scripts": 1,
+   "tests": 7
+  },
+  "m15ir": {
+   "nl2sql.canon": 1
+  },
+  "m20": {
+   "evaluation/supplementary": 3,
+   "evaluation/tools": 2,
+   "nl2sql.m21": 5,
+   "nl2sql.qa": 2,
+   "nl2sql.retrieval": 3,
+   "tests": 9
+  },
+  "m21": {
+   "app": 1,
+   "nl2sql.consultant": 1,
+   "nl2sql.qa": 2,
+   "nl2sql.retrieval": 1,
+   "tests": 5
+  },
+  "original_db": {
+   "app": 1,
+   "evaluation/live": 4,
+   "evaluation/original_assets": 1,
+   "evaluation/qualification": 1,
+   "evaluation/supplementary": 5,
+   "evaluation/tools": 5,
+   "nl2sql.knowledge": 3,
+   "nl2sql.retrieval": 1,
+   "tests": 19
+  },
+  "pgtemp": {
+   "evaluation/supplementary": 1,
+   "evaluation/tools": 1,
+   "nl2sql.original_db": 1,
+   "scripts": 1,
+   "tests": 7
+  },
+  "qa": {
+   "app": 3,
+   "evaluation/ep1": 1,
+   "evaluation/experiments": 6,
+   "evaluation/l1_harness_v3": 2,
+   "evaluation/l2_harness_v2": 1,
+   "evaluation/live": 6,
+   "evaluation/live_runners": 4,
+   "evaluation/supplementary": 8,
+   "evaluation/tools": 4,
+   "nl2sql.consultant": 10,
+   "nl2sql.consultation": 2,
+   "nl2sql.knowledge": 1,
+   "nl2sql.retrieval": 3,
+   "scripts": 2,
+   "tests": 43
+  },
+  "retrieval": {
+   "evaluation/live": 1,
+   "evaluation/supplementary": 11,
+   "evaluation/tools": 3,
+   "nl2sql.consultation": 5,
+   "nl2sql.knowledge": 2,
+   "nl2sql.qa": 1,
+   "tests": 12
+  }
+ },
+ "default_path_symbol_use": {
+  "nl2sql.canon": {
+   "nl2sql.diag.arms": [
+    "Canon",
+    "Existence",
+    "Measure",
+    "Predicate",
+    "View",
+    "_IDENT",
+    "_many_to_one",
+    "_stem",
+    "compile_canon"
+   ]
+  },
+  "nl2sql.consultant.budget": {
+   "nl2sql.qa.engine": [
+    "check"
+   ],
+   "nl2sql.retrieval.context": [
+    "weighted"
+   ]
+  },
+  "nl2sql.consultant.workspace": {
+   "nl2sql.consultation.controller": [
+    "Workspace"
+   ]
+  },
+  "nl2sql.diag.arms": {
+   "nl2sql.m20.context": [
+    "render_schema"
+   ],
+   "nl2sql.qa.authorization": [
+    "Result",
+    "_SYS_SQL",
+    "_gen_sql",
+    "check_sql",
+    "render_schema"
+   ],
+   "nl2sql.qa.engine": [
+    "check_sql"
+   ]
+  },
+  "nl2sql.diag.arms6": {
+   "nl2sql.qa.engine": [
+    "ARMS"
+   ]
+  },
+  "nl2sql.diag.d4": {
+   "nl2sql.qa.authorization": [
+    "d4"
+   ]
+  },
+  "nl2sql.experience.service": {
+   "nl2sql.consultation.controller": [
+    "_tables"
+   ]
+  },
+  "nl2sql.experience.xparam": {
+   "nl2sql.knowledge.reuse": [
+    "bind",
+    "match",
+    "unchanged"
+   ]
+  },
+  "nl2sql.m20.context": {
+   "nl2sql.m20": [
+    "ContextConfig",
+    "ContextResult",
+    "Evidence",
+    "SchemaIndex",
+    "Signal",
+    "adaptive_context",
+    "approx_tokens",
+    "build_context",
+    "enabled",
+    "expand_context",
+    "unconditional_graph_expand"
+   ],
+   "nl2sql.retrieval.context": [
+    "ContextConfig",
+    "ContextResult",
+    "Evidence",
+    "Signal",
+    "adaptive_context",
+    "content_terms",
+    "expand_context"
+   ],
+   "nl2sql.retrieval.index": [
+    "SchemaIndex",
+    "content_terms"
+   ],
+   "nl2sql.retrieval.render": [
+    "_AGG"
+   ]
+  },
+  "nl2sql.m20.registry": {
+   "nl2sql.qa.engine": [
+    "ARMS"
+   ]
+  },
+  "nl2sql.m20.verify": {
+   "nl2sql.qa.authorization": [
+    "REPAIR_SCHEMA",
+    "Verifier"
+   ]
+  },
+  "nl2sql.m21.profiling": {
+   "nl2sql.qa.session": [
+    "StageTimer"
+   ]
+  },
+  "nl2sql.m21.registry": {
+   "nl2sql.qa.engine": [
+    "ARMS"
+   ]
+  }
+ },
+ "dynamic_imports": {
+  "evaluation.l1_harness_v3.l1_score": [
+   "<computed>"
+  ],
+  "evaluation.supplementary.__main__": [
+   "<computed>"
+  ],
+  "nl2sql.consultant.trace": [
+   "<computed>"
+  ],
+  "scripts.check_install": [
+   "<computed>"
+  ],
+  "scripts.diag_live": [
+   "<computed>"
+  ],
+  "tests.test_consultation_c": [
+   "nl2sql.consultation.sqlcheck"
+  ],
+  "tests.test_m22_4": [
+   "nl2sql.consultant.consultant"
+  ],
+  "tests.test_trace": [
+   "<computed>"
+  ],
+  "tests.test_v11_final": [
+   "nl2sql.consultant.intent"
+  ]
+ },
+ "entry_points": {
+  "consultant_app": "app.consultant_app",
+  "consultation_app": "app.consultation_app",
+  "qa_app": "app.qa_app"
+ },
+ "modules": [
+  {
+   "class": "shared",
+   "lines": 3,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql",
+   "note": "package marker",
+   "path": "nl2sql/__init__.py"
+  },
+  {
+   "class": "loaded",
+   "lines": 2793,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.canon",
+   "note": "canonical intent IR; imported at module level by diag.arms (a flag, off by default, enables its use)",
+   "path": "nl2sql/canon.py"
+  },
+  {
+   "class": "historical",
+   "lines": 1,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.consultant",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/__init__.py"
+  },
+  {
+   "class": "historical",
+   "lines": 98,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.access",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/access.py"
+  },
+  {
+   "class": "shared",
+   "lines": 158,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.consultant.budget",
+   "note": "token counting and the context budget check",
+   "path": "nl2sql/consultant/budget.py"
+  },
+  {
+   "class": "historical",
+   "lines": 71,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.canonical",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/canonical.py"
+  },
+  {
+   "class": "historical",
+   "lines": 91,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.claims",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/claims.py"
+  },
+  {
+   "class": "historical",
+   "lines": 35,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.compare",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/compare.py"
+  },
+  {
+   "class": "historical",
+   "lines": 193,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.compile",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/compile.py"
+  },
+  {
+   "class": "historical",
+   "lines": 692,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.consultant",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/consultant.py"
+  },
+  {
+   "class": "historical",
+   "lines": 265,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.context",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/context.py"
+  },
+  {
+   "class": "historical",
+   "lines": 260,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.data",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/data.py"
+  },
+  {
+   "class": "historical",
+   "lines": 595,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.dataset",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/dataset.py"
+  },
+  {
+   "class": "historical",
+   "lines": 261,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.discovery",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/discovery.py"
+  },
+  {
+   "class": "historical",
+   "lines": 111,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.editing",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/editing.py"
+  },
+  {
+   "class": "historical",
+   "lines": 337,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.evaluate",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/evaluate.py"
+  },
+  {
+   "class": "historical",
+   "lines": 180,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.facts",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/facts.py"
+  },
+  {
+   "class": "historical",
+   "lines": 49,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.faults",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/faults.py"
+  },
+  {
+   "class": "historical",
+   "lines": 340,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.governance",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/governance.py"
+  },
+  {
+   "class": "historical",
+   "lines": 100,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.groups",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/groups.py"
+  },
+  {
+   "class": "historical",
+   "lines": 319,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.intent",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/intent.py"
+  },
+  {
+   "class": "historical",
+   "lines": 128,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.ledger",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/ledger.py"
+  },
+  {
+   "class": "historical",
+   "lines": 531,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.methodology",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/methodology.py"
+  },
+  {
+   "class": "historical",
+   "lines": 70,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.provenance",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/provenance.py"
+  },
+  {
+   "class": "historical",
+   "lines": 117,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.questions",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/questions.py"
+  },
+  {
+   "class": "historical",
+   "lines": 93,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.registry",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/registry.py"
+  },
+  {
+   "class": "historical",
+   "lines": 1235,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.requirements",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/requirements.py"
+  },
+  {
+   "class": "historical",
+   "lines": 48,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.routing",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/routing.py"
+  },
+  {
+   "class": "historical",
+   "lines": 137,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.sandbox",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/sandbox.py"
+  },
+  {
+   "class": "historical",
+   "lines": 132,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.sandbox_worker",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/sandbox_worker.py"
+  },
+  {
+   "class": "historical",
+   "lines": 177,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.scope",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/scope.py"
+  },
+  {
+   "class": "historical",
+   "lines": 2089,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.service",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/service.py"
+  },
+  {
+   "class": "historical",
+   "lines": 362,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.sqlchecks",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/sqlchecks.py"
+  },
+  {
+   "class": "historical",
+   "lines": 190,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.temporal",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/temporal.py"
+  },
+  {
+   "class": "historical",
+   "lines": 96,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.trace",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/trace.py"
+  },
+  {
+   "class": "historical",
+   "lines": 340,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.trajectory",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/trajectory.py"
+  },
+  {
+   "class": "historical",
+   "lines": 415,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.verify",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/verify.py"
+  },
+  {
+   "class": "historical",
+   "lines": 222,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.views",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/views.py"
+  },
+  {
+   "class": "historical",
+   "lines": 93,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.windows",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/windows.py"
+  },
+  {
+   "class": "historical",
+   "lines": 141,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.wording",
+   "note": "the v1.x seven-table consultant (typed plans, reviewed operators, export)",
+   "path": "nl2sql/consultant/wording.py"
+  },
+  {
+   "class": "shared",
+   "lines": 144,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultant.workspace",
+   "note": "the versioned workspace: artifacts, dependencies, invalidation",
+   "path": "nl2sql/consultant/workspace.py"
+  },
+  {
+   "class": "core",
+   "lines": 2,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultation",
+   "note": "the consultation controller, model gateway, specification, static checks, output contract, verification, export",
+   "path": "nl2sql/consultation/__init__.py"
+  },
+  {
+   "class": "core",
+   "lines": 162,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultation.contract",
+   "note": "the consultation controller, model gateway, specification, static checks, output contract, verification, export",
+   "path": "nl2sql/consultation/contract.py"
+  },
+  {
+   "class": "core",
+   "lines": 627,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultation.controller",
+   "note": "the consultation controller, model gateway, specification, static checks, output contract, verification, export",
+   "path": "nl2sql/consultation/controller.py"
+  },
+  {
+   "class": "core",
+   "lines": 51,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultation.demo_model",
+   "note": "the consultation controller, model gateway, specification, static checks, output contract, verification, export",
+   "path": "nl2sql/consultation/demo_model.py"
+  },
+  {
+   "class": "core",
+   "lines": 22,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultation.export",
+   "note": "the consultation controller, model gateway, specification, static checks, output contract, verification, export",
+   "path": "nl2sql/consultation/export.py"
+  },
+  {
+   "class": "core",
+   "lines": 177,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultation.gateway",
+   "note": "the consultation controller, model gateway, specification, static checks, output contract, verification, export",
+   "path": "nl2sql/consultation/gateway.py"
+  },
+  {
+   "class": "core",
+   "lines": 74,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultation.identity",
+   "note": "the consultation controller, model gateway, specification, static checks, output contract, verification, export",
+   "path": "nl2sql/consultation/identity.py"
+  },
+  {
+   "class": "core",
+   "lines": 119,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultation.progressive",
+   "note": "the consultation controller, model gateway, specification, static checks, output contract, verification, export",
+   "path": "nl2sql/consultation/progressive.py"
+  },
+  {
+   "class": "core",
+   "lines": 57,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultation.prompts",
+   "note": "the consultation controller, model gateway, specification, static checks, output contract, verification, export",
+   "path": "nl2sql/consultation/prompts.py"
+  },
+  {
+   "class": "core",
+   "lines": 136,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultation.spec",
+   "note": "the consultation controller, model gateway, specification, static checks, output contract, verification, export",
+   "path": "nl2sql/consultation/spec.py"
+  },
+  {
+   "class": "core",
+   "lines": 418,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultation.sqlcheck",
+   "note": "the consultation controller, model gateway, specification, static checks, output contract, verification, export",
+   "path": "nl2sql/consultation/sqlcheck.py"
+  },
+  {
+   "class": "core",
+   "lines": 141,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.consultation.verify",
+   "note": "the consultation controller, model gateway, specification, static checks, output contract, verification, export",
+   "path": "nl2sql/consultation/verify.py"
+  },
+  {
+   "class": "shared",
+   "lines": 0,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.diag",
+   "note": "package marker",
+   "path": "nl2sql/diag/__init__.py"
+  },
+  {
+   "class": "shared",
+   "lines": 437,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.diag.arms",
+   "note": "contains check_sql, the single-SELECT, authorized-relations statement gate, and the arm helpers",
+   "path": "nl2sql/diag/arms.py"
+  },
+  {
+   "class": "loaded",
+   "lines": 6,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.diag.arms4",
+   "note": "SQL-writing arms D0 to D7 and arm registries; imported by qa.engine, not called by the consultation",
+   "path": "nl2sql/diag/arms4.py"
+  },
+  {
+   "class": "loaded",
+   "lines": 6,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.diag.arms6",
+   "note": "SQL-writing arms D0 to D7 and arm registries; imported by qa.engine, not called by the consultation",
+   "path": "nl2sql/diag/arms6.py"
+  },
+  {
+   "class": "loaded",
+   "lines": 6,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "L",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.diag.arms7",
+   "note": "SQL-writing arms D0 to D7 and arm registries; imported by qa.engine, not called by the consultation",
+   "path": "nl2sql/diag/arms7.py"
+  },
+  {
+   "class": "loaded",
+   "lines": 674,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.diag.d4",
+   "note": "SQL-writing arms D0 to D7 and arm registries; imported by qa.engine, not called by the consultation",
+   "path": "nl2sql/diag/d4.py"
+  },
+  {
+   "class": "loaded",
+   "lines": 215,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.diag.d6",
+   "note": "SQL-writing arms D0 to D7 and arm registries; imported by qa.engine, not called by the consultation",
+   "path": "nl2sql/diag/d6.py"
+  },
+  {
+   "class": "loaded",
+   "lines": 105,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "L",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.diag.d7",
+   "note": "SQL-writing arms D0 to D7 and arm registries; imported by qa.engine, not called by the consultation",
+   "path": "nl2sql/diag/d7.py"
+  },
+  {
+   "class": "core",
+   "lines": 0,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.experience",
+   "note": "package marker",
+   "path": "nl2sql/experience/__init__.py"
+  },
+  {
+   "class": "historical",
+   "lines": 282,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "L",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.experience.service",
+   "note": "the M8-B experience service; the controller takes one helper (_tables) from it",
+   "path": "nl2sql/experience/service.py"
+  },
+  {
+   "class": "core",
+   "lines": 370,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.experience.xparam",
+   "note": "typed parameter derivation and binding for executable reuse",
+   "path": "nl2sql/experience/xparam.py"
+  },
+  {
+   "class": "historical",
+   "lines": 694,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "L",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.experience.xrepo",
+   "note": "the writable M8-B experience repository (admission by user confirmation); read-only construction only offline",
+   "path": "nl2sql/experience/xrepo.py"
+  },
+  {
+   "class": "core",
+   "lines": 5,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.knowledge",
+   "note": "institutional pack: repository, reference retrieval, executable reuse",
+   "path": "nl2sql/knowledge/__init__.py"
+  },
+  {
+   "class": "offline",
+   "lines": 1,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.knowledge.construct",
+   "note": "offline knowledge construction: AST analysis, patterns, oracle, verification, recipes",
+   "path": "nl2sql/knowledge/construct/__init__.py"
+  },
+  {
+   "class": "offline",
+   "lines": 258,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.knowledge.construct.build",
+   "note": "offline knowledge construction: AST analysis, patterns, oracle, verification, recipes",
+   "path": "nl2sql/knowledge/construct/build.py"
+  },
+  {
+   "class": "offline",
+   "lines": 158,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.knowledge.construct.corpus",
+   "note": "offline knowledge construction: AST analysis, patterns, oracle, verification, recipes",
+   "path": "nl2sql/knowledge/construct/corpus.py"
+  },
+  {
+   "class": "offline",
+   "lines": 398,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.knowledge.construct.oracle",
+   "note": "offline knowledge construction: AST analysis, patterns, oracle, verification, recipes",
+   "path": "nl2sql/knowledge/construct/oracle.py"
+  },
+  {
+   "class": "offline",
+   "lines": 231,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.knowledge.construct.recipes",
+   "note": "offline knowledge construction: AST analysis, patterns, oracle, verification, recipes",
+   "path": "nl2sql/knowledge/construct/recipes.py"
+  },
+  {
+   "class": "offline",
+   "lines": 353,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.knowledge.construct.sqlstruct",
+   "note": "offline knowledge construction: AST analysis, patterns, oracle, verification, recipes",
+   "path": "nl2sql/knowledge/construct/sqlstruct.py"
+  },
+  {
+   "class": "offline",
+   "lines": 358,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.knowledge.construct.verify",
+   "note": "offline knowledge construction: AST analysis, patterns, oracle, verification, recipes",
+   "path": "nl2sql/knowledge/construct/verify.py"
+  },
+  {
+   "class": "core",
+   "lines": 199,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.knowledge.repository",
+   "note": "institutional pack: repository, reference retrieval, executable reuse",
+   "path": "nl2sql/knowledge/repository.py"
+  },
+  {
+   "class": "core",
+   "lines": 111,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.knowledge.reuse",
+   "note": "institutional pack: repository, reference retrieval, executable reuse",
+   "path": "nl2sql/knowledge/reuse.py"
+  },
+  {
+   "class": "core",
+   "lines": 227,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.knowledge.service",
+   "note": "institutional pack: repository, reference retrieval, executable reuse",
+   "path": "nl2sql/knowledge/service.py"
+  },
+  {
+   "class": "loaded",
+   "lines": 391,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.m15ir",
+   "note": "typed IR helpers imported by canon",
+   "path": "nl2sql/m15ir.py"
+  },
+  {
+   "class": "shared",
+   "lines": 6,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.m20",
+   "note": "package marker (imports m20.context)",
+   "path": "nl2sql/m20/__init__.py"
+  },
+  {
+   "class": "historical",
+   "lines": 558,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "L",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.m20.adaptive",
+   "note": "adaptive computation arms and their registry",
+   "path": "nl2sql/m20/adaptive.py"
+  },
+  {
+   "class": "shared",
+   "lines": 757,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.m20.context",
+   "note": "the schema index: table and column BM25, anchors, bridge search, adaptive context (the engine under retrieval/)",
+   "path": "nl2sql/m20/context.py"
+  },
+  {
+   "class": "historical",
+   "lines": 109,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "L",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.m20.registry",
+   "note": "adaptive computation arms and their registry",
+   "path": "nl2sql/m20/registry.py"
+  },
+  {
+   "class": "loaded",
+   "lines": 1221,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.m20.verify",
+   "note": "SQL verifier and repair of the engine arms; imported by qa.authorization, used by its arm helpers",
+   "path": "nl2sql/m20/verify.py"
+  },
+  {
+   "class": "shared",
+   "lines": 1,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.m21",
+   "note": "package marker",
+   "path": "nl2sql/m21/__init__.py"
+  },
+  {
+   "class": "historical",
+   "lines": 207,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.m21.context_arms",
+   "note": "intent-aware verification, repair arms and the M21 arm registry",
+   "path": "nl2sql/m21/context_arms.py"
+  },
+  {
+   "class": "historical",
+   "lines": 1148,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "L",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.m21.intent",
+   "note": "intent-aware verification, repair arms and the M21 arm registry",
+   "path": "nl2sql/m21/intent.py"
+  },
+  {
+   "class": "historical",
+   "lines": 76,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "L",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.m21.intent_arm",
+   "note": "intent-aware verification, repair arms and the M21 arm registry",
+   "path": "nl2sql/m21/intent_arm.py"
+  },
+  {
+   "class": "shared",
+   "lines": 69,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.m21.profiling",
+   "note": "the stage timer used by qa.session",
+   "path": "nl2sql/m21/profiling.py"
+  },
+  {
+   "class": "historical",
+   "lines": 34,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "L",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.m21.registry",
+   "note": "intent-aware verification, repair arms and the M21 arm registry",
+   "path": "nl2sql/m21/registry.py"
+  },
+  {
+   "class": "historical",
+   "lines": 368,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "L",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.m21.repair_arms",
+   "note": "intent-aware verification, repair arms and the M21 arm registry",
+   "path": "nl2sql/m21/repair_arms.py"
+  },
+  {
+   "class": "data",
+   "lines": 3,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.original_db",
+   "note": "snapshot identity, loader into a disposable PostgreSQL, catalogue metadata",
+   "path": "nl2sql/original_db/__init__.py"
+  },
+  {
+   "class": "data",
+   "lines": 110,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.original_db.identity",
+   "note": "snapshot identity, loader into a disposable PostgreSQL, catalogue metadata",
+   "path": "nl2sql/original_db/identity.py"
+  },
+  {
+   "class": "data",
+   "lines": 124,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.original_db.loader",
+   "note": "snapshot identity, loader into a disposable PostgreSQL, catalogue metadata",
+   "path": "nl2sql/original_db/loader.py"
+  },
+  {
+   "class": "data",
+   "lines": 37,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.original_db.metadata",
+   "note": "snapshot identity, loader into a disposable PostgreSQL, catalogue metadata",
+   "path": "nl2sql/original_db/metadata.py"
+  },
+  {
+   "class": "test-infra",
+   "lines": 74,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "-",
+   "module": "nl2sql.pgtemp",
+   "note": "disposable PostgreSQL (pgserver) used by the application page, builds and tests",
+   "path": "nl2sql/pgtemp.py"
+  },
+  {
+   "class": "shared",
+   "lines": 1,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.qa",
+   "note": "approval-bound execution: engine (catalogue, validate, execute), session (approval binding), authorization, config, charts, SQL guard",
+   "path": "nl2sql/qa/__init__.py"
+  },
+  {
+   "class": "shared",
+   "lines": 179,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.qa.authorization",
+   "note": "approval-bound execution: engine (catalogue, validate, execute), session (approval binding), authorization, config, charts, SQL guard",
+   "path": "nl2sql/qa/authorization.py"
+  },
+  {
+   "class": "shared",
+   "lines": 62,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.qa.charts",
+   "note": "approval-bound execution: engine (catalogue, validate, execute), session (approval binding), authorization, config, charts, SQL guard",
+   "path": "nl2sql/qa/charts.py"
+  },
+  {
+   "class": "shared",
+   "lines": 135,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.qa.config",
+   "note": "approval-bound execution: engine (catalogue, validate, execute), session (approval binding), authorization, config, charts, SQL guard",
+   "path": "nl2sql/qa/config.py"
+  },
+  {
+   "class": "historical",
+   "lines": 76,
+   "loaded_by_consultant_app": "-",
+   "loaded_by_consultation_app": "-",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.qa.db",
+   "note": "demo database of the single-question application (qa_app)",
+   "path": "nl2sql/qa/db.py"
+  },
+  {
+   "class": "shared",
+   "lines": 572,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.qa.engine",
+   "note": "approval-bound execution: engine (catalogue, validate, execute), session (approval binding), authorization, config, charts, SQL guard",
+   "path": "nl2sql/qa/engine.py"
+  },
+  {
+   "class": "shared",
+   "lines": 524,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "T",
+   "module": "nl2sql.qa.session",
+   "note": "approval-bound execution: engine (catalogue, validate, execute), session (approval binding), authorization, config, charts, SQL guard",
+   "path": "nl2sql/qa/session.py"
+  },
+  {
+   "class": "shared",
+   "lines": 40,
+   "loaded_by_consultant_app": "T",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.qa.sqlguard",
+   "note": "approval-bound execution: engine (catalogue, validate, execute), session (approval binding), authorization, config, charts, SQL guard",
+   "path": "nl2sql/qa/sqlguard.py"
+  },
+  {
+   "class": "core",
+   "lines": 3,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.retrieval",
+   "note": "schema RAG, catalogue documentation, PK/FK graph, BM25F, context rendering",
+   "path": "nl2sql/retrieval/__init__.py"
+  },
+  {
+   "class": "historical",
+   "lines": 68,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "L",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.retrieval.arms",
+   "note": "engine arm R1 of the recovery stage (QA_ARM_REGISTRY=recovery); the consultation does not use engine arms",
+   "path": "nl2sql/retrieval/arms.py"
+  },
+  {
+   "class": "core",
+   "lines": 333,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.retrieval.bm25f",
+   "note": "schema RAG, catalogue documentation, PK/FK graph, BM25F, context rendering",
+   "path": "nl2sql/retrieval/bm25f.py"
+  },
+  {
+   "class": "core",
+   "lines": 174,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.retrieval.context",
+   "note": "schema RAG, catalogue documentation, PK/FK graph, BM25F, context rendering",
+   "path": "nl2sql/retrieval/context.py"
+  },
+  {
+   "class": "core",
+   "lines": 138,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.retrieval.docs",
+   "note": "schema RAG, catalogue documentation, PK/FK graph, BM25F, context rendering",
+   "path": "nl2sql/retrieval/docs.py"
+  },
+  {
+   "class": "core",
+   "lines": 38,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.retrieval.index",
+   "note": "schema RAG, catalogue documentation, PK/FK graph, BM25F, context rendering",
+   "path": "nl2sql/retrieval/index.py"
+  },
+  {
+   "class": "core",
+   "lines": 67,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.retrieval.interfaces",
+   "note": "schema RAG, catalogue documentation, PK/FK graph, BM25F, context rendering",
+   "path": "nl2sql/retrieval/interfaces.py"
+  },
+  {
+   "class": "historical",
+   "lines": 8,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "L",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.retrieval.registry",
+   "note": "arm registry of the recovery stage",
+   "path": "nl2sql/retrieval/registry.py"
+  },
+  {
+   "class": "core",
+   "lines": 209,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.retrieval.relgraph",
+   "note": "schema RAG, catalogue documentation, PK/FK graph, BM25F, context rendering",
+   "path": "nl2sql/retrieval/relgraph.py"
+  },
+  {
+   "class": "core",
+   "lines": 81,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.retrieval.render",
+   "note": "schema RAG, catalogue documentation, PK/FK graph, BM25F, context rendering",
+   "path": "nl2sql/retrieval/render.py"
+  },
+  {
+   "class": "core",
+   "lines": 24,
+   "loaded_by_consultant_app": "L",
+   "loaded_by_consultation_app": "T",
+   "loaded_by_qa_app": "L",
+   "module": "nl2sql.retrieval.trace",
+   "note": "schema RAG, catalogue documentation, PK/FK graph, BM25F, context rendering",
+   "path": "nl2sql/retrieval/trace.py"
+  }
+ ],
+ "python_files": 393
+}

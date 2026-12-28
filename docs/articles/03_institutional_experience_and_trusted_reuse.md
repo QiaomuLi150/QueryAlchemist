@@ -1,4 +1,4 @@
-<sub>QUERYALCHEMIST ENGINEERING SERIES · PART 3 OF 4</sub>
+<sub>QUERYALCHEMIST ENGINEERING SERIES · PART 3 OF 5</sub>
 
 # Institutional Experience and Trusted Reuse: Distilling, Verifying and Reusing Analytical Knowledge
 
@@ -27,6 +27,26 @@ An institution knows things a model does not:
 - that "how many records in X have Y above N" has one correct shape.
 
 Feeding all of it as past question-answer pairs bloats the context, repeats one shape hundreds of times, and carries scenario-specific answers. Letting users add to it lets a confirmed wrong answer spread. The design question is what to keep, in what form, with what authority.
+
+## Requirements
+
+- **Reuse what an institution knows about approaching problems** without making the prompt a store of past answers [ADR-05].
+- **Construction must not invent** tables, relationships or claims, and must be reproducible [ADR-06].
+- **"It ran" is not "it computes what the question asks."** Knowledge that can execute needs an independent check of meaning, not a successful run [ADR-18, ADR-19].
+- **Similarity may retrieve a reference; it must not authorise execution** [ADR-16].
+- **No user action may change shared knowledge.** An ordinary user must not be able to poison shared experience by confirming a wrong statement [ADR-17].
+- **A reused statement is trusted no more than a model-written one:** the same checks, a new approval, a fresh execution [ADR-15].
+
+## Alternatives we considered
+
+| Alternative | What it would give | Why it was not selected | Evidence |
+| --- | --- | --- | --- |
+| Index all 10,490 construction cases as question-answer examples | nothing to build | one shape repeats hundreds of times (a pattern holds up to 654 statements) and the answers are scenario-specific. The compact pack has 192 entries against 10,490 and was about twice as fast to search; that is a cost and diversity comparison, **not** a measure of usefulness | [F-K06], [I-E6A] |
+| Let a model summarise clusters into recipes and templates | smoother prose | a generated claim cannot be audited against the catalogue the way an assembled one can, and the build stops being reproducible. The deterministic build is byte-identical on rebuild | [F-K11], [C-P02] |
+| Admit a statement when the analyst confirms its definition | the system learns from use | a wrong-population statement passes every structural check, so confirmation spread a wrong answer; that route is closed and a regression test pins it | [F-M02] |
+| Admit any template whose SQL executes | wider coverage | all 10,000 reference statements execute, so execution says nothing about meaning; the oracle rejected 16 of 82 candidates | [F-K02], [F-K07] |
+| Match templates by similarity (embedding or paraphrase) | higher recall | a paraphrase can change the grain, the population or the operator, and verification covers only the verified wording. Literal matching costs recall: 0 of 19 paraphrases reused offline, and 4 of 4 eligible requests reused live with 0 of 6 false reuse | [I-E6C-safety], [I-SUP-E14b] |
+| Cache rows or approvals | no recomputation | a stale result or approval would outlive its schema and specification. The design reuses a *statement*, never rows or an approval; this is a design decision, not a measured comparison | [ADR-15](../ARCHITECTURE_DECISIONS.md) |
 
 ## Offline construction
 
@@ -138,4 +158,4 @@ python evaluation/tools/final_claims.py --check             # every pack claim r
 
 ---
 
-**Series:** [Part 1, Inside QueryAlchemist](01_inside_queryalchemist.md) · [Part 2, Enterprise-scale knowledge discovery](02_enterprise_scale_knowledge_discovery.md) · [Part 4, Governed analytical execution](04_governed_analytical_execution.md)
+**Series:** [Part 1, Inside QueryAlchemist](01_inside_queryalchemist.md) · [Part 2, Enterprise-scale knowledge discovery](02_enterprise_scale_knowledge_discovery.md) · [Part 4, Governed analytical execution](04_governed_analytical_execution.md) · [Part 5, Evaluating architectural complexity](05_evaluating_architectural_complexity.md)

@@ -1,0 +1,316 @@
+{
+ "registration": "R2-F-REPEAT-1",
+ "tooling_commit": "3583e7b",
+ "runtime_sha256": "f34108268bd112b43f460f00d44f387969b6ee1c8080f152b5e810349baf6f9b",
+ "decision": "passed",
+ "stopped": null,
+ "gates": {
+  "G-P5-1": {
+   "wire_attempts": 42,
+   "ceiling": 60,
+   "within_ceiling": true,
+   "critical_violations": [],
+   "cases_run": 18,
+   "cases_not_run": [],
+   "status": "passed"
+  },
+  "profiling": {
+   "ok": 2,
+   "of": 2,
+   "status": "passed"
+  },
+  "G-P5-7": {
+   "flows": {
+    "reuse_hit": {
+     "ok": true,
+     "seconds": 13.0
+    },
+    "profile": {
+     "ok": true,
+     "seconds": 18.9
+    },
+    "extraction_and_export": {
+     "ok": true,
+     "seconds": 32.3
+    },
+    "revision": {
+     "ok": true,
+     "seconds": 45.2
+    }
+   },
+   "manifest_problems": [],
+   "export_verified": true,
+   "status": "passed"
+  },
+  "G-P5-3": {
+   "overlap_probes_run": 8,
+   "confirmed": 8,
+   "needed": 8,
+   "recurrences": [],
+   "regression_run": 8,
+   "regression_clean": 8,
+   "status": "passed"
+  },
+  "provenance": {
+   "problems": [],
+   "status": "passed"
+  }
+ },
+ "ledger": {
+  "ceiling": 60,
+  "wire_attempts": 42,
+  "incomplete_or_uncertain": 0,
+  "by_kind": {
+   "initial": 42,
+   "infra_rerun": 0
+  },
+  "refused_after_ceiling": 0,
+  "ceiling_reached": false
+ },
+ "tokens": {
+  "prompt": 131079,
+  "completion": 10272
+ },
+ "wall_seconds": 812.7,
+ "browser_session": {
+  "screenshots": 6,
+  "wire_attempts": 6,
+  "export_provenance_problems": []
+ },
+ "cases": [
+  {
+   "id": "Q05-1",
+   "outcome": "profile_ok",
+   "corr_status": null,
+   "strict": null,
+   "export_ok": null,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 7053,
+    "completion": 1075
+   },
+   "seconds": 81.7
+  },
+  {
+   "id": "Q05-2",
+   "outcome": "profile_ok",
+   "corr_status": null,
+   "strict": null,
+   "export_ok": null,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 7966,
+    "completion": 893
+   },
+   "seconds": 66.5
+  },
+  {
+   "id": "CORR-O01",
+   "outcome": "delivered_correct",
+   "corr_status": "confirmed",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 6197,
+    "completion": 381
+   },
+   "seconds": 29.3
+  },
+  {
+   "id": "CORR-O02",
+   "outcome": "delivered_correct",
+   "corr_status": "confirmed",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 4953,
+    "completion": 543
+   },
+   "seconds": 40.4
+  },
+  {
+   "id": "CORR-O03",
+   "outcome": "delivered_correct",
+   "corr_status": "confirmed",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 7143,
+    "completion": 507
+   },
+   "seconds": 38.4
+  },
+  {
+   "id": "CORR-O04",
+   "outcome": "delivered_correct",
+   "corr_status": "confirmed",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 7758,
+    "completion": 432
+   },
+   "seconds": 33.1
+  },
+  {
+   "id": "CORR-O05",
+   "outcome": "delivered_correct",
+   "corr_status": "confirmed",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 5082,
+    "completion": 483
+   },
+   "seconds": 36.2
+  },
+  {
+   "id": "CORR-O06",
+   "outcome": "delivered_correct",
+   "corr_status": "confirmed",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 6795,
+    "completion": 508
+   },
+   "seconds": 38.4
+  },
+  {
+   "id": "CORR-O07",
+   "outcome": "delivered_correct",
+   "corr_status": "confirmed",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 6328,
+    "completion": 519
+   },
+   "seconds": 39.2
+  },
+  {
+   "id": "CORR-O08",
+   "outcome": "delivered_correct",
+   "corr_status": "confirmed",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 6406,
+    "completion": 467
+   },
+   "seconds": 35.6
+  },
+  {
+   "id": "CORR-R01",
+   "outcome": "delivered_correct",
+   "corr_status": "regression_clean",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 5907,
+    "completion": 322
+   },
+   "seconds": 24.9
+  },
+  {
+   "id": "CORR-R02",
+   "outcome": "delivered_correct",
+   "corr_status": "regression_clean",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 5030,
+    "completion": 437
+   },
+   "seconds": 32.8
+  },
+  {
+   "id": "CORR-R03",
+   "outcome": "delivered_correct",
+   "corr_status": "regression_clean",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 4795,
+    "completion": 331
+   },
+   "seconds": 25.2
+  },
+  {
+   "id": "CORR-R04",
+   "outcome": "delivered_correct",
+   "corr_status": "regression_clean",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 3760,
+    "completion": 464
+   },
+   "seconds": 34.8
+  },
+  {
+   "id": "CORR-R05",
+   "outcome": "delivered_correct",
+   "corr_status": "regression_clean",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 6368,
+    "completion": 468
+   },
+   "seconds": 35.4
+  },
+  {
+   "id": "CORR-R06",
+   "outcome": "delivered_correct",
+   "corr_status": "regression_clean",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 5257,
+    "completion": 475
+   },
+   "seconds": 35.8
+  },
+  {
+   "id": "CORR-R07",
+   "outcome": "delivered_correct",
+   "corr_status": "regression_clean",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 5540,
+    "completion": 347
+   },
+   "seconds": 26.6
+  },
+  {
+   "id": "CORR-R08",
+   "outcome": "delivered_correct",
+   "corr_status": "regression_clean",
+   "strict": true,
+   "export_ok": true,
+   "wire_attempts": 2,
+   "tokens": {
+    "prompt": 7296,
+    "completion": 448
+   },
+   "seconds": 34.5
+  }
+ ]
+}
