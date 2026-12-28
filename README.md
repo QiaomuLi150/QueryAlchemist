@@ -92,6 +92,7 @@ pip install -r requirements-dev.txt
 python -m streamlit run app/consultation_app.py       # the authoritative application
 ```
 
+- **Container.** `docker build -t queryalchemist .` then `docker run --rm -p 8501:8501 queryalchemist`; the image runs as a non-root user, because the embedded PostgreSQL refuses root. The [Dockerfile](Dockerfile) lists the test commands.
 - **Real model.** Set `NL2SQL_LLM_URL` and `NL2SQL_LLM_MODEL` to any OpenAI-compatible endpoint with strict JSON-schema output (the development runs used Qwen3.8-27B on vLLM).
 - **Tests.** `make test` runs the offline suite on an embedded PostgreSQL (no GPU, no model) and then an exact skip guard; `make test-fast` is the two-minute check. A public clone skips 11 checks that need restricted assets and reports them `NOT_VERIFIED`. Setup, the model contract and troubleshooting: [getting started](docs/guide/GETTING_STARTED.md), [model requirements](docs/guide/MODEL_REQUIREMENTS.md), [troubleshooting](docs/guide/TROUBLESHOOTING.md).
 - **Evidence.** `make claims` recomputes the evidence matrix; `python evaluation/tools/make_architecture_diagrams.py --check` checks the diagrams.
