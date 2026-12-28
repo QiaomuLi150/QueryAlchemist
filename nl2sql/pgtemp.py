@@ -18,6 +18,18 @@ class TempPathTooLong(RuntimeError):
     """The directory the throwaway PostgreSQL would live in is too long for its Unix-domain socket."""
 
 
+class RunningAsRoot(RuntimeError):
+    """PostgreSQL refuses to start as the root user, so the throwaway server cannot run in this process."""
+
+
+def check_not_root() -> None:
+    """Refuse to start the throwaway server as root, saying what to do instead (initdb would otherwise fail with its own, less obvious message)."""
+    geteuid = getattr(os, "geteuid", None)                     # absent on Windows, where the check does not apply
+    if geteuid is not None and geteuid() == 0:
+        raise RunningAsRoot("PostgreSQL refuses to run as root, so the embedded database cannot start. Run as an unprivileged user "
+                            "(for example: useradd -m qa, then su qa), or use the container image from the Dockerfile, which runs as a non-root user.")
+
+
 def check_socket_path(root: Path | str, name_length: int = 0) -> None:
     """Refuse a root whose socket path (root + /socket/.s.PGSQL.5432) cannot be used, saying what to change. `name_length` is the length of a directory name still to be appended to `root`."""
     base = os.fsencode(str(Path(root).resolve()))
@@ -51,6 +63,7 @@ def disposable_postgres(root: Path, binary_dir: str | None, *, max_connections: 
     binaries = Path(binary_dir).resolve()
     root = Path(root)
     check_socket_path(root)                      # before anything is created: a long path must end in one clear error, not a half-started server
+    check_not_root()                             # also before anything is created: initdb refuses root
     data, sock, log = root / "pgdata", root / "socket", root / "postgres.log"
     sock.mkdir(mode=0o700)
     env = {k: v for k, v in os.environ.items() if not k.startswith("PG")}
