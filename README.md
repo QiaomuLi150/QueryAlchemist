@@ -4,14 +4,21 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](.python-version)
 
-**An experience-augmented, knowledge-grounded AI data consultant for consumer-credit modelling.** It turns an analytical objective into grounded recommendations, a versioned specification and a governed analytical dataset, and it reports what it established and what it did not.
+**An LLM agent that turns a credit-modelling goal into a verified analytical dataset.** It uses retrieval-augmented generation over a 100-table PostgreSQL schema (BM25 plus a graph of declared foreign keys), agrees a versioned dataset specification with the analyst, writes SQL that is statically checked and runs read-only only after the analyst approves that exact statement, and reuses verified queries when a request matches one. Every delivered dataset comes with a report of what it establishes and what it does not.
 
-> **Read this first.** QueryAlchemist is a design prototype on an artificial 100-table database, evaluated with one language model and small samples. It is **not** a universal Text-to-SQL system, **not** a deployed enterprise service, and it does **not** guarantee that a delivered query means what the analyst intended: semantic fidelity is always reported as unestablished. The architecture is one model-driven controller with deterministic services around it, not a multi-agent system.
+**At a glance** (v2.0.0, held-out cases):
 
-| Release | Identity |
-|---|---|
-| **v2.0.1** (maintenance) | corrects CORR-01 and the routing of table requests; same pack. It was tested live as `2.0.1.dev0`; only the version string differs ([identity](docs/release/RELEASE_IDENTITY_v2.0.1.json), [notes](docs/release/RELEASE_NOTES_v2.0.1.md)) |
-| **v2.0.0** | runtime commit `8c01879`, institutional pack SHA-256 `15a41e58…` (`15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d`); release `ca4fb3b` |
+- **Schema retrieval:** BM25 plus the foreign-key graph raised complete table coverage from 76% to 94% on 88 held-out requests [I-SUP-E12a].
+- **Verified-query reuse:** on a reuse hit, half the model calls, 42% fewer prompt tokens and 33% less time, with 0 of 6 false reuses [I-SUP-E14b]. How often real requests recur is unknown.
+- **Measured against simpler designs:** 705 live requests in three held-out campaigns. A simpler conversation with the same governed tools beat the typed consultation on profiling (24 of 30 against 2 of 30) at lower cost [I-SUP-E15a], so the next design routes each request to the simplest safe path ([future design](docs/design/WEAKNESSES_AND_FUTURE_DESIGN.md)).
+
+**Scope.** A design prototype on an artificial database, evaluated with one model (Qwen3.8-27B on vLLM) on small case sets that an automated, model-based process wrote and scored; no person graded them. It is not a deployed service, and it never claims that a delivered query means what the analyst intended: the analyst's approval is the control for meaning ([limitations](docs/LIMITATIONS_AND_BOUNDARIES.md)).
+
+![System architecture](figures/architecture/arch_01_system_overview.png)
+
+*Design diagram, no measurement. Orange: a model reasons. Blue: deterministic code. Green: offline construction. Grey: the analyst decides. Purple: authoritative database. Dashed: off by default (experience references).*
+
+**Latest release:** [v2.0.1](docs/release/RELEASE_NOTES_v2.0.1.md), a maintenance release that stops a key column from being repeated in some datasets and corrects the routing of table requests ([identity](docs/release/RELEASE_IDENTITY_v2.0.1.json)). The v2.0.0 runtime commit and knowledge-pack digest are in [publication preparation](docs/release/PUBLICATION_PREPARATION.md).
 
 **Three ways to read this repository.** *Two minutes:* this page down to [Selected results](#selected-results). *Ten minutes:* add the [architecture](#system-architecture), the [design story](docs/design/DESIGN_STORY.md) and the [limitations](#trade-offs-and-limitations). *Reproduction and depth:* [Quick start](#quick-start), the [documentation index](docs/README.md), the [articles](#engineering-articles).
 
@@ -37,11 +44,7 @@ A scripted two-minute session (recommend, specify, extract, approve, inspect the
 
 ## System architecture
 
-![System architecture](figures/architecture/arch_01_system_overview.png)
-
-*Design diagram, no measurement. Orange: a model reasons. Blue: deterministic code. Green: offline construction. Grey: the analyst decides. Purple: authoritative database. Dashed: off by default (experience references).*
-
-Offline, a model-free build distils 10,490 construction cases into a read-only pack of 192 verified entries. Online, one consultation turn gathers a budgeted context (BM25 over the principal's authorised catalogue plus a relational graph over declared keys), takes **one typed decision** from the model, and carries it out with deterministic code under a 240 s deadline, at most 4 model calls, 6 retrieval operations and 1 repair. Every statement is checked, shown, approved once, executed read-only and verified. More diagrams: [the sequence of a turn](figures/architecture/arch_02_online_sequence.png), [knowledge construction](figures/architecture/arch_03_knowledge_construction.png), [retrieval and the graph](figures/architecture/arch_04_schema_retrieval_graph.png), [verified reuse](figures/architecture/arch_05_verified_reuse.png), [versioned state](figures/architecture/arch_06_versioned_state.png) ([notes](figures/architecture/README.md)).
+As the diagram at the top of this page shows, a model-free build offline distils 10,490 construction cases into a read-only pack of 192 verified entries. Online, one consultation turn gathers a budgeted context (BM25 over the principal's authorised catalogue plus a relational graph over declared keys), takes **one typed decision** from the model, and carries it out with deterministic code under a 240 s deadline, at most 4 model calls, 6 retrieval operations and 1 repair. Every statement is checked, shown, approved once, executed read-only and verified. It is one model-driven controller with deterministic services around it, not a multi-agent system. More diagrams: [the sequence of a turn](figures/architecture/arch_02_online_sequence.png), [knowledge construction](figures/architecture/arch_03_knowledge_construction.png), [retrieval and the graph](figures/architecture/arch_04_schema_retrieval_graph.png), [verified reuse](figures/architecture/arch_05_verified_reuse.png), [versioned state](figures/architecture/arch_06_versioned_state.png) ([notes](figures/architecture/README.md)).
 
 **Defaults of the released configuration:** BM25 is the shipped ranker; verified-template reuse **on**; experience references **off** (opt-in); the deterministic clause loop **off**; output contract **on**.
 
@@ -56,36 +59,20 @@ Offline, a model-free build distils 10,490 construction cases into a read-only p
 
 ## Selected results
 
-Every row names its comparator, denominator and candidate. Three independent campaigns are reported separately and **never pooled**; `I-*` ids are rows of the [evidence matrix](docs/evidence/FINAL_CLAIMS.md) (111 rows, verified by `python evaluation/tools/final_claims.py --check`). The cases were built, validated and scored by an automated, **model-based** process; there was no human peer review.
+Each row names its comparator, denominator and candidate; `I-*` ids are rows of the [evidence matrix](docs/evidence/FINAL_CLAIMS.md) (111 rows, checked by `python evaluation/tools/final_claims.py --check`). The three campaigns are reported separately and **never pooled**. The cases were built, validated and scored by an automated, **model-based** process, with no human review. Every result, every negative finding and the conditions they inherit: [evaluation overview](docs/evaluation/EVALUATION_OVERVIEW.md).
 
-| Question | Result | Comparator and denominator | Candidate | Claim |
-|---|---|---|---|---|
-| Is the retrieved pack complete? | 76.14% to 94.32% (16 discordant requests in favour, none against) | BM25 alone against BM25 + graph services (shipped); 88 held-out requests | v2.0.0 | I-SUP-E12a |
-| Required tables found | 46/60 to 58/60 complete | no graph assistance against graph services; 60 held-out cases, no model | v2.0.0 | I-SUP-E13a |
-| What does reuse save per hit? | **4 eligible hits** (2 exact, 2 typed-parameter), 4/4 correct, 0/6 false reuse; per hit calls 2.0 to 1.0, prompt tokens −42.1%, time −32.6%; the matcher's break-even eligible share is 0 for calls and tokens and 0.0056% (mean match time) to 0.0315% (maximum) for time; **the natural recurrence rate is unknown** | reuse off against on; 10 recurring-request controls (4 eligible, 6 not) | v2.0.0 | I-SUP-E14b, I-SUP-E14d |
-| Stale artifacts after a revision | 2 of 4 against 0 presented as current | history-only against versioned state; 4 live revision cases | v2.0.0 | I-SUP-E15c |
-| Wrong datasets published | 3 against 7, at 2.1 times the calls | full system against direct SQL; 20 requests (correct 13/20 each) | first candidate `7249200` | I-E2 |
-| Fully specified extraction, **three tiers**, 40 attempts each | strict: A1 6, A3 2; relaxed computational: A1 32, A3 32 (not distinguishable, **not** equivalent); counting CORR-01 as a failure: A1 32, A3 27 (untested) | A1 direct validated SQL against A3 typed consultation | v2.0.0 | I-SUP-E11a |
-| Governed profiling: **C1** (a conversation with governed SQL and one-table profiling, no repair loop) against **C3** (the typed consultation) | **C1 24 of 30, C3 2 of 30** consultation cases (C1 19/20 and C3 2/20 on the 20 requests that call for no dataset query; C1 15/20 and C3 1/20 on the 20 partial requests). **C1 was the cheaper arm:** it used fewer model calls, and C3 took 2.5 to 3.0 times C1's wall time. 0 forced dataset statements in either arm; answerable partial requests 5 (C1) against 4 (C3) computationally correct (1:2, p = 1.0); reply quality **not graded** | 30 consultation cases | v2.0.0 | I-SUP-E15a, I-SUP-E15b |
-| Overhead of the full architecture | A3 used 2.26 times the prompt tokens and 2.7 times the wall time of A1 | A3 typed consultation against A1 direct validated SQL; 40 extraction requests | v2.0.0 | I-SUP-E11a |
-| Templates usable | 66 of 66 (51 of 66 before a metadata defect was corrected) | the shipped pack | v2.0.0 | C-T01, I-E6C-off |
-| Offline regression, **whole package** (it includes the v1.x consultant and the engine arms: 53 of 103 test files import `consultant`) | **development host, restricted assets present:** 2,186 passed, 3 skipped, 1 expected failure (developer-run [C-M01]; reproduced in the independent confirmation, 2,186 passed, 3 skipped, 1 xfailed [I-CONF-E1]). **Public CI, a clean clone without the restricted assets:** 2,178 passed, 11 skipped, 1 xfailed. The same 2,190 tests; the 8 extra skips need assets that are not redistributed | the whole `tests/` suite | v2.0.0 | C-M01, I-CONF-E1, CI run 52162354870 |
-| Offline coverage **specific to v2.0.0** | 17 of the 98 test files (187 top-level test functions) cover the consultation, knowledge, release-correction and retrieval-stage code, including the page workflow in process with the scripted model. Limits: the page is not tested as a served process, through a browser or through the real model client; missing PostgreSQL binaries turn these tests into skips; the 109 supplementary evaluator tests are not part of CI (108 pass in a bare run, the 109th needs the restricted assets) | `tests/test_consultation_*`, `test_knowledge_*`, `test_release_correction_*`, `test_retrieval_stage1` | v2.0.0 | C-M01; [evaluator test report](docs/supplementary/SUPPLEMENTARY_COMPARATOR_TEST_REPORT.md) |
+| Question | Result | Comparator and denominator | Claim |
+|---|---|---|---|
+| Is the retrieved schema complete? | 76.14% to 94.32% of requests (16 discordant in favour, none against) | BM25 alone against BM25 + graph services; 88 held-out requests | I-SUP-E12a |
+| Are the required tables found? | 46/60 to 58/60 complete | no graph assistance against graph services; 60 held-out cases, no model | I-SUP-E13a |
+| What does reuse save per hit? | calls 2.0 to 1.0, prompt tokens −42.1%, time −32.6%; 4/4 eligible hits correct, 0/6 false reuse; natural recurrence unknown | reuse off against on; 10 recurring-request controls | I-SUP-E14b |
+| Does a revision leave stale work? | 2 of 4 stale artifacts presented as current, against 0 | history only against versioned state; 4 live revision cases | I-SUP-E15c |
+| Typed consultation or a simpler conversation? | the conversation with governed tools did better: 24 of 30 against 2 of 30, with fewer model calls; 0 forced dataset statements in either; reply quality not graded | C1 against C3; 30 consultation cases | I-SUP-E15a |
+| What does the full architecture cost? | 2.26 times the prompt tokens and 2.7 times the wall time, with no accuracy gain on fully specified extraction | A3 typed consultation against A1 direct validated SQL; 40 extraction requests | I-SUP-E11a |
+| Wrong datasets published | 3 against 7, at 2.1 times the calls; correct 13/20 each; directional only at this size | full system against direct SQL; 20 requests, first candidate `7249200` | I-E2 |
+| Offline regression | 2,190 tests; public CI on a clean clone: 2,178 passed, 11 skipped (restricted assets), 1 expected failure | the whole `tests/` suite | C-M01, I-CONF-E1 |
 
-All three campaigns: 705 generative requests (297, 134, 274; none failed) over 192 independently constructed cases (56, 36, 100); the supplementary study ran compact subsets, so not every case was run under every comparator. Full tables, negative findings and conditions: [Evaluation overview](docs/evaluation/EVALUATION_OVERVIEW.md).
-
-### What was checked for 2.0.1
-
-The table above measures v2.0.0 and the first candidate, not 2.0.1. The checks below are development qualification: small, on one model, and never pooled with it. The sealed set was written by the independent reviewer; the other cases were written during development.
-
-| Check | Result |
-|---|---|
-| Live qualification before the routing fix, original gate (5 of 6 requests correct) | **failed twice**, 4 of 6 each time; the first run also failed its clarification gate |
-| A third set of 20 requests, after the gate was changed to a reported figure | 16 of 20 correct (95% interval 58% to 92%) |
-| Sealed 22-case comparison of the routing fix | **failed as scored, 8 of 9 gates**; 9 of 9 under the reviewer's ruling, made after the result, on how words are counted. Table requests delivered correctly as datasets: 5 of 10 before, 10 of 10 after (p = 0.0625) |
-| Live repeat of overlap, profiling and browser session on the final code | passed, 42 requests; known cases, so a regression check |
-
-Details and gaps: [release notes](docs/release/RELEASE_NOTES_v2.0.1.md), [evidence gaps](docs/design/EVIDENCE_GAPS.md).
+Version 2.0.1 was checked by development qualification only, on small sets with one model; its results, including two failed gates, are in the [release notes](docs/release/RELEASE_NOTES_v2.0.1.md).
 
 ## Trade-offs and limitations
 
