@@ -1,0 +1,18 @@
+name: Suggestion
+description: An idea for the design, the evaluation or the documentation.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What is hard or missing today, and for whom.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What you would change, and how it could be measured.
+    validations:
+      required: true

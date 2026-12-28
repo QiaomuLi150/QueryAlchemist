@@ -57,7 +57,7 @@ The pack carries fingerprints of the catalogue, the principal's scope and the gr
 - **feasible** otherwise.
 
 **Progressive retrieval.** Within six provider calls, `ProgressiveRetriever.gather`:
-- retrieves the sub-questions the model itself asked for (the deterministic split of the objective into clauses that earlier versions also ran is **off by default**: it lowered complete-context recall from 0.4257 to 0.3714 in the independent run [I-E1]);
+- retrieves the sub-questions the model itself asked for (the deterministic split of the objective into clauses that earlier versions also ran is **off by default**: it lowered complete-context recall from 0.4257 to 0.3714 in the held-out run [I-E1]);
 - adds tables the conversation already uses (pinned in place, so budget pressure drops weaker tables first, never these);
 - expands along the graph for the reported insufficiency.
 
@@ -127,7 +127,7 @@ python -m pytest tests/test_retrieval_stage1.py tests/test_knowledge_controller.
 
 ## Limitations and what is pending
 
-- Independent results for the evaluated build: complete-context recall 0.4257 single-shot (0.625 on name-masked questions) [I-E1], [I-E1M]; context stays near 2.5K tokens from 100 to 5,000 metadata-only tables with median retrieval 6.2 to 218.9 ms [I-E7]; the verbose relationship text block tied (11/18 against 11/18) at 37% more prompt tokens, which says nothing against the graph's other functions [I-E5]. The corrected build's retrieval defaults are checked on development material only [C-R01].
+- Held-out results for the evaluated build: complete-context recall 0.4257 single-shot (0.625 on name-masked questions) [I-E1], [I-E1M]; context stays near 2.5K tokens from 100 to 5,000 metadata-only tables with median retrieval 6.2 to 218.9 ms [I-E7]; the verbose relationship text block tied (11/18 against 11/18) at 37% more prompt tokens, which says nothing against the graph's other functions [I-E5]. The corrected build's retrieval defaults are checked on development material only [C-R01].
 - Offline recall figures come from generated questions and generated first messages; real analysts' wording may differ.
 - The token estimator over-counts by about 20% against the server's tokenizer (Stage 3A), which makes budgets conservative.
 

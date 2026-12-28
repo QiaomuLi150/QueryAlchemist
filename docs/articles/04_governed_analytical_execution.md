@@ -17,7 +17,7 @@
 </td></tr></table>
 
 > [!NOTE]
-> **Evidence note.** Mechanisms are established by the offline suite (whole package: 2,186 passed on the development host for the corrected build, 2,178 passed with 11 skipped in public CI; 2,134 on the evaluated one) and by live development smoke runs (descriptive). The independent evaluation measured governance overhead and concurrency of the evaluated build [I-E8], [I-E9L]. The corrected build's reliability controls were then independently confirmed on new cases: the bare client timeout is handled, a 0.35 s deadline aborted at 0.351 s with the late reply discarded, no authorization leak, and 0 of 134 live requests timed out [I-CONF-E1], [I-CONF-R01]. Historical v1.x concurrency figures are labelled as such.
+> **Evidence note.** Mechanisms are established by the offline suite (whole package: 2,186 passed on the development host for the corrected build, 2,178 passed with 11 skipped in public CI; 2,134 on the evaluated one) and by live development smoke runs (descriptive). The held-out evaluation measured governance overhead and concurrency of the evaluated build [I-E8], [I-E9L]. The corrected build's reliability controls were then confirmed on new held-out cases: the bare client timeout is handled, a 0.35 s deadline aborted at 0.351 s with the late reply discarded, no authorization leak, and 0 of 134 live requests timed out [I-CONF-E1], [I-CONF-R01]. Historical v1.x concurrency figures are labelled as such.
 
 ## The problem
 
@@ -38,7 +38,7 @@ A language model writes plausible SQL. Plausible is not enough when a dataset wi
 | Execute model SQL once the static checks pass | the simplest path | approval is the control for meaning, and the checks catch only a class of defects: the structural checker blocked none of 59 valid statements and let 74 of 75 semantic mutants through | [I-SUP-E13b] |
 | Keep the conversation transcript as the only state | no state to manage | a transcript cannot mark an approval invalid: history-only state presented stale artifacts as current in 2 of 4 live revision cases, versioned state in 0 | [I-SUP-E15c] |
 | Let the model write the profiling SQL | flexibility | profiling is a fixed computation, so code builds it from the catalogue and removes a class of model SQL errors. This is a determinism argument, not a frequency one: a conversation with governed one-table profiling profiled more often than the typed consultation (24 of 30 cases against 2 of 30) | [ADR-14](../ARCHITECTURE_DECISIONS.md), [I-SUP-E15b] |
-| Trust the model to follow the specification, or check the columns only after execution | no contract to derive | the first independent run found extra or omitted columns in several deliveries. The contract derived from the specification is checked before approval and after execution, and nothing is ever added to or removed from a result; it has its own known defect, CORR-01 | [I-E3], [I-SUP-E11a] |
+| Trust the model to follow the specification, or check the columns only after execution | no contract to derive | the first held-out run found extra or omitted columns in several deliveries. The contract derived from the specification is checked before approval and after execution, and nothing is ever added to or removed from a result; it has its own known defect, CORR-01 | [I-E3], [I-SUP-E11a] |
 | Per-request timeouts only | simplicity | long replies at about 8 tokens per second exceeded them (two decision requests hit the 230 s client timeout). One turn deadline shared by every step, with caps on calls, retrievals and repairs, ended a 12 s turn at 12.0 s | [F-L11], [I-E10] |
 
 ## The governed path
@@ -105,7 +105,7 @@ Live, a turn with a 12-second deadline ended at 12.0 s with `failure=deadline`; 
 | --- | --- | --- |
 | deadline | `failure=deadline`, concise explanation | kept; late reply discarded |
 | model timeout or error (default client) | `model_unavailable` | kept |
-| a client raising a bare `TimeoutError` | `model_unavailable`, like the default client's own timeout (**corrected**: in the evaluated build it escaped the turn, an independent finding [I-E10]) | kept |
+| a client raising a bare `TimeoutError` | `model_unavailable`, like the default client's own timeout (**corrected**: in the evaluated build it escaped the turn, a finding of the held-out evaluation [I-E10]) | kept |
 | oversize or out-of-pack request | `context_budget` | kept |
 | call or retrieval cap | `turn_budget` / `retrieval_budget` | kept |
 | changed grant or schema | artifacts and approvals set aside | invalidated |
@@ -114,8 +114,8 @@ Live, a turn with a 12-second deadline ended at 12.0 s with `failure=deadline`; 
 
 | Mechanism | Evidence |
 | --- | --- |
-| approval ownership, staleness, column redaction, CTE fan-out, integer division, negative literals, tampered records | eight reliability controls passed with the runner adapted to the read-only admission policy, independently confirmed on the evaluated build [F-M04], [I-E10]; 221 of 283 mutants of the template verification detected [I-E10M] |
-| offline suite, **whole package** (it includes the v1.x consultant and the engine arms) | 2,186 passed, 3 skipped, 1 expected failure on the development host with the restricted assets, developer-run on the corrected build [C-M01] and reproduced independently [I-CONF-E1] (2,134 on the evaluated build [F-M01]); in public CI on a clean clone, 2,178 passed, 11 skipped, 1 xfailed. The tests of this article's mechanisms are among the v2.0.0-specific files (`test_consultation_*`, `test_knowledge_controller`, `test_release_correction_*`) |
+| approval ownership, staleness, column redaction, CTE fan-out, integer division, negative literals, tampered records | eight reliability controls passed with the runner adapted to the read-only admission policy, confirmed in the held-out evaluation of the evaluated build [F-M04], [I-E10]; 221 of 283 mutants of the template verification detected [I-E10M] |
+| offline suite, **whole package** (it includes the v1.x consultant and the engine arms) | 2,186 passed, 3 skipped, 1 expected failure on the development host with the restricted assets, developer-run on the corrected build [C-M01] and reproduced in the held-out confirmation [I-CONF-E1] (2,134 on the evaluated build [F-M01]); in public CI on a clean clone, 2,178 passed, 11 skipped, 1 xfailed. The tests of this article's mechanisms are among the v2.0.0-specific files (`test_consultation_*`, `test_knowledge_controller`, `test_release_correction_*`) |
 | fully specified request, live | strictly equal to an independent reference, 100 rows [F-L08] |
 | revision, profiling, deadline, live | [F-L10], [F-L09], [F-L11] |
 
@@ -124,7 +124,7 @@ Live, a turn with a 12-second deadline ended at 12.0 s with `failure=deadline`; 
 - 5,663 scripted workflows correct with no isolation violation;
 - 0.34, 0.96 and 1.28 correct datasets per minute at concurrency 1, 4 and 8 with a live model [H-04, H-05].
 
-These numbers describe that system. For the final system, independently: governance adds a flat 71 to 82 ms from 10,000 to 1,000,000 rows [I-E8]; a scripted-model infrastructure benchmark saturates near 4 sessions per second [I-E9i]; live, on a shared four-sequence server, throughput was 0.055, 0.102 and 0.140 sessions per second at 1, 2 and 4 concurrent sessions (2.53 times), three points, preliminary and GPU-bound [I-E9L]. These are two different quantities and neither is a capacity claim.
+These numbers describe that system. For the final system, in the held-out evaluation: governance adds a flat 71 to 82 ms from 10,000 to 1,000,000 rows [I-E8]; a scripted-model infrastructure benchmark saturates near 4 sessions per second [I-E9i]; live, on a shared four-sequence server, throughput was 0.055, 0.102 and 0.140 sessions per second at 1, 2 and 4 concurrent sessions (2.53 times), three points, preliminary and GPU-bound [I-E9L]. These are two different quantities and neither is a capacity claim.
 
 ## Trade-offs
 

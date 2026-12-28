@@ -17,7 +17,7 @@
 </td></tr></table>
 
 > [!NOTE]
-> **Evidence note.** Pack figures are recomputed from the shipped pack (F-K*). Live figures come from a small development qualification on exposed material: descriptive, one run per cell (F-L*). In-coverage transfer and reuse at scale are pending independent evaluation.
+> **Evidence note.** Pack figures are recomputed from the shipped pack (F-K*). Live figures come from a small development qualification on exposed material: descriptive, one run per cell (F-L*). In-coverage transfer and reuse at scale are pending a held-out evaluation.
 
 ## The problem
 
@@ -111,7 +111,7 @@ The analyst's "this is the definition I meant" records intent. A regression test
 
 ![Experience by stratum](../../figures/final/fig_f6_experience_by_stratum.png)
 
-**Figure 3. Out-of-coverage stratum.** *Measured; eight held-out scenarios, one run each.* All required tables were found in 4/8 runs in both arms. Required tables found were 24/30 for D0 and 25/30 for D1 at each turn's last decision (23/30 for D1 at the first) [F-L01, F-L02]. Two D1 runs received a neighbouring topic's recipe; in one, the accepted expansion displaced a required table until the model retrieved again [F-L03]. **This measured robustness when the relevant recipe is absent, not positive transfer.** No improvement is claimed. Independently, 3 of 8 covered-topic recipes were injected, 5 of 6 off-domain requests received an irrelevant playbook, and downstream improvement was not established [I-E6B]; the corrected selection removes the off-domain offers on development material (0 of 12) [C-S02], and references are now opt-in. Source: `evaluation/receipts/final_milestone/live_qualification.json`.
+**Figure 3. Out-of-coverage stratum.** *Measured; eight held-out scenarios, one run each.* All required tables were found in 4/8 runs in both arms. Required tables found were 24/30 for D0 and 25/30 for D1 at each turn's last decision (23/30 for D1 at the first) [F-L01, F-L02]. Two D1 runs received a neighbouring topic's recipe; in one, the accepted expansion displaced a required table until the model retrieved again [F-L03]. **This measured robustness when the relevant recipe is absent, not positive transfer.** No improvement is claimed. In the held-out evaluation, 3 of 8 covered-topic recipes were injected, 5 of 6 off-domain requests received an irrelevant playbook, and downstream improvement was not established [I-E6B]; the corrected selection removes the off-domain offers on development material (0 of 12) [C-S02], and references are now opt-in. Source: `evaluation/receipts/final_milestone/live_qualification.json`.
 
 **Executable reuse (L1, L2).** The analyst's own words must match a verified template's wording as a whole, with typed values in their domain, current authorisation, and unchanged schema and documentation digests. The statement then goes through static checks, a dry run, a **new** approval, a fresh execution and a fresh verification.
 
@@ -134,7 +134,7 @@ The analyst's "this is the definition I meant" records intent. A regression test
 - **Literal matching** never authorises execution by similarity. The cost is recall: a paraphrase gets references only. The 75 of 10,000 construction statements that equal a template up to literals [F-K09] is corpus membership, not a natural-workload hit rate.
 - **Deterministic construction** is reproducible and cannot invent, but reads plainly.
 - **Narrow executable coverage**: 22 of 86 patterns. Window, ranking, multi-hop and hand-written credit-modelling shapes stay reference-only, because the oracle cannot yet parse them.
-- **A metadata defect disabled 15 of 66 templates in the evaluated build**: the independent run found 51 of 66 eligible [I-E6C-off], because SELECT output aliases had been recorded as physical columns and the (correct) authorisation check refused them. The resolver now classifies each name in its own SELECT scope; the pack was rebuilt (15 entries changed, 177 identical) and all 66 are eligible and equal to the independent reference [C-T01], [C-T02].
+- **A metadata defect disabled 15 of 66 templates in the evaluated build**: the held-out run found 51 of 66 eligible [I-E6C-off], because SELECT output aliases had been recorded as physical columns and the (correct) authorisation check refused them. The resolver now classifies each name in its own SELECT scope; the pack was rebuilt (15 entries changed, 177 identical) and all 66 are eligible and equal to the independent reference [C-T01], [C-T02].
 
 ## Reproduce
 
@@ -150,7 +150,7 @@ python evaluation/tools/final_claims.py --check             # every pack claim r
 - **Integrity, not authenticity.** The pack is protected by a hash chain with no signature; authenticity rests on file permissions.
 - **Bounded verification.** It covers four data conditions and the tested values; 62 applicable mutants were not detected.
 - **References can displace context**, and have not been shown to help.
-- **One model, small samples**: the independent evaluation of the evaluated build had 6 matched reuse pairs and 24 reference pairs [I-E6B], [I-E6C-live]; the corrected build was independently confirmed on new cases: 66 of 66 templates usable, five restored families reused live, and on 12 new cases references removed the off-domain leaks but still gave no downstream benefit (0/2 each) at +17% prompt tokens [I-CONF-A1], [I-CONF-A3], [I-CONF-B1].
+- **One model, small samples**: the held-out evaluation of the evaluated build had 6 matched reuse pairs and 24 reference pairs [I-E6B], [I-E6C-live]; the corrected build was confirmed on new held-out cases: 66 of 66 templates usable, five restored families reused live, and on 12 new cases references removed the off-domain leaks but still gave no downstream benefit (0/2 each) at +17% prompt tokens [I-CONF-A1], [I-CONF-A3], [I-CONF-B1].
 
 ## References
 

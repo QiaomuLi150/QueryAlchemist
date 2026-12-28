@@ -12,7 +12,7 @@
 
 - **The product is a consultation, not a query.** It explores objectives, finds what the data offers, checks feasibility against real keys and real data, recommends approaches, refines a specification, and only then extracts a dataset under the analyst's approval. [More](#the-problem)
 - **Three knowledge sources, one typed decision per step.** Schema retrieval says what exists, institutional experience says how such problems are approached, and the PK/FK graph says how the data connects. The model chooses one action and code carries it out. [More](#the-design)
-- **What is shown.** The mechanisms are covered by tests, and a small live development run shows them working with a real model. An independent evaluation of the evaluated build found equal cold SQL accuracy with fewer wrong publications, and a metadata defect that has since been corrected; experience references were not shown to help; a separate independent confirmation of the corrected build passed, with one minor finding. [More](#what-has-been-shown)
+- **What is shown.** The mechanisms are covered by tests, and a small live development run shows them working with a real model. A held-out evaluation of the evaluated build (cases written and scored by a separate automated, model-based process) found equal cold SQL accuracy with fewer wrong publications, and a metadata defect that has since been corrected; experience references were not shown to help; a separate held-out confirmation of the corrected build passed, with one minor finding. [More](#what-has-been-shown)
 
 </td></tr></table>
 
@@ -79,7 +79,7 @@ The decisions behind each choice, with evidence labels, are in [the decision reg
 
 The model chose `specify` with `proceed=true`. Code grounded the specification, computed feasibility from the graph, and asked the model to write the statement; the analyst saw it, approved it, and the dataset was verified. Live, this took one turn, two model calls and no question. The 100 rows equalled an independently written reference [F-L08]. In a second run from the Streamlit page the same request produced a specification and stopped there; the analyst would say "extract" [F-L12].
 
-**Partially specified.** The decision prompt asks the model to find what the data offers first, then ask one focused question only the analyst can settle (grain, population, target, window), keeping what is settled. Discoverable facts ("which table holds income verification?") are retrieved or profiled, never asked of the analyst. Live evidence is first-turn only: on four held-out partial scenarios the model recommended or replied and asked nothing [F-L01]. Multi-turn behaviour awaits the independent evaluation.
+**Partially specified.** The decision prompt asks the model to find what the data offers first, then ask one focused question only the analyst can settle (grain, population, target, window), keeping what is settled. Discoverable facts ("which table holds income verification?") are retrieved or profiled, never asked of the analyst. Live evidence is first-turn only: on four held-out partial scenarios the model recommended or replied and asked nothing [F-L01]. Multi-turn behaviour awaits the held-out evaluation.
 
 **Exploratory.** The model recommends two or three directions, each with tables. Code drops tables that do not exist (and says so) and computes connectivity per direction. On four held-out exploratory scenarios no statement was forced [F-L01]. When availability is the question, `profile` gives a governed count:
 
@@ -90,13 +90,13 @@ The model chose `specify` with `proceed=true`. Code grounded the specification, 
 | Claim | Status | Evidence |
 | --- | --- | --- |
 | Admission is offline only; confirmation is intent; wrong-population SQL is never reused | mechanism, tested | [F-M02] |
-| Verified reuse is correct and saves a model call per hit | development: 3 hits, all correct, 0 false reuse, 6 vs 9 calls on five questions [F-L04]-[F-L06]; independent: 4 of 4 eligible questions reused, 0 of 2 false, 50% fewer calls on those [I-E6C-live] | [F-L04]-[F-L06], [I-E6C-live] |
+| Verified reuse is correct and saves a model call per hit | development: 3 hits, all correct, 0 false reuse, 6 vs 9 calls on five questions [F-L04]-[F-L06]; held-out: 4 of 4 eligible questions reused, 0 of 2 false, 50% fewer calls on those [I-E6C-live] | [F-L04]-[F-L06], [I-E6C-live] |
 | Fully specified request in one turn | 1 run, strictly correct | [F-L08] |
 | Experience references improve consultation | **not shown**: 4/8 vs 4/8 all-tables on held-out topics | [F-L01]-[F-L03] |
-| Cold SQL correctness and wrong publications | independent, 20 unseen requests: 13/20 against 13/20 for direct SQL; wrong datasets published 3 against 7, at 2.1 times the calls | [I-E2] |
-| Discipline on partially specified requests | independent: SQL forced on 0 of 5 non-SQL requests against 3 of 5; but strict SQL match 1 of 5 against 3 of 5 (extra or omitted columns, a parallel-key advisory) | [I-E3] |
-| Exploratory consultation quality | independent, blinded: 24.4 against 23.3 of 32, interval includes zero: **uncertain** | [I-E4] |
-| The corrected build | template metadata defect fixed (66 of 66 eligible), output contract, pinning, opt-in references; **independently confirmed** on 36 new cases (134 requests): extraction tied direct SQL (11/16 each) with 3 against 5 wrong publications; multi-turn 3/4 against 2/4; references again without a benefit; one minor bug (`CORR-01`) left as a documented limitation | [C-T01], [I-CONF-A1], [I-CONF-C1], [I-CONF-C2], [I-CONF-B1], [I-CONF-C3] |
+| Cold SQL correctness and wrong publications | held-out, 20 unseen requests (directional at this size): 13/20 against 13/20 for direct SQL; wrong datasets published 3 against 7, at 2.1 times the calls | [I-E2] |
+| Discipline on partially specified requests | held-out: SQL forced on 0 of 5 non-SQL requests against 3 of 5; but strict SQL match 1 of 5 against 3 of 5 (extra or omitted columns, a parallel-key advisory) | [I-E3] |
+| Exploratory consultation quality | held-out, blinded model grading: 24.4 against 23.3 of 32, interval includes zero: **uncertain** | [I-E4] |
+| The corrected build | template metadata defect fixed (66 of 66 eligible), output contract, pinning, opt-in references; **confirmed on 36 new held-out cases** (134 requests): extraction tied direct SQL (11/16 each) with 3 against 5 wrong publications; multi-turn 3/4 against 2/4; references again without a benefit; one minor bug (`CORR-01`) left as a documented limitation | [C-T01], [I-CONF-A1], [I-CONF-C1], [I-CONF-C2], [I-CONF-B1], [I-CONF-C3] |
 | Deadline ends turns with integrity | live 12 s turn ended at 12.0 s, session usable | [F-L11] |
 
 ## Failure analysis

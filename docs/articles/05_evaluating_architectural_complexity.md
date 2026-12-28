@@ -48,7 +48,7 @@ Retrieval was compared separately (R0 the published BM25, R1 BM25F, R2 dense, R3
 
 ## Methodology
 
-**Population.** 100 independent cases: 40 extraction, 20 partial, 10 exploratory, 20 relationship-critical, 10 recurring. Not every comparison was run on every category: the primary comparison (A2 against A4) ran on extraction only, the relationship-critical cases fed the graph comparison, the recurring cases fed reuse.
+**Population.** 100 held-out cases: 40 extraction, 20 partial, 10 exploratory, 20 relationship-critical, 10 recurring. Not every comparison was run on every category: the primary comparison (A2 against A4) ran on extraction only, the relationship-critical cases fed the graph comparison, the recurring cases fed reuse.
 
 **Matched replay.** One live A1 run yields A0, A1 and A2 deterministically (the same statement through the three checking settings), so those rungs cost no extra requests. A4 is scheduled only where a verified template applies; where none does it shares A3's code path.
 
@@ -60,7 +60,7 @@ Retrieval was compared separately (R0 the published BM25, R1 BM25F, R2 dense, R3
 
 ## Implementation notes
 
-The harness is deliberately plain: a request ledger and a metered chat wrapper count every attempt; the frozen retrieval parameters were fixed on development material and **not** re-selected for the held-out run; the independent evaluator ran the frozen commit and returned aggregates only.
+The harness is deliberately plain: a request ledger and a metered chat wrapper count every attempt; the frozen retrieval parameters were fixed on development material and **not** re-selected for the held-out run; the separate evaluator ran the frozen commit and returned aggregates only.
 
 Building it found six defects in the evaluator itself before the freeze, each pinned by a test: a metric that could mark a missing table as found, duplicate texts embedded twice, per-query embedding requests that would have meant hundreds of calls, two mislabelled controls, a reuse control that misread the policy, and a development command that never saved its embedding cache (194 paid requests lost on the first live run). The cache bug is the reason the freeze was re-cut. [Test report](../supplementary/SUPPLEMENTARY_COMPARATOR_TEST_REPORT.md).
 
@@ -101,7 +101,7 @@ On the 20 requests that call for no dataset query, the conversation with governe
 
 - **CORR-01** reproduced: duplicated key columns on 5 of 35 typed deliveries, 0 of 40 on the direct path. It is a documented limitation, not fixed, so the published build stays exactly the confirmed one [I-SUP-E11a, I-CONF-C3].
 - **A scoring error was caught and corrected**: governed profiling statements had been counted as forced dataset queries; a statement-kind audit showed the true forced dataset SQL was 0 of 20 in both conversations [I-SUP-L01].
-- **A final independent audit** found documentation errors, not data errors: a reversed refusal count, an offline and a live invalidation label that had been conflated, and wording that implied equivalence from a non-significant difference. They were corrected in a documentation-only pass; no receipt and no measurement changed.
+- **A final separate audit** found documentation errors, not data errors: a reversed refusal count, an offline and a live invalidation label that had been conflated, and wording that implied equivalence from a non-significant difference. They were corrected in a documentation-only pass; no receipt and no measurement changed.
 
 ## Trade-offs
 
@@ -112,7 +112,7 @@ On the 20 requests that call for no dataset query, the conversation with governe
 
 ## What changed, and what did not
 
-No code, default or decision changed. The register gained a *Supplementary study* line on each decision it bears on. The reading that follows is a design hypothesis, not a result: **a future build could choose an execution path per request** (reuse first, a direct governed path for fully specified requests, a tool-equipped conversation over versioned state for requests that call for no dataset query, the full typed turn as the fallback), each admitted only after its own qualified, independent evaluation. That is [proposed, not implemented](../design/WEAKNESSES_AND_FUTURE_DESIGN.md).
+No code, default or decision changed. The register gained a *Supplementary study* line on each decision it bears on. The reading that follows is a design hypothesis, not a result: **a future build could choose an execution path per request** (reuse first, a direct governed path for fully specified requests, a tool-equipped conversation over versioned state for requests that call for no dataset query, the full typed turn as the fallback), each admitted only after its own qualified, held-out evaluation. That is [proposed, not implemented](../design/WEAKNESSES_AND_FUTURE_DESIGN.md).
 
 ## Reproduce
 

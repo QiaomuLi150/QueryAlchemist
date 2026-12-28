@@ -1,8 +1,26 @@
-# QueryAlchemist
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="figures/brand/banner-dark.png">
+    <img alt="QueryAlchemist: an LLM agent that turns a credit-modelling goal into a verified dataset" src="figures/brand/banner-light.png" width="900">
+  </picture>
+</p>
 
-[![ci](https://github.com/QiaomuLi150/QueryAlchemist/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/QiaomuLi150/QueryAlchemist/actions/workflows/ci.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](.python-version)
+<p align="center">
+  <a href="https://github.com/QiaomuLi150/QueryAlchemist/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/QiaomuLi150/QueryAlchemist/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/QiaomuLi150/QueryAlchemist/releases"><img alt="Release" src="https://img.shields.io/github/v/release/QiaomuLi150/QueryAlchemist?sort=semver"></a>
+  <a href=".python-version"><img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-blue.svg"></a>
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
+  <a href="https://qiaomuli150.github.io/QueryAlchemist/"><img alt="Engineering blog" src="https://img.shields.io/badge/blog-5_articles-0072B2.svg"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#system-architecture">Architecture</a> ·
+  <a href="#selected-results">Results</a> ·
+  <a href="#trade-offs-and-limitations">Limitations</a> ·
+  <a href="https://qiaomuli150.github.io/QueryAlchemist/">Blog</a> ·
+  <a href="docs/README.md">Docs</a>
+</p>
 
 **An LLM agent that turns a credit-modelling goal into a verified analytical dataset.** It uses retrieval-augmented generation over a 100-table PostgreSQL schema (BM25 plus a graph of declared foreign keys), agrees a versioned dataset specification with the analyst, writes SQL that is statically checked and runs read-only only after the analyst approves that exact statement, and reuses verified queries when a request matches one. Every delivered dataset comes with a report of what it establishes and what it does not.
 
@@ -18,9 +36,24 @@
 
 *Design diagram, no measurement. Orange: a model reasons. Blue: deterministic code. Green: offline construction. Grey: the analyst decides. Purple: authoritative database. Dashed: off by default (experience references).*
 
-**Latest release:** [v2.0.1](docs/release/RELEASE_NOTES_v2.0.1.md), a maintenance release that stops a key column from being repeated in some datasets and corrects the routing of table requests ([identity](docs/release/RELEASE_IDENTITY_v2.0.1.json)). The v2.0.0 runtime commit and knowledge-pack digest are in [publication preparation](docs/release/PUBLICATION_PREPARATION.md).
+## Quick start
 
-**Three ways to read this repository.** *Two minutes:* this page down to [Selected results](#selected-results). *Ten minutes:* add the [architecture](#system-architecture), the [design story](docs/design/DESIGN_STORY.md) and the [limitations](#trade-offs-and-limitations). *Reproduction and depth:* [Quick start](#quick-start), the [documentation index](docs/README.md), the [articles](#engineering-articles).
+```bash
+git clone https://github.com/QiaomuLi150/QueryAlchemist.git && cd QueryAlchemist
+python3.12 -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt
+python -m streamlit run app/consultation_app.py       # the application, with a scripted demo model unless a real one is set
+```
+
+A scripted two-minute session (recommend, specify, extract, approve, inspect the delivery and its verification report) runs offline with no model. Reuse, profiling and revision need a deployed model; each is backed by a recorded live run, a deterministic test, or both. The [demonstration guide](docs/demo/DEMONSTRATION_GUIDE.md) maps eight scenarios to what exists, says which are scripted and which are live records, and lists what was **not** captured.
+
+- **Container.** `docker build -t queryalchemist .` then `docker run --rm -p 8501:8501 queryalchemist`; the image runs as a non-root user, because the embedded PostgreSQL refuses root. The [Dockerfile](Dockerfile) lists the test commands.
+- **Real model.** Set `NL2SQL_LLM_URL` and `NL2SQL_LLM_MODEL` to any OpenAI-compatible endpoint with strict JSON-schema output (the development runs used Qwen3.8-27B on vLLM).
+- **Tests.** `make test` runs the offline suite on an embedded PostgreSQL (no GPU, no model) and then an exact skip guard; `make test-fast` is the two-minute check. A public clone skips 11 checks that need restricted assets and reports them `NOT_VERIFIED`. Setup, the model contract and troubleshooting: [getting started](docs/guide/GETTING_STARTED.md), [model requirements](docs/guide/MODEL_REQUIREMENTS.md), [troubleshooting](docs/guide/TROUBLESHOOTING.md).
+- **Evidence.** `make claims` recomputes the evidence matrix; `python evaluation/tools/make_architecture_diagrams.py --check` checks the diagrams.
+- **Rebuilding the knowledge pack** needs evaluation files that are not redistributed: `QA_ORIGINAL_ASSETS_DIR=… python scripts/build_knowledge.py --out DIR`.
+
+[Quick start and demonstration guide](docs/demo/DEMONSTRATION_GUIDE.md) · [Reproduction guide](docs/REPRODUCE.md)
 
 ## Problem and motivation
 
@@ -34,24 +67,16 @@ A data scientist building a credit model needs more than a query. They choose a 
 | "is there enough history for this?" | builds a governed profiling query, runs it after approval, states what is and is not established |
 | a question the institution has already verified | reuses the verified statement (exact or typed parameters), re-checked and approved anew |
 
-## End-to-end demonstration
-
-```bash
-python -m streamlit run app/consultation_app.py     # scripted demo model: shows the workflow, not model quality
-```
-
-A scripted two-minute session (recommend, specify, extract, approve, inspect the delivery and its verification report) runs offline with no model. Reuse, profiling and revision need a deployed model; each is backed by a recorded live run, a deterministic test, or both. The [demonstration guide](docs/demo/DEMONSTRATION_GUIDE.md) maps eight scenarios to what exists, says which are scripted and which are live records, and lists what was **not** captured.
-
 ## System architecture
 
 As the diagram at the top of this page shows, a model-free build offline distils 10,490 construction cases into a read-only pack of 192 verified entries. Online, one consultation turn gathers a budgeted context (BM25 over the principal's authorised catalogue plus a relational graph over declared keys), takes **one typed decision** from the model, and carries it out with deterministic code under a 240 s deadline, at most 4 model calls, 6 retrieval operations and 1 repair. Every statement is checked, shown, approved once, executed read-only and verified. It is one model-driven controller with deterministic services around it, not a multi-agent system. More diagrams: [the sequence of a turn](figures/architecture/arch_02_online_sequence.png), [knowledge construction](figures/architecture/arch_03_knowledge_construction.png), [retrieval and the graph](figures/architecture/arch_04_schema_retrieval_graph.png), [verified reuse](figures/architecture/arch_05_verified_reuse.png), [versioned state](figures/architecture/arch_06_versioned_state.png) ([notes](figures/architecture/README.md)).
 
 **Defaults of the released configuration:** BM25 is the shipped ranker; verified-template reuse **on**; experience references **off** (opt-in); the deterministic clause loop **off**; output contract **on**.
 
-## Major technical contributions
+## Technical contributions
 
 1. **Graph-assisted schema discovery.** A 100-table, 950-column catalogue with 140 declared foreign keys does not fit a prompt. BM25 retrieval plus a graph over declared keys (bridge tables, fan-out notes, computed feasibility) raised the pipeline-complete coverage of the retrieved pack on 88 held-out requests from 76.14% to 94.32%, and complete required-table coverage in a separate 60-case experiment from 46/60 to 58/60. These measure *table discovery*, not downstream SQL correctness, and graph expansion is costly. [Article 2](docs/articles/02_enterprise_scale_knowledge_discovery.md)
-2. **Institutional knowledge engineering.** 10,490 exposed analytical cases are parsed to SQL ASTs, grouped into patterns and distilled, with no model call, into 192 entries (86 computational patterns, 66 independently verified executable templates, 28 analytical recipes, 12 consultation playbooks). The 192 knowledge entries are not the 192 independent evaluation cases. [Article 3](docs/articles/03_institutional_experience_and_trusted_reuse.md)
+2. **Institutional knowledge engineering.** 10,490 exposed analytical cases are parsed to SQL ASTs, grouped into patterns and distilled, with no model call, into 192 entries (86 computational patterns, 66 independently verified executable templates, 28 analytical recipes, 12 consultation playbooks). The 192 knowledge entries are not the 192 held-out evaluation cases. [Article 3](docs/articles/03_institutional_experience_and_trusted_reuse.md)
 3. **Verified executable reuse.** Exact and typed-parameter matching of the analyst's own words, gated by authorization, schema and documentation digests and an AST guard, then a fresh approval and execution. It is not result caching, and the natural recurrence rate is unknown.
 4. **Versioned analytical state.** A specification, its artifacts and their dependencies; a changed requirement marks dependents stale. Nothing stale executed in the comparison, because both arms kept an outer safety boundary.
 5. **Governed analytical computation.** Structural checks, one bounded repair, approval bound to the exact statement, read-only execution, an output contract, per-property verification and provenance. This establishes *structural validity*, not semantic correctness; the known limitation **CORR-01** (a key column also listed as a feature is requested twice) is in v2.0.0 and corrected in 2.0.1 (8 of 8 live overlap cases without a repeated column). [Article 4](docs/articles/04_governed_analytical_execution.md)
@@ -83,24 +108,22 @@ Version 2.0.1 was checked by development qualification only, on small sets with 
 - **The evidence is small.** One model, one run per case and arm, 4 to 40 cases per slice, shared GPUs, an artificial and regular database. Natural recurrence of real requests is unknown.
 - **Next.** The evidence motivates *adaptive execution paths*: reuse first, a direct governed path for fully specified requests, a tool-equipped conversation over versioned state, the full turn as fallback. **This is a proposal, not implemented.** [Weaknesses and future design](docs/design/WEAKNESSES_AND_FUTURE_DESIGN.md).
 
-## Quick start
+## Documentation and engineering articles
 
-```bash
-git clone https://github.com/QiaomuLi150/QueryAlchemist.git && cd QueryAlchemist
-python3.12 -m venv .venv && . .venv/bin/activate
-pip install -r requirements-dev.txt
-python -m streamlit run app/consultation_app.py       # the authoritative application
-```
+| Start with | For |
+|---|---|
+| [Documentation index](docs/README.md) | everything below, grouped by purpose |
+| [Design story](docs/design/DESIGN_STORY.md) | motivation to future work in one page, with a card per mechanism |
+| [System design](docs/SYSTEM_DESIGN.md), [decision register](docs/ARCHITECTURE_DECISIONS.md) (23 decisions) | components, algorithms, complexity, alternatives |
+| [Traceability map](docs/design/TRACEABILITY_MAP.md) | requirement, design, evidence |
+| [Technical interview guide](docs/TECHNICAL_INTERVIEW_GUIDE.md) | hard questions with code references |
 
-- **Container.** `docker build -t queryalchemist .` then `docker run --rm -p 8501:8501 queryalchemist`; the image runs as a non-root user, because the embedded PostgreSQL refuses root. The [Dockerfile](Dockerfile) lists the test commands.
-- **Real model.** Set `NL2SQL_LLM_URL` and `NL2SQL_LLM_MODEL` to any OpenAI-compatible endpoint with strict JSON-schema output (the development runs used Qwen3.8-27B on vLLM).
-- **Tests.** `make test` runs the offline suite on an embedded PostgreSQL (no GPU, no model) and then an exact skip guard; `make test-fast` is the two-minute check. A public clone skips 11 checks that need restricted assets and reports them `NOT_VERIFIED`. Setup, the model contract and troubleshooting: [getting started](docs/guide/GETTING_STARTED.md), [model requirements](docs/guide/MODEL_REQUIREMENTS.md), [troubleshooting](docs/guide/TROUBLESHOOTING.md).
-- **Evidence.** `make claims` recomputes the evidence matrix; `python evaluation/tools/make_architecture_diagrams.py --check` checks the diagrams.
-- **Rebuilding the knowledge pack** needs evaluation files that are not redistributed: `QA_ORIGINAL_ASSETS_DIR=… python scripts/build_knowledge.py --out DIR`.
-
-[Quick start and demonstration guide](docs/demo/DEMONSTRATION_GUIDE.md) · [Reproduction guide](docs/REPRODUCE.md)
+<a id="engineering-articles"></a>Five engineering case studies ([index](docs/articles/README.md), also on the [engineering blog](https://qiaomuli150.github.io/QueryAlchemist/)): [1 Inside QueryAlchemist](docs/articles/01_inside_queryalchemist.md) · [2 Schema discovery with lexical retrieval and relational graphs](docs/articles/02_enterprise_scale_knowledge_discovery.md) · [3 Institutional knowledge and verified reuse](docs/articles/03_institutional_experience_and_trusted_reuse.md) · [4 Governed execution and versioned state](docs/articles/04_governed_analytical_execution.md) · [5 Evaluating architectural complexity](docs/articles/05_evaluating_architectural_complexity.md).
 
 ## Repository map
+
+<details>
+<summary>What each top-level folder holds</summary>
 
 | Path | What it is |
 |---|---|
@@ -116,21 +139,14 @@ python -m streamlit run app/consultation_app.py       # the authoritative applic
 
 A full classification, including what is historical, is in [REPOSITORY_INVENTORY.md](docs/repository/REPOSITORY_INVENTORY.md).
 
-## Documentation and engineering articles
+</details>
 
-| Start with | For |
-|---|---|
-| [Documentation index](docs/README.md) | everything below, grouped by purpose |
-| [Design story](docs/design/DESIGN_STORY.md) | motivation to future work in one page, with a card per mechanism |
-| [System design](docs/SYSTEM_DESIGN.md), [decision register](docs/ARCHITECTURE_DECISIONS.md) (23 decisions) | components, algorithms, complexity, alternatives |
-| [Traceability map](docs/design/TRACEABILITY_MAP.md) | requirement, design, evidence |
-| [Technical interview guide](docs/TECHNICAL_INTERVIEW_GUIDE.md) | hard questions with code references |
+## Release, reproducibility and licence
 
-<a id="engineering-articles"></a>Five engineering case studies ([index](docs/articles/README.md), also on the [engineering blog](https://qiaomuli150.github.io/QueryAlchemist/)): [1 Inside QueryAlchemist](docs/articles/01_inside_queryalchemist.md) · [2 Schema discovery with lexical retrieval and relational graphs](docs/articles/02_enterprise_scale_knowledge_discovery.md) · [3 Institutional knowledge and verified reuse](docs/articles/03_institutional_experience_and_trusted_reuse.md) · [4 Governed execution and versioned state](docs/articles/04_governed_analytical_execution.md) · [5 Evaluating architectural complexity](docs/articles/05_evaluating_architectural_complexity.md).
-
-## Reproducibility, licence and project boundaries
+- **Releases.** [v2.0.1](docs/release/RELEASE_NOTES_v2.0.1.md), a maintenance release that stops a key column from being repeated in some datasets and corrects the routing of table requests ([identity](docs/release/RELEASE_IDENTITY_v2.0.1.json)). The v2.0.0 runtime commit and knowledge-pack digest are in [publication preparation](docs/release/PUBLICATION_PREPARATION.md). Every release is listed in the [changelog](CHANGELOG.md).
 
 - **History.** Versions 1.x (v1.2.1, v1.3.0) were a seven-table consultant on a Home Credit-style synthetic sample. Their results describe that system, are kept in [PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md) and the archived editions, and are not evidence about v2.0.0.
 - **Data.** The original database is artificial (seed 20261121, SHA-256-verified on every load): its values were fabricated or altered so that no record corresponds to a real person, account or organisation, and its schema and documentation reflect consumer-credit analytics practice. The program that produced it was not recovered. The evaluation question and scenario files are not redistributed; only their hashes are in the repository.
-- **Evaluation.** The independent campaigns were automated and model-based, not human peer review or third-party replication. No legal clearance and no production-readiness claim is made.
+- **Evaluation.** The held-out campaigns were written and scored by an automated, model-based process, not by human peer review or third-party replication. No legal clearance and no production-readiness claim is made.
 - **Licence.** Apache-2.0 ([LICENSE](LICENSE)). [Security](docs/guide/SECURITY.md) · [Changelog](CHANGELOG.md) · [Limitations](docs/LIMITATIONS_AND_BOUNDARIES.md)
+- **Citation.** [CITATION.cff](CITATION.cff); GitHub's *Cite this repository* button reads it.

@@ -90,8 +90,8 @@ Nothing was removed. Each item is here for a stated reason, and the right-hand c
 | `app/consultant_app.py`, `app/qa_app.py`, `scripts/run_demo.py`, `scripts/release/`, `scripts/qa_fake_llm.py` | earlier systems | the CI smoke job, the v1.x screenshots, `make consultant` | keep the commands working; mark |
 | `demo/`, `docs/demo/screenshots/`, `docs/articles/{first_edition,v1_3_edition}`, `figures/fig0*`..`fig10*`, `figures/readme_excerpts/`, `figures/editorial/` | v1.x | referenced by receipts, registers and the archived editions | documentation relocation with stubs only if links can be preserved |
 | `docs/evidence/{CLAIM_MATRIX,EVALUATION_REGISTER,EVIDENCE_INDEX}.*` | v1.x registers | `FINAL_CLAIMS` is the v2.0.0 matrix | keep; already bannered |
-| `RELEASE_IDENTITY.json` | V1.2.1 hashes | read by `evaluation/harness/common.py` and cited by `MANIFEST.md` and `docs/REPRODUCE.md` | keep; document |
+| `RELEASE_IDENTITY.json` | V1.2.1 hashes | read by `evaluation/harness/common.py` and cited by `docs/repository/MANIFEST.md` and `docs/REPRODUCE.md` | keep; document |
 
 ## 6. What is not in this repository
 
-By design (see [MANIFEST.md](../../MANIFEST.md)): the evaluation datasets (hashes only), raw live records, the independent evaluator's sealed material and private ledgers, working documents of the release and review process, and the generator program of the original data, which was not recovered.
+By design (see [MANIFEST.md](MANIFEST.md)): the evaluation datasets (hashes only), raw live records, the independent evaluator's sealed material and private ledgers, working documents of the release and review process, and the generator program of the original data, which was not recovered.
