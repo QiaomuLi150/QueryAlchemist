@@ -57,6 +57,11 @@ def main() -> None:
     out = Path(__file__).resolve().parent
     for name, theme in THEMES.items():
         draw(theme, Path(a.fonts)).save(out / f"banner-{name}.png", optimize=True)
+    # GitHub's social preview (Settings > General): 1280 x 640, the light banner centred on white with a margin
+    card = Image.new("RGB", (1280, 640), "#ffffff")
+    b = draw(THEMES["light"], Path(a.fonts)).resize((1160, 218), Image.LANCZOS)
+    card.paste(b, (60, 211), b)
+    card.save(out / "social-preview.png", optimize=True)
 
 
 if __name__ == "__main__":
