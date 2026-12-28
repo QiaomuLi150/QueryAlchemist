@@ -4,7 +4,7 @@
 
 *How 10,490 construction cases became 192 auditable entries, why only 66 of them may ever execute, and what reuse did and did not buy in a live run.*
 
-<sub>About 8 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [Knowledge design](../KNOWLEDGE.md)</sub>
+<sub>About 9 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [Knowledge design](../KNOWLEDGE.md)</sub>
 
 <table><tr><td>
 
@@ -17,7 +17,7 @@
 </td></tr></table>
 
 > [!NOTE]
-> **Evidence note.** Pack figures are recomputed from the shipped pack (F-K*). Live figures come from a small development qualification on exposed material: descriptive, one run per cell (F-L*). In-coverage transfer and reuse at scale are pending a held-out evaluation.
+> **Evidence note.** Pack figures are recomputed from the shipped pack (`F-K*`), unchanged in v2.0.1. Early live figures are descriptive development qualification (`F-L*`); later held-out reuse and reference comparisons are identified separately. Natural-workload reuse rates and positive transfer at scale remain unestablished.
 
 ## The problem
 
@@ -76,7 +76,7 @@ Feeding all of it as past question-answer pairs bloats the context, repeats one 
 - Recipes are assembled from structured scenario fields per topic: tables needed by at least 30% of its scenarios, declared relationships recomputed from the catalogue, approaches, feature families the schema can express, risks, and claims not to make.
 - Playbooks hold strategy per scenario type, plus cue words from first messages.
 - A statement is kept only if it recurs; evaluation-harness vocabulary is dropped.
-- Nothing is generated, so nothing can be invented. The price is plain prose, and some playbook fields read as raw field names.
+- No language model generates new claims during construction. The assembled fields can still inherit errors or gaps from the input scenarios; they are references, not proof. The price is plain prose, and some playbook fields read as raw field names.
 
 ## Independent verification
 
@@ -107,7 +107,7 @@ The analyst's "this is the definition I meant" records intent. A regression test
 
 ## Online use and results
 
-**References (L3).** At most one recipe, one playbook and one pattern per turn, within 900 tokens. They are grounded in the principal's scope and labelled "not authority for the database". Recipe tables enter the schema context only through graph-validated expansion ([Article 2](02_enterprise_scale_knowledge_discovery.md)).
+**References (L3, opt-in and off by default).** At most one recipe, one playbook and one pattern per turn, within 900 tokens. They are grounded in the principal's scope and labelled "not authority for the database". Recipe tables enter the schema context only through graph-validated expansion ([Article 2](02_enterprise_scale_knowledge_discovery.md)).
 
 ![Experience by stratum](../../figures/final/fig_f6_experience_by_stratum.png)
 
@@ -129,10 +129,12 @@ The analyst's "this is the definition I meant" records intent. A regression test
 
 [F-L04 to F-L06]. The fifth question, the same question again in the same session, was answered without a lookup in both arms, so neither delivered it. A confirmation on the shipped pack reused it at L1 [F-L07]. Latency is not compared, because the server was shared and contended. One earlier live run is instructive: before a fix, templates were matched against the model's rewording of the question, so nothing was reused, and the model-written statement for a verified question counted 51 rows where 100 was right.
 
+**Later held-out reuse study (v2.0.0).** The four eligible requests all reused verified statements and matched the reference; none of six negative controls reused a statement. Per eligible hit, model calls fell from two to one, prompt tokens by 42.1%, and processing time by 32.6% on the shared endpoint [I-SUP-E14b]. These are four eligible cases, not an estimate of the fraction of recurring requests in a real institution. The v2.0.1 maintenance release kept the pack unchanged; the later repeat exercised a correct browser reuse, but the final routing-fix runtime's distinct-question refusal was checked offline, not live ([release notes](../release/RELEASE_NOTES_v2.0.1.md)).
+
 ## Trade-offs
 
 - **Literal matching** never authorises execution by similarity. The cost is recall: a paraphrase gets references only. The 75 of 10,000 construction statements that equal a template up to literals [F-K09] is corpus membership, not a natural-workload hit rate.
-- **Deterministic construction** is reproducible and cannot invent, but reads plainly.
+- **Deterministic construction** is reproducible and avoids model-generated assertions; its output is only as reliable as the inputs and assembly rules, and reads plainly.
 - **Narrow executable coverage**: 22 of 86 patterns. Window, ranking, multi-hop and hand-written credit-modelling shapes stay reference-only, because the oracle cannot yet parse them.
 - **A metadata defect disabled 15 of 66 templates in the evaluated build**: the held-out run found 51 of 66 eligible [I-E6C-off], because SELECT output aliases had been recorded as physical columns and the (correct) authorisation check refused them. The resolver now classifies each name in its own SELECT scope; the pack was rebuilt (15 entries changed, 177 identical) and all 66 are eligible and equal to the independent reference [C-T01], [C-T02].
 
@@ -144,6 +146,8 @@ python scripts/build_knowledge.py --out /tmp/pack          # about 47 s, no mode
 python -m pytest tests/test_knowledge_pack.py tests/test_knowledge_verification.py tests/test_knowledge_reuse.py
 python evaluation/tools/final_claims.py --check             # every pack claim recomputed
 ```
+
+The shipped pack is usable without the restricted original assets; rebuilding the entire historical pack and running the asset-dependent checks require those assets, which are not redistributed. The public clone reports such checks as not verified. See the [reproduction guide](../REPRODUCE.md).
 
 ## Limitations
 

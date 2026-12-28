@@ -4,7 +4,7 @@
 
 *What has to be true before a model-written statement may touch data, what a delivered dataset can honestly claim, and how a turn ends on a slow shared server.*
 
-<sub>About 8 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [System design](../SYSTEM_DESIGN.md)</sub>
+<sub>About 10 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [System design](../SYSTEM_DESIGN.md)</sub>
 
 <table><tr><td>
 
@@ -17,7 +17,7 @@
 </td></tr></table>
 
 > [!NOTE]
-> **Evidence note.** Mechanisms are established by the offline suite (whole package: 2,186 passed on the development host for the corrected build, 2,178 passed with 11 skipped in public CI; 2,134 on the evaluated one) and by live development smoke runs (descriptive). The held-out evaluation measured governance overhead and concurrency of the evaluated build [I-E8], [I-E9L]. The corrected build's reliability controls were then confirmed on new held-out cases: the bare client timeout is handled, a 0.35 s deadline aborted at 0.351 s with the late reply discarded, no authorization leak, and 0 of 134 live requests timed out [I-CONF-E1], [I-CONF-R01]. Historical v1.x concurrency figures are labelled as such.
+> **Evidence note.** Historical v2.0.0 mechanisms are exercised by the offline suite (whole package: 2,186 passed on the development host for the corrected build, 2,178 passed with 11 skipped in public CI; 2,134 on the evaluated one) and by live development smoke runs (descriptive). The held-out evaluation measured governance overhead and concurrency of the evaluated build [I-E8], [I-E9L]. The corrected build's reliability controls were then confirmed on new held-out cases: the bare client timeout is handled, a 0.35 s deadline aborted at 0.351 s with the late reply discarded, no authorization leak, and 0 of 134 live requests timed out [I-CONF-E1], [I-CONF-R01]. Historical v1.x concurrency figures are labelled as such. The v2.0.1 changes and qualification are identified separately below.
 
 ## The problem
 
@@ -25,7 +25,7 @@ A language model writes plausible SQL. Plausible is not enough when a dataset wi
 
 ## Requirements
 
-- **Nothing runs without the analyst's approval of the exact statement,** and a delivered dataset says what is and is not established, property by property [ADR-20].
+- **No dataset or profiling execution delivers data without the analyst's approval of the exact statement,** and a delivered dataset says what is and is not established, property by property [ADR-20].
 - **What the analyst and the consultant agreed must survive into the SQL:** the columns, their names, the grain and the target [ADR-22].
 - **A changed requirement voids what depended on it:** nothing built on the old one may be approved, exported or used [ADR-13].
 - **Data availability is established before feasibility is claimed:** rows, date coverage and missingness [ADR-14].
@@ -38,10 +38,14 @@ A language model writes plausible SQL. Plausible is not enough when a dataset wi
 | Execute model SQL once the static checks pass | the simplest path | approval is the control for meaning, and the checks catch only a class of defects: the structural checker blocked none of 59 valid statements and let 74 of 75 semantic mutants through | [I-SUP-E13b] |
 | Keep the conversation transcript as the only state | no state to manage | a transcript cannot mark an approval invalid: history-only state presented stale artifacts as current in 2 of 4 live revision cases, versioned state in 0 | [I-SUP-E15c] |
 | Let the model write the profiling SQL | flexibility | profiling is a fixed computation, so code builds it from the catalogue and removes a class of model SQL errors. This is a determinism argument, not a frequency one: a conversation with governed one-table profiling profiled more often than the typed consultation (24 of 30 cases against 2 of 30) | [ADR-14](../ARCHITECTURE_DECISIONS.md), [I-SUP-E15b] |
-| Trust the model to follow the specification, or check the columns only after execution | no contract to derive | the first held-out run found extra or omitted columns in several deliveries. The contract derived from the specification is checked before approval and after execution, and nothing is ever added to or removed from a result; it has its own known defect, CORR-01 | [I-E3], [I-SUP-E11a] |
+| Trust the model to follow the specification, or check the columns only after execution | no contract to derive | the first held-out run found extra or omitted columns in several deliveries. The contract derived from the specification is checked before approval and after execution, and nothing is ever added to or removed from a result; v2.0.0 had its own defect, CORR-01 (fixed in v2.0.1) | [I-E3], [I-SUP-E11a] |
 | Per-request timeouts only | simplicity | long replies at about 8 tokens per second exceeded them (two decision requests hit the 230 s client timeout). One turn deadline shared by every step, with caps on calls, retrievals and repairs, ended a 12 s turn at 12.0 s | [F-L11], [I-E10] |
 
 ## The governed path
+
+![Online consultation and approval sequence](../../figures/architecture/arch_02_online_sequence.png)
+
+**Figure 1. Online sequence and exact-statement approval.** *v2.0.0 design diagram, not a measurement.* The controller is the only route from the analyst's approval to governed execution. The v2.0.1 typed-delivery change precedes specification/lookup dispatch; the approval boundary is retained. [Full-size diagram](../../figures/architecture/arch_02_online_sequence.png).
 
 **Specification.** A proposed specification (population, grain and key, target and source, features and sources, filters, time constraints) is grounded by code: every source column must exist for this principal, the tables must connect through declared keys, and a time requirement needs a date column. The result is feasible, conditional or unsupported; it is computed, never asserted by the model. An unsupported specification is not built.
 
@@ -50,6 +54,10 @@ A language model writes plausible SQL. Plausible is not enough when a dataset wi
 - A changed objective marks everything except profiling evidence stale.
 - A changed grant marks everything stale.
 - Stale artifacts stay in history but can never be approved, exported or used. Approvals are never persisted across a restart.
+
+![Versioned state and invalidation](../../figures/architecture/arch_06_versioned_state.png)
+
+**Figure 2. Artifact dependencies and invalidation.** *v2.0.0 design diagram, not a measurement.* The workspace tracks current artifacts separately from history; a revision invalidates dependent artifacts rather than erasing them. [Full-size diagram](../../figures/architecture/arch_06_versioned_state.png).
 
 Live, a revision after a pending statement made the earlier approval fail: "the specification changed after this statement was written" [F-L10].
 
@@ -81,7 +89,7 @@ Execution is read-only under the principal's grant, with a row cap and a 15,000 
 | features | no_defect / defect / unestablished | declared columns present; named sources used; measure wording |
 | semantic_fidelity | unestablished, always | no check can tell what the analyst meant |
 
-The export is a zip of `dataset.csv`, `query.sql`, `specification.json`, `verification.json` and `provenance.json`. Guidance is written by the model from a profile of the delivered columns, never the rows, and labelled unverified.
+The export is a zip of `dataset.csv`, `query.sql`, `specification.json`, `verification.json` and `provenance.json`. In v2.0.1, provenance also identifies the software version, runtime commit, pack digest, model and execution mode; a scripted demonstration cannot be mistaken for live inference merely because it produces an export. Guidance is written by the model from a profile of the delivered columns, never the rows, and labelled unverified.
 
 **Governed profiling.** Data feasibility is a different question from schema feasibility. The `profile` action has code build one read-only statement: row count, date coverage, and missing and distinct counts for up to six columns. It needs approval like any statement, and its reply separates established counts from what remains unknown [F-L09].
 
@@ -126,14 +134,20 @@ Live, a turn with a 12-second deadline ended at 12.0 s with `failure=deadline`; 
 
 These numbers describe that system. For the final system, in the held-out evaluation: governance adds a flat 71 to 82 ms from 10,000 to 1,000,000 rows [I-E8]; a scripted-model infrastructure benchmark saturates near 4 sessions per second [I-E9i]; live, on a shared four-sequence server, throughput was 0.055, 0.102 and 0.140 sessions per second at 1, 2 and 4 concurrent sessions (2.53 times), three points, preliminary and GPU-bound [I-E9L]. These are two different quantities and neither is a capacity claim.
 
+## Maintenance release: correct the output contract
+
+In v2.0.0, the output contract requested a key twice if it was also listed as a feature. In v2.0.1 the contract deduplicates that overlap, recognizes a narrowly defined absent target, and checks projections before and after execution. To stabilize exports, the fallback ordering is added to the SQL before approval when the key can be read and the statement does not already order or limit rows; this is not a post-execution rewrite ([design decisions](../r2/R2_F_DESIGN_DECISIONS.md)).
+
+The final live repeat confirmed 8/8 genuine key/feature overlaps with no duplicate key and 8/8 regression cases clean; the same known cases had passed on the earlier runtime, so this is a regression check, not fresh accuracy evidence. All five repeat gates passed. The final release PR recorded 2,371 offline tests passed, 11 restricted-asset checks skipped (not verified), and one expected failure in a fresh clone. These are whole-package counts, not exclusively v2.0.1 mechanism tests. See the [live repeat](../r2/R2_F_LIVE_REPEAT_RESULT.md), [release PR](https://github.com/QiaomuLi150/QueryAlchemist/pull/43) and [release notes](../release/RELEASE_NOTES_v2.0.1.md).
+
 ## Trade-offs
 
 - **Governance is cheap next to the model.** It adds a flat 71 to 82 ms from 10,000 to 1,000,000 rows, against a median live request of 21.3 s [I-E8], [I-R01].
 - **The checks did not show an accuracy gain on extraction.** On 40 extraction statements none was withheld and none wrongly rejected [I-SUP-E11b]. They are kept for authorization, structure and profiling; the checker is structural, not semantic.
-- **The output contract can refuse a legitimate helper column,** and its derivation requested a column twice when it was both grain key and feature (CORR-01, 5 of 35 typed deliveries) [I-SUP-E11a]. It does not check the step from request to specification.
+- **The output contract can refuse a legitimate helper column,** and v2.0.0's derivation requested a column twice when it was both grain key and feature (CORR-01, 5 of 35 typed deliveries) [I-SUP-E11a], corrected in v2.0.1. It does not check the step from request to specification.
 - **Approval keeps a person in the loop, and its worth is that person's reading.** Semantic fidelity stays unestablished however many checks pass.
 - **Bounded turns cut off long, useful replies,** and an abandoned request still costs server time until its own timeout.
-- **Versioned state rests on four live revision cases** and a deterministic replay; it is process-local, with no durable store [I-SUP-E15c].
+- **The supplementary comparison of versioned state rests on four live revision cases** and a deterministic replay; it is process-local, with no durable store [I-SUP-E15c].
 
 ## Failure analysis
 
@@ -152,7 +166,7 @@ python evaluation/live/final_s4.py --out DIR --url URL          # revision smoke
 ## Limitations
 
 - No authenticated identity: the principal is configuration.
-- No durable distributed jobs: state is process-local, and approvals do not survive a restart.
+- No durable distributed jobs: state is process-local, and approvals do not survive a restart. Refusal of an old approval after revision passed live before the v2.0.1 routing fix and offline on the final runtime, not live on that final runtime.
 - Semantic fidelity of arbitrary SQL is unestablished.
 - Not every verification mutant is detected ([Article 3](03_institutional_experience_and_trusted_reuse.md)).
 - Shared-server inference is slow; the deadline makes failures honest, not fast.

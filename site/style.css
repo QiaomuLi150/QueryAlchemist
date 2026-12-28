@@ -93,7 +93,7 @@ td { border-bottom: 1px solid var(--rule); padding: 8px 12px 8px 0; vertical-ali
 main.index { max-width: 1040px }
 main.index h1 { max-width: 760px }
 main.index .grid { gap: 44px 40px }
-main.index .card .title { font-size: 24px } main.index .standfirst { max-width: 760px; margin-bottom: 44px }
+main.index .card .title { font-size: 24px } main.index .standfirst { max-width: 760px; margin-bottom: 20px }
 
 @media (max-width: 720px) {
   body { font-size: 18px }
@@ -102,3 +102,18 @@ main.index .card .title { font-size: 24px } main.index .standfirst { max-width: 
   .pair, .grid { grid-template-columns: 1fr }
   p.figure { width: 100%; left: 0; transform: none }
 }
+
+/* Series context and links to the current release and evaluation. */
+.series-context { color: var(--muted); max-width: 760px; margin: 0 0 10px }
+.series-links { font-family: var(--sans); margin: 0 0 32px; line-height: 1.8 }
+
+@media (max-width: 540px) {
+  header.site .bar { flex-wrap: wrap; gap: 6px 16px; padding: 10px 24px }
+  header.site nav { display: flex; gap: 18px; flex-wrap: wrap }
+  header.site nav a { margin-left: 0 }
+  article { overflow-wrap: anywhere }
+  article pre code { overflow-wrap: normal }
+}
+
+/* Keep in-page navigation targets clear of the sticky header. */
+article h2[id], article h3[id] { scroll-margin-top: 100px }

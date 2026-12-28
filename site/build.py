@@ -108,6 +108,7 @@ def render(body):
     seen = {}
     h = re.sub(r"<h([23])>(.*?)</h\1>", lambda m: f'<h{m.group(1)} id="{slug(m.group(2), seen)}">{m.group(2)}</h{m.group(1)}>', h)
     h = h.replace('<p align="center">', '<p class="figure">')
+    h = re.sub(r'<p>(<img [^<>]+/?>)</p>', r'<p class="figure">\1</p>', h)
     h = re.sub(r"<p><strong>Figure (\d+)\.", r'<p class="caption"><strong>Figure \1.', h)
     h = h.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
     return h
@@ -132,10 +133,10 @@ def page(title, description, image, body, canonical, head_extra=""):
 </head>
 <body>
 <header class="site"><div class="bar"><a class="brand" href="index.html">QueryAlchemist <span>Engineering</span></a>
-<nav><a href="index.html">Articles</a><a href="{REPO}">GitHub</a></nav></div></header>
+<nav><a href="index.html">Articles</a><a href="{REPO}/releases/tag/v2.0.1">Release</a><a href="{REPO}">GitHub</a></nav></div></header>
 {body}
-<footer class="site"><div class="bar"><p>QueryAlchemist is a research prototype evaluated on synthetic data. Every number in these articles is traced to a shipped record in the
-<a href="{REPO}/blob/main/docs/evidence/FINAL_CLAIMS.md">evidence matrix</a>. Apache-2.0. Source: <a href="{REPO}/tree/main/docs/articles">docs/articles</a>.</p></div></footer>
+<footer class="site"><div class="bar"><p>QueryAlchemist is a research prototype evaluated on synthetic data. Historical study results are traced through the
+<a href="{REPO}/blob/main/docs/evidence/FINAL_CLAIMS.md">evidence matrix</a>; maintenance-release results are reported separately in the <a href="{REPO}/blob/main/docs/release/RELEASE_NOTES_v2.0.1.md">v2.0.1 release notes</a>. Apache-2.0. Source: <a href="{REPO}/tree/main/docs/articles">docs/articles</a>.</p></div></footer>
 </body>
 </html>
 """
@@ -159,7 +160,11 @@ def main():
     for f in ARTICLES:
         text = (ART / f).read_text()
         title, stand, _ = split_header(text)
-        meta[f] = (title, stand, minutes(text))
+        mins = minutes(text)
+        byline = re.search(r"<sub>About (\d+) min read", text)
+        if byline is None or int(byline.group(1)) != mins:
+            raise SystemExit(f"{f}: update the Markdown byline to About {mins} min read")
+        meta[f] = (title, stand, mins)
     for i, f in enumerate(ARTICLES):
         text = (ART / f).read_text()
         title, stand, body = split_header(text)
@@ -186,6 +191,8 @@ def main():
 <p class="kicker">QueryAlchemist engineering series</p>
 <h1>Engineering an experience-augmented AI data consultant</h1>
 <p class="standfirst">{intro}</p>
+<p class="series-context">The studies describe v2.0.0 and earlier candidates. Release updates identify the v2.0.1 changes and development qualification separately.</p>
+<p class="series-links"><a href="{REPO}/releases/tag/v2.0.1">v2.0.1 release</a> · <a href="{REPO}/blob/main/docs/demo/DEMONSTRATION_GUIDE.md">Try the prototype</a> · <a href="{REPO}/blob/main/docs/evaluation/EVALUATION_OVERVIEW.md">Evaluation overview</a></p>
 <div class="grid">{grid}</div>
 </main>"""
     (OUT / "index.html").write_text(page("QueryAlchemist Engineering", intro, "assets/docs/articles/figures/covers/article1_card_1200x627.png", index, "index.html"))
