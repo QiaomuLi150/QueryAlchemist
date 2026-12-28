@@ -212,17 +212,13 @@ def test_a_root_whose_socket_path_is_too_long_is_refused_with_an_actionable_erro
     assert not long_root.exists()                                                        # refused before anything was created
 
 
-def test_starting_the_database_as_root_is_refused_with_an_actionable_error_before_anything_is_created(tmp_path, monkeypatch):
+def test_a_test_run_as_root_is_stopped_with_an_actionable_message_and_an_unprivileged_user_is_not(monkeypatch):
+    from tests.conftest import root_refusal
     monkeypatch.setattr(os, "geteuid", lambda: 0)
-    root = tmp_path / "pg"
-    with pytest.raises(pgtemp.RunningAsRoot) as e:
-        with pgtemp.disposable_postgres(root, PG_BIN or "/nonexistent"):
-            pass
-    msg = str(e.value)
-    assert "root" in msg and "unprivileged user" in msg and "Dockerfile" in msg
-    assert not root.exists()                                                             # refused before anything was created
+    msg = root_refusal()
+    assert msg and "root" in msg and "unprivileged user" in msg and "Dockerfile" in msg
     monkeypatch.setattr(os, "geteuid", lambda: 1000)
-    pgtemp.check_not_root()                                                              # an unprivileged user is accepted
+    assert root_refusal() is None
 
 
 @need_pg
