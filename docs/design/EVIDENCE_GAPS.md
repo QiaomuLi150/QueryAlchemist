@@ -15,5 +15,5 @@ What is not known, and what would close each gap. Nothing here is hidden elsewhe
 | **Money cost** was never computed. | open | a price for the endpoint |
 | **No numeric non-functional targets exist** (see [non-functional requirements](NONFUNCTIONAL_REQUIREMENTS.md)). | open | the owner sets them |
 | **The static gate does not refuse a star projection**; the result check decides afterwards (an independent review expected a refusal). | recorded behaviour of the checker, unchanged | a design decision, not a defect fix |
-| **Root-user and container behaviour** (PostgreSQL refuses to run as root) is unobserved; a container image is deferred. | open | a container run as a non-root user |
+| **Root-user and container behaviour.** PostgreSQL refuses to run as root; the embedded database now refuses a root start with an actionable error (`nl2sql/pgtemp.py`), and the `Dockerfile` runs as a non-root user. CI builds the image and runs the quick suite and the served-process smoke test in it. | closed for the offline suite and the scripted application | a live model run inside the container |
 | **Real users** have not used it. | open | a user study |

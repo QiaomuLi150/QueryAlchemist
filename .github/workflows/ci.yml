@@ -41,6 +41,17 @@ jobs:
           python -m venv /tmp/rt
           /tmp/rt/bin/pip install -r requirements.txt
           /tmp/rt/bin/python scripts/check_install.py --runtime-only
+  container:
+    # The Dockerfile builds, runs as a non-root user, and passes the quick suite, the skip guard and the served-process smoke test inside the image.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t queryalchemist .
+      - name: Quick suite, skip guard and smoke test inside the image
+        run: |
+          docker run --rm queryalchemist sh -c 'python -m pytest tests/test_consultation_*.py tests/test_knowledge_*.py tests/test_release_correction_*.py tests/test_retrieval_stage1.py tests/test_corr01_output_contract.py tests/test_r2_p2_operational.py -q -rs --junitxml=/tmp/junit.xml && python scripts/check_skips.py /tmp/junit.xml && python scripts/consultation_smoke.py'
   audit:
     # Known vulnerabilities in the pinned runtime and test dependencies (and what they pull in), from the PyPI advisory database.
     # An ignored advisory needs a reason here and is reviewed when a fix is released.
