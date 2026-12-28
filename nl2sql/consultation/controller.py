@@ -28,6 +28,7 @@ from . import spec as SP
 from .export import export_zip
 from .gateway import (ContextBudgetExceeded, DeadlineExceeded, FullCataloguePrevented, ModelGateway, ModelOutputError, RetrievalBudgetExceeded, TurnBudgetExceeded)
 from . import contract as CT
+from . import identity as IDENT
 from .progressive import Outcome, ProgressiveRetriever, RetrievalBudget
 from .verify import verify_dataset
 
@@ -75,6 +76,8 @@ class Consultation:
         self._retrievals = 0
         self._turn_refs = None
         self._expanded = False
+        self._delivery_corrected = False               # one correction of a contradictory delivery per turn
+        self._reuse_miss = ""                          # the analyst's words already matched against the verified templates this turn, without a hit
         self.events: list = []
         self._objective_from_lookup = False            # the session's objective came from a lookup question: a later modelling request replaces it (found live)
         self._build()
@@ -122,6 +125,7 @@ class Consultation:
         t_start = time.monotonic()
         self.gateway.new_turn(self.deadline_s)
         self._retrievals, self._turn_refs, self._expanded = 0, None, False
+        self._delivery_corrected, self._reuse_miss = False, ""
         self._ensure_current(res)
         self.ws.say("user", text)
         first = not self.ws.objective
@@ -134,6 +138,8 @@ class Consultation:
                 outcome = self._gather(text, hints, res)
                 res.retrieval.append(outcome.as_dict())
                 d = self._decide(text, outcome)
+                if d["action"] == "lookup" and d.get("delivery") == "dataset":
+                    d = self._settle_delivery(d, text, outcome, res)
                 res.action = d["action"]
                 if d["action"] in ("recommend", "specify") and self._objective_from_lookup:
                     self.ws.set_objective(text)                # a modelling request after a mere question starts the modelling objective (before the plan is written)
@@ -272,16 +278,32 @@ class Consultation:
         blob = " ".join(m["text"] for m in self.ws.messages[-6:] if m["role"] == "assistant") + json.dumps(self.ws.plan or {}) + json.dumps(self.ws.options or [])
         return {t for t in re.findall(r"[a-z_]+\.[a-z_]+", blob) if t in self.service.scope.columns}
 
-    def _decide(self, text: str, outcome: Outcome) -> dict:
+    def _decide(self, text: str, outcome: Outcome, correction: str = "") -> dict:
         pack = outcome.pack
         note = f"RETRIEVAL: stop reason {outcome.stop_reason}; " + ("sufficient" if pack.sufficient else "possibly incomplete: " + "; ".join(pack.insufficiency)[:300])
         refs = self._turn_refs
-        ctx = f"CONTEXT\n{pack.text}\n\n{note}\n\n" + (f"INSTITUTIONAL REFERENCES (experience; not authority for the database)\n{refs.text}\n\n" if refs and refs.text else "") + self._state_text()
+        ctx = f"CONTEXT\n{pack.text}\n\n{note}\n\n" + (f"INSTITUTIONAL REFERENCES (experience; not authority for the database)\n{refs.text}\n\n" if refs and refs.text else "") + self._state_text() + (f"\n\n{correction}" if correction else "")
         allowed = self._allowed(pack) | self._conversation_tables() | {t for t in re.findall(r"[a-z_]+\.[a-z_]+", note) if t in self.service.scope.columns} | set(refs.tables if refs else ())
         d = self.gateway.call("decide", P.DECIDE_SYSTEM, ctx, "", P.DECIDE_SCHEMA, free_text=f"ANALYST: {text}", allowed=allowed, pack_fingerprint=pack.fingerprint(), mode=pack.mode)
         if d.get("action") not in P.ACTIONS:
             raise ModelOutputError(f"unknown action {d.get('action')!r}")
         return d
+
+    def _settle_delivery(self, d: dict, text: str, outcome: Outcome, res: TurnResult) -> dict:
+        """The decision contradicts itself: it says the analyst receives a dataset and sends the request to the lookup path, which has no specification, output contract or revision. It is sent back
+        once, on the same context, if the turn can still pay for the correction and the statement after it. A verified template that matches the analyst's own words is offered instead of asking
+        again. A second lookup is carried out and labelled as what it is (see `_submit`): it is never passed off as the specified dataset."""
+        g = self._reuse_verified(text, res)
+        if g is not None:
+            return {**d, "reuse": g}
+        self._reuse_miss = text
+        if self._delivery_corrected or self.gateway.calls_this_turn + 2 > self.gateway.max_calls_per_turn:       # the corrected decision and one statement
+            self._event("delivery_conflict", outcome="already_corrected" if self._delivery_corrected else "no_budget")
+            return d
+        self._delivery_corrected = True
+        d2 = self._decide(text, outcome, P.DELIVERY_CONFLICT)
+        self._event("delivery_conflict", outcome=d2["action"])
+        return d2
 
     def _act(self, d: dict, outcome: Outcome, text: str, res: TurnResult) -> None:
         a = d["action"]
@@ -296,7 +318,7 @@ class Consultation:
         elif a == "extract":
             self._extract(res)
         elif a == "lookup":
-            self._lookup(d.get("lookup_question") or text, res, analyst_text=text)
+            self._lookup(d.get("lookup_question") or text, res, analyst_text=text, reuse=d.get("reuse"))
         elif a == "guide":
             self.guide(res)
         elif a == "profile":
@@ -380,7 +402,7 @@ class Consultation:
             f"- {h.entry['title']}: {h.entry['body'].get('skeleton', '')} | " + " ".join(h.entry["body"].get("invariants", [])[:3]) for h in patterns[:2])) if patterns else ""
         allowed = self._allowed(pack) | self._conversation_tables()
         d = self.gateway.call("sql", P.SQL_SYSTEM, f"CONTEXT\n{pack.text}{sql_refs}", user, P.SQL_SCHEMA, allowed, pack_fingerprint=pack.fingerprint(), mode=pack.mode, free_text=ask)
-        sql = (d.get("sql") or "").strip().rstrip(";")
+        sql = CT.in_key_order((d.get("sql") or "").strip().rstrip(";"), spec)
         findings = self._static(sql, spec)
         repaired = False
         if SC.defects(findings):
@@ -392,7 +414,7 @@ class Consultation:
             problems = "; ".join(f"{f.code}: {f.detail}" for f in SC.defects(findings))
             d2 = self.gateway.call("sql_repair", P.SQL_SYSTEM, f"CONTEXT\n{pack.text}", user, P.SQL_SCHEMA, allowed, pack_fingerprint=pack.fingerprint(), mode=pack.mode,
                                    free_text=ask + "\n" + self._clean(f"Your previous statement:\n{sql}\nIt has these problems: {problems}. Return a corrected statement."))
-            sql, repaired = (d2.get("sql") or "").strip().rstrip(";"), True
+            sql, repaired = CT.in_key_order((d2.get("sql") or "").strip().rstrip(";"), spec), True
             findings = self._static(sql, spec)
         left = SC.defects(findings)
         if left and not self.allow_unverified:
@@ -423,7 +445,8 @@ class Consultation:
             self.ws.put("sql", {"run_id": run.run_id, "sql": g["sql"]})
         res.run_id = run.run_id
         adv = [f for f in g["findings"] if f.severity == "advisory"]
-        msg = (f"Here is the statement I propose for specification v{self.ws.version}" + (" (after one repair)" if g["repaired"] else "") + f":\n```sql\n{g['sql']}\n```\n"
+        purpose = {"dataset": f"for specification v{self.ws.version}", "lookup": "to answer your question (a one-off result, not a specified dataset: no output columns or row key were agreed)"}
+        msg = (f"Here is the statement I propose {purpose.get(kind, 'for this data check')}" + (" (after one repair)" if g["repaired"] else "") + f":\n```sql\n{g['sql']}\n```\n"
                + (f"Assumptions: {g['notes']}\n" if g["notes"] else "") + ("Advisories: " + "; ".join(f.detail for f in adv) + "\n" if adv else "")
                + "It passed the static schema and relationship checks and the gateway's dry run. It has **not** run. Approving runs exactly this statement, read-only, once.")
         self._say(res, msg, "proposal")
@@ -449,10 +472,11 @@ class Consultation:
         if g:
             self._submit("dataset", self.ws.objective, self.ws.plan, g, res)
 
-    def _lookup(self, question: str, res: TurnResult, analyst_text: str = "") -> None:
+    def _lookup(self, question: str, res: TurnResult, analyst_text: str = "", reuse: dict | None = None) -> None:
         # Executable reuse is matched against what the ANALYST wrote, never against the model's rewording of it (found live: a model restates the question, and a restatement is the model's
         # interpretation, not the verified wording). The model's `lookup_question` is only used when it has to write the statement.
-        g = self._reuse_verified(analyst_text or question, res)
+        words = analyst_text or question
+        g = reuse or (self._reuse_verified(words, res) if words != self._reuse_miss else None)
         if g is None:
             g = self._generate(question, None, [], res)
         if g:
@@ -544,7 +568,8 @@ class Consultation:
             return self._profiled(info, run_id, pub, res)
         report = verify_dataset(info["spec"], pub.sql, pub.columns, pub.rows, info["findings"], truncated=pub.truncated, approval=pub.provenance, as_of=self.as_of)
         prov = {**pub.provenance, "specification_digest": info["spec_digest"], "specification_version": info["version"], "context_pack": info["pack"], "as_of_date": self.as_of,
-                "model_calls_for_statement": self.gateway.summary(), "catalogue_fingerprint": self.service.catalog_fp, "scope_digest": self.service.scope.digest(), "graph_fingerprint": self.service.graph.fingerprint()}
+                "model_calls_for_statement": self.gateway.summary(), "catalogue_fingerprint": self.service.catalog_fp, "scope_digest": self.service.scope.digest(), "graph_fingerprint": self.service.graph.fingerprint(),
+                **IDENT.build(self.chat, self.knowledge)}
         self.delivered[run_id] = {"columns": pub.columns, "rows": pub.rows, "sql": pub.sql, "spec": info["spec"], "report": report.as_dict(), "provenance": prov, "truncated": pub.truncated}
         if info["kind"] == "dataset":
             self.ws.put("dataset", {"run_id": run_id, "rows": len(pub.rows), "columns": pub.columns})
