@@ -127,6 +127,7 @@ def page(title, description, image, body, canonical, head_extra=""):
 <meta property="og:image" content="{SITE}{image}">
 <link rel="canonical" href="{SITE}{canonical}">
 {head_extra}<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -152,6 +153,7 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copy(Path(__file__).with_name("style.css"), OUT / "style.css")
+    shutil.copy(Path(__file__).with_name("favicon.png"), OUT / "favicon.png")
     copied = {Path("docs/articles/figures/covers") / f"article{i}_{k}.png" for i in range(1, len(ARTICLES) + 1) for k in ("card_1200x627", "cover_1000x420")}
     meta = {}
     for f in ARTICLES:

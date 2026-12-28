@@ -4,7 +4,7 @@
 
 *A published system was compared, layer by layer, with simpler alternatives. Some layers earned their cost, some did not show it, and the way the results were reported mattered as much as the results.*
 
-<sub>About 12 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [Supplementary study](../supplementary/README.md)</sub>
+<sub>About 9 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [Supplementary study](../supplementary/README.md)</sub>
 
 <table><tr><td>
 

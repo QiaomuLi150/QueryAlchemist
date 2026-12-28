@@ -4,7 +4,7 @@
 
 *How 10,490 construction cases became 192 auditable entries, why only 66 of them may ever execute, and what reuse did and did not buy in a live run.*
 
-<sub>About 13 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [Knowledge design](../KNOWLEDGE.md)</sub>
+<sub>About 8 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [Knowledge design](../KNOWLEDGE.md)</sub>
 
 <table><tr><td>
 
