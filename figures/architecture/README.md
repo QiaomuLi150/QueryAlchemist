@@ -13,6 +13,8 @@ Six diagrams in one visual language. They describe the **released configuration*
 
 ![System overview](arch_01_system_overview.png)
 
+The README shows a simplified overview of diagram 1 in the same colours ([light](readme/overview-light.png), [dark](readme/overview-dark.png)), drawn by `python figures/architecture/readme/make_overview.py` with Pillow and Inter. It names the same components and defaults with fewer words, and leaves out the experience references, which are off by default.
+
 ## Visual language
 
 | Encoding | Meaning |
