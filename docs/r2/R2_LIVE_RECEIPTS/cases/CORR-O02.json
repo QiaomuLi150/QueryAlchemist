@@ -1,0 +1,76 @@
+{
+ "id": "CORR-O02",
+ "scenario": "CORR-01",
+ "kind": "corr_overlap",
+ "eligible": false,
+ "turns": [
+  {
+   "say_sha256": "06915e35211ca0da",
+   "say_chars": 168,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 46.2,
+   "reply_sha256": "987f6e57a1489e95",
+   "reply_chars": 1460
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "delivered_correct",
+ "tiers": {
+  "strict": true,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "rows": 100,
+ "reference_rows": 100,
+ "columns": [
+  "pricing_quote_id",
+  "quoted_apr",
+  "quoted_fee_amount"
+ ],
+ "export": {
+  "ok": true,
+  "problems": [],
+  "csv": {
+   "header": [
+    "pricing_quote_id",
+    "quoted_apr",
+    "quoted_fee_amount"
+   ],
+   "header_unique": true,
+   "non_empty": true,
+   "rectangular": true,
+   "rows": 100
+  }
+ },
+ "provenance_problems": [],
+ "spec_overlap": true,
+ "payload_columns_unique": true,
+ "delivered_columns_unique": true,
+ "repeated_key_column": false,
+ "corr_status": "confirmed",
+ "wire_attempts": 2,
+ "seconds": 46.5,
+ "tokens": {
+  "prompt": 6275,
+  "completion": 520
+ }
+}

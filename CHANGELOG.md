@@ -2,6 +2,19 @@
 
 Each entry follows the text of its GitHub release (the 2.0.0 release page carries a shorter adaptation of its entry). The v1.3.0 text is also kept on its own in [`docs/release/RELEASE_NOTES_v1.3.0.md`](docs/release/RELEASE_NOTES_v1.3.0.md), ready to paste into the release page.
 
+## 2.0.1 (2026-12-28)
+
+A maintenance release of 2.0.0; `v2.0.0`, its release and the institutional pack are unchanged. Full text: [`docs/release/RELEASE_NOTES_v2.0.1.md`](docs/release/RELEASE_NOTES_v2.0.1.md).
+
+- **Corrected:** a row key that is also a feature is one output column (`CORR-01`). A target described as absent no longer lets one unrequested column through.
+- **Changed:** the model's decision states what the analyst receives (`none`, `answer` or `dataset`) before the action, and a contradiction is corrected once per turn. A specified dataset without a stated order is ordered by its key. A lookup says that it is a one-off result.
+- **Added:** `NL2SQL_LLM_API_KEY`; provenance with version, commit, pack, model and execution mode; clean-up of temporary directories and one state directory per session; an install check, a served-process smoke test, a fast test target and an exact skip guard.
+- **Live checks (development qualification):** the original accuracy gate failed twice (4 of 6 requests correct each time); a third set gave 16 of 20, reported and not gated. After the routing fix, a sealed 22-case comparison failed as scored (8 of 9 gates) and met all nine under a ruling the reviewer made after the result; a live repeat of overlap, profiling and browser session passed. The release build differs from the code that ran live only in the version string.
+
+### Documentation
+
+A presentation and navigation overhaul on top of v2.0.0 (runtime `8c01879`, pack `15a41e58…`, both unchanged): a rebuilt README and documentation index, six architecture diagrams with a generator, a design story, a requirement-to-evidence traceability map, an evaluation overview, a quick-start and demonstration guide, a fifth engineering article, and a repository inventory, a runtime dependency map and a restructuring plan. No code in `nl2sql/`, `app/` or `scripts/` changed.
+
 ## 2.0.0 (2026-12-27)
 
 A different system from 1.x: the target is the original synthetic 100-table consumer-credit database, and the product is an experience-augmented, knowledge-grounded AI data consultant. Two builds matter: `7249200` (pack `3ca039c9…`) was independently evaluated; the corrected build (commit `8c01879`, pack `15a41e58…`, see [`docs/evidence/RELEASE_CORRECTION.md`](docs/evidence/RELEASE_CORRECTION.md)) fixes what that evaluation found and is the runtime released as 2.0.0.

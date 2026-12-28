@@ -1,0 +1,239 @@
+Skip to main content
+What the model was given
+
+Last request, tokens
+
+4409
+
+path sql, 12 of 100 tables named
+
+Model requests: 3
+
+Specification
+{...}
+Institutional experience (read-only)
+
+192 entries (A/pattern: 86, A/template: 66, B/recipe: 28, C/playbook: 12). Nothing you do here adds to it: it is built and verified offline.
+
+Use experience references (recipes, playbooks, patterns)
+
+Reuse independently verified templates
+
+Each turn has a 240 s processing deadline; waiting for your approval is not counted.
+
+Start over
+
+Deploy
+AI Data Consultant
+
+Original synthetic consumer-credit database: verified (100 tables, 950 columns, 10,000 rows, 140 foreign keys) | model: scripted endpoint (T2)
+
+face
+
+Give me every consumer once, with their customer tier and reporting region.
+
+smart_toy
+
+Specification v2: Consumer tier and region Population: all consumers One row per: one row per consumer (key: core.consumers.consumer_id) Target: none Features:
+
+customer_tier: the consumer's customer tier ← core.consumers.customer_tier
+reporting_region: the consumer's reporting region ← core.consumers.reporting_region
+
+Data feasibility (computed from the catalogue, not by the model): feasible
+
+Say extract to build the dataset, or tell me what to change.
+
+face
+
+extract
+
+smart_toy
+
+Here is the statement I propose for specification v2:
+
+SELECT c.consumer_id, c.customer_tier, c.reporting_region FROM core.consumers c ORDER BY c.consumer_id
+
+It passed the static schema and relationship checks and the gateway's dry run. It has not run. Approving runs exactly this statement, read-only, once.
+
+smart_toy
+
+The statement ran: 100 row(s), 3 column(s).
+
+Columns: consumer_id, customer_tier, reporting_region First rows: 100001 | Established Credit | Southeast 100002 | Established Credit | Midwest 100003 | Established Credit | West 100004 | Premium | Southeast 100005 | Emerging Credit | Northeast
+
+What has and has not been established:
+
+execution: established — the approved statement ran read-only and returned 100 row(s)
+authorization: established — admitted by the gateway for principal analyst under approval a1a92c238ca5
+schema_validity: no_defect — every table and column named exists in the catalogue available to you
+relationship_validity: no_defect — every join uses a declared foreign key
+arithmetic: no_defect — no integer division or unguarded denominator found
+temporal_handling: no_defect — no dates are stated or used; this does not show the window is the intended one
+grain: no_defect — the declared key is unique in the result
+population: no_defect — 100 row(s)
+features: no_defect — all 2 declared feature column(s) are present and use their declared source columns; this does not show they compute what was meant
+projection: no_defect — the result has the 1 key and 2 feature column(s) the specification agreed
+semantic_fidelity: unestablished — whether the statement computes what you meant (population, definitions, windows) is not established by any check here; review the SQL and the sample rows
+
+You can export the dataset with its SQL, specification and provenance.
+
+Delivered 100 row(s)
+
+name
+
+	
+
+status
+
+	
+
+detail
+
+
+
+
+execution
+
+	
+
+established
+
+	
+
+the approved statement ran read-only and returned 100 row(s)
+
+
+
+
+authorization
+
+	
+
+established
+
+	
+
+admitted by the gateway for principal analyst under approval a1a92c238ca5
+
+
+
+
+schema_validity
+
+	
+
+no_defect
+
+	
+
+every table and column named exists in the catalogue available to you
+
+
+
+
+relationship_validity
+
+	
+
+no_defect
+
+	
+
+every join uses a declared foreign key
+
+
+
+
+arithmetic
+
+	
+
+no_defect
+
+	
+
+no integer division or unguarded denominator found
+
+
+
+
+temporal_handling
+
+	
+
+no_defect
+
+	
+
+no dates are stated or used; this does not show the window is the intended one
+
+
+
+
+grain
+
+	
+
+no_defect
+
+	
+
+the declared key is unique in the result
+
+
+
+
+population
+
+	
+
+no_defect
+
+	
+
+100 row(s)
+
+
+
+
+features
+
+	
+
+no_defect
+
+	
+
+all 2 declared feature column(s) are present and use their declared source columns; this does not show they compute what was meant
+
+
+
+
+projection
+
+	
+
+no_defect
+
+	
+
+the result has the 1 key and 2 feature column(s) the specification agreed
+
+
+
+
+semantic_fidelity
+
+	
+
+unestablished
+
+	
+
+whether the statement computes what you meant (population, definitions, windows) is not established by any check here; review the SQL and the sample rows
+
+Export dataset, SQL, specification, verification and provenance (zip)
+
+Confirming records that this definition is what you meant. It does not verify that the SQL computes it correctly and it adds nothing to institutional experience: only an offline independent verification does.
+
+This is the definition I meant (records my intent only)

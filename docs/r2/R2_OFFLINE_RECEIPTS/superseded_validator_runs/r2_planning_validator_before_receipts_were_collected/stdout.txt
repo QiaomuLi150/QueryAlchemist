@@ -1,0 +1,48 @@
+R2 planning check: 33 findings, 10 scenarios, 9 phases, 46 gates, 13 decisions; 47 problem(s)
+   G-P1-1: receipt R2_OFFLINE_RECEIPTS/offline/targeted/ does not exist
+   G-P1-1: receipt R2_OFFLINE_RECEIPTS/offline/runtime_only/ does not exist
+   G-P1-1: receipt R2_OFFLINE_RECEIPTS/onboarding/06_make_smoke_consultation/ does not exist
+   G-P1-2: receipt R2_OFFLINE_RECEIPTS/offline/full/ does not exist
+   G-P1-2: receipt R2_OFFLINE_RECEIPTS/offline/negative_controls/ does not exist
+   G-P1-3: receipt R2_OFFLINE_RECEIPTS/onboarding/ does not exist
+   G-P1-3: receipt R2_OFFLINE_RECEIPTS/attempt1_onboarding_FAILED_import_boundary/ does not exist
+   G-P1-4: receipt R2_OFFLINE_RECEIPTS/onboarding/ does not exist
+   G-P1-5: receipt R2_OFFLINE_RECEIPTS/offline/full/ does not exist
+   G-P1-5: receipt R2_OFFLINE_RECEIPTS/offline/runtime_only/ does not exist
+   G-P2-1: receipt R2_OFFLINE_RECEIPTS/offline/full/ does not exist
+   G-P2-2: receipt R2_OFFLINE_RECEIPTS/offline/ast/ does not exist
+   G-P2-3: receipt R2_OFFLINE_RECEIPTS/offline/full/ does not exist
+   G-P2-4: receipt R2_OFFLINE_RECEIPTS/offline/full/ does not exist
+   G-P2-4: receipt R2_OFFLINE_RECEIPTS/offline/scripted/ does not exist
+   G-P2-5: receipt R2_OFFLINE_RECEIPTS/offline/full/ does not exist
+   G-P2-5: receipt R2_OFFLINE_RECEIPTS/offline/ast/ does not exist
+   G-P3-1: receipt R2_OFFLINE_RECEIPTS/offline/scripted/ does not exist
+   G-P3-2: receipt R2_OFFLINE_RECEIPTS/offline/demo/ does not exist
+   G-P3-2: receipt R2_OFFLINE_RECEIPTS/offline/scripted/ does not exist
+   G-P3-3: receipt R2_OFFLINE_RECEIPTS/offline/demo/ does not exist
+   G-P3-4: receipt R2_OFFLINE_RECEIPTS/offline/scripted/ does not exist
+   G-P3-5: receipt R2_OFFLINE_RECEIPTS/offline/scripted/ does not exist
+   G-P4-1: receipt R2_OFFLINE_RECEIPTS/offline/negative_controls/ does not exist
+   G-P4-1: receipt R2_OFFLINE_RECEIPTS/offline/targeted/ does not exist
+   G-P4-2: receipt R2_OFFLINE_RECEIPTS/offline/ast/ does not exist
+   G-P4-3: receipt R2_OFFLINE_RECEIPTS/offline/full/ does not exist
+   G-P4-4: receipt R2_OFFLINE_RECEIPTS/offline/targeted/ does not exist
+   G-P4-5: receipt R2_OFFLINE_RECEIPTS/offline/full/ does not exist
+   G-P4-5: receipt R2_OFFLINE_RECEIPTS/offline/ast/ does not exist
+   G-P7-1: receipt R2_OFFLINE_RECEIPTS/offline/validators/ does not exist
+   G-P7-2: receipt R2_OFFLINE_RECEIPTS/offline/validators/ does not exist
+   G-P7-3: receipt R2_OFFLINE_RECEIPTS/offline/validators/ does not exist
+   G-P2-6: receipt R2_OFFLINE_RECEIPTS/offline/full/ does not exist
+   G-P2-6: receipt R2_OFFLINE_RECEIPTS/offline/targeted/ does not exist
+   G-P2-7: receipt R2_OFFLINE_RECEIPTS/offline/full/ does not exist
+   G-P2-7: receipt R2_OFFLINE_RECEIPTS/offline/targeted/ does not exist
+   G-P3-7: receipt R2_OFFLINE_RECEIPTS/offline/scripted/ does not exist
+   G-P2-8: receipt R2_OFFLINE_RECEIPTS/offline/full/ does not exist
+   G-P1-6: receipt R2_OFFLINE_RECEIPTS/onboarding/04_make_check_install/ does not exist
+   G-P1-6: receipt R2_OFFLINE_RECEIPTS/offline/runtime_only/ does not exist
+   G-P3-8: receipt R2_OFFLINE_RECEIPTS/offline/scripted/ does not exist
+   unknown claim id I-SUP-E12
+   R2_OFFLINE_QUALIFICATION_REPORT.md: broken link R2_OFFLINE_RECEIPTS/
+   R2_OFFLINE_QUALIFICATION_REPORT.md: broken link R2_OFFLINE_RECEIPTS/offline/demo/
+   R2_OFFLINE_QUALIFICATION_REPORT.md: broken link R2_OFFLINE_RECEIPTS/offline/validators/
+   R2_RELEASE_CANDIDATE_MANIFEST.json: machine-specific text '<mnt-path>'

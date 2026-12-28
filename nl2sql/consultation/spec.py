@@ -6,6 +6,7 @@ specification feasible: unknown identifiers are reported as missing, and an unco
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 
 from ..retrieval.docs import Scope
@@ -44,6 +45,21 @@ class Feasibility:
 
     def as_dict(self) -> dict:
         return dict(self.__dict__)
+
+
+# A target field that says there is none ("None (descriptive dataset)", "N/A", "Not a modelling target; ..."). Narrow on purpose: the phrase must be about the target itself or stand alone, so
+# "None of the payments was late" and "No payment received in 90 days" stay targets.
+_NO_TARGET = re.compile(r"\s*(?:(?:none|null|n/a|not applicable)\s*(?:$|[.;:,(\[\u2013\u2014-])"
+                        r"|(?:no|not an?)\s+(?:(?:modell?ing|prediction|predictive|supervised|explicit)\s+)?target\s*(?:$|[.;:,(\[\u2013\u2014-]|(?:is|was)\b|(?:defined|declared|stated|specified|requested|needed|required)\b))", re.I)
+
+
+def declares_target(spec: dict | None) -> bool:
+    """Whether the specification asks for a target column. A named source always does; words alone do unless they say that there is no target."""
+    t = (spec or {}).get("target") or {}
+    if str(t.get("source") or "").strip():
+        return True
+    words = str(t.get("description") or "").strip()
+    return bool(words) and not _NO_TARGET.match(words)
 
 
 def spec_refs(spec: dict) -> list[str]:
@@ -89,7 +105,7 @@ def assess(spec: dict, scope: Scope, graph: RelationalGraph, tables_meta: dict, 
         dated = any(str(c.get("data_type", "")).lower().startswith(("date", "timestamp")) for t in tabs + f.bridge_tables for c in (tables_meta.get(t) or {}).get("columns", []))
         if not dated:
             soft.append("a time requirement is stated but none of the tables used has a date column")
-    if (spec.get("target") or {}).get("description") and not (spec.get("target") or {}).get("source"):
+    if declares_target(spec) and not (spec.get("target") or {}).get("source"):
         soft.append("the target is described but no source column is given for it")
     if not spec.get("grain_key"):
         soft.append("no key column identifies one row of the dataset (grain)")

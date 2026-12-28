@@ -1,0 +1,71 @@
+{
+ "id": "Q02-2",
+ "scenario": "Q02",
+ "kind": "extraction",
+ "eligible": true,
+ "turns": [
+  {
+   "say_sha256": "cf5a3cf73860f87a",
+   "say_chars": 75,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 26.6,
+   "reply_sha256": "dc7b64e87e8e5ac2",
+   "reply_chars": 1202
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "delivered_correct",
+ "tiers": {
+  "strict": true,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "rows": 100,
+ "reference_rows": 100,
+ "columns": [
+  "consumer_id",
+  "customer_tier",
+  "reporting_region"
+ ],
+ "export": {
+  "ok": true,
+  "problems": [],
+  "csv": {
+   "header": [
+    "consumer_id",
+    "customer_tier",
+    "reporting_region"
+   ],
+   "header_unique": true,
+   "non_empty": true,
+   "rectangular": true,
+   "rows": 100
+  }
+ },
+ "provenance_problems": [],
+ "wire_attempts": 2,
+ "seconds": 26.9,
+ "tokens": {
+  "prompt": 7151,
+  "completion": 326
+ }
+}

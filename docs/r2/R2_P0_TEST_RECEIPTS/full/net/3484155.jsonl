@@ -1,0 +1,14 @@
+{"t": 1798412651.546, "pid": 3484155, "argv0": "__main__.py", "kind": "lookup", "host": "127.0.0.1", "port": 45325}
+{"t": 1798412651.549, "pid": 3484155, "argv0": "__main__.py", "kind": "connect", "family": "inet", "host": "127.0.0.1", "port": 45325}
+{"t": 1798412651.562, "pid": 3484155, "argv0": "__main__.py", "kind": "lookup", "host": "127.0.0.1", "port": 45325}
+{"t": 1798412651.563, "pid": 3484155, "argv0": "__main__.py", "kind": "connect", "family": "inet", "host": "127.0.0.1", "port": 45325}
+{"t": 1798412652.094, "pid": 3484155, "argv0": "__main__.py", "kind": "lookup", "host": "127.0.0.1", "port": 44201}
+{"t": 1798412652.096, "pid": 3484155, "argv0": "__main__.py", "kind": "connect", "family": "inet", "host": "127.0.0.1", "port": 44201}
+{"t": 1798412652.103, "pid": 3484155, "argv0": "__main__.py", "kind": "lookup", "host": "127.0.0.1", "port": 44201}
+{"t": 1798412652.105, "pid": 3484155, "argv0": "__main__.py", "kind": "connect", "family": "inet", "host": "127.0.0.1", "port": 44201}
+{"t": 1798412652.434, "pid": 3484155, "argv0": "__main__.py", "kind": "lookup", "host": "127.0.0.1", "port": 44201}
+{"t": 1798412652.437, "pid": 3484155, "argv0": "__main__.py", "kind": "connect", "family": "inet", "host": "127.0.0.1", "port": 44201}
+{"t": 1798412652.968, "pid": 3484155, "argv0": "__main__.py", "kind": "lookup", "host": "127.0.0.1", "port": 37209}
+{"t": 1798412652.97, "pid": 3484155, "argv0": "__main__.py", "kind": "connect", "family": "inet", "host": "127.0.0.1", "port": 37209}
+{"t": 1798412652.975, "pid": 3484155, "argv0": "__main__.py", "kind": "lookup", "host": "127.0.0.1", "port": 37209}
+{"t": 1798412652.977, "pid": 3484155, "argv0": "__main__.py", "kind": "connect", "family": "inet", "host": "127.0.0.1", "port": 37209}

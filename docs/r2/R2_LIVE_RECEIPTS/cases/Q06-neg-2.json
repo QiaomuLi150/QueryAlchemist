@@ -1,0 +1,36 @@
+{
+ "id": "Q06-neg-2",
+ "scenario": "Q06",
+ "kind": "reuse_negative",
+ "eligible": false,
+ "turns": [
+  {
+   "say_sha256": "1b0a004624f751c3",
+   "say_chars": 147,
+   "action": "lookup",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 16.4,
+   "reply_sha256": "6f6dfd9fd980e8e9",
+   "reply_chars": 489
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "negative_ok",
+ "wire_attempts": 2,
+ "seconds": 16.6,
+ "tokens": {
+  "prompt": 3890,
+  "completion": 217
+ }
+}

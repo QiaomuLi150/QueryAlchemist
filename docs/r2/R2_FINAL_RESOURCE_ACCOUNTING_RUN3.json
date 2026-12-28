@@ -1,0 +1,73 @@
+{
+ "schema": "r2-final-resource-accounting-run3-1",
+ "run": 3,
+ "registration": "R2-LIVE-CASES-3 (sha256 5a7050d6e1f47a25ff0d8169bdd906e84f7b77ee5f4b19b67766decaa93a3460)",
+ "amendment": "R2-PA-3",
+ "execution_mode": "T3",
+ "candidate_code_commit": "1e49111eaf4181dc58780effdc02964f4adab664",
+ "tooling_code_commit": "3c919bdc77b1a408edba4ee463535b165da3a8ea",
+ "endpoint": {
+  "url": "http://127.0.0.1:8011/v1",
+  "model_id": "edumas-qwen38-bf16",
+  "snapshot": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "max_model_len": 16384,
+  "api_key": "not used"
+ },
+ "ceiling": 80,
+ "wire_attempts": 42,
+ "by_kind": {
+  "initial": 42,
+  "infra_rerun": 0
+ },
+ "refused_after_ceiling": 0,
+ "incomplete_or_uncertain": 0,
+ "http_status_counts": {
+  "200": 42
+ },
+ "client_retries": 0,
+ "infra_reruns": 0,
+ "tokens": {
+  "prompt": 112341,
+  "completion": 10318
+ },
+ "wall_seconds": 787.0,
+ "window_utc": {
+  "started": "2026-12-28T05:15:55Z"
+ },
+ "cases_run": 20,
+ "cases_registered": 20,
+ "stopped": null,
+ "model_call_latency_ms": {
+  "median": 12517.3,
+  "max": 36339.1,
+  "n": 42
+ },
+ "gpu_before": [
+  "0, 100 %, 53976 MiB",
+  "1, 0 %, 62179 MiB",
+  "2, 100 %, 63693 MiB",
+  "3, 100 %, 61460 MiB",
+  "4, 93 %, 72886 MiB",
+  "5, 95 %, 72241 MiB",
+  "6, 0 %, 72733 MiB",
+  "7, 0 %, 72253 MiB"
+ ],
+ "gpu_after": [
+  "0, 100 %, 53976 MiB",
+  "1, 0 %, 62179 MiB",
+  "2, 100 %, 63693 MiB",
+  "3, 100 %, 61460 MiB",
+  "4, 97 %, 72886 MiB",
+  "5, 99 %, 72241 MiB",
+  "6, 0 %, 72733 MiB",
+  "7, 0 %, 72253 MiB"
+ ],
+ "reviewer_gate": "WAIVED by the owner for this run; the independent reviewer had not reviewed tooling commit 3c919bd or amendment R2-PA-3",
+ "totals_across_the_three_live_runs": {
+  "wire_attempts": 150,
+  "prompt_tokens": 400125,
+  "completion_tokens": 36023,
+  "note": "the three runs were authorized separately; the original single-run ceiling was 150, which the three together also equal"
+ },
+ "note": "the endpoint is shared and its GPUs were not idle: latencies are not a performance claim"
+}

@@ -1,0 +1,51 @@
+baseline commit: 5fd97bbd222ba05d70118902711a68f305c59881
+baseline tree:   f1d465f303bcb25b63332450818d0ef4de2b726a
+origin/main at clone time: 5fd97bbd222ba05d70118902711a68f305c59881
+describe: v2.0.0-13-g5fd97bb
+
+Content-addressed tree hashes: qualified runtime commit 8c01879 (private history, local repo) against the baseline
+nl2sql                       8c01879=f3a93b0177e3 baseline=f3a93b0177e3 IDENTICAL
+app                          8c01879=d1d534e79a4e baseline=d1d534e79a4e IDENTICAL
+scripts                      8c01879=067e13a015ca baseline=067e13a015ca IDENTICAL
+requirements.txt             8c01879=2b3049e9da90 baseline=2b3049e9da90 IDENTICAL
+requirements-dev.txt         8c01879=cdeb9b8e1998 baseline=cdeb9b8e1998 IDENTICAL
+pyproject.toml               8c01879=19f48f5fab32 baseline=19f48f5fab32 IDENTICAL
+.streamlit                   8c01879=125aba260b58 baseline=125aba260b58 IDENTICAL
+nl2sql/knowledge/data        8c01879=8ff726cdcbdc baseline=8ff726cdcbdc IDENTICAL
+requirements-optional.txt    8c01879=2f16f61fd78f baseline=99ce690a41d2 differs
+tests                        8c01879=82ea7b0d4148 baseline=d08c1b471f62 differs
+Makefile                     8c01879=6ffc31f4fada baseline=e259c92b4fb1 differs
+.github                      8c01879=04cccbfd188b baseline=9042cff0c955 differs
+
+v2.0.0 release commit ca4fb3b against the baseline:
+nl2sql                       identical-to-v2.0.0
+app                          identical-to-v2.0.0
+scripts                      identical-to-v2.0.0
+requirements.txt             identical-to-v2.0.0
+pyproject.toml               identical-to-v2.0.0
+
+R1 reviewed candidate d9e5d56 and corrected candidate 5228cfa against the baseline (runtime, tests, workflows, requirements):
+d9e5d56 nl2sql                   identical-to-baseline
+d9e5d56 app                      identical-to-baseline
+d9e5d56 scripts                  identical-to-baseline
+d9e5d56 tests                    identical-to-baseline
+d9e5d56 .github                  identical-to-baseline
+d9e5d56 Makefile                 identical-to-baseline
+d9e5d56 requirements.txt         identical-to-baseline
+d9e5d56 requirements-dev.txt     identical-to-baseline
+d9e5d56 pyproject.toml           identical-to-baseline
+d9e5d56 .streamlit               identical-to-baseline
+5228cfa nl2sql                   identical-to-baseline
+5228cfa app                      identical-to-baseline
+5228cfa scripts                  identical-to-baseline
+5228cfa tests                    identical-to-baseline
+5228cfa .github                  identical-to-baseline
+5228cfa Makefile                 identical-to-baseline
+5228cfa requirements.txt         identical-to-baseline
+5228cfa requirements-dev.txt     identical-to-baseline
+5228cfa pyproject.toml           identical-to-baseline
+5228cfa .streamlit               identical-to-baseline
+
+pack sha256: 15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d
+subject worktree status (empty = untouched by every run):
+(end)

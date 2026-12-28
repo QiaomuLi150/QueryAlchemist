@@ -1,0 +1,1 @@
+<HOME>/anaconda3/bin/python evaluation/tools/make_architecture_diagrams.py --check

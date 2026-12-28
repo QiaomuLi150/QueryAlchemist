@@ -1,0 +1,1360 @@
+{
+ "registration": "R2-LIVE-CASES-3",
+ "mode": "T3",
+ "stopped": null,
+ "results": [
+  {
+   "id": "R3L-S1",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "0f69e0bfcd589be6",
+     "say_chars": 139,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 41.5,
+     "reply_sha256": "817d16d63880ddd2",
+     "reply_chars": 1693
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 51,
+   "reference_rows": 51,
+   "columns": [
+    "collection_payment_id",
+    "recovered_amount",
+    "payment_channel"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "collection_payment_id",
+      "recovered_amount",
+      "payment_channel"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 51
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 41.7,
+   "tokens": {
+    "prompt": 6779,
+    "completion": 540
+   }
+  },
+  {
+   "id": "R3L-J1",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "5d2ba46566750c68",
+     "say_chars": 213,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 47.6,
+     "reply_sha256": "46ed19f2dcc1f37f",
+     "reply_chars": 2031
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": false,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "statement_id",
+    "max_principal_balance",
+    "has_balance_record"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "statement_id",
+      "max_principal_balance",
+      "has_balance_record"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 47.8,
+   "tokens": {
+    "prompt": 6392,
+    "completion": 636
+   }
+  },
+  {
+   "id": "R3L-S2",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "3cd1c852190c7181",
+     "say_chars": 91,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 26.1,
+     "reply_sha256": "aee8d4685ac83c00",
+     "reply_chars": 1397
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "recovery_workflow_id",
+    "contact_attempts",
+    "treatment_strategy"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "recovery_workflow_id",
+      "contact_attempts",
+      "treatment_strategy"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 26.4,
+   "tokens": {
+    "prompt": 3477,
+    "completion": 349
+   }
+  },
+  {
+   "id": "R3L-J2",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "f3873a3f7506ac53",
+     "say_chars": 200,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 48.5,
+     "reply_sha256": "d7e284f350ff53e3",
+     "reply_chars": 1993
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": false,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "risk_assessment_id",
+    "total_current_drawn_amount",
+    "ead_record_count"
+   ],
+   "export": {
+    "ok": false,
+    "problems": [
+     "dataset.csv differs from the independent execution of query.sql"
+    ],
+    "csv": {
+     "header": [
+      "risk_assessment_id",
+      "total_current_drawn_amount",
+      "ead_record_count"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 48.8,
+   "tokens": {
+    "prompt": 5997,
+    "completion": 645
+   }
+  },
+  {
+   "id": "R3L-S3",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "f40229413e3336d9",
+     "say_chars": 133,
+     "action": "lookup",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 16.1,
+     "reply_sha256": "749c83d69a103c41",
+     "reply_chars": 558
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "not_delivered",
+   "wire_attempts": 2,
+   "seconds": 16.3,
+   "tokens": {
+    "prompt": 2667,
+    "completion": 212
+   }
+  },
+  {
+   "id": "R3L-J3",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "95f0129c69ce9ebb",
+     "say_chars": 179,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 42.3,
+     "reply_sha256": "3cb269ef72638a14",
+     "reply_chars": 1816
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "auto_loan_id",
+    "original_principal",
+    "max_payment_amount"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "auto_loan_id",
+      "original_principal",
+      "max_payment_amount"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 42.5,
+   "tokens": {
+    "prompt": 4222,
+    "completion": 570
+   }
+  },
+  {
+   "id": "R3L-S4",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "67880d0eabc56311",
+     "say_chars": 130,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 41.1,
+     "reply_sha256": "ca69807e3b77d92a",
+     "reply_chars": 1434
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 50,
+   "reference_rows": 50,
+   "columns": [
+    "limit_record_id",
+    "approved_limit",
+    "previous_limit"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "limit_record_id",
+      "approved_limit",
+      "previous_limit"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 50
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 41.4,
+   "tokens": {
+    "prompt": 7149,
+    "completion": 539
+   }
+  },
+  {
+   "id": "R3L-J4",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "5416c0a78d33a800",
+     "say_chars": 226,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 45.1,
+     "reply_sha256": "10082a786b813b2f",
+     "reply_chars": 2028
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": false,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "vehicle_id",
+    "max_wholesale_value",
+    "has_valuation_flag"
+   ],
+   "export": {
+    "ok": false,
+    "problems": [
+     "dataset.csv differs from the independent execution of query.sql"
+    ],
+    "csv": {
+     "header": [
+      "vehicle_id",
+      "max_wholesale_value",
+      "has_valuation_flag"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 45.4,
+   "tokens": {
+    "prompt": 6840,
+    "completion": 603
+   }
+  },
+  {
+   "id": "R3L-S5",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "4b796726145ddda5",
+     "say_chars": 95,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 27.4,
+     "reply_sha256": "7be026f748b0417c",
+     "reply_chars": 1387
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "benefit_record_id",
+    "benefit_monthly_amount",
+    "benefit_type"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "benefit_record_id",
+      "benefit_monthly_amount",
+      "benefit_type"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 27.7,
+   "tokens": {
+    "prompt": 3742,
+    "completion": 367
+   }
+  },
+  {
+   "id": "R3L-J5",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "3af3c2df51318d1e",
+     "say_chars": 180,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 44.4,
+     "reply_sha256": "1cc2654ee4bc470e",
+     "reply_chars": 1734
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": false,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "mortgage_loan_id",
+    "total_escrow_balance",
+    "escrow_record_count"
+   ],
+   "export": {
+    "ok": false,
+    "problems": [
+     "dataset.csv differs from the independent execution of query.sql"
+    ],
+    "csv": {
+     "header": [
+      "mortgage_loan_id",
+      "total_escrow_balance",
+      "escrow_record_count"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 44.7,
+   "tokens": {
+    "prompt": 5373,
+    "completion": 595
+   }
+  },
+  {
+   "id": "R3L-S6",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "379019dfdcd7ce6b",
+     "say_chars": 126,
+     "action": "lookup",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 18.7,
+     "reply_sha256": "dd11d7937a81d4f8",
+     "reply_chars": 621
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "not_delivered",
+   "wire_attempts": 2,
+   "seconds": 18.9,
+   "tokens": {
+    "prompt": 5398,
+    "completion": 235
+   }
+  },
+  {
+   "id": "R3L-J6",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "4ddb447cd276c2a3",
+     "say_chars": 170,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 3,
+     "wire_attempts": 3,
+     "seconds": 55.0,
+     "reply_sha256": "0b4ea62e20f2605f",
+     "reply_chars": 1836
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 2,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "property_id",
+    "property_token",
+    "max_original_principal"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "property_id",
+      "property_token",
+      "max_original_principal"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 3,
+   "seconds": 55.3,
+   "tokens": {
+    "prompt": 8804,
+    "completion": 730
+   }
+  },
+  {
+   "id": "R3L-S7",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "b27a21018154a1af",
+     "say_chars": 142,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 40.9,
+     "reply_sha256": "7a5aab1a21244bf0",
+     "reply_chars": 1478
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 52,
+   "reference_rows": 52,
+   "columns": [
+    "allocation_id",
+    "principal_applied",
+    "interest_applied"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "allocation_id",
+      "principal_applied",
+      "interest_applied"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 52
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 41.2,
+   "tokens": {
+    "prompt": 7272,
+    "completion": 533
+   }
+  },
+  {
+   "id": "R3L-J7",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "4be2df97722a220a",
+     "say_chars": 231,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 51.2,
+     "reply_sha256": "61d3daf176bc6d5a",
+     "reply_chars": 2699
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": false,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "telecom_account_id",
+    "max_utility_on_time_ratio",
+    "has_service_payment_features"
+   ],
+   "export": {
+    "ok": false,
+    "problems": [
+     "dataset.csv differs from the independent execution of query.sql"
+    ],
+    "csv": {
+     "header": [
+      "telecom_account_id",
+      "max_utility_on_time_ratio",
+      "has_service_payment_features"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 51.4,
+   "tokens": {
+    "prompt": 5955,
+    "completion": 684
+   }
+  },
+  {
+   "id": "R3L-S8",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "68b6b88152c8fc6d",
+     "say_chars": 90,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 25.4,
+     "reply_sha256": "426a455f861d73ed",
+     "reply_chars": 1308
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "utilization_snapshot_id",
+    "observed_balance",
+    "observed_limit"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "utilization_snapshot_id",
+      "observed_balance",
+      "observed_limit"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 25.6,
+   "tokens": {
+    "prompt": 4065,
+    "completion": 333
+   }
+  },
+  {
+   "id": "R3L-J8",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "23235ab95e0edce3",
+     "say_chars": 201,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 44.1,
+     "reply_sha256": "2edbfce38dc2e73d",
+     "reply_chars": 2123
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": false,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "telecom_bill_id",
+    "total_paid_amount",
+    "payment_count"
+   ],
+   "export": {
+    "ok": false,
+    "problems": [
+     "dataset.csv differs from the independent execution of query.sql"
+    ],
+    "csv": {
+     "header": [
+      "telecom_bill_id",
+      "total_paid_amount",
+      "payment_count"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 44.3,
+   "tokens": {
+    "prompt": 7253,
+    "completion": 575
+   }
+  },
+  {
+   "id": "R3L-S9",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "19724937fc1593c4",
+     "say_chars": 127,
+     "action": "lookup",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 16.0,
+     "reply_sha256": "1946799024affd96",
+     "reply_chars": 596
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "not_delivered",
+   "wire_attempts": 2,
+   "seconds": 16.2,
+   "tokens": {
+    "prompt": 3887,
+    "completion": 205
+   }
+  },
+  {
+   "id": "R3L-J9",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "b6bcd736bc30ac6e",
+     "say_chars": 180,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": false,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 36.1,
+     "reply_sha256": "470b2ad71cef5c6f",
+     "reply_chars": 1123
+    },
+    {
+     "say_sha256": "f1cf2fd5c8689512",
+     "say_chars": 7,
+     "action": "extract",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 20.9,
+     "reply_sha256": "09dc7b89cd40f114",
+     "reply_chars": 690
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 2,
+    "sql": 1
+   },
+   "outcome": "delivered_wrong",
+   "tiers": {
+    "strict": false,
+    "relaxed_computational": false,
+    "computational_counting_repeated_columns_as_failure": false,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "telecom_provider_id",
+    "provider_label",
+    "max_monthly_plan_fee"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "telecom_provider_id",
+      "provider_label",
+      "max_monthly_plan_fee"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 3,
+   "seconds": 57.3,
+   "tokens": {
+    "prompt": 5008,
+    "completion": 767
+   }
+  },
+  {
+   "id": "R3L-S10",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "2187ca59ffb06637",
+     "say_chars": 156,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 42.9,
+     "reply_sha256": "072e9bc421fe04d7",
+     "reply_chars": 1581
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 50,
+   "reference_rows": 50,
+   "columns": [
+    "mortgage_schedule_id",
+    "scheduled_principal",
+    "scheduled_interest"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "mortgage_schedule_id",
+      "scheduled_principal",
+      "scheduled_interest"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 50
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 43.2,
+   "tokens": {
+    "prompt": 5718,
+    "completion": 565
+   }
+  },
+  {
+   "id": "R3L-J10",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "7e90134c1ec406aa",
+     "say_chars": 223,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 48.2,
+     "reply_sha256": "4f174f9cb8968b33",
+     "reply_chars": 2176
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": false,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "utility_account_id",
+    "max_consumption_units",
+    "has_billing_record"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "utility_account_id",
+      "max_consumption_units",
+      "has_billing_record"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 48.5,
+   "tokens": {
+    "prompt": 6343,
+    "completion": 635
+   }
+  }
+ ]
+}

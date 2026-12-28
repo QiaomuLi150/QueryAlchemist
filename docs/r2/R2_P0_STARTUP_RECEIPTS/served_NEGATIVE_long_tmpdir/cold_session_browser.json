@@ -1,0 +1,15 @@
+{
+ "url": "http://127.0.0.1:49539/",
+ "label": "cold_session",
+ "console_errors": [],
+ "page_errors": [],
+ "goto_s": 0.506,
+ "ok": false,
+ "error": "Page.wait_for_selector: Timeout 45000ms exceeded.\nCall log:\n  - waiting for locator(\"text=AI Data Consultant\") to be visible\n",
+ "exception_banners": 1,
+ "exception_text": "psycopg.OperationalError: connection is bad: Unix-domain socket path \"<SCRATCH>/p0_env/tmp/orig-db-c1305l3u/socket/.s.PGSQL.5432\" is too long (maximum 107 bytes)\nTraceback:\nFile \"<P0>/subject/app/consultation_app.py\", line 53, in <module>\n    db, identity, work = runtime()\n                         ^^^^^^^^^\nFile \"<P0>/subject/app/consultation_app.py\", line 36, in runtime\n    db = stack.enter_context(original_database())\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"/usr/lib/python3.12/contextlib.py\", line 526, in enter_context\n    result = _enter(cm)\n             ^^^^^^^^^^\nFile \"/usr/lib/python3.12/contextlib.py\", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\nFile \"<P0>/subject/nl2sql/original_db/loader.py\", line 98, in original_database\n    yield load_original(admin, dbname, json_path)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"<P0>/subject/nl2sql/original_db/loader.py\", line 52, in load_original\n    with psycopg.connect(admin_dsn, autocommit=True) as a:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"<SCRATCH>/p0_env/venv/lib/python3.12/site-pa",
+ "caption_text": "",
+ "mentions_scripted_model": false,
+ "mentions_live_model": false,
+ "sidebar_pack_line": ""
+}

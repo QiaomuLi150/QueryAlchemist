@@ -1,0 +1,1 @@
+<QUAL>/cand/.venv/bin/python scripts/check_skips.py <QUAL>/receipts/offline/negative_controls/no_postgres.xml --report <QUAL>/receipts/offline/negative_controls/no_postgres_guard.json

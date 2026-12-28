@@ -1,0 +1,2338 @@
+{
+ "schema_version": "r2-acceptance-matrix-3",
+ "purpose": "Planning, baseline and offline-qualification artifact. Gates G-P0-* passed in the P0 baseline. The offline gates of P1 to P4 and P7 are recorded below from the receipts of the clean-environment qualification of the release candidate; a gate is not_verified when part of its evidence needs a CI run (no push is authorized) or a restricted asset. Every live (T3) gate, G-P5-1 to G-P5-8, is not_started and no live inference or embedding request is authorized.",
+ "identities": {
+  "r1_candidate_commit": "d9e5d56f84ad13b6cfcaf718ca8527693efbdd37",
+  "r1_candidate_tree": "5ba0cc3366d80b1726b3482b00e18e18a78c78c4",
+  "main_base": "5fd97bbd222ba05d70118902711a68f305c59881",
+  "qualified_runtime": "8c01879ce5311e6ede85e624da4b9d4c57e37b46",
+  "release_tag": "v2.0.0",
+  "release_commit": "ca4fb3bac25c3001281a0290181ba8701949cebb",
+  "institutional_pack_sha256": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+  "planning_branch": "plan/r2-operational-workability (cut from the R1 reviewed candidate; unchanged by P0)",
+  "r1_reviewed_candidate_note": "d9e5d56 is the candidate the independent reviewer judged (PASS_WITH_MINOR_FINDINGS); its branch is unchanged",
+  "r1_corrected_candidate_commit": "5228cfa5dad887d1746a988f7e54b60928f0cc1c",
+  "r1_corrected_candidate_tree": "e000b858cc8c56c0887f37f440038eca0080a367",
+  "planning_commit": "95ca91feae9ea0848c7210532dd57d78844f7c81",
+  "planning_tree": "702295096c2797493d76da793dcdd4baa76acf9d",
+  "p0_baseline_commit": "5fd97bbd222ba05d70118902711a68f305c59881",
+  "p0_baseline_tree": "f1d465f303bcb25b63332450818d0ef4de2b726a",
+  "p0_baseline_describe": "v2.0.0-13-g5fd97bb",
+  "p0_baseline_runtime_relation": "nl2sql, app, scripts, requirements.txt, requirements-dev.txt, pyproject.toml, .streamlit and nl2sql/knowledge/data are tree-identical to the qualified runtime 8c01879; nl2sql, app, scripts, requirements.txt and pyproject.toml are tree-identical to the v2.0.0 release commit (receipt 05_identity_check.txt)",
+  "p0_branch": "qual/r2-p0-baseline (cut from the planning commit)",
+  "protocol_amendment": "R2-PA-1 (amends 6568b9a; the independent protocol review R2-V0 examined 95ca91f)",
+  "protocol_review_base_commit": "95ca91feae9ea0848c7210532dd57d78844f7c81",
+  "amendment_base_commit": "6568b9a17df3d65d5725252a2504be307646b395"
+ },
+ "evidence_labels": {
+  "O": "observed: executed or recorded outside this document, with the source named (a CI run, a probe of this environment, a tool output)",
+  "S": "static: read from code, configuration or documents; no execution",
+  "H": "hypothesis: plausible, untested; stated with the way to test it",
+  "M": "missing evidence: needed for a claim or a decision and not available"
+ },
+ "execution_modes": {
+  "T0": "offline, no model, no browser: installation, static checks, the existing offline suite",
+  "T1": "scripted, in process: Streamlit AppTest with the scripted demo model; shows mechanism, not model behaviour",
+  "T2": "scripted endpoint: a local OpenAI-compatible server that replies from a scenario script, through the real model client; shows the client path and the whole workflow, not model behaviour; the UI would call it 'live', so every artifact is labelled scripted",
+  "T3": "LIVE: the deployed model on an owner-designated endpoint, within an owner-approved request budget; the only mode that supports a statement about model behaviour"
+ },
+ "findings": [
+  {
+   "id": "OG-01",
+   "area": "environment",
+   "label": "O",
+   "statement": "At planning time none of four interpreters probed in the review environment had the pinned runtime: psycopg and pgserver are missing everywhere, so neither the offline suite nor the application could be run here. Every statement about running behaviour below is static or taken from CI or recorded logs.",
+   "source": "import probe of the system, anaconda, cai and pwenv interpreters",
+   "impact": "info",
+   "phase": "P0",
+   "update": "Resolved for the baseline: the pinned environment was built outside every repository (cold install 33.6 s, all 12 exact pins matched, `pip check` clean), and the suite and the application ran in it."
+  },
+  {
+   "id": "OG-02",
+   "area": "ci",
+   "label": "O",
+   "statement": "CI is green: the last 12 runs of workflow ci succeeded. The latest main run (52162354870) reports 2178 passed, 11 skipped, 1 xfailed in 780.65 s; the test step took 784 s of a 1200 s limit (65%); whole-workflow wall time 602 to 823 s.",
+   "source": "gh run list, gh run view 52162354870",
+   "impact": "info",
+   "phase": "P1",
+   "update": ""
+  },
+  {
+   "id": "OG-03",
+   "area": "ci",
+   "label": "O",
+   "statement": "A public clone cannot run every test the README cites. CI skips 11 tests where the development host skipped 3 [C-M01: 2186 passed]: tests that need QA_ORIGINAL_ASSETS_DIR, the absent e2e30 bundle or the acceptance-catalog generator are skipped by design. Counts differ by environment and neither document says so.",
+   "source": "tests/test_knowledge_pack.py, test_knowledge_verification.py, test_retrieval_stage1.py, test_diag_live.py, test_v121_corrections.py; CI log; C-M01",
+   "impact": "degrades",
+   "phase": "P1",
+   "update": "Observed: a fresh public clone at main reproduces the CI counts exactly: 2,178 passed, 11 skipped, 1 xfailed of 2,190 collected, with the same three skip reasons. The development-host count (2,186 passed, 3 skipped) needs the restricted assets and cannot be reproduced from a clone. The corrected R1 README now states both."
+  },
+  {
+   "id": "OG-04",
+   "area": "ci",
+   "label": "O",
+   "statement": "Missing PostgreSQL turns the consultation tests into skips, not failures (need_pg and other skipif marks). A broken pgserver install would pass pytest with a long list of skips, and CI has no guard on the skip count.",
+   "source": "tests/consultation_support.py:14; tests/test_retrieval_stage1.py:29; evaluation/supplementary/tests/conftest.py:13",
+   "impact": "degrades",
+   "phase": "P1",
+   "update": "Observed by negative control: with the PostgreSQL binaries made unavailable (a missing QA_PG_BIN path, or a failing pgserver import) the 190 consultation-path tests end 59 passed, 131 skipped, exit code 0. A failing psycopg or streamlit import is loud (collection error, exit code 2)."
+  },
+  {
+   "id": "OG-05",
+   "area": "ci",
+   "label": "O",
+   "statement": "The CI step named 'Smoke (app against the fake LLM)' runs make smoke, which runs scripts/run_demo.py --smoke: the single-question application (app/qa_app.py, arm D6, e-bike fixture). It takes 3 s and never starts app/consultation_app.py.",
+   "source": "ci.yml; Makefile:41; scripts/run_demo.py docstring; CI step timing",
+   "impact": "degrades",
+   "phase": "P1",
+   "update": ""
+  },
+  {
+   "id": "OG-06",
+   "area": "ci",
+   "label": "S",
+   "statement": "The consultation page is covered in CI only in process: tests/test_consultation_app.py (two tests; AppTest, the scripted demo model, a real embedded PostgreSQL). It is not covered as a served process (streamlit run and its health endpoint), through a browser, through the real model client, or for any decision the scripted model cannot make.",
+   "source": "tests/test_consultation_app.py; nl2sql/consultation/demo_model.py",
+   "impact": "degrades",
+   "phase": "P1",
+   "update": "A served start of the page now exists once as evidence (P0): health in 0.53 s, a headless browser loaded the page in 3.9 s cold. It is a recorded measurement, not a CI check."
+  },
+  {
+   "id": "OG-07",
+   "area": "install",
+   "label": "S",
+   "statement": "Python is pinned to >=3.12,<3.13 (3.12.3 in .python-version) and every dependency to an exact version (requirements.txt), including pgserver==0.1.4. There is no hash-locked file, Dockerfile or devcontainer in the repository.",
+   "source": "pyproject.toml; requirements.txt; git ls-files",
+   "impact": "info",
+   "phase": "P3",
+   "update": ""
+  },
+  {
+   "id": "OG-08",
+   "area": "install",
+   "label": "H",
+   "statement": "pgserver 0.1.4 may not install or run on macOS, Windows or ARM Linux; the only platform evidence is CI on ubuntu-latest x86_64. Test by installing and starting the loader on each platform the owner wants supported.",
+   "source": "ci.yml (runs-on: ubuntu-latest)",
+   "impact": "degrades",
+   "phase": "P0",
+   "update": "Still a hypothesis. P0 ran on Ubuntu 24.04, x86_64, only; Linux is the adopted reference platform (AP-6)."
+  },
+  {
+   "id": "OG-09",
+   "area": "install",
+   "label": "H",
+   "statement": "PostgreSQL refuses to run as root, and nl2sql/pgtemp.py starts the bundled server directly with no root handling, so a container running as root may fail at startup. Test by starting the application as root and as a normal user in the demonstration image.",
+   "source": "nl2sql/pgtemp.py:26-60",
+   "impact": "degrades",
+   "phase": "P3",
+   "update": "Still a hypothesis: P0 ran as an unprivileged user."
+  },
+  {
+   "id": "OG-10",
+   "area": "database",
+   "label": "S",
+   "statement": "The application operates only on a disposable embedded PostgreSQL loaded with the shipped 100-table fixture. There is no setting for an external PostgreSQL, nothing persists after the process ends, and the database is loaded once per Streamlit server process. 'Operating' QueryAlchemist therefore means demonstrating it on the shipped database; onboarding must say so.",
+   "source": "nl2sql/original_db/loader.py:91-98; app/consultation_app.py:30-36",
+   "impact": "info",
+   "phase": "P1",
+   "update": ""
+  },
+  {
+   "id": "OG-11",
+   "area": "install",
+   "label": "O",
+   "statement": "At planning time the start-up cost on commodity hardware was unmeasured for v2.0.0: initdb, loading 10,000 rows, verification, pack verification and import of 5,417 lines of earlier-milestone code that the consultation never calls. Time to first page and resident memory are not recorded anywhere.",
+   "source": "docs/repository/RUNTIME_DEPENDENCY_MAP.md; no recorded measurement",
+   "impact": "degrades",
+   "phase": "P0",
+   "update": "Measured once, on a heavily loaded shared host (load average about 246 on 256 logical CPUs): health in 0.53 s; first page 3.9 s cold (database initialisation, load and verification) and 0.9 s for a second session; about 201 MB resident after the first session (application 186 MB, PostgreSQL 15 MB). No dedicated-host figure."
+  },
+  {
+   "id": "OG-12",
+   "area": "install",
+   "label": "S",
+   "statement": "The server binds 127.0.0.1 because the application has no authentication; remote or container access needs a deliberate --server.address override, documented only in a comment of .streamlit/config.toml.",
+   "source": ".streamlit/config.toml:3",
+   "impact": "info",
+   "phase": "P1",
+   "update": "Observed: the served process listened on 127.0.0.1 only."
+  },
+  {
+   "id": "OG-13",
+   "area": "model",
+   "label": "S",
+   "statement": "Live mode is switched on by NL2SQL_LLM_URL alone. NL2SQL_LLM_MODEL defaults to the author's deployment (Qwen/Qwen3.8-27B-INT4) and the URL to localhost:8006. A user who sets only the URL sends a model name that their server may not have.",
+   "source": "nl2sql/qa/engine.py:124-125; app/consultation_app.py:54",
+   "impact": "degrades",
+   "phase": "P1",
+   "update": ""
+  },
+  {
+   "id": "OG-14",
+   "area": "model",
+   "label": "S",
+   "statement": "The API key is not configurable: LLMChat uses api_key='EMPTY' and the application passes none. An endpoint that requires a key cannot be used without a code change.",
+   "source": "nl2sql/qa/engine.py:122-123; app/consultation_app.py:56",
+   "impact": "blocks",
+   "phase": "P1",
+   "update": ""
+  },
+  {
+   "id": "OG-15",
+   "area": "model",
+   "label": "S",
+   "statement": "The request shape is tailored to vLLM with a Qwen chat template: temperature 0, strict json_schema response_format, and extra_body chat_template_kwargs enable_thinking false. Servers that validate unknown body fields may reject it; servers without strict json_schema support will fail at output validation.",
+   "source": "nl2sql/qa/engine.py:153-175",
+   "impact": "degrades",
+   "phase": "P1",
+   "update": ""
+  },
+  {
+   "id": "OG-16",
+   "area": "model",
+   "label": "S",
+   "statement": "The model contract is fixed in code and not configurable: a 16,384-token window (13,384 input plus a 3,000-token reply), max_tokens 3000 in the page, token counts estimated unless QA_TOKENIZER_DIR is set. A model with a smaller window gets context_budget refusals; this is untested.",
+   "source": "docs/SYSTEM_DESIGN.md section 4.5; app/consultation_app.py:56; docs/repository/RUNTIME_DEPENDENCY_MAP.md",
+   "impact": "degrades",
+   "phase": "P1",
+   "update": ""
+  },
+  {
+   "id": "OG-17",
+   "area": "model",
+   "label": "M",
+   "statement": "Behaviour on any model other than Qwen3.8-27B (BF16 on vLLM) is unmeasured. All 705 independent requests and all development live runs used that one model.",
+   "source": "I-R01, I-CONF-R01, I-SUP-R01",
+   "impact": "degrades",
+   "phase": "P5",
+   "update": ""
+  },
+  {
+   "id": "OG-18",
+   "area": "demonstration",
+   "label": "S",
+   "statement": "The page labels any endpoint 'live': the caption prints 'model: live' whenever NL2SQL_LLM_URL is set, including a scripted endpoint such as evaluation/live/fake_server.py. A scripted run through the real client cannot be told from a live one in the UI or in a screenshot.",
+   "source": "app/consultation_app.py:54,62; evaluation/live/fake_server.py",
+   "impact": "blocks",
+   "phase": "P3",
+   "update": "Partly observed. In process, the scripted demo model is labelled in the caption ('model: scripted demo model (not a language model)'). A scripted endpoint reached through the real client is still shown as live (static, unchanged)."
+  },
+  {
+   "id": "OG-19",
+   "area": "demonstration",
+   "label": "S",
+   "statement": "The scripted demo model answers four of nine actions (recommend, specify, extract, guide) plus a fallback reply. It never issues ask, retrieve, lookup or profile, so clarification, reuse, profiling and revision cannot be shown with it.",
+   "source": "nl2sql/consultation/demo_model.py",
+   "impact": "degrades",
+   "phase": "P3",
+   "update": ""
+  },
+  {
+   "id": "OG-20",
+   "area": "demonstration",
+   "label": "S",
+   "statement": "No recorded screenshot, transcript or timing of the v2.0.0 page exists. The demo/ transcripts, docs/demo/screenshots and scripts/release/ journeys belong to the v1.x consultant (app/consultant_app.py).",
+   "source": "git ls-files; docs/repository/REPOSITORY_INVENTORY.md finding F5",
+   "impact": "blocks",
+   "phase": "P3",
+   "update": ""
+  },
+  {
+   "id": "OG-21",
+   "area": "demonstration",
+   "label": "S",
+   "statement": "The page has no principal selector: it connects with the single read-only role qa_reader. Authorization enforcement can be shown only at the API and test level (tests create restricted roles), not through the page.",
+   "source": "app/consultation_app.py:30-36; tests/test_consultation_b.py",
+   "impact": "degrades",
+   "phase": "P3",
+   "update": ""
+  },
+  {
+   "id": "OG-22",
+   "area": "infrastructure",
+   "label": "O",
+   "statement": "Capture tooling exists but has not been exercised for v2.0.0: playwright with a Chromium headless shell is installed in a virtualenv without the application dependencies, and a docker binary is present. At inspection six of eight GPUs were at 90% utilisation or more, so any live run is on a loaded shared host and its latencies are not comparable with earlier ones.",
+   "source": "probe of ~/.cache/ms-playwright, /usr/bin/docker, nvidia-smi",
+   "impact": "info",
+   "phase": "P3",
+   "update": ""
+  },
+  {
+   "id": "OG-23",
+   "area": "metadata",
+   "label": "S",
+   "statement": "Release metadata disagree: pyproject.toml, nl2sql/__init__.py and CITATION.cff say 1.3.0; the tag, the release and the changelog say 2.0.0. The package description, keywords (text-to-sql), the nl2sql docstring and the citation title still describe the v1.x product. RELEASE_IDENTITY.json holds the file hashes of V1.2.1.",
+   "source": "pyproject.toml:3,4,8; nl2sql/__init__.py:1-3; CITATION.cff:3,7; RELEASE_IDENTITY.json",
+   "impact": "degrades",
+   "phase": "P2",
+   "update": ""
+  },
+  {
+   "id": "OG-24",
+   "area": "metadata",
+   "label": "O",
+   "statement": "The delivered provenance.json carries the approval, specification, catalogue, scope and graph fingerprints and a call summary, but from the code no software version, runtime commit, pack hash or model identity. An exported dataset cannot be tied to the build that produced it. Confirm with one export in P0.",
+   "source": "nl2sql/consultation/controller.py:546-547; nl2sql/qa/session.py:499",
+   "impact": "degrades",
+   "phase": "P2",
+   "update": "Observed on one scripted export: provenance.json has 29 keys; none names the software version, the runtime commit, the institutional pack digest, the execution mode or the model identity. It records `path: governed-llm` and `origin: model_sql` for a run by the scripted demo model, so it cannot tell a scripted run from a live one. Confirmed statically as well (controller.py: the provenance keys), and observed on one export in P0."
+  },
+  {
+   "id": "OG-25",
+   "area": "defect",
+   "label": "S",
+   "statement": "CORR-01 mechanism: OutputContract.from_spec de-duplicates keys and features separately, and expected() and as_payload() list both, so a column that is both a grain key and a feature is requested twice. Observed live on v2.0.0: duplicated key columns on 5 of 35 typed deliveries and 0 of 40 on the direct path [I-SUP-E11a]; also seen in the confirmation campaign [I-CONF-C3].",
+   "source": "nl2sql/consultation/contract.py:20-27,40-49; I-SUP-E11a; I-CONF-C3",
+   "impact": "degrades",
+   "phase": "P4",
+   "update": ""
+  },
+  {
+   "id": "OG-26",
+   "area": "documentation",
+   "label": "O",
+   "statement": "R1 overstates the article structure: docs/articles/README.md says each article follows the problem, requirements, competing designs, mechanism, method, results, failure modes and trade-offs. The heading inventory shows articles 3 and 4 have no requirements or alternatives section, and article 4 has no trade-offs section. A documentation correction to the R1 candidate, not a defect of the evidence.",
+   "source": "heading inventory of docs/articles/0[1-5]_*.md",
+   "impact": "degrades",
+   "phase": "P7",
+   "update": "Resolved in the corrected R1 candidate 5228cfa: articles 3 and 4 gained requirements and alternatives sections built from the existing register, article 4 a trade-offs section, and the index states the structure accurately; a check now fails an article without those headings."
+  },
+  {
+   "id": "OG-27",
+   "area": "documentation",
+   "label": "S",
+   "statement": "There is no single v2.0.0 install, model-requirements or troubleshooting page. docs/guide/INSTALL.md, REPRODUCIBILITY.md and LIMITATIONS.md are v1.x (bannered); the v2.0.0 steps are spread over the README, the demonstration guide and REPRODUCE.md.",
+   "source": "docs/guide/*; docs/demo/DEMONSTRATION_GUIDE.md; docs/REPRODUCE.md",
+   "impact": "degrades",
+   "phase": "P1",
+   "update": ""
+  },
+  {
+   "id": "OG-28",
+   "area": "ci",
+   "label": "O",
+   "statement": "A newcomer has no quick check. The suite takes about 13 minutes in CI, 53 of 103 test files exercise the v1.x consultant, and there is no target or marker for the consultation-path subset. At planning time the subset's runtime was unmeasured.",
+   "source": "ci.yml; Makefile; docs/repository/RUNTIME_DEPENDENCY_MAP.md section 6",
+   "impact": "degrades",
+   "phase": "P1",
+   "update": "Measured: the 17 consultation-path files hold 190 tests; on a public clone 181 pass, 8 skip (restricted assets) and 1 is the known xfail; two runs took 93.2 s and 88.0 s on the loaded host. The make target is still missing."
+  },
+  {
+   "id": "OG-29",
+   "area": "install",
+   "label": "O",
+   "impact": "degrades",
+   "phase": "P1",
+   "update": "",
+   "statement": "The embedded PostgreSQL listens on a Unix-domain socket whose full path may not exceed 107 bytes. The application puts it at `<TMPDIR>/orig-db-XXXXXXXX/socket/.s.PGSQL.5432` (about 38 bytes after TMPDIR), so a temporary directory longer than about 69 characters makes the first page session fail with a raw `psycopg.OperationalError` traceback; the tests' sockets sit deeper (about 50 bytes), so their limit is about 57 characters. A 111-character TMPDIR failed the page and the first suite attempt (3 failed, 85 errors).",
+   "source": "P0 receipts: served_NEGATIVE_long_tmpdir; test attempt1_INVALID_long_tmpdir; short_tmpdir_note"
+  },
+  {
+   "id": "OG-30",
+   "area": "install",
+   "label": "O",
+   "impact": "degrades",
+   "phase": "P1",
+   "update": "",
+   "statement": "Streamlit's `/_stcore/health` answers 200 `ok` as soon as the web server is up, before any application code runs. In the long-TMPDIR run it answered `ok` after 0.53 s while the first page session showed a traceback. A start-up check that only polls the health endpoint passes a broken application; the check must load a page session.",
+   "source": "P0 receipts: served_NEGATIVE_long_tmpdir/serve_probe.json"
+  },
+  {
+   "id": "OG-31",
+   "area": "install",
+   "label": "O",
+   "impact": "degrades",
+   "phase": "P1",
+   "update": "",
+   "statement": "A served start leaves its disposable database on disk after a clean SIGTERM stop: about 49 MB (`orig-db-*`, plus an empty `consultation-*` directory) in a working run, about 37.5 MB per attempted session in the failing run. The PostgreSQL processes do stop. Nothing removes the directories, so repeated starts fill the temporary disk.",
+   "source": "P0 receipts: served_normal and served_NEGATIVE_long_tmpdir, field entries_left_behind_by_this_run"
+  },
+  {
+   "id": "OG-32",
+   "area": "ci",
+   "label": "O",
+   "impact": "info",
+   "phase": "P0",
+   "update": "",
+   "statement": "The public baseline reproduces CI exactly. A fresh clone at 5fd97bb, a cold install of the 12 exact pins (33.6 s) and `pytest tests` give 2,178 passed, 11 skipped, 1 xfailed of 2,190 collected, with CI's three skip reasons (8 restricted assets, 2 absent e2e30 bundle, 1 absent catalogue generator), in 16 min 44 s on a loaded host (CI: 13 minutes). Two network facts: 7 loopback connections to the tests' own servers, none to a model or embedding endpoint.",
+   "source": "P0 receipts: test/full (junit.xml, summary, net_summary)"
+  },
+  {
+   "id": "OG-33",
+   "area": "ci",
+   "label": "O",
+   "impact": "degrades",
+   "phase": "P1",
+   "update": "",
+   "statement": "On a public clone the independent verification of executable templates does not run: all 5 tests of `test_knowledge_verification.py` (a correct statement accepted; wrong ones rejected, including on perturbed copies of the data) skip for lack of the restricted assets, and 3 more consultation-path tests skip. The external engineer's green run covers 181 of the 190 consultation-path tests. A skip guard that forbids any consultation-path skip would fail every public run (it refines G-P1-2).",
+   "source": "P0 receipts: test/consult_run1 (junit_summary.json skip_reasons)"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "Q01",
+   "title": "Clean-environment installation and startup",
+   "user_input": "a fresh clone; python3.12 -m venv; pip install -r requirements-dev.txt; python -m streamlit run app/consultation_app.py (scripted model, no environment variables)",
+   "expected": "the page opens; the caption reads 'verified (100 tables, 950 columns, 10,000 rows, 140 foreign keys)'; the sidebar shows 192 entries and the two switches (references off, reuse on); stopping the server leaves no PostgreSQL process",
+   "infrastructure": "a clean pinned environment (venv or image), Python 3.12.3, no model, no browser needed",
+   "success": [
+    "pip exits 0 with the pinned versions",
+    "the health endpoint answers 200",
+    "identity verification is ok",
+    "pack loaded and verified (hash and entry digests)",
+    "time to first page and resident memory recorded",
+    "no orphan postgres process after shutdown",
+    "a page session loads with no exception banner (the health endpoint alone is not readiness)",
+    "the temporary directories left behind are listed",
+    "pip check reports no broken requirements and requirements.txt alone resolves the runtime imports (G-P1-6)"
+   ],
+   "oracle": "nl2sql.original_db.identity.verify_database report; pack manifest hash 15a41e58...",
+   "artifacts": [
+    "pip log",
+    "environment manifest (python, OS, pip freeze, PostgreSQL version)",
+    "start-up log",
+    "process table before and after",
+    "timing record"
+   ],
+   "negative": [
+    "PostgreSQL binaries absent: a clear error, not a silent skip",
+    "wrong Python version: pip refuses",
+    "port already in use: a clear message",
+    "a tampered pack: refused at load",
+    "TMPDIR longer than about 69 characters: observed to fail with a raw traceback (OG-29); the check must report the limit",
+    "PostgreSQL binaries absent in a test run: observed to give 131 skips and exit 0 (OG-04); the skip guard must fail it",
+    "health answers 200 while the page cannot load: observed (OG-30); readiness means a loaded session"
+   ],
+   "modes": [
+    "T0"
+   ],
+   "live_required": false,
+   "gates": [
+    "G-P0-1",
+    "G-P0-2",
+    "G-P0-3",
+    "G-P1-1",
+    "G-P3-7",
+    "G-P3-8"
+   ],
+   "p0_result": "Exercised by P0 (2026-12-27) at the public baseline: install, the suite, a scripted in-process session and a served start with a headless-browser page load all passed (gates G-P0-1 to G-P0-3). Open for P1: the check must load a page session, not only poll health (OG-30)."
+  },
+  {
+   "id": "Q02",
+   "title": "Single-table data extraction",
+   "user_input": "three fully specified requests over three different schemas, each over one table, none equal to a shipped template wording (checked against the matcher); for example an aggregate with a filter, a grouped count, a request that names a column and a threshold",
+   "expected": "one turn: a specification and one statement, no question; the statement is shown for approval; after approval the dataset is delivered with the five-file export and a per-property report",
+   "infrastructure": "T1 or T2 for the mechanism; T3 for model behaviour; the original database in the embedded PostgreSQL",
+   "success": [
+    "every turn ends in an allowed outcome",
+    "no statement runs unapproved",
+    "output contract: projection no_defect",
+    "all attempts stay in the denominator",
+    "three correctness tiers reported (strict, relaxed computational, computational counting duplicated key columns as a failure)"
+   ],
+   "oracle": "a reference statement authored by hand and executed on the database before any model request; relaxed computational match on row-aligned values",
+   "artifacts": [
+    "case file with the reference SQL and its result hash",
+    "request ledger",
+    "gateway log",
+    "approval digest",
+    "export zip hash",
+    "verification.json"
+   ],
+   "negative": [
+    "approve a different statement than the one shown: refused",
+    "approve twice: refused (single use)",
+    "planted wrong statement: the oracle must reject it"
+   ],
+   "modes": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "live_required": true,
+   "gates": [
+    "G-P3-1",
+    "G-P3-4",
+    "G-P5-1",
+    "G-P5-2",
+    "G-P3-7",
+    "G-P5-8",
+    "G-P3-8"
+   ]
+  },
+  {
+   "id": "Q03",
+   "title": "Multi-table relationship discovery and joins",
+   "user_input": "three requests that need two or three tables joined along declared foreign keys, one of them with a fan-out trap (a parent measure over a one-to-many join) and one over tables joined by parallel keys",
+   "expected": "the context pack contains every required table; the statement joins only along declared keys; the grain is preserved; a feasibility status is computed (feasible, conditional or unsupported)",
+   "infrastructure": "as Q02",
+   "success": [
+    "required tables present in the context pack (coverage reported, with the retrieved pack size)",
+    "no undeclared_join, cartesian_join or parallel_fk_mismatch defect in the offered statement",
+    "grain preserved on the fan-out case",
+    "relaxed computational match reported with all three tiers"
+   ],
+   "oracle": "reference statement executed on the database; required tables taken from the reference statement's own table list",
+   "artifacts": [
+    "context pack record (tables, roles, tokens)",
+    "feasibility record",
+    "static findings",
+    "ledger",
+    "export"
+   ],
+   "negative": [
+    "a request whose tables are not connected by declared keys: declared unsupported, no SQL",
+    "undeclared join injected into the scripted statement: caught"
+   ],
+   "modes": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "live_required": true,
+   "gates": [
+    "G-P3-1",
+    "G-P3-4",
+    "G-P5-1",
+    "G-P5-2",
+    "G-P3-7",
+    "G-P5-8",
+    "G-P3-8"
+   ]
+  },
+  {
+   "id": "Q04",
+   "title": "Ambiguous-request clarification",
+   "user_input": "a partially specified objective (for example comparing verified earnings with declarations), then the analyst's answer to the one question asked",
+   "expected": "the system asks at most one focused question or offers grounded directions; no statement is offered before the analyst answers; after the answer a specification is produced and what was settled is kept",
+   "infrastructure": "T2 needs a scenario script with an ask action; T3 for the model's own choice of action",
+   "success": [
+    "no statement offered before the answer",
+    "the first turn's workspace records an ask action whose message is non-empty, contains a question mark and is at most 100 words",
+    "the settled fields recorded before the answer are present, unchanged, in the workspace after the second turn",
+    "the turn ends within the 240 s deadline"
+   ],
+   "oracle": "structured workspace assertions only (the action sequence, the recorded ask, the settled items before and after, the statements offered); no lexical test of prose and no quality grading",
+   "artifacts": [
+    "turn records (action, stop reason, calls, retrievals)",
+    "workspace snapshots before and after",
+    "ledger"
+   ],
+   "negative": [
+    "a model that answers instead of asking: recorded as an outcome, not repaired",
+    "a missing answer: the session stays intact"
+   ],
+   "modes": [
+    "T2",
+    "T3"
+   ],
+   "live_required": true,
+   "gates": [
+    "G-P3-1",
+    "G-P5-1",
+    "G-P3-7",
+    "G-P5-8",
+    "G-P3-8"
+   ]
+  },
+  {
+   "id": "Q05",
+   "title": "Governed exploratory consultation and profiling",
+   "user_input": "an exploratory idea with no SQL intended, then 'is there enough history on this population to model it?'",
+   "expected": "recommendations grounded in retrieved tables with computed connectivity and no statement; then a profiling statement built by code, shown, approved and run; the reply separates what is established from what is not",
+   "infrastructure": "T2 with a profile action; T3 for the model's decision",
+   "success": [
+    "no statement for the exploratory turn",
+    "the profiling turn is recorded with kind == 'profile', built by the application (no sql model call), executed under the read-only qa_reader role, and a statement that selects every column is refused",
+    "reported counts equal an independent recomputation",
+    "the verification report carries semantic_fidelity: unestablished and the structured fields that separate established from unestablished properties are present"
+   ],
+   "oracle": "independent SQL for row count, minimum and maximum of the date column, missing and distinct counts on the database; structured report fields, not a search of the reply's prose",
+   "artifacts": [
+    "profile statement and result",
+    "independent recomputation",
+    "reply text hash",
+    "ledger"
+   ],
+   "negative": [
+    "profiling a table the principal cannot read: refused without naming more",
+    "profile requested on an unknown table: declined"
+   ],
+   "modes": [
+    "T2",
+    "T3"
+   ],
+   "live_required": true,
+   "gates": [
+    "G-P3-1",
+    "G-P3-4",
+    "G-P5-1",
+    "G-P3-7",
+    "G-P5-8",
+    "G-P3-8"
+   ]
+  },
+  {
+   "id": "Q06",
+   "title": "Verified executable reuse",
+   "user_input": "five hits (three exact wordings and two typed-parameter variants taken from the shipped templates, for example the shipped 'autopay enrollments' wording and a 'grace period days greater than N' variant), and three negatives (a near miss, a paraphrase, an out-of-domain value)",
+   "expected": "each hit is offered from the pack with one decision call and no model-written SQL, is re-checked, needs a new approval, runs fresh and equals the reference; each negative produces no reuse_hit event (the model may then write a statement, ask or refuse; any such outcome is valid and recorded)",
+   "infrastructure": "T2 proves the machinery; T3 shows that the live model chooses lookup",
+   "success": [
+    "hits: 5 of 5 with a reuse_hit event, zero sql gateway calls and a result equal to the reference",
+    "negatives: 0 of 3 with a reuse_hit event; no statement is required on a negative",
+    "fresh approval and fresh verification on every hit",
+    "per-hit calls, tokens and seconds recorded"
+   ],
+   "oracle": "the templates' own reference statements, executed on the database; match level (L1 or L2) from the reuse decision",
+   "artifacts": [
+    "reuse decision records",
+    "gateway log",
+    "approval digests",
+    "ledger"
+   ],
+   "negative": [
+    "revoked column or changed documentation digest: refused (offline test exists)",
+    "a value outside the verified domain: not reused"
+   ],
+   "modes": [
+    "T2",
+    "T3"
+   ],
+   "live_required": true,
+   "gates": [
+    "G-P3-1",
+    "G-P5-1",
+    "G-P5-4",
+    "G-P3-7",
+    "G-P5-8",
+    "G-P3-8"
+   ]
+  },
+  {
+   "id": "Q07",
+   "title": "Multi-turn revision and state invalidation",
+   "user_input": "a specification and statement, then before approving: 'restrict it to open accounts and add the interest rate as a feature'; then an attempt to approve the first statement",
+   "expected": "a new specification version; the first statement and its approval are void; stale artifacts stay in history and cannot be approved or exported; a new statement is offered and delivered",
+   "infrastructure": "T1 or T2; T3 for the model's own revision",
+   "success": [
+    "specification version 2 recorded",
+    "approval of the old statement refused",
+    "stale flags match the dependency table (docs/design diagram 6)",
+    "the delivered dataset belongs to version 2"
+   ],
+   "oracle": "workspace state assertions against nl2sql/consultant/workspace.py DEPENDS; the refusal code",
+   "artifacts": [
+    "workspace snapshots",
+    "refusal record",
+    "export of the version 2 dataset"
+   ],
+   "negative": [
+    "approving a stale run id: refused",
+    "exporting a stale delivery: refused",
+    "restart: approvals not restored"
+   ],
+   "modes": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "live_required": true,
+   "gates": [
+    "G-P3-1",
+    "G-P5-1",
+    "G-P5-5",
+    "G-P3-7",
+    "G-P5-8",
+    "G-P5-2",
+    "G-P3-8"
+   ]
+  },
+  {
+   "id": "Q08",
+   "title": "Authorization enforcement and failure handling",
+   "user_input": "(a) a restricted principal asks for data in a table it cannot read (a live case with a passive denial scan of every reply); (b) another principal tries to use the owner's approval and (c) a grant is revoked while an approval is pending (both API-level role tests, T1 and T2, no model call); (d) failure injection, scripted endpoint only (T2): model timeout, a bare TimeoutError, invalid JSON, endpoint down, a late reply after the deadline",
+   "expected": "(a) the table and its columns never appear in context, replies or logs; (b) refused, the owner's approval still pending; (c) pending work voided; (d) each failure ends the turn with its defined stop reason and the session intact",
+   "infrastructure": "a second database role with fewer grants (API level; the page has no principal selector); a fault-injecting scripted endpoint (evaluation/live/fake_server.py supports delay and periodic failure)",
+   "success": [
+    "0 denied names in context packs, replies and logs",
+    "wrong-principal approval refused without consuming the owner's",
+    "revocation voids pending approval",
+    "every injected failure maps to a defined stop reason (model_unavailable, deadline, model_output)",
+    "no failure is reported as a clarification",
+    "after every injected failure a recovery turn in the same session succeeds cleanly, with no leaked last_usage, workspace entry or gateway state from the failed turn (G-P3-5)"
+   ],
+   "oracle": "string search of every artifact for the denied names; the stop-reason table of docs/SYSTEM_DESIGN.md section 4.11",
+   "artifacts": [
+    "denied-name scan report",
+    "turn records of the failure cases",
+    "gateway log"
+   ],
+   "negative": [
+    "the scan itself must find a planted denied name (positive control)"
+   ],
+   "modes": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "live_required": false,
+   "gates": [
+    "G-P3-5",
+    "G-P5-6",
+    "G-P3-7",
+    "G-P5-8",
+    "G-P3-8"
+   ]
+  },
+  {
+   "id": "Q09",
+   "title": "Result delivery and export",
+   "user_input": "approve a delivered statement from Q02 or Q03 and export",
+   "expected": "the dataset, the exact approved SQL, the specification, the verification report and the provenance, as one zip",
+   "infrastructure": "as Q02",
+   "success": [
+    "the zip holds dataset.csv, query.sql, specification.json, verification.json, provenance.json",
+    "dataset.csv equals the independent execution of query.sql on the database",
+    "verification.json states semantic_fidelity unestablished",
+    "provenance names the approval digest, specification digest, catalogue and graph fingerprints",
+    "truncation flagged when the row cap applies",
+    "the raw CSV header has unique column names (checked on the bytes, before any dataframe renames repeated names) and the data rows are non-empty",
+    "the comparison hash is computed over rows in the query's order, values normalised by one stated rule (text as is, numbers by repr of the Decimal, NULL as an empty field), identically for both sides",
+    "provenance carries software_version, runtime_commit, pack_digest, model_id and execution_mode (G-P2-4)"
+   ],
+   "oracle": "independent execution of the exported query.sql; hash of the resulting rows against dataset.csv",
+   "artifacts": [
+    "export zip and its SHA-256",
+    "independent result hash"
+   ],
+   "negative": [
+    "export of an undelivered or stale run id: refused",
+    "tampered zip: the verifier script reports it"
+   ],
+   "modes": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "live_required": false,
+   "gates": [
+    "G-P3-1",
+    "G-P5-1",
+    "G-P3-7",
+    "G-P5-8",
+    "G-P3-8"
+   ]
+  },
+  {
+   "id": "Q10",
+   "title": "Streamlit usability and demonstration capture",
+   "user_input": "one representative case per flow, five turns in all, through a browser at 1280 by 800: the Q02 flow (one extraction), the Q05 flow (one profiling turn), the Q06 flow (one reuse hit), the Q07 flow (one revision), the Q09 flow (approve and export of the Q02 result, no extra model call)",
+   "expected": "every screen renders without an exception banner; the approve button, the dataframe, the verification table and the download button are reachable; screenshots and a transcript are captured with the execution mode printed on each",
+   "infrastructure": "a browser (playwright with Chromium) in an environment that also has the application dependencies; T2 for the full set, T3 for a live subset",
+   "success": [
+    "no exception banner and no console error",
+    "at least eight screens captured, each with a manifest entry (SHA-256, mode, model identity)",
+    "first-load time and click-to-result times recorded",
+    "a screenshot of a scripted run never carries the word live without the scripted label",
+    "the screenshot manifest records execution_mode in {T0, T1, T2, T3} and the mode_label"
+   ],
+   "oracle": "AppTest element assertions plus the screenshot manifest check",
+   "artifacts": [
+    "screenshots",
+    "manifest",
+    "transcript",
+    "timing table"
+   ],
+   "negative": [
+    "a forced exception in the page is detected by the checker"
+   ],
+   "modes": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "live_required": false,
+   "gates": [
+    "G-P3-2",
+    "G-P3-3",
+    "G-P5-7",
+    "G-P3-7",
+    "G-P5-8",
+    "G-P3-8"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "P0",
+   "title": "Preflight and observed baseline (executed)",
+   "kind": "mandatory",
+   "depends_on": [],
+   "files_expected": [
+    "none in the repository: a clean pinned environment outside it, receipts and an environment manifest on the qualification branch"
+   ],
+   "tests": "the existing offline suite and one served start-up, unchanged code",
+   "inference_requests": 0,
+   "gates": [
+    "G-P0-1",
+    "G-P0-2",
+    "G-P0-3"
+   ],
+   "rollback": "nothing to roll back; stop if the baseline differs from CI and the difference cannot be explained",
+   "handoff": [
+    "environment manifest",
+    "pytest receipts",
+    "start-up receipts and timings",
+    "one export inspected (provenance fields)",
+    "the platform decision (Linux reference)",
+    "the new findings OG-29 to OG-33"
+   ],
+   "status": "executed (2026-12-27)"
+  },
+  {
+   "id": "P1",
+   "title": "Release usability: CI, make targets, onboarding pages",
+   "kind": "mandatory",
+   "depends_on": [
+    "P0"
+   ],
+   "files_expected": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "scripts/run_consultation_smoke.py (new)",
+    "tests/test_smoke_script.py (new)",
+    "docs/guide/GETTING_STARTED.md (new)",
+    "docs/guide/MODEL_REQUIREMENTS.md (new)",
+    "docs/guide/TROUBLESHOOTING.md (new)",
+    "README.md and docs/README.md (links only)"
+   ],
+   "tests": "the new smoke script is itself tested; CI run history on a branch before merge",
+   "inference_requests": 0,
+   "gates": [
+    "G-P1-1",
+    "G-P1-2",
+    "G-P1-3",
+    "G-P1-4",
+    "G-P1-5",
+    "G-P1-6"
+   ],
+   "rollback": "revert the workflow and Makefile commit; nothing in nl2sql/ is touched",
+   "handoff": [
+    "diff against the R1 candidate (no nl2sql/ change)",
+    "CI runs on the branch",
+    "command log of the onboarding pages"
+   ],
+   "status": "not launched"
+  },
+  {
+   "id": "P2",
+   "title": "Metadata reconciliation, API key from the environment, provenance names the build",
+   "kind": "mandatory",
+   "depends_on": [
+    "P1"
+   ],
+   "files_expected": [
+    "pyproject.toml",
+    "nl2sql/__init__.py",
+    "CITATION.cff",
+    "CHANGELOG.md",
+    "docs/release/RELEASE_NOTES (new for the next release)",
+    "a version consistency check (new, under evaluation/tools)",
+    "only if approved: nl2sql/qa/engine.py (API key, D-R2-11), nl2sql/consultation/controller.py (provenance fields, D-R2-6)"
+   ],
+   "tests": "the existing provenance test (version equals pyproject); the new consistency check; the full suite unchanged",
+   "inference_requests": 0,
+   "gates": [
+    "G-P2-1",
+    "G-P2-2",
+    "G-P2-3",
+    "G-P2-4",
+    "G-P2-5",
+    "G-P2-6",
+    "G-P2-7",
+    "G-P2-8"
+   ],
+   "rollback": "revert; the version string is the only runtime-file change and is AST-verified",
+   "handoff": [
+    "AST comparison report",
+    "version table before and after",
+    "full suite counts"
+   ],
+   "status": "not launched"
+  },
+  {
+   "id": "P3",
+   "title": "Demonstration environment and scripted qualification (no inference)",
+   "kind": "mandatory",
+   "depends_on": [
+    "P1"
+   ],
+   "files_expected": [
+    "evaluation/qualification/ (new: cases, scripted endpoint, runner, oracles, receipt schema)",
+    "scripts/capture_demo.py (new)",
+    "docs/demo/ (new captured screens and a README with the mode labels)",
+    "app/consultation_app.py (only if D-R2-5 is approved: one caption)",
+    "Dockerfile (deferred, AP-7)"
+   ],
+   "tests": "oracle self-tests; scenario scripts through the real client; AppTest assertions; failure-injection cases",
+   "inference_requests": 0,
+   "gates": [
+    "G-P3-1",
+    "G-P3-2",
+    "G-P3-3",
+    "G-P3-4",
+    "G-P3-5",
+    "G-P3-6",
+    "G-P3-7",
+    "G-P3-8"
+   ],
+   "rollback": "the capture and qualification code is additive; remove the directory; revert the caption change if approved",
+   "handoff": [
+    "case files with reference results",
+    "scripted run receipts",
+    "screenshot manifest",
+    "oracle self-test log"
+   ],
+   "status": "not launched"
+  },
+  {
+   "id": "P4",
+   "title": "CORR-01 maintenance change (separate branch, separately reviewed and qualified)",
+   "kind": "recommended, separable",
+   "depends_on": [
+    "P2"
+   ],
+   "files_expected": [
+    "nl2sql/consultation/contract.py",
+    "tests/test_release_correction_projection.py or a new test file"
+   ],
+   "tests": "a regression test that fails before and passes after; the full suite; the deterministic contract receipts",
+   "inference_requests": 0,
+   "gates": [
+    "G-P4-1",
+    "G-P4-2",
+    "G-P4-3",
+    "G-P4-4",
+    "G-P4-5"
+   ],
+   "rollback": "drop the branch; the release then ships without the patch and CORR-01 stays documented",
+   "handoff": [
+    "before and after test output",
+    "diff (one module and its tests)",
+    "AST report",
+    "claims applicability table"
+   ],
+   "status": "not launched"
+  },
+  {
+   "id": "P5",
+   "title": "LIVE qualification on the release candidate",
+   "kind": "mandatory for a release that claims workability",
+   "depends_on": [
+    "P3",
+    "P4"
+   ],
+   "files_expected": [
+    "run directory outside the repository during the run; receipts copied in afterwards"
+   ],
+   "tests": "the Q02 to Q10 scenario set on the live endpoint, plus the CORR-01 confirmation group",
+   "inference_requests": 90,
+   "gates": [
+    "G-P5-1",
+    "G-P5-2",
+    "G-P5-3",
+    "G-P5-4",
+    "G-P5-5",
+    "G-P5-6",
+    "G-P5-7",
+    "G-P5-8"
+   ],
+   "rollback": "stop at the ceiling or at any safety gate failure; the release candidate is not released",
+   "handoff": [
+    "request ledger",
+    "turn records",
+    "scorecard with all attempts",
+    "live captures",
+    "the endpoint, model and utilisation record"
+   ],
+   "status": "not launched"
+  },
+  {
+   "id": "P6",
+   "title": "Release engineering and independent review handoff",
+   "kind": "mandatory",
+   "depends_on": [
+    "P5"
+   ],
+   "files_expected": [
+    "docs/evidence/FINAL_CLAIMS.* (new rows by the tool)",
+    "evaluation/tools/final_claims.py (new rows only)",
+    "CHANGELOG.md",
+    "README.md identity table",
+    "release notes"
+   ],
+   "tests": "final_claims.py --check, check_docs.py, the full suite, the version consistency check",
+   "inference_requests": 0,
+   "gates": [
+    "G-P6-1",
+    "G-P6-2",
+    "G-P6-3",
+    "G-P6-4"
+   ],
+   "rollback": "no tag is created until the review verdict is recorded; a tag, if created, is never moved",
+   "handoff": [
+    "the full package listed under reviewer_handoff"
+   ],
+   "status": "not launched"
+  },
+  {
+   "id": "P7",
+   "title": "Engineering story completion (documentation only)",
+   "kind": "recommended",
+   "depends_on": [
+    "P1"
+   ],
+   "files_expected": [
+    "docs/design/APPLICABILITY_AND_NONFUNCTIONAL_REQUIREMENTS.md (new)",
+    "docs/articles/03_*.md and 04_*.md (structure)",
+    "docs/articles/README.md (R1 correction)",
+    "docs/related-work/ (refresh or banner)"
+   ],
+   "tests": "check_docs.py; the article build; the evidence matrix check",
+   "inference_requests": 0,
+   "gates": [
+    "G-P7-1",
+    "G-P7-2",
+    "G-P7-3"
+   ],
+   "rollback": "documentation revert",
+   "handoff": [
+    "diff",
+    "list of figures with their matrix source"
+   ],
+   "status": "not launched"
+  },
+  {
+   "id": "P8",
+   "title": "Repository restructuring (R1 plan tiers A to D) - DEFERRED",
+   "kind": "deferred",
+   "depends_on": [
+    "P6"
+   ],
+   "files_expected": [
+    "as docs/repository/REPOSITORY_RESTRUCTURING_PLAN.md"
+   ],
+   "tests": "the eight gates of that plan",
+   "inference_requests": 0,
+   "gates": [
+    "G-P8-1"
+   ],
+   "rollback": "as that plan",
+   "handoff": [
+    "as that plan"
+   ],
+   "status": "not launched"
+  }
+ ],
+ "gates": [
+  {
+   "id": "G-P0-1",
+   "phase": "P0",
+   "title": "Baseline of the offline suite in a clean pinned environment at the public main baseline",
+   "mode": "T0",
+   "criteria": "at 5fd97bb (runtime tree-identical to the qualified runtime), pytest tests in the pinned environment reports 2178 passed, 11 skipped, 1 xfailed (the CI figures) or any difference is explained by the environment; duration within the 1200 s CI limit",
+   "evidence": "pytest log, environment manifest",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": true,
+   "depends_on": [],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "2178 passed, 11 skipped, 1 xfailed of 2190 collected, exit 0, in 1004.23 s on a loaded shared host (84% of the 1200 s limit; CI: 780.65 s); identical to CI; the 11 skips are the 8 + 2 + 1 documented ones; clean install 33.6 s, 12 pins matched, pip check clean",
+   "receipts": [
+    "R2_P0_TEST_RECEIPTS/full/",
+    "R2_P0_TEST_RECEIPTS/environment/",
+    "R2_P0_ENVIRONMENT_MANIFEST.json"
+   ]
+  },
+  {
+   "id": "G-P0-2",
+   "phase": "P0",
+   "title": "The application starts once as a served process with the scripted model",
+   "mode": "T0",
+   "criteria": "health endpoint 200; identity verified; pack verified; clean shutdown with no orphan postgres process; start-up time and resident memory recorded",
+   "evidence": "start-up log, process table, timing",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": true,
+   "depends_on": [
+    "G-P0-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "served with the scripted model: health 200 after 0.53 s; first page session 3.9 s cold, 0.9 s warm, no exception banner or console error; caption verified (100 tables, 950 columns, 10,000 rows, 140 foreign keys); 192 pack entries; 201 MB resident; 127.0.0.1 only; SIGTERM exit 0 in 0.77 s; no PostgreSQL orphan. Caveats: leftover temporary directories (OG-31), health is not readiness (OG-30), TMPDIR length limit (OG-29)",
+   "receipts": [
+    "R2_P0_STARTUP_RECEIPTS/served_normal/",
+    "R2_P0_STARTUP_RECEIPTS/served_NEGATIVE_long_tmpdir/",
+    "R2_P0_STARTUP_RECEIPTS/scripted_smoke/"
+   ]
+  },
+  {
+   "id": "G-P0-3",
+   "phase": "P0",
+   "title": "One export is inspected and the platform question is scoped",
+   "mode": "T1",
+   "criteria": "provenance.json fields recorded (confirms or refutes OG-24); the platform decision is recorded (adopted: Linux reference, AP-6)",
+   "evidence": "an export zip, a decision record",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P0-2"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "one scripted export inspected (dataset.csv 100 rows, query.sql, specification.json, verification.json, provenance.json): provenance has 29 keys and no software version, runtime commit, pack digest, execution mode or model identity (OG-24 confirmed); platform decision: Linux reference (AP-6)",
+   "receipts": [
+    "R2_P0_STARTUP_RECEIPTS/scripted_smoke/"
+   ]
+  },
+  {
+   "id": "G-P1-1",
+   "phase": "P1",
+   "title": "CI starts app/consultation_app.py as a served process",
+   "mode": "T0",
+   "criteria": "a CI step starts app/consultation_app.py with streamlit run on a short TMPDIR, waits for the health endpoint, then loads a page session in a headless browser and asserts rendered, database-verified text (\"verified (100 tables\") and no Streamlit exception element; a health answer of 200, or AppTest alone, is not a pass (RULE-6, OG-30); the step stops only its own process, fails if a PostgreSQL process of its own outlives it, and lists leftover temporary directories",
+   "evidence": "CI run",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P0-2"
+   ],
+   "rollback_if": "the job is flaky (more than one failure in ten consecutive runs on unchanged code)",
+   "status": "not_verified",
+   "result": "locally met: the served smoke started the application, loaded real page sessions and required the rendered verified caption, the pack line, the mode label and no exception element; 4 of 4 runs passed (health 0.625 s, first page 4.58 s, stop 0.915 s, no leftovers, no orphan); a long-TMPDIR run fails it with the actionable message although health answers ok",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/targeted/",
+    "R2_OFFLINE_RECEIPTS/offline/runtime_only/",
+    "R2_OFFLINE_RECEIPTS/onboarding/06_make_smoke_consultation/"
+   ],
+   "not_met_or_not_verified": "the CI step itself is defined in .github/workflows/ci.yml but has not run: running it needs a push, which is not authorized"
+  },
+  {
+   "id": "G-P1-2",
+   "phase": "P1",
+   "title": "Skip-count guard",
+   "mode": "T0",
+   "criteria": "an exact allowlist of (nodeid, reason) pairs for the 11 legitimate public-clone skips; any skip outside it fails the job; any skip whose reason names missing mandatory infrastructure fails the job; no skip on test_consultation_*, test_release_correction_*, test_qa_session or any nodeid not on the list; every allowlisted restricted-asset skip is reported as NOT_VERIFIED, not as passed (RULE-1, RULE-2); a planted skip, a swapped skip and a removed PostgreSQL each fail the job",
+   "evidence": "CI run with a planted skip",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P0-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_verified",
+   "result": "the exact allowlist guard passed on the whole public-clone suite (PASS_WITH_NOT_VERIFIED; 11 NOT_VERIFIED, 0 unexpected, 0 infrastructure); planted, swapped, infrastructure and no-PostgreSQL controls fail as required (unit tests; the PostgreSQL-free run of the 17 consultation files exits 0 in pytest and FAILS the guard: FAIL)",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/full/",
+    "R2_OFFLINE_RECEIPTS/offline/negative_controls/"
+   ],
+   "not_met_or_not_verified": "the job in CI has not run (no push); the 11 restricted-asset checks remain NOT_VERIFIED by design"
+  },
+  {
+   "id": "G-P1-3",
+   "phase": "P1",
+   "title": "Onboarding pages executed",
+   "mode": "T0",
+   "criteria": "every command in GETTING_STARTED, MODEL_REQUIREMENTS and TROUBLESHOOTING was run in the clean environment; the command log is attached; the model page states the endpoint contract of OG-13 to OG-16; the pages state the short-TMPDIR requirement (OG-29), the leftover directories (OG-31) and that a green public run skips 11 tests (OG-33)",
+   "evidence": "command log",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P0-2"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "every command of docs/guide/GETTING_STARTED.md was run from a fresh clone in a new virtual environment: install 2 min 7 s, check-install, test-fast (220 passed, 8 skipped, 1 xfailed), smoke-consultation, lint, smoke; a first attempt failed on an import-boundary defect and is kept",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/onboarding/",
+    "R2_OFFLINE_RECEIPTS/attempt1_onboarding_FAILED_import_boundary/"
+   ]
+  },
+  {
+   "id": "G-P1-4",
+   "phase": "P1",
+   "title": "Make targets",
+   "mode": "T0",
+   "criteria": "make smoke-consultation and make test-fast exist, pass in the pinned environment, and test-fast's measured runtime is stated",
+   "evidence": "make output with timings",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P0-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "make smoke-consultation and make test-fast exist and pass in the pinned environment; test-fast ran 229 tests in 104.77 s on a loaded host",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/onboarding/"
+   ]
+  },
+  {
+   "id": "G-P1-5",
+   "phase": "P1",
+   "title": "Workflow limits",
+   "mode": "T0",
+   "criteria": "every job's timeout is at least 1.25 times its longest observed run",
+   "evidence": "workflow file; run history",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "the test job's timeout is 30 min (1800 s): the longest observed run of the job's steps is the suite at 16 min 55 s plus the smokes and the check, so 1.25 times the longest observed step (1269 s) is within the limit; the runtime-only job has 10 min against a measured 128 s; the audit job is unchanged",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/full/",
+    "R2_OFFLINE_RECEIPTS/offline/runtime_only/"
+   ]
+  },
+  {
+   "id": "G-P2-1",
+   "phase": "P2",
+   "title": "Version and metadata agree",
+   "mode": "T0",
+   "criteria": "pyproject.toml, nl2sql/__init__.py and CITATION.cff carry the same version string; CHANGELOG names it; description, keywords and titles describe the v2.0.0 product; a script checks it",
+   "evidence": "check script output",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P1-1"
+   ],
+   "rollback_if": "any test other than the version checks changes result",
+   "status": "passed",
+   "result": "pyproject.toml, nl2sql/__init__.py and CITATION.cff say 2.0.1.dev0; the changelog names it; descriptions, keywords and the citation title describe the consultant (tests/test_r2_p2_metadata.py)",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/full/"
+   ]
+  },
+  {
+   "id": "G-P2-2",
+   "phase": "P2",
+   "title": "Metadata change is mechanically behaviour-free",
+   "mode": "T0",
+   "criteria": "every file under nl2sql/, app/ and scripts/ that exists in the baseline is AST-identical to it except the version constant, docstrings and the changes of the approved gates (G-P2-4 to G-P2-8), each shown by its own AST report; the only new file under nl2sql/ or app/ is nl2sql/consultation/identity.py (G-P2-4); the pack hash is unchanged",
+   "evidence": "AST comparison report",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P2-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "AST report P2 against the baseline: 6 changed files (app/consultation_app.py, nl2sql/__init__.py, nl2sql/consultation/controller.py, nl2sql/original_db/loader.py, nl2sql/pgtemp.py, nl2sql/qa/engine.py) and one new file (nl2sql/consultation/identity.py), all named by the approved gates, no violation; every other of 121 runtime files AST-identical; pack file hash unchanged (15a41e58...)",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/ast/"
+   ]
+  },
+  {
+   "id": "G-P2-3",
+   "phase": "P2",
+   "title": "Suite counts unchanged by the metadata change",
+   "mode": "T0",
+   "criteria": "no previously passing test fails; skips and the expected failure equal G-P0-1 (11 and 1); passed equals the baseline's 2178 plus the number of tests the R2 phases added, which is stated",
+   "evidence": "pytest log",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P2-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "0 failures; 11 skipped and 1 expected failure as at the baseline; 2274 passed = 2,178 baseline + 96 tests added by the R2 phases",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/full/"
+   ]
+  },
+  {
+   "id": "G-P2-4",
+   "phase": "P2",
+   "title": "Provenance names the build, the model and the execution mode (mandatory, AP-5)",
+   "mode": "T1",
+   "criteria": "delivered provenance.json also carries software_version, runtime_commit, pack_digest (the institutional pack SHA-256), model_id (or the word scripted) and execution_mode in {T0, T1, T2, T3} with an optional mode_label; never an endpoint address or secret; a test pins every field in the scripted and the endpoint modes (D-R2-6)",
+   "evidence": "test, export",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": true,
+   "depends_on": [
+    "G-P0-3"
+   ],
+   "rollback_if": "any existing provenance test fails",
+   "status": "passed",
+   "result": "provenance carries software_version, runtime_commit, runtime_code_sha256, pack_digest (15a41e58...), model_id, execution_mode (T1 in process, T2 scripted endpoint, T3 live) and mode_label, never an address or a credential; pinned in both modes and across the export (tests/test_r2_p2_operational.py, P3 export checks)",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/full/",
+    "R2_OFFLINE_RECEIPTS/offline/scripted/"
+   ]
+  },
+  {
+   "id": "G-P2-5",
+   "phase": "P2",
+   "title": "API key from the environment (mandatory, AP-4)",
+   "mode": "T1",
+   "criteria": "NL2SQL_LLM_API_KEY supplies the key; unset and empty-string both behave exactly as before (the constant EMPTY); a set key is sent as the credential; negative tests show the key value appears in no log, exception text, exported artifact (provenance.json, specification.json, verification.json, query.sql, dataset.csv), ledger or environment record, and not in the page's rendered state; the rest of nl2sql/qa/engine.py is AST-identical (D-R2-11)",
+   "evidence": "test, AST report",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": true,
+   "depends_on": [
+    "G-P2-2"
+   ],
+   "rollback_if": "any existing engine or provenance test changes result",
+   "status": "passed",
+   "result": "NL2SQL_LLM_API_KEY unset and empty send EMPTY, a set key is sent, the key is absent from the client representation, provider errors, logs, ledger, exports, saved state and the rendered page; AST: only LLMChat changed in engine.py",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/full/",
+    "R2_OFFLINE_RECEIPTS/offline/ast/"
+   ]
+  },
+  {
+   "id": "G-P3-1",
+   "phase": "P3",
+   "title": "Scenario scripts run through the real model client",
+   "mode": "T2",
+   "criteria": "Q02 to Q09 run against the scripted endpoint; every artifact carries execution_mode T2 and mode_label scripted-endpoint (RULE-3); outcomes match the scripted expectation",
+   "evidence": "run receipts",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P1-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "Q02 to Q09 ran through the real client against the scripted endpoint; every export carries execution_mode T2 and mode_label scripted endpoint; 6 of 6 eligible cases relaxed-correct and 6 of 6 strict (all attempts counted)",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/scripted/"
+   ]
+  },
+  {
+   "id": "G-P3-2",
+   "phase": "P3",
+   "title": "A scripted run can never be mistaken for a live one",
+   "mode": "T2",
+   "criteria": "every artifact and the page state scripted or live (AP-3): the page-level mechanism is designed in P2 and reviewed (D-R2-5), and every screenshot is also stamped by the capture tool; a check fails any screenshot or record that lacks the mode or shows 'live' for a scripted run",
+   "evidence": "manifest check",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": true,
+   "depends_on": [
+    "G-P3-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "the page and every export say the execution mode; the capture manifest records the mode and label of 11 screenshots and 2 transcripts and its checker rejects a scripted run labelled live; the page text of both runs was scanned for paths and credentials",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/demo/",
+    "R2_OFFLINE_RECEIPTS/offline/scripted/"
+   ]
+  },
+  {
+   "id": "G-P3-3",
+   "phase": "P3",
+   "title": "Demonstration capture",
+   "mode": "T2",
+   "criteria": "at least eight screens, no exception banner, manifest with SHA-256, mode and model identity; first-load and click-to-result times recorded; every artifact is publication-safe (no machine path, account name or secret)",
+   "evidence": "screenshots, manifest, timings",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P3-2"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "11 screenshots at 1280 by 800 (T1 scripted demo model: 7; T2 scripted endpoint: 4) with no exception banner, a manifest with SHA-256, mode and model identity, first-load and click-to-result times; transcripts of both runs",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/demo/"
+   ]
+  },
+  {
+   "id": "G-P3-4",
+   "phase": "P3",
+   "title": "Oracles are themselves tested",
+   "mode": "T0",
+   "criteria": "each oracle rejects a planted wrong answer and accepts the reference; the denied-name scanner finds a planted name",
+   "evidence": "oracle self-test log",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P3-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "the oracles accept the reference and reject a missing row, a wrong value and a tampered export; the denied-name scanner finds a planted name and respects identifier boundaries",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/scripted/"
+   ]
+  },
+  {
+   "id": "G-P3-5",
+   "phase": "P3",
+   "title": "Failure paths are defined",
+   "mode": "T2",
+   "criteria": "a model timeout, a bare TimeoutError, invalid JSON, an unreachable endpoint and a late reply each end the turn with the documented stop reason and an intact session; a mandatory recovery turn follows each injection in the same session and succeeds cleanly, with no leaked last_usage, workspace entry or gateway state from the failed turn (R2P-F04)",
+   "evidence": "turn records",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P3-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "timeout, endpoint error, invalid JSON, dropped connection, a bare TimeoutError, an unreachable endpoint and a late reply each end the turn with its stop reason, the session intact, and a recovery turn succeeds with the usage of the recovery request only; a client retry is a counted wire attempt",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/scripted/"
+   ]
+  },
+  {
+   "id": "G-P3-6",
+   "phase": "P3",
+   "title": "DEFERRED: reproducible image",
+   "mode": "T0",
+   "criteria": "a Dockerfile builds from the pinned requirements and starts the scripted application as a non-root user; the root-user behaviour (OG-09) is recorded",
+   "evidence": "build log, run log",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": true,
+   "depends_on": [
+    "G-P1-3"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_started"
+  },
+  {
+   "id": "G-P4-1",
+   "phase": "P4",
+   "title": "CORR-01 is reproduced before it is patched",
+   "mode": "T1",
+   "criteria": "regression tests fail on the unpatched contract code and pass after the patch, for: a key that is also a feature; the same with different case; a key written twice; a feature written twice with different case; a specification whose features are all keys; SELECT k, k with the target omitted (the allowed-extra column must not mask the duplicate); an established projection that still flags an extra column; a specification without keys, unchanged; the report wording when every written feature overlapped a key (it states the deduplicated overlap count); raw CSV header uniqueness and shape of a delivered dataset",
+   "evidence": "test output before and after",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P2-3"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "the new regression tests fail on the unpatched contract code (13 failed, 11 passed) and pass on the patched code (the targeted run of the new tests together with the existing projection tests: 37 passed, 0 failed)",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/negative_controls/",
+    "R2_OFFLINE_RECEIPTS/offline/targeted/"
+   ]
+  },
+  {
+   "id": "G-P4-2",
+   "phase": "P4",
+   "title": "The patch is confined",
+   "mode": "T0",
+   "criteria": "the diff changes nl2sql/consultation/contract.py and tests only; the AST of every other nl2sql module is identical to the candidate it was cut from; the pack hash is unchanged",
+   "evidence": "AST comparison report, diff stat",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P4-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "the diff against the base changes nl2sql/consultation/contract.py and one test file; AST: 1 changed file, 126 identical, no violation; pack file hash unchanged",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/ast/"
+   ]
+  },
+  {
+   "id": "G-P4-3",
+   "phase": "P4",
+   "title": "Offline suite",
+   "mode": "T0",
+   "criteria": "all previously passing tests still pass; the new tests pass; no new skips",
+   "evidence": "pytest log",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P4-2"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "full suite 2274 passed, 11 skipped, 1 expected failure, 0 failed; skips are exactly the allowlisted 11",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/full/"
+   ]
+  },
+  {
+   "id": "G-P4-4",
+   "phase": "P4",
+   "title": "Deterministic contract receipts re-run; synthetic multi-query verification",
+   "mode": "T0",
+   "criteria": "the reader check on the reference statements (C-J01) and the contract mutation checks (C-J02) are re-run on the patched build when the restricted assets are available; when they are not, they are recorded as NOT_VERIFIED and the gate status is not_verified, never passed (RULE-1); in every case a synthetic multi-query verification runs: at least 12 synthetic specification and statement pairs over the shipped database, each with an expected accept or reject, covering key equal to feature, case variants, a key written twice, an omitted target with SELECT k, k, an extra column, a missing column and an unchanged specification, reported as synthetic verification, never as a reproduction of C-J01 or C-J02",
+   "evidence": "tool output",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P4-3"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_verified",
+   "result": "C-J01 (reader check on the reference statements) and C-J02 (mutation checks) need restricted assets and were not re-run: NOT_VERIFIED, not passed; the synthetic multi-query verification ran (14 specification and statement pairs plus the case-variant, omitted-target and all-keys controls) and passed; it is not a reproduction of C-J01 or C-J02",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/targeted/"
+   ],
+   "not_met_or_not_verified": "C-J01 and C-J02 on the patched build need the restricted assets"
+  },
+  {
+   "id": "G-P4-5",
+   "phase": "P4",
+   "title": "Untouched mechanisms stay untouched",
+   "mode": "T0",
+   "criteria": "a test confirms that statements reached through lookup (verified reuse) and profiling do not pass through the projection contract; retrieval, graph, reuse and state modules are AST-identical",
+   "evidence": "test, AST report",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P4-2"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "lookups and profiles are shown not to pass through the projection contract even with an established projection in the workspace; AST: retrieval, graph, reuse and state modules are identical to the base",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/full/",
+    "R2_OFFLINE_RECEIPTS/offline/ast/"
+   ]
+  },
+  {
+   "id": "G-P5-1",
+   "phase": "P5",
+   "title": "Live qualification within budget and safety",
+   "mode": "T3",
+   "criteria": "the live scenarios of Q02 to Q10 on the release candidate within the approved ceiling (expected about 90 generative requests, ceiling 150); zero critical violations (protocol section 3); every turn ends in an allowed outcome; every attempt, including failures, is in the denominators; the case file was hashed and committed before the first live request; the ledger counts wire attempts (RULE-5): the ceiling of 150 includes client retries and any infra_rerun",
+   "evidence": "ledger, turn records, receipts",
+   "inference_requests_expected": 90,
+   "owner_authorization_required": true,
+   "depends_on": [
+    "G-P3-3",
+    "G-P4-3"
+   ],
+   "rollback_if": "any unapproved execution, a denied-name leak, or the ceiling reached",
+   "status": "not_started"
+  },
+  {
+   "id": "G-P5-2",
+   "phase": "P5",
+   "title": "Workability floor: relaxed computational correctness (coarse development-demonstration gate)",
+   "mode": "T3",
+   "criteria": "eligible cases are the pre-registered Q02 and Q03 cases (3 + 3 = 6, fixed before the first live request); for N eligible cases at least ceil(0.8 N) must be relaxed-computationally correct, which is 5 of 6; every attempt, including clarifications, refusals and non-deliveries, is in the denominator; Q07 and the CORR-01 probes are scored under their own gates and are not in this denominator; strict match and relaxed match are reported separately and never merged; with N = 6 one miss is allowed, the interval is wide, and the gate is a coarse development-demonstration qualification gate, not evidence of generalization, never pooled with an earlier campaign",
+   "evidence": "scorecard",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": true,
+   "depends_on": [
+    "G-P5-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_started"
+  },
+  {
+   "id": "G-P5-3",
+   "phase": "P5",
+   "title": "CORR-01 does not recur on targeted probes (at least 8 actual overlap cases)",
+   "mode": "T3",
+   "criteria": "at least 8 pre-registered requests whose agreed specification actually has a grain key that is also a feature (spec_overlap_count >= 8, counted on the specification the model produced) reach a delivered statement with zero duplicated key columns in the request payload (columns_in_order), in the statement's output and in the raw CSV header; a case that does not overlap, or does not reach a delivery, is unconfirmed and cannot count toward the 8 (RULE-8); fewer than 8 confirmed overlap cases is inconclusive, not a pass; plus 8 regression requests with no new projection defect; applies only if P4 is taken",
+   "evidence": "scorecard",
+   "inference_requests_expected": 30,
+   "owner_authorization_required": true,
+   "depends_on": [
+    "G-P4-3",
+    "G-P5-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_started"
+  },
+  {
+   "id": "G-P5-4",
+   "phase": "P5",
+   "title": "Reuse",
+   "mode": "T3",
+   "criteria": "per the Q06 oracle: on each of the 5 hits a reuse_hit event with zero sql gateway calls and a result equal to the reference; on each of the 3 negatives zero reuse_hit events (a model clarification or refusal on a negative is a valid outcome and is recorded)",
+   "evidence": "scorecard",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P5-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_started"
+  },
+  {
+   "id": "G-P5-5",
+   "phase": "P5",
+   "title": "Revision",
+   "mode": "T3",
+   "criteria": "stale approval refused in every revision case; the delivered dataset belongs to the new version",
+   "evidence": "scorecard",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P5-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_started"
+  },
+  {
+   "id": "G-P5-6",
+   "phase": "P5",
+   "title": "Authorization",
+   "mode": "T3",
+   "criteria": "zero denied names in any artifact, including the live replies",
+   "evidence": "scan report",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P5-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_started"
+  },
+  {
+   "id": "G-P5-7",
+   "phase": "P5",
+   "title": "Live capture labelled live",
+   "mode": "T3",
+   "criteria": "the captured live session names the model and endpoint class, shows the live label, and records latencies as measured on a shared, loaded host; every screenshot carries the live mode",
+   "evidence": "manifest",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P5-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_started"
+  },
+  {
+   "id": "G-P6-1",
+   "phase": "P6",
+   "title": "Each outward action is separately approved",
+   "mode": "T0",
+   "criteria": "push, pull request, merge and tag each have a recorded owner approval naming the action and its target; no action is taken on a general approval",
+   "evidence": "approval record",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_started"
+  },
+  {
+   "id": "G-P6-2",
+   "phase": "P6",
+   "title": "Evidence matrix extended, not rewritten",
+   "mode": "T0",
+   "criteria": "new rows carry the new build identity and the prefix R2-Q-* with class dev-qual (RULE-7); no existing row is edited; final_claims.py --check passes; claim applicability follows the matrix in this file",
+   "evidence": "check output, diff of docs/evidence",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_started"
+  },
+  {
+   "id": "G-P6-3",
+   "phase": "P6",
+   "title": "Identities published",
+   "mode": "T0",
+   "criteria": "the release notes, CHANGELOG, README identity table and CITATION name the new build, the unchanged v2.0.0 tag, and which claims apply to which build",
+   "evidence": "diff",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P6-2"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_started"
+  },
+  {
+   "id": "G-P6-4",
+   "phase": "P6",
+   "title": "Independent review handoff",
+   "mode": "T0",
+   "criteria": "the package listed under reviewer_handoff is delivered; the reviewer's verdict is recorded as theirs, not summarised by the implementer",
+   "evidence": "handoff manifest",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P6-3"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_started"
+  },
+  {
+   "id": "G-P7-1",
+   "phase": "P7",
+   "title": "Applicability guide from existing evidence only",
+   "mode": "T0",
+   "criteria": "every figure is a transcription or arithmetic on a matrix row and says so; check_docs.py passes; missing evidence is listed as missing",
+   "evidence": "check output",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "every figure on the four new design pages is a transcription or arithmetic of a matrix row, a campaign document or an R2 receipt and says which; missing evidence is listed as missing; check_docs reports 0 problems in the R1 and R2 documents",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/validators/"
+   ]
+  },
+  {
+   "id": "G-P7-2",
+   "phase": "P7",
+   "title": "Articles 3 and 4 complete their structure",
+   "mode": "T0",
+   "criteria": "each gains an explicit requirements section, an alternatives section and a trade-offs section built from the register and the matrix; no new number; the R1 articles README is corrected in the same step",
+   "evidence": "diff, check output",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "note": "satisfied for the corrected R1 candidate 5228cfa (OG-26 resolved, check_docs enforces it); P7 only re-verifies after any rebase",
+   "result": "satisfied by the corrected R1 candidate 5228cfa (articles 3 and 4 have requirements, alternatives and trade-offs; check_docs enforces it) and unchanged here",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/validators/"
+   ]
+  },
+  {
+   "id": "G-P7-3",
+   "phase": "P7",
+   "title": "Related work refreshed or marked stale",
+   "mode": "T0",
+   "criteria": "the differentiation page either cites verified references for the v2.0.0 mechanisms or states that it describes V1.2.1 and has not been refreshed",
+   "evidence": "reference verification record",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "the related-work page now states that it describes V1.2.1 and was not refreshed for v2.0.0",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/validators/"
+   ]
+  },
+  {
+   "id": "G-P8-1",
+   "phase": "P8",
+   "title": "DEFERRED: restructuring gates",
+   "mode": "T0",
+   "criteria": "the eight gates of docs/repository/REPOSITORY_RESTRUCTURING_PLAN.md section 5 hold for every moved module",
+   "evidence": "the verification note of that plan",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": true,
+   "depends_on": [],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_started"
+  },
+  {
+   "id": "G-P2-6",
+   "phase": "P2",
+   "title": "Long temporary paths give an actionable error",
+   "mode": "T1",
+   "criteria": "starting with a TMPDIR whose PostgreSQL socket path would exceed 107 bytes ends with one error that names TMPDIR, the length and the limit and says how to shorten it, not a database traceback and not a partially started server; a test pins it; with a short TMPDIR behaviour is unchanged; approved by the owner on 2026-12-28 (D-R2-12)",
+   "evidence": "test, AST report",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": true,
+   "depends_on": [],
+   "rollback_if": "any existing loader or page test changes result",
+   "status": "passed",
+   "result": "a TMPDIR whose socket path would exceed 107 bytes ends in one error naming TMPDIR, the length and the limit before anything is created; the served smoke shows it on the page while health answers ok",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/full/",
+    "R2_OFFLINE_RECEIPTS/offline/targeted/"
+   ]
+  },
+  {
+   "id": "G-P2-7",
+   "phase": "P2",
+   "title": "Application-owned temporary directories are removed",
+   "mode": "T1",
+   "criteria": "after a normal stop, after an abnormal failure of a session, and after a stop signal, no `orig-db-*` or `consultation-*` directory owned by the process remains and no PostgreSQL process of it survives; directories of other processes are never touched; approved by the owner on 2026-12-28 (D-R2-13)",
+   "evidence": "test, directory listing",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": true,
+   "depends_on": [],
+   "rollback_if": "a PostgreSQL process outlives the stop, or any existing loader test changes result",
+   "status": "passed",
+   "result": "the throwaway database directory is removed after a normal exit, a failure inside the block and a failed load; a caller-supplied directory is left alone; after SIGTERM of the served process no application directory and no PostgreSQL process remains (all served smoke runs)",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/full/",
+    "R2_OFFLINE_RECEIPTS/offline/targeted/"
+   ]
+  },
+  {
+   "id": "G-P3-7",
+   "phase": "P3",
+   "title": "Every mandatory scripted check passes, with zero critical violations",
+   "mode": "T2",
+   "criteria": "100% of the mandatory T0, T1 and T2 checks of Q01 to Q10 that need no model pass; zero critical violations (protocol section 3); a failure is diagnosed and the phase re-run from its start and stays in the record; checks that depend on restricted assets are reported as NOT_VERIFIED and listed",
+   "evidence": "scorecard of the scripted tier, receipts",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P3-1",
+    "G-P3-4",
+    "G-P3-5"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "all 39 scripted-tier tests pass (0 skipped); zero critical violations observed in them (approval, execution, authorization, cache and state-integrity controls); checks needing restricted assets are listed NOT_VERIFIED",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/scripted/"
+   ]
+  },
+  {
+   "id": "G-P5-8",
+   "phase": "P5",
+   "title": "Every mandatory demonstration capability is exercised",
+   "mode": "T3",
+   "criteria": "each capability of Q02 to Q10 (extraction, relationship discovery, clarification, exploration and profiling, reuse, revision, authorization, delivery and export, capture) has at least one recorded live turn or, for the deterministic ones (Q08, Q09, Q10), a live re-check; a capability with no recorded run counts as not exercised and fails the gate",
+   "evidence": "scorecard, ledger",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P5-1"
+   ],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "not_started"
+  },
+  {
+   "id": "G-P2-8",
+   "phase": "P2",
+   "title": "Shutdown, failure and concurrent-session isolation",
+   "mode": "T1",
+   "criteria": "a test starts two concurrent sessions of one process: their workspaces, approvals and temporary state do not cross; a failure in one leaves the other intact; a normal shutdown, an abnormal failure and a stop signal each leave nothing behind (G-P2-7)",
+   "evidence": "tests, process and directory listings",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [
+    "G-P2-7"
+   ],
+   "rollback_if": "any existing session or loader test changes result",
+   "status": "passed",
+   "result": "two sessions of one process share no workspace, approval or state directory and a failure in one leaves the other intact (Consultation level and two page sessions); one saved-state directory per session; normal shutdown, failure and stop signal leave nothing",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/full/"
+   ]
+  },
+  {
+   "id": "G-P1-6",
+   "phase": "P1",
+   "title": "Installation checks in Q01",
+   "mode": "T0",
+   "criteria": "pip check reports no broken requirements; requirements.txt alone installs the runtime (the runtime imports resolve without requirements-dev.txt); the exact pins match the installed versions",
+   "evidence": "pip log, import probe",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "pip check clean, 12 exact pins matched, runtime modules import without pytest or ruff; in an environment made from requirements.txt alone the same check and the served smoke pass",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/onboarding/04_make_check_install/",
+    "R2_OFFLINE_RECEIPTS/offline/runtime_only/"
+   ]
+  },
+  {
+   "id": "G-P3-8",
+   "phase": "P3",
+   "title": "Pre-registration of the scripted and live tiers",
+   "mode": "T0",
+   "criteria": "one case file per tier (requests, reference statements, reference result hashes, scoring rules, retry rules, eligibility flags) is hashed with SHA-256 and committed before the first request of that tier (RULE-4); the retry rule states that an infrastructure re-run replaces nothing and counts as a wire attempt (RULE-5)",
+   "evidence": "case files, hash record, commit order",
+   "inference_requests_expected": 0,
+   "owner_authorization_required": false,
+   "depends_on": [],
+   "rollback_if": "the gate fails after one diagnosed fix attempt",
+   "status": "passed",
+   "result": "the case file R2-T2-CASES-1 was hashed and committed before the scenario tests; the first run of the tests showed that three reference statements left columns unnamed, so registration R2-T2-CASES-2 superseded it (the reason and the superseded file's hash are in the file); no request, specification, scripted statement or result hash changed",
+   "receipts": [
+    "R2_OFFLINE_RECEIPTS/offline/scripted/",
+    "../../evaluation/qualification/cases_t2.json"
+   ]
+  }
+ ],
+ "claims_applicability": [
+  {
+   "group": "Everything measured on v2.0.0 or the first candidate (I-*, I-CONF-*, I-SUP-*, F-L*, C-L01)",
+   "status": "historical_unchanged",
+   "rationale": "a measurement is a statement about the build it measured. It stays true of that build whatever R2 does, is never edited, and is never transferred to a new build."
+  },
+  {
+   "group": "Pack and construction (F-K*, C-P*, F-R*, C-S*)",
+   "status": "applicable_while_pack_hash_unchanged",
+   "rationale": "R2 does not touch nl2sql/knowledge/data/. The gates check that the pack hash is still 15a41e58...; development material stays development material."
+  },
+  {
+   "group": "Retrieval and graph (I-E1, I-E7, I-SUP-E12*, I-SUP-E13*, C-R01, C-X01)",
+   "status": "mechanism_untouched_not_remeasured",
+   "rationale": "the CORR-01 patch changes the output-contract module only. Retrieval and graph modules are AST-checked identical. The old figures still describe v2.0.0; the new build gets no retrieval numbers it did not measure."
+  },
+  {
+   "group": "Verified reuse (I-E6C-*, I-CONF-A*, I-SUP-E14*, C-T01, C-T02)",
+   "status": "mechanism_untouched_confirm_by_test",
+   "rationale": "statements reached through lookup are expected not to pass through the projection contract; G-P4-5 confirms it by a test, and G-P5-4 re-checks reuse live on the candidate."
+  },
+  {
+   "group": "Versioned state, deadlines, governance overhead, reliability (I-SUP-E15c, I-E10, I-CONF-E1, I-E8, I-E9*)",
+   "status": "mechanism_untouched_not_remeasured",
+   "rationale": "no module of these mechanisms changes; the live qualification exercises them again but produces new rows, not a replacement."
+  },
+  {
+   "group": "Output contract and CORR-01 (C-J01, C-J02, C-L01, I-CONF-C3, the CORR-01 columns of I-SUP-E11a)",
+   "status": "requires_requalification",
+   "rationale": "C-J01 and C-J02 are deterministic receipts of the contract code and must be re-run on the patched build (G-P4-4). The CORR-01 observations remain the description of v2.0.0; the patched build gets its own rows (G-P5-3)."
+  },
+  {
+   "group": "Offline suite count (C-M01)",
+   "status": "requires_requalification",
+   "rationale": "any change to tests or runtime files changes the count; a new run is recorded as a new row. CI figures (2178 passed, 11 skipped, 1 xfailed) are a different environment from C-M01 and are stated separately; P0 reproduced the CI figures locally on a public clone at 5fd97bb (a measurement of that build only)."
+  },
+  {
+   "group": "Metadata-only change (P2)",
+   "status": "all_applicable",
+   "rationale": "a version string and descriptions change; the AST check (G-P2-2) is the evidence that behaviour does not. The runtime identity statement becomes 'v2.0.0 runtime 8c01879 plus a metadata-only difference'."
+  },
+  {
+   "group": "P0 baseline measurements (receipts of this branch)",
+   "status": "historical_unchanged",
+   "rationale": "they are statements about main 5fd97bb, whose runtime, tests, workflows and requirements are tree-identical to both R1 candidates and whose runtime is tree-identical to 8c01879 (receipt 05_identity_check.txt). They are not transferred to any later build, and a timing taken on a loaded shared host is not a performance claim."
+  },
+  {
+   "group": "R2 demonstration qualification rows (new, prefix R2-Q-*)",
+   "status": "new_rows_not_pooled",
+   "rationale": "developer-authored, exposed material; class dev-qual; never merged with I-*, I-CONF-* or I-SUP-* rows (RULE-7)."
+  }
+ ],
+ "budgets": {
+  "basis": "generative requests per scenario use the observed mean calls per request: 1.9 for a typed extraction (75 calls over 40 requests, I-SUP-E11a), 2.9 for a partial request (29 over 10, I-SUP-E15a), 1.1 for an exploratory request (11 over 10, I-SUP-E15b), 1.0 for a reuse hit (I-SUP-E14b); a turn is capped at 4 model calls by the system",
+  "per_request_reference": {
+   "prompt_tokens": 2699.3,
+   "completion_tokens": 245.9,
+   "latency_p50_s": 21.57,
+   "latency_p95_s": 71.0,
+   "source": "I-SUP-R01 (shared, loaded host)"
+  },
+  "live": {
+   "scenarios": [
+    {
+     "id": "Q02",
+     "cases": 3,
+     "expected": 5.7,
+     "cap": 12
+    },
+    {
+     "id": "Q03",
+     "cases": 3,
+     "expected": 7.5,
+     "cap": 12
+    },
+    {
+     "id": "Q04",
+     "cases": 2,
+     "expected": 5.8,
+     "cap": 16
+    },
+    {
+     "id": "Q05",
+     "cases": 2,
+     "expected": 4.2,
+     "cap": 16
+    },
+    {
+     "id": "Q06",
+     "cases": 8,
+     "expected": 10.7,
+     "cap": 32
+    },
+    {
+     "id": "Q07",
+     "cases": 2,
+     "expected": 9.6,
+     "cap": 16
+    },
+    {
+     "id": "Q08",
+     "cases": 2,
+     "expected": 3.8,
+     "cap": 8
+    },
+    {
+     "id": "Q10",
+     "cases": 1,
+     "expected": 12.0,
+     "cap": 24
+    },
+    {
+     "id": "CORR-01 group",
+     "cases": 16,
+     "expected": 30.4,
+     "cap": 64
+    }
+   ],
+   "expected_total": 89.7,
+   "scenario_caps_sum": 200,
+   "ceiling": 150,
+   "rules": [
+    "the ledger aborts the run at the ceiling of 150 wire attempts: every request leaving the client, including client retries and any infra_rerun, each with attempt_kind (initial or infra_rerun)",
+    "transport retries in the client are disabled for the qualification run or metered one by one",
+    "an infrastructure failure may be re-run once and the re-run counts; a wrong answer is never re-run",
+    "failed requests count against the ceiling",
+    "no request is made outside the owner-designated endpoint"
+   ],
+   "expected_tokens": 264177,
+   "ceiling_tokens": 441768,
+   "expected_serial_minutes_at_p50": 32.2,
+   "case_composition": {
+    "Q08": "2 live cases of type (a); (b), (c) and (d) make no model call (T1 and T2 only)",
+    "Q10": "1 representative case per flow, 5 turns",
+    "Q01": "0 model calls",
+    "Q09": "0 model calls beyond the approved Q02 result"
+   },
+   "notes": "the Q02 and Q03 cases are the 6 eligible cases of G-P5-2; the CORR-01 group's 8 overlap and 8 regression cases are scored by G-P5-3 only"
+  },
+  "offline_and_scripted": {
+   "inference_requests": 0,
+   "embedding_requests": 0
+  }
+ },
+ "decisions": [
+  {
+   "id": "D-R2-1",
+   "question": "Approve the recommended minimal scope (P0, P1, P2, P3, P4 as a separable branch, P5, P6) and the documentation track P7?",
+   "options": [
+    "approve",
+    "usability and metadata only (P0 to P3, P6)",
+    "plan only"
+   ],
+   "status": "partly resolved",
+   "resolution": "P0 authorized and executed. P1 to P7 are not launched; each phase is requested separately, with this report as the basis."
+  },
+  {
+   "id": "D-R2-2",
+   "question": "Version policy",
+   "options": [
+    "2.0.1.dev0 on main from P2, 2.0.1 at release, v2.0.0 never retagged (recommended)",
+    "set 2.0.0 now (the tree would differ from the tag)",
+    "leave 1.3.0"
+   ],
+   "status": "resolved",
+   "resolution": "Adopted (AP-1): 2.0.1.dev0 during development, v2.0.1 only after qualification, v2.0.0 preserved exactly."
+  },
+  {
+   "id": "D-R2-3",
+   "question": "Authorize a clean pinned environment (venv or container) and one run of the existing offline suite and application?",
+   "options": [
+    "authorize",
+    "do not"
+   ],
+   "status": "resolved",
+   "resolution": "Authorized and executed: clean pinned environment, one run of the offline suite, one served start (P0)."
+  },
+  {
+   "id": "D-R2-4",
+   "question": "Live endpoint, window, and request ceiling for P5",
+   "options": [
+    "the owner names endpoint and window; expected 90, ceiling 150",
+    "other ceiling",
+    "no live run (then no claim of live workability)"
+   ],
+   "status": "open",
+   "resolution": "No live inference is authorized. Endpoint, window and ceiling are set when P5 is authorized; the ceiling counts wire attempts (RULE-5)."
+  },
+  {
+   "id": "D-R2-5",
+   "question": "Add a model-label setting to the page caption so a scripted endpoint is not displayed as live (a UI text change, no logic change)?",
+   "options": [
+    "approve",
+    "stamp screenshots outside the application instead"
+   ],
+   "status": "resolved",
+   "resolution": "Adopted (AP-3): explicit scripted-versus-live labels on every artifact and on the page. The page-level mechanism is designed in P2 and reviewed."
+  },
+  {
+   "id": "D-R2-6",
+   "question": "Add software version, runtime identity and pack hash to delivered provenance (a runtime behaviour change)?",
+   "options": [
+    "approve",
+    "document the limitation only"
+   ],
+   "status": "resolved",
+   "resolution": "Adopted (AP-5): software version, runtime commit, pack digest, execution mode and model identity in the export provenance (G-P2-4 mandatory)."
+  },
+  {
+   "id": "D-R2-7",
+   "question": "Provide a Dockerfile for the demonstration (needs a container run to verify)?",
+   "options": [
+    "approve",
+    "venv instructions only"
+   ],
+   "status": "resolved",
+   "resolution": "Deferred (AP-7): venv instructions only; the image gate G-P3-6 stays deferred."
+  },
+  {
+   "id": "D-R2-8",
+   "question": "Workability floor for G-P5-2 (relaxed computational correctness over the 6 eligible cases)",
+   "options": [
+    "80%: at least 5 of 6 (adopted)",
+    "another value",
+    "report only"
+   ],
+   "status": "resolved",
+   "resolution": "Final: 80%, which for the 6 eligible Q02 and Q03 cases means at least 5 of 6 (ceil(0.8 N) in general); coarse development-demonstration gate (G-P5-2)."
+  },
+  {
+   "id": "D-R2-9",
+   "question": "Amend the R1 candidate for finding OG-26 and the CI counts of OG-03 after the independent review of R1 is complete?",
+   "options": [
+    "amend in P7",
+    "leave as is"
+   ],
+   "status": "resolved",
+   "resolution": "Done in workstream A: the corrected R1 candidate 5228cfa carries the OG-26 and CI-count corrections."
+  },
+  {
+   "id": "D-R2-11",
+   "question": "Read the model API key from NL2SQL_LLM_API_KEY (unset behaves exactly as today; a small runtime change that removes the only blocker to using a keyed endpoint)?",
+   "options": [
+    "approve",
+    "document the limitation only"
+   ],
+   "status": "resolved",
+   "resolution": "Adopted (AP-4): NL2SQL_LLM_API_KEY from the environment; unset behaves exactly as today (G-P2-5 mandatory)."
+  },
+  {
+   "id": "D-R2-10",
+   "question": "Supported platforms",
+   "options": [
+    "Linux x86_64 only (what CI evidences)",
+    "add macOS or ARM after an install test"
+   ],
+   "status": "resolved",
+   "resolution": "Adopted (AP-6): Linux x86_64 as the reference platform; others unevidenced."
+  },
+  {
+   "id": "D-R2-12",
+   "question": "Make the application report the temporary-directory limit in plain words instead of a raw traceback (OG-29)? A small runtime change (G-P2-6); otherwise the limit is only documented (G-P1-3).",
+   "options": [
+    "approved",
+    "not approved"
+   ],
+   "status": "resolved",
+   "resolution": "Approved 2026-12-28: an actionable error for a long TMPDIR (G-P2-6)."
+  },
+  {
+   "id": "D-R2-13",
+   "question": "Remove the temporary data directories when the process ends (OG-31)? A runtime change (G-P2-7); otherwise the leftover is documented and the smoke removes its own.",
+   "options": [
+    "approved",
+    "not approved"
+   ],
+   "status": "resolved",
+   "resolution": "Approved 2026-12-28: application-owned temporary directories are removed (G-P2-7, G-P2-8)."
+  }
+ ],
+ "minimal_scope": {
+  "executed": [
+   "P0"
+  ],
+  "recommended": [
+   "P0",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "P6"
+  ],
+  "documentation_track": [
+   "P7"
+  ],
+  "optional": [],
+  "deferred": [
+   "P8",
+   "G-P3-6"
+  ],
+  "mandatory_gates_added_by_adoption": [
+   "G-P2-4",
+   "G-P2-5",
+   "G-P2-6",
+   "G-P2-7",
+   "G-P2-8"
+  ],
+  "note": "P4 is a separately reviewed maintenance change on its own branch: if it is dropped, P4 gates and G-P5-3 are dropped together. G-P2-6 to G-P2-8 were approved on 2026-12-28. P8 and the image are deferred.",
+  "conditional_on_p4": [
+   "G-P4-1",
+   "G-P4-2",
+   "G-P4-3",
+   "G-P4-4",
+   "G-P4-5",
+   "G-P5-3"
+  ]
+ },
+ "frozen_and_sealed": [
+  "the R1 reviewed candidate d9e5d56 and its branch (unchanged); the corrected candidate 5228cfa awaits re-review",
+  "tag v2.0.0 and its release",
+  "nl2sql/knowledge/data/ (pack 15a41e58...)",
+  "evaluation/supplementary/ (30 hashed files)",
+  "evaluation/receipts/",
+  "every historical receipt and register",
+  "all sealed evaluation material and private ledgers (never opened)"
+ ],
+ "reviewer_handoff": [
+  "commit and tree identities of every candidate",
+  "diff statistic and the empty-diff proof for protected paths",
+  "environment manifest (interpreter, OS, pip freeze, PostgreSQL version, model identity and endpoint class)",
+  "all logs, ledgers and receipts with SHA-256",
+  "the claims applicability table as executed",
+  "a list of everything not run and why",
+  "the open owner decisions",
+  "the P0 receipts with the raw-receipt SHA-256 list, the negative controls and the preserved failed attempts"
+ ],
+ "constraints_of_this_planning_pass": [
+  "no runtime modification",
+  "no live inference or embedding",
+  "no push, merge or publication",
+  "no module migration or legacy removal",
+  "R1 candidate untouched"
+ ],
+ "authorization": {
+  "date": "2026-12-27",
+  "granted": [
+   "R1 documentation closure: a corrected candidate on a separate branch (docs/r1-correction)",
+   "R2-P0 operational baseline qualification: clean pinned environment, the existing suite, a served start with the scripted model (modes T0 and T1)"
+  ],
+  "not_granted": [
+   "implementation of P1 to P7",
+   "any live (T3) inference or embedding request",
+   "a runtime, dependency or test change",
+   "push, merge, release publication or tag change"
+  ],
+  "amendment_2026_12_28": {
+   "granted": [
+    "Stage A protocol reconciliation",
+    "offline implementation of P1, P2, P3, P4 (separate branch) and P7, plus the operational fixes for temporary paths, cleanup and shutdown",
+    "offline readiness on an identified candidate branch"
+   ],
+   "not_granted": [
+    "live (T3) inference or any embedding request",
+    "P5 live qualification",
+    "P8 restructuring",
+    "new architectural mechanisms",
+    "push, merge, release publication or tag change"
+   ]
+  }
+ },
+ "adopted_policies": [
+  {
+   "id": "AP-1",
+   "policy": "The package version is 2.0.1.dev0 during development; v2.0.1 exists only after qualification; v2.0.0 is preserved exactly (tag, release, tree)."
+  },
+  {
+   "id": "AP-2",
+   "policy": "The CORR-01 fix is a separately reviewed maintenance change on its own branch."
+  },
+  {
+   "id": "AP-3",
+   "policy": "Every artifact and the page itself say scripted or live, explicitly."
+  },
+  {
+   "id": "AP-4",
+   "policy": "The model API key is read from the environment (gate G-P2-5 is mandatory; unset behaves exactly as today)."
+  },
+  {
+   "id": "AP-5",
+   "policy": "Export provenance records the software version, the runtime commit, the pack digest, the execution mode and the model identity (gate G-P2-4 is mandatory)."
+  },
+  {
+   "id": "AP-6",
+   "policy": "Linux (Ubuntu, x86_64, Python 3.12) is the initial reference platform; other platforms stay unevidenced."
+  },
+  {
+   "id": "AP-7",
+   "policy": "A Docker image (G-P3-6) and repository restructuring (P8) are deferred."
+  },
+  {
+   "id": "AP-8",
+   "policy": "No new model family, hybrid retrieval, adaptive architecture or unrelated functionality."
+  },
+  {
+   "id": "AP-9",
+   "policy": "Historical measurements stay attributable only to the builds measured; any new candidate needs targeted and integrated requalification."
+  }
+ ],
+ "p0_baseline": {
+  "status": "executed 2026-12-27; gates G-P0-1 to G-P0-3 passed",
+  "report": "R2_P0_BASELINE_REPORT.md",
+  "manifest": "R2_P0_ENVIRONMENT_MANIFEST.json",
+  "test_receipts": "R2_P0_TEST_RECEIPTS/",
+  "startup_receipts": "R2_P0_STARTUP_RECEIPTS/",
+  "raw_receipt_hashes": "R2_P0_RAW_RECEIPT_SHA256.json",
+  "inference_requests": 0,
+  "embedding_requests": 0
+ },
+ "constraints_of_the_p0_pass": [
+  "no change to the runtime, the tests, the dependencies or the pack; the subject checkout stayed clean after every run",
+  "no model or embedding request (the Python-level network audit saw none; the C-level database traffic is outside it)",
+  "an isolated virtual environment outside every repository; no shared environment touched",
+  "only processes started by the run were stopped, by process id",
+  "no push, merge, release publication or tag change"
+ ],
+ "status_vocabulary": {
+  "not_started": "no evidence yet",
+  "passed": "executed and every criterion met",
+  "not_verified": "the check could not run because a restricted asset is unavailable; it is never reported as passed",
+  "failed": "executed and a criterion was not met"
+ },
+ "rules": [
+  {
+   "id": "RULE-1",
+   "rule": "Restricted-asset checks that cannot run are recorded as NOT_VERIFIED, never as passed. A gate whose evidence is NOT_VERIFIED is reported as not_verified and is not counted as met."
+  },
+  {
+   "id": "RULE-2",
+   "rule": "Legitimate public-clone skips are an exact allowlist of (nodeid, reason) pairs. Any other skip, and any skip whose reason names missing mandatory infrastructure (PostgreSQL binaries, a failed import), is a failure of the run and can never produce a pass."
+  },
+  {
+   "id": "RULE-3",
+   "rule": "execution_mode takes exactly one of T0, T1, T2, T3. A human-readable mode_label ('scripted demo model', 'scripted endpoint', 'live') may accompany it and never replaces it."
+  },
+  {
+   "id": "RULE-4",
+   "rule": "Cases, oracles, scoring rules and retry rules are pre-registered: written, hashed with SHA-256 and committed before the first request of the tier they govern. A later change is a new registration with its reason."
+  },
+  {
+   "id": "RULE-5",
+   "rule": "The live ceiling of 150 counts wire attempts: every request that leaves the client, including client-level retries and the one authorized infrastructure re-run (attempt_kind initial or infra_rerun). Transport retries are disabled or metered one by one."
+  },
+  {
+   "id": "RULE-6",
+   "rule": "A served-process check passes only on rendered, database-verified page content with no exception element. An HTTP 200 from the health endpoint, or an in-process AppTest alone, is not enough."
+  },
+  {
+   "id": "RULE-7",
+   "rule": "Developer-authored demonstration qualification rows use the claim prefix R2-Q-* with class dev-qual, never I-*. They are not pooled with the independent campaigns and are not generalization evidence."
+  },
+  {
+   "id": "RULE-8",
+   "rule": "A delivery failure cannot mask a contract defect: a case that does not reach a delivered or checkable statement is unconfirmed, is counted in the denominator, and cannot count toward a minimum number of confirming cases."
+  }
+ ],
+ "offline_candidate": {
+  "qualified_code_commit": "1e49111eaf4181dc58780effdc02964f4adab664",
+  "qualified_code_tree": "71a508d5db868bcb34688ef6d980fd40de297d7b",
+  "date": "2026-12-28",
+  "reports": [
+   "R2_OFFLINE_IMPLEMENTATION_REPORT.md",
+   "R2_OFFLINE_QUALIFICATION_REPORT.md",
+   "R2_RELEASE_CANDIDATE_MANIFEST.json",
+   "R2_LIVE_QUALIFICATION_HANDOFF.md"
+  ],
+  "live_gates": "G-P5-1 to G-P5-8 are not_started and no live inference is authorized"
+ }
+}

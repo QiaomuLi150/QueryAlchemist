@@ -16,3 +16,4 @@ eval/out/
 
 # built blog (site/build.py)
 _site/
+junit.xml

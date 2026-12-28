@@ -1,0 +1,1 @@
+make test-fast failed (1 failed, 218 passed): tests/test_consultation_audit.py rejected nl2sql/consultation/identity.py importing nl2sql.consultant.provenance. Fixed on branch r2/p2-metadata-provenance (53f19cb); the onboarding run was repeated from a new clone.

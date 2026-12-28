@@ -1,0 +1,173 @@
+{
+ "label": "served_normal",
+ "command": "cd <P0>/subject && <SCRATCH>/p0_env/venv/bin/python -m streamlit run app/consultation_app.py --server.headless true --server.port 58955 --browser.gatherUsageStats false",
+ "env_overrides": {
+  "HOME": "<SCRATCH>/p0_env/home",
+  "TMPDIR": "/tmp/qa-p0/tmp",
+  "PYTHONPATH": "<P0>/subject:<P0>/receipts/tools",
+  "NET_AUDIT_DIR": "<P0>/receipts/startup/served_normal/net",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "PYTHONNOUSERSITE": "1"
+ },
+ "model_endpoint_env_present": false,
+ "run_tmp": "/tmp/qa-p0/tmp",
+ "run_tmp_length": 14,
+ "port": 58955,
+ "commit": "5fd97bbd222ba05d70118902711a68f305c59881",
+ "before": {
+  "processes_mentioning_run_tmp": 0,
+  "entries_in_run_tmp": [
+   "consultation-1mh3hqwn",
+   "consultation-2o5skede",
+   "consultation-3rxtb5mn",
+   "consultation-fs1c602x",
+   "consultation-km5vjmji",
+   "consultation-z18aqewz",
+   "orig-db-1wfqd1z_",
+   "orig-db-8htan69z",
+   "orig-db-h361ohsu",
+   "orig-db-j0nv2r60",
+   "orig-db-o_b5h266",
+   "orig-db-zs8wmh1l",
+   "pytest-of-<user>",
+   "qa-demo-pg-tzj1u52w",
+   "qa_audit"
+  ]
+ },
+ "launched_at_utc": "2026-12-27T23:14:32Z",
+ "server_pid": 255201,
+ "health": {
+  "status_and_body": [
+   200,
+   "ok"
+  ],
+  "seconds_from_launch": 0.531,
+  "server_exited_early": null
+ },
+ "rss_before_first_session": {
+  "total_rss_mb": 54.8,
+  "processes": [
+   {
+    "pid": 255201,
+    "name": "python",
+    "rss_mb": 54.8
+   }
+  ]
+ },
+ "cold_session": {
+  "wall_s": 6.235,
+  "returncode": 0,
+  "stderr_tail": "",
+  "probe": {
+   "url": "http://127.0.0.1:58955/",
+   "label": "cold_session",
+   "console_errors": [],
+   "page_errors": [],
+   "goto_s": 0.538,
+   "title_visible_s": 3.902,
+   "caption_visible_s": 3.921,
+   "ok": true,
+   "exception_banners": 0,
+   "caption_text": "Original synthetic consumer-credit database: verified (100 tables, 950 columns, 10,000 rows, 140 foreign keys) | model: scripted demo model (not a language model)",
+   "mentions_scripted_model": true,
+   "mentions_live_model": false,
+   "sidebar_pack_line": "192 entries (A/pattern: 86, A/template: 66, B/recipe: 28, C/playbook: 12). Nothing you do here adds to it: it is built and verified offline."
+  }
+ },
+ "rss_after_cold_session": {
+  "total_rss_mb": 200.8,
+  "processes": [
+   {
+    "pid": 255201,
+    "name": "python",
+    "rss_mb": 186.0
+   },
+   {
+    "pid": 256314,
+    "name": "postgres",
+    "rss_mb": 14.8
+   }
+  ]
+ },
+ "warm_session": {
+  "wall_s": 3.248,
+  "returncode": 0,
+  "stderr_tail": "",
+  "probe": {
+   "url": "http://127.0.0.1:58955/",
+   "label": "warm_session",
+   "console_errors": [],
+   "page_errors": [],
+   "goto_s": 0.542,
+   "title_visible_s": 0.918,
+   "caption_visible_s": 0.937,
+   "ok": true,
+   "exception_banners": 0,
+   "caption_text": "Original synthetic consumer-credit database: verified (100 tables, 950 columns, 10,000 rows, 140 foreign keys) | model: scripted demo model (not a language model)",
+   "mentions_scripted_model": true,
+   "mentions_live_model": false,
+   "sidebar_pack_line": "192 entries (A/pattern: 86, A/template: 66, B/recipe: 28, C/playbook: 12). Nothing you do here adds to it: it is built and verified offline."
+  }
+ },
+ "rss_after_warm_session": {
+  "total_rss_mb": 206.3,
+  "processes": [
+   {
+    "pid": 255201,
+    "name": "python",
+    "rss_mb": 191.5
+   },
+   {
+    "pid": 256314,
+    "name": "postgres",
+    "rss_mb": 14.8
+   }
+  ]
+ },
+ "listening": [
+  "127.0.0.1:58955"
+ ],
+ "postgres_processes_during_run": [
+  {
+   "pid": 256314,
+   "ppid": 1,
+   "cmd": "<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/pgserver/pginstall/bin/postgres -D /tmp/qa-p0/tmp/orig-db-"
+  }
+ ],
+ "stop": {
+  "signal": "SIGTERM",
+  "exit_code": 0,
+  "seconds": 0.765,
+  "had_to_kill": false
+ },
+ "after": {
+  "postgres_processes_of_this_run_still_alive": [],
+  "entries_in_run_tmp": [
+   "consultation-1mh3hqwn",
+   "consultation-2o5skede",
+   "consultation-3rxtb5mn",
+   "consultation-8h748b1k",
+   "consultation-fs1c602x",
+   "consultation-km5vjmji",
+   "consultation-z18aqewz",
+   "orig-db-0r2u_dm5",
+   "orig-db-1wfqd1z_",
+   "orig-db-8htan69z",
+   "orig-db-h361ohsu",
+   "orig-db-j0nv2r60",
+   "orig-db-o_b5h266",
+   "orig-db-zs8wmh1l",
+   "pytest-of-<user>",
+   "qa-demo-pg-tzj1u52w",
+   "qa_audit"
+  ],
+  "entries_left_behind_by_this_run": {
+   "consultation-8h748b1k": 0.0,
+   "orig-db-0r2u_dm5": 49.3
+  },
+  "orphans_terminated_by_this_script": [],
+  "clean_shutdown_of_processes": true,
+  "temporary_directories_left_behind": true
+ },
+ "server_log_tail": "2026-12-27 23:14:32.708 Uvicorn server started on 127.0.0.1:58955\n\n  You can now view your Streamlit app in your browser.\n\n  URL: http://127.0.0.1:58955\n\n  Stopping...\n"
+}

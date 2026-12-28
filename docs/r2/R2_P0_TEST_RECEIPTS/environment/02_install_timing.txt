@@ -1,0 +1,4 @@
+venv create: 3.36 s
+Python 3.12.3
+pip 24.0 from <SCRATCH>/p0_env/venv/lib/python3.12/site-packages/pip (python 3.12)
+base interpreter: /usr

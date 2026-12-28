@@ -1,0 +1,1 @@
+consultation smoke: PASS; health 0.625 s, first page 4.58 s, 2 session(s), exit 0, leftovers [], orphan postgres []

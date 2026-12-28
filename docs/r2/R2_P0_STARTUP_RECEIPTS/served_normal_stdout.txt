@@ -1,0 +1,45 @@
+{
+ "health": {
+  "status_and_body": [
+   200,
+   "ok"
+  ],
+  "seconds_from_launch": 0.531,
+  "server_exited_early": null
+ },
+ "stop": {
+  "signal": "SIGTERM",
+  "exit_code": 0,
+  "seconds": 0.765,
+  "had_to_kill": false
+ },
+ "after": {
+  "postgres_processes_of_this_run_still_alive": [],
+  "entries_in_run_tmp": [
+   "consultation-1mh3hqwn",
+   "consultation-2o5skede",
+   "consultation-3rxtb5mn",
+   "consultation-8h748b1k",
+   "consultation-fs1c602x",
+   "consultation-km5vjmji",
+   "consultation-z18aqewz",
+   "orig-db-0r2u_dm5",
+   "orig-db-1wfqd1z_",
+   "orig-db-8htan69z",
+   "orig-db-h361ohsu",
+   "orig-db-j0nv2r60",
+   "orig-db-o_b5h266",
+   "orig-db-zs8wmh1l",
+   "pytest-of-<user>",
+   "qa-demo-pg-tzj1u52w",
+   "qa_audit"
+  ],
+  "entries_left_behind_by_this_run": {
+   "consultation-8h748b1k": 0.0,
+   "orig-db-0r2u_dm5": 49.3
+  },
+  "orphans_terminated_by_this_script": [],
+  "clean_shutdown_of_processes": true,
+  "temporary_directories_left_behind": true
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "R2L-C1",
+ "scenario": "R2L-clarification",
+ "kind": "clarification",
+ "eligible": false,
+ "turns": [
+  {
+   "say_sha256": "bccc4c2a1d0ae103",
+   "say_chars": 31,
+   "action": "ask",
+   "stop_reason": "clarification",
+   "failure": "",
+   "run_id_offered": false,
+   "model_requests": 1,
+   "wire_attempts": 1,
+   "seconds": 8.2,
+   "reply_sha256": "2232ab211eb161b5",
+   "reply_chars": 204
+  },
+  {
+   "say_sha256": "35f5d2f73161877b",
+   "say_chars": 86,
+   "action": "ask",
+   "stop_reason": "clarification",
+   "failure": "",
+   "run_id_offered": false,
+   "model_requests": 1,
+   "wire_attempts": 1,
+   "seconds": 18.5,
+   "reply_sha256": "05c2eb5429db51e2",
+   "reply_chars": 225
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 2
+ },
+ "asked": true,
+ "question_ok": true,
+ "statement_before_answer": false,
+ "outcome": "asked",
+ "wire_attempts": 2,
+ "seconds": 26.8,
+ "tokens": {
+  "prompt": 4107,
+  "completion": 351
+ }
+}

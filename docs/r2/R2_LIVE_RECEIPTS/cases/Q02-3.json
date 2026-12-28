@@ -1,0 +1,71 @@
+{
+ "id": "Q02-3",
+ "scenario": "Q02",
+ "kind": "extraction",
+ "eligible": true,
+ "turns": [
+  {
+   "say_sha256": "920c80e9143927f0",
+   "say_chars": 112,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 40.9,
+   "reply_sha256": "a829ad98537c7e1f",
+   "reply_chars": 1463
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "delivered_correct",
+ "tiers": {
+  "strict": true,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "rows": 42,
+ "reference_rows": 42,
+ "columns": [
+  "score_snapshot_id",
+  "credit_score",
+  "recent_inquiry_count"
+ ],
+ "export": {
+  "ok": true,
+  "problems": [],
+  "csv": {
+   "header": [
+    "score_snapshot_id",
+    "credit_score",
+    "recent_inquiry_count"
+   ],
+   "header_unique": true,
+   "non_empty": true,
+   "rectangular": true,
+   "rows": 42
+  }
+ },
+ "provenance_problems": [],
+ "wire_attempts": 2,
+ "seconds": 41.1,
+ "tokens": {
+  "prompt": 6047,
+  "completion": 536
+ }
+}

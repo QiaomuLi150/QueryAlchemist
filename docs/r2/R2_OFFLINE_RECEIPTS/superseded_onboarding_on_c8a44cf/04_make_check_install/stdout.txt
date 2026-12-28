@@ -1,0 +1,5 @@
+.venv/bin/python scripts/check_install.py 
+pip check: No broken requirements found.
+pins checked: 12
+runtime modules imported: 15
+install check: PASS

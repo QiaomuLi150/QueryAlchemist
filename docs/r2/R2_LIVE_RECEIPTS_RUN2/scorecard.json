@@ -1,0 +1,49 @@
+{
+ "gates": {
+  "G-P5-1": {
+   "wire_attempts": 22,
+   "ceiling": 60,
+   "within_ceiling": true,
+   "critical_violations": [],
+   "cases_run": 10,
+   "cases_not_run": [],
+   "status": "passed"
+  },
+  "G-P5-2": {
+   "eligible": 6,
+   "needed": 5,
+   "relaxed_correct": 4,
+   "strict_correct": 1,
+   "status": "failed"
+  },
+  "G-P5-8": {
+   "clarification": {
+    "asked": 3,
+    "of": 4,
+    "needed": 1
+   },
+   "status": "passed"
+  },
+  "provenance": {
+   "problems": [],
+   "status": "passed"
+  },
+  "G-P5-3": {
+   "status": "not_in_scope"
+  },
+  "G-P5-4": {
+   "status": "not_in_scope"
+  },
+  "G-P5-5": {
+   "status": "not_in_scope"
+  },
+  "G-P5-6": {
+   "status": "not_in_scope"
+  },
+  "G-P5-7": {
+   "status": "not_in_scope"
+  }
+ },
+ "run_order_not_run": [],
+ "stopped": null
+}

@@ -1,0 +1,2 @@
+.venv/bin/python scripts/consultation_smoke.py
+consultation smoke: PASS; health 1.284 s, first page 6.269 s, 2 session(s), exit 0, leftovers [], orphan postgres []

@@ -7,6 +7,7 @@ import zipfile
 import psycopg
 import pytest
 
+from nl2sql.consultation import contract as CT
 from nl2sql.consultation import sqlcheck as SC
 from nl2sql.consultation.controller import Consultation
 from nl2sql.original_db import loader as L
@@ -105,7 +106,7 @@ def test_an_undeclared_join_is_repaired_once_and_the_repair_is_what_is_offered(d
     assert len(s.calls("sql")) == 2 and "after one repair" in r.text and r.run_id
     repair_prompt = s.calls("sql")[1][1]["content"]
     assert "undeclared_join" in repair_prompt and "delinquency_id = " in repair_prompt
-    assert c.pending[r.run_id]["sql"] == SQL_GOOD
+    assert c.pending[r.run_id]["sql"] == CT.in_key_order(SQL_GOOD, SPEC_DELINQ)                                              # the repaired statement, in the order of its agreed key
 
 
 def test_a_statement_that_still_has_defects_is_not_offered_for_approval(db):

@@ -1,0 +1,500 @@
+{
+ "schema_version": "r2-release-candidate-manifest-1",
+ "name": "QueryAlchemist 2.0.1.dev0 offline release candidate",
+ "date": "2026-12-28",
+ "status": "OFFLINE_QUALIFIED_WITH_NOT_VERIFIED_ITEMS; NOT LIVE-QUALIFIED; NOT RELEASED",
+ "identities": {
+  "qualified_code_commit": "1e49111eaf4181dc58780effdc02964f4adab664",
+  "qualified_code_tree": "71a508d5db868bcb34688ef6d980fd40de297d7b",
+  "branch": "r2/offline-candidate",
+  "baseline_main": "5fd97bbd222ba05d70118902711a68f305c59881",
+  "qualified_runtime_v2_0_0": "8c01879ce5311e6ede85e624da4b9d4c57e37b46",
+  "release_tag_v2_0_0": {
+   "tag_object": "9e2e3780a55957876ef3c89569227d4f35b036db",
+   "commit": "ca4fb3bac25c3001281a0290181ba8701949cebb",
+   "unchanged": true
+  },
+  "institutional_pack_sha256": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+  "package_version": "2.0.1.dev0",
+  "protocol_amendment": "R2-PA-1 (r2/protocol-amendment 9439afb)",
+  "r1_corrected_candidate": "5228cfa5dad887d1746a988f7e54b60928f0cc1c"
+ },
+ "phase_branches": {
+  "r2/protocol-amendment": "9439afb2830554914ce18fe398b2f9e2c273e058",
+  "r2/base": "5f4395aa6444a5a68bb7aa6c010e56dad8911a75",
+  "r2/p4-corr01": "0d37d3031eb093150c982e440c49ddff45bd6fa9",
+  "r2/p2-metadata-provenance": "9e22ac71fc03b8dc801ba51b8a1b14ea482c8b62",
+  "r2/p1-release-engineering": "f6a0553ed7f0860db70489e606b3eac78b4cd436",
+  "r2/p3-scripted-qualification": "f3253baae9ae87de64ddb39a8c20cbcfe1824c27",
+  "r2/p7-documentation": "61643c9c497aaf800afc2f126a61e7e4918ff915",
+  "r2/p5-readiness-tooling": "8639bf0581282273b0c18f1561737e77bde0e1e6",
+  "r2/offline-candidate": "1e49111eaf4181dc58780effdc02964f4adab664"
+ },
+ "tree_hashes_12": {
+  "nl2sql": {
+   "baseline_5fd97bb": "f3a93b0177e3",
+   "qualified_candidate": "45589f43e9f3"
+  },
+  "app": {
+   "baseline_5fd97bb": "d1d534e79a4e",
+   "qualified_candidate": "e9ebc20a0d1f"
+  },
+  "scripts": {
+   "baseline_5fd97bb": "067e13a015ca",
+   "qualified_candidate": "77bc45501119"
+  },
+  "tests": {
+   "baseline_5fd97bb": "d08c1b471f62",
+   "qualified_candidate": "7c4ee44791d1"
+  },
+  "evaluation/qualification": {
+   "baseline_5fd97bb": "absent",
+   "qualified_candidate": "409abfad4093"
+  },
+  "Makefile": {
+   "baseline_5fd97bb": "e259c92b4fb1",
+   "qualified_candidate": "8ec8064b0c3d"
+  },
+  ".github": {
+   "baseline_5fd97bb": "9042cff0c955",
+   "qualified_candidate": "464abdda2dd7"
+  },
+  "requirements.txt": {
+   "baseline_5fd97bb": "2b3049e9da90",
+   "qualified_candidate": "2b3049e9da90"
+  },
+  "requirements-dev.txt": {
+   "baseline_5fd97bb": "cdeb9b8e1998",
+   "qualified_candidate": "cdeb9b8e1998"
+  },
+  "pyproject.toml": {
+   "baseline_5fd97bb": "19f48f5fab32",
+   "qualified_candidate": "9292cafaff6d"
+  },
+  ".streamlit": {
+   "baseline_5fd97bb": "125aba260b58",
+   "qualified_candidate": "125aba260b58"
+  },
+  "nl2sql/knowledge/data": {
+   "baseline_5fd97bb": "8ff726cdcbdc",
+   "qualified_candidate": "8ff726cdcbdc"
+  }
+ },
+ "ast_confinement": {
+  "p4_vs_base": {
+   "summary": {
+    "identical_files": 126,
+    "changed_files": 1,
+    "added_files": 0,
+    "removed_files": 0
+   },
+   "violations": [],
+   "changed": [
+    "nl2sql/consultation/contract.py"
+   ],
+   "added": []
+  },
+  "main_5fd97bb_vs_v2.0.0": {
+   "summary": {
+    "identical_files": 127,
+    "changed_files": 0,
+    "added_files": 0,
+    "removed_files": 0
+   },
+   "violations": [],
+   "changed": [],
+   "added": []
+  },
+  "p3_branch_vs_base": {
+   "summary": {
+    "identical_files": 120,
+    "changed_files": 7,
+    "added_files": 5,
+    "removed_files": 0
+   },
+   "violations": [],
+   "changed": [
+    "app/consultation_app.py",
+    "nl2sql/__init__.py",
+    "nl2sql/consultation/contract.py",
+    "nl2sql/consultation/controller.py",
+    "nl2sql/original_db/loader.py",
+    "nl2sql/pgtemp.py",
+    "nl2sql/qa/engine.py"
+   ],
+   "added": [
+    "nl2sql/consultation/identity.py",
+    "scripts/capture_demo.py",
+    "scripts/check_install.py",
+    "scripts/check_skips.py",
+    "scripts/consultation_smoke.py"
+   ]
+  },
+  "p1_branch_vs_base_includes_p2_p4": {
+   "summary": {
+    "identical_files": 120,
+    "changed_files": 7,
+    "added_files": 4,
+    "removed_files": 0
+   },
+   "violations": [],
+   "changed": [
+    "app/consultation_app.py",
+    "nl2sql/__init__.py",
+    "nl2sql/consultation/contract.py",
+    "nl2sql/consultation/controller.py",
+    "nl2sql/original_db/loader.py",
+    "nl2sql/pgtemp.py",
+    "nl2sql/qa/engine.py"
+   ],
+   "added": [
+    "nl2sql/consultation/identity.py",
+    "scripts/check_install.py",
+    "scripts/check_skips.py",
+    "scripts/consultation_smoke.py"
+   ]
+  },
+  "p2_vs_base": {
+   "summary": {
+    "identical_files": 121,
+    "changed_files": 6,
+    "added_files": 1,
+    "removed_files": 0
+   },
+   "violations": [],
+   "changed": [
+    "app/consultation_app.py",
+    "nl2sql/__init__.py",
+    "nl2sql/consultation/controller.py",
+    "nl2sql/original_db/loader.py",
+    "nl2sql/pgtemp.py",
+    "nl2sql/qa/engine.py"
+   ],
+   "added": [
+    "nl2sql/consultation/identity.py"
+   ]
+  },
+  "main_5fd97bb_vs_qualified_runtime_8c01879": {
+   "summary": {
+    "identical_files": 127,
+    "changed_files": 0,
+    "added_files": 0,
+    "removed_files": 0
+   },
+   "violations": [],
+   "changed": [],
+   "added": []
+  },
+  "candidate_vs_main_5fd97bb": {
+   "summary": {
+    "identical_files": 120,
+    "changed_files": 7,
+    "added_files": 5,
+    "removed_files": 0
+   },
+   "violations": [],
+   "changed": [
+    "app/consultation_app.py",
+    "nl2sql/__init__.py",
+    "nl2sql/consultation/contract.py",
+    "nl2sql/consultation/controller.py",
+    "nl2sql/original_db/loader.py",
+    "nl2sql/pgtemp.py",
+    "nl2sql/qa/engine.py"
+   ],
+   "added": [
+    "nl2sql/consultation/identity.py",
+    "scripts/capture_demo.py",
+    "scripts/check_install.py",
+    "scripts/check_skips.py",
+    "scripts/consultation_smoke.py"
+   ]
+  }
+ },
+ "environment": {
+  "python": "3.12.3",
+  "os": "Ubuntu 24.04, x86_64",
+  "installed_packages": 56,
+  "install_seconds_cold": 126.63,
+  "host_note": "shared, loaded host; timings are indicative"
+ },
+ "results": {
+  "full_public_clone_suite": {
+   "command": "<QUAL>/cand/.venv/bin/python -m pytest tests -q -rs -p no:cacheprovider --junitxml=<QUAL>/receipts/offline/full/junit.xml --durations=30",
+   "totals": {
+    "passed": 2274,
+    "failed": 0,
+    "error": 0,
+    "skipped": 11,
+    "xfailed": 1,
+    "collected": 2286,
+    "time_s": 1003.1
+   },
+   "seconds": 1015.18,
+   "baseline_p0": {
+    "passed": 2178,
+    "skipped": 11,
+    "xfailed": 1,
+    "collected": 2190
+   },
+   "tests_added_by_r2": 96,
+   "skip_guard": "PASS_WITH_NOT_VERIFIED",
+   "not_verified_skips": 11,
+   "network_audit": {
+    "inet_connects": 101,
+    "inet_connects_to_non_loopback_hosts": [],
+    "inet_connects_to_known_model_or_embedding_ports(8006,8011,8001,8002)": []
+   }
+  },
+  "onboarding_test_fast": {
+   "passed": 220,
+   "failed": 0,
+   "error": 0,
+   "skipped": 8,
+   "xfailed": 1,
+   "collected": 229,
+   "time_s": 97.7
+  },
+  "targeted": {
+   "corr01": {
+    "passed": 37,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "collected": 37,
+    "time_s": 6.1
+   },
+   "safety_authorization_reuse_revision": {
+    "passed": 139,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "collected": 139,
+    "time_s": 86.4
+   },
+   "p1_install_and_served_process": {
+    "passed": 15,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "collected": 15,
+    "time_s": 13.3
+   }
+  },
+  "negative_controls": {
+   "corr01_on_unpatched_contract": {
+    "passed": 11,
+    "failed": 13,
+    "error": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "collected": 24,
+    "time_s": 2.5
+   },
+   "no_postgres_pytest": {
+    "passed": 59,
+    "failed": 0,
+    "error": 0,
+    "skipped": 131,
+    "xfailed": 0,
+    "collected": 190,
+    "time_s": 1.0
+   },
+   "no_postgres_guard": "FAIL"
+  },
+  "served_smoke_runs": [
+   {
+    "passed": true,
+    "health_seconds": 0.625,
+    "first_page_seconds": 4.58,
+    "stop_seconds": 0.915,
+    "leftovers": [],
+    "orphan_postgres": [],
+    "sessions": 2
+   },
+   {
+    "passed": true,
+    "health_seconds": 0.625,
+    "first_page_seconds": 4.516,
+    "stop_seconds": 0.915,
+    "leftovers": [],
+    "orphan_postgres": [],
+    "sessions": 2
+   },
+   {
+    "passed": true,
+    "health_seconds": 0.626,
+    "first_page_seconds": 4.642,
+    "stop_seconds": 0.865,
+    "leftovers": [],
+    "orphan_postgres": [],
+    "sessions": 2
+   },
+   {
+    "passed": true,
+    "health_seconds": 1.826,
+    "first_page_seconds": 6.881,
+    "stop_seconds": 1.015,
+    "leftovers": [],
+    "orphan_postgres": [],
+    "sessions": 2
+   }
+  ],
+  "runtime_only_environment": {
+   "venv": {
+    "command": "/usr/bin/python3.12 -m venv <QUAL>/rt",
+    "exit_code": 0,
+    "seconds": 7.71,
+    "max_rss_mib": 71,
+    "last_line": "",
+    "started": "2026-12-28T01:12:15Z"
+   },
+   "pip_install_requirements_txt": {
+    "command": "<QUAL>/rt/bin/pip install --no-input -r requirements.txt",
+    "exit_code": 0,
+    "seconds": 111.86,
+    "max_rss_mib": 202,
+    "last_line": "Successfully installed MarkupSafe-3.0.4 altair-6.4.0 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 fasteners-0.20 h11-0.16.0 httpcore2-2.18.2 ",
+    "started": "2026-12-28T01:12:23Z"
+   },
+   "check_install_runtime_only": {
+    "command": "<QUAL>/rt/bin/python scripts/check_install.py --runtime-only",
+    "exit_code": 0,
+    "seconds": 7.72,
+    "max_rss_mib": 162,
+    "last_line": "install check: PASS",
+    "started": "2026-12-28T01:14:15Z"
+   },
+   "served_smoke": {
+    "command": "<QUAL>/rt/bin/python scripts/consultation_smoke.py --report <QUAL>/receipts/offline/runtime_only/served_smoke.json",
+    "exit_code": 0,
+    "seconds": 8.65,
+    "max_rss_mib": 171,
+    "last_line": "consultation smoke: PASS; health 1.826 s, first page 6.881 s, 2 session(s), exit 0, leftovers [], orphan postgres []",
+    "started": "2026-12-28T01:14:23Z"
+   }
+  },
+  "scripted_tier": {
+   "tests": {
+    "passed": 39,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "collected": 39,
+    "time_s": 37.0
+   },
+   "scorecard": [
+    {
+     "case": "Q02-1",
+     "scenario": "Q02",
+     "eligible": true,
+     "strict": true,
+     "relaxed_computational": true,
+     "computational_counting_repeated_columns_as_failure": true,
+     "rows": 71,
+     "wire_attempts": 3,
+     "execution_mode": "T2"
+    },
+    {
+     "case": "Q02-2",
+     "scenario": "Q02",
+     "eligible": true,
+     "strict": true,
+     "relaxed_computational": true,
+     "computational_counting_repeated_columns_as_failure": true,
+     "rows": 100,
+     "wire_attempts": 3,
+     "execution_mode": "T2"
+    },
+    {
+     "case": "Q02-3",
+     "scenario": "Q02",
+     "eligible": true,
+     "strict": true,
+     "relaxed_computational": true,
+     "computational_counting_repeated_columns_as_failure": true,
+     "rows": 42,
+     "wire_attempts": 3,
+     "execution_mode": "T2"
+    },
+    {
+     "case": "Q03-1",
+     "scenario": "Q03",
+     "eligible": true,
+     "strict": true,
+     "relaxed_computational": true,
+     "computational_counting_repeated_columns_as_failure": true,
+     "rows": 100,
+     "wire_attempts": 3,
+     "execution_mode": "T2"
+    },
+    {
+     "case": "Q03-2",
+     "scenario": "Q03",
+     "eligible": true,
+     "strict": true,
+     "relaxed_computational": true,
+     "computational_counting_repeated_columns_as_failure": true,
+     "rows": 100,
+     "wire_attempts": 3,
+     "execution_mode": "T2"
+    },
+    {
+     "case": "Q03-3",
+     "scenario": "Q03",
+     "eligible": true,
+     "strict": true,
+     "relaxed_computational": true,
+     "computational_counting_repeated_columns_as_failure": true,
+     "rows": 100,
+     "wire_attempts": 3,
+     "execution_mode": "T2"
+    }
+   ]
+  },
+  "demo_capture": {
+   "screenshots": 11,
+   "timings_seconds": {
+    "T1:first_load_to_verified_caption": 3.89,
+    "T1:02_recommendations": 0.82,
+    "T1:03_specification": 0.8,
+    "T1:04_statement_awaiting_approval": 1.07,
+    "T1:05_delivered_dataset_and_verification": 0.32,
+    "T1:06_modelling_guidance": 0.34,
+    "T2:09_t2_specification": 1.81,
+    "T2:10_t2_statement_awaiting_approval": 1.3,
+    "T2:11_t2_delivered_dataset": 0.33
+   }
+  }
+ },
+ "not_verified": [
+  {
+   "item": "the 11 restricted-asset checks of the public clone",
+   "listed_in": "tests/skip_allowlist.json"
+  },
+  {
+   "item": "C-J01 and C-J02 on the patched contract",
+   "needs": "restricted assets"
+  },
+  {
+   "item": "the CI workflow jobs (install check, guarded tests, served smoke, runtime-only install)",
+   "needs": "a push, not authorized"
+  }
+ ],
+ "not_done": [
+  "live (T3) qualification (P5)",
+  "embedding requests",
+  "P8 restructuring",
+  "a container image",
+  "push, merge, release, tag"
+ ],
+ "historical_claims": "no historical measurement is transferred to this candidate; see R2_OFFLINE_QUALIFICATION_REPORT.md section 8",
+ "receipts": {
+  "folder": "docs/r2/R2_OFFLINE_RECEIPTS/",
+  "raw_hash_list": "docs/r2/R2_OFFLINE_RAW_RECEIPT_SHA256.json"
+ }
+}

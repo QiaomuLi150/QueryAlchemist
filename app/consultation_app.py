@@ -9,6 +9,7 @@ from __future__ import annotations
 import atexit
 import contextlib
 import os
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -18,6 +19,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from nl2sql.consultation import identity as IDENT  # noqa: E402
 from nl2sql.consultation.controller import Consultation  # noqa: E402
 from nl2sql.consultation.demo_model import DemoModel  # noqa: E402
 from nl2sql.knowledge.repository import KnowledgeRepository  # noqa: E402
@@ -35,6 +37,7 @@ def runtime():
     atexit.register(stack.close)
     db = stack.enter_context(original_database())
     work = Path(tempfile.mkdtemp(prefix="consultation-"))
+    stack.callback(shutil.rmtree, work, True)                                    # closed before the database: nothing this process made outlives it (a SIGKILL cannot be handled)
     return db, ID.verify_database(db.reader_dsn), work
 
 
@@ -47,7 +50,7 @@ def institutional_repository() -> KnowledgeRepository:
 def new_consultation(db, work: Path, chat, label: str) -> Consultation:
     engine = Engine(db.reader_dsn, chat, "R1", registry={"R1": lambda *a, **k: (_ for _ in ()).throw(RuntimeError("the consultation never uses the engine's arms"))})
     knowledge = KnowledgeService(institutional_repository(), KnowledgeConfig(references=False, executable=True))
-    return Consultation(engine, chat, knowledge=knowledge, state_dir=work / "state")
+    return Consultation(engine, chat, knowledge=knowledge, state_dir=Path(tempfile.mkdtemp(prefix="session-", dir=work)))        # one directory per session: sessions never share saved state
 
 
 db, identity, work = runtime()
@@ -56,10 +59,11 @@ if "consultation" not in st.session_state:
     chat = LLMChat(max_tokens=3000, timeout=float(os.environ.get("NL2SQL_LLM_TIMEOUT", "230"))) if live else DemoModel()        # a decision reply can take minutes on a shared server; the turn deadline (240 s) still bounds it
     st.session_state.consultation = new_consultation(db, work, chat, "live model" if live else DemoModel.label)
 c: Consultation = st.session_state.consultation
+mode, mode_label = IDENT.execution_mode(c.chat)
 
 st.title("AI Data Consultant")
 st.caption("Original synthetic consumer-credit database: " + ("verified (100 tables, 950 columns, 10,000 rows, 140 foreign keys)" if identity.ok else "NOT VERIFIED") +
-           " | model: " + ("live" if live else DemoModel.label))
+           " | model: " + (f"{mode_label} ({mode})" if live else f"{DemoModel.label} ({mode})"))
 with st.sidebar:
     st.header("What the model was given")
     if c.gateway.log:
@@ -85,6 +89,7 @@ with st.sidebar:
         st.write(f"Reused template {kn['reuse']['entry']} ({kn['reuse']['level']}); a new approval is still required.")
     st.caption(f"Each turn has a {c.deadline_s:.0f} s processing deadline; waiting for your approval is not counted.")
     if st.button("Start over"):
+        shutil.rmtree(c.state_dir, ignore_errors=True)
         del st.session_state.consultation
         st.rerun()
 

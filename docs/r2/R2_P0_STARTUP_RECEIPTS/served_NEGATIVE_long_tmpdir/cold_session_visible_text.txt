@@ -1,0 +1,27 @@
+Skip to main content
+Deploy
+psycopg.OperationalError: connection is bad: Unix-domain socket path "<SCRATCH>/p0_env/tmp/orig-db-c1305l3u/socket/.s.PGSQL.5432" is too long (maximum 107 bytes)
+Traceback:
+File "<P0>/subject/app/consultation_app.py", line 53, in <module>
+    db, identity, work = runtime()
+                         ^^^^^^^^^
+File "<P0>/subject/app/consultation_app.py", line 36, in runtime
+    db = stack.enter_context(original_database())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/usr/lib/python3.12/contextlib.py", line 526, in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+File "<P0>/subject/nl2sql/original_db/loader.py", line 98, in original_database
+    yield load_original(admin, dbname, json_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "<P0>/subject/nl2sql/original_db/loader.py", line 52, in load_original
+    with psycopg.connect(admin_dsn, autocommit=True) as a:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/psycopg/connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+Copy
+Ask Google
+Ask ChatGPT

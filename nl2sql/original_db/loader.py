@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import sys
 import tempfile
 from contextlib import contextmanager
@@ -19,7 +20,7 @@ import psycopg
 from psycopg import sql
 from psycopg.conninfo import make_conninfo
 
-from ..pgtemp import default_pg_bin, disposable_postgres
+from ..pgtemp import check_socket_path, default_pg_bin, disposable_postgres
 from . import identity as ID
 
 DBNAME, READER = "original_credit", "qa_reader"
@@ -93,9 +94,16 @@ def original_database(workdir: str | Path | None = None, json_path: str | Path =
     binary = default_pg_bin()
     if not binary:
         raise RuntimeError("no PostgreSQL binaries (set QA_PG_BIN or install the pgserver wheel)")
+    owned = workdir is None                                                   # a directory made here is removed here, whatever happens; a directory the caller supplies is the caller's
+    if owned:
+        check_socket_path(tempfile.gettempdir(), len("orig-db-") + 8)          # mkdtemp adds 8 characters; refuse before creating anything
     root = Path(workdir) if workdir else Path(tempfile.mkdtemp(prefix="orig-db-"))
-    with disposable_postgres(root, binary, max_connections=20) as admin:
-        yield load_original(admin, dbname, json_path)
+    try:
+        with disposable_postgres(root, binary, max_connections=20) as admin:
+            yield load_original(admin, dbname, json_path)
+    finally:
+        if owned:
+            shutil.rmtree(root, ignore_errors=True)
 
 
 def main(argv=None) -> int:

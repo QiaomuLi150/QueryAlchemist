@@ -1,0 +1,28 @@
+{
+ "commit": "be09aa3",
+ "runtime_code_sha256": "f34108268bd112b43f460f00d44f387969b6ee1c8080f152b5e810349baf6f9b",
+ "suite": {
+  "collected": 2367,
+  "passed": 2354,
+  "skipped_restricted_assets": 11,
+  "xfailed": 1,
+  "failed": 1,
+  "failed_test": "tests/test_r2_p1_release_engineering.py::test_the_install_check_passes_here",
+  "cause": "ruff 0.17.6 not installed in the interpreter used",
+  "rerun_with_ruff_0_17_6": "15 of 15 of that file passed",
+  "execution": "20 parallel shards by file, one temporary directory each"
+ },
+ "new_tests": {
+  "remediation": 49,
+  "paired_tooling": 6,
+  "remediation_on_baseline": {
+   "failed": 35,
+   "passed_controls": 14
+  }
+ },
+ "lint": "passed (ruff 0.17.6, both make lint selections)",
+ "served_process_smoke": "PASS",
+ "claims_check": "no stale output",
+ "live_requests": 0,
+ "embedding_requests": 0
+}

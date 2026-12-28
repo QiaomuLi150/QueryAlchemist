@@ -1,0 +1,73 @@
+{
+ "id": "R3L-J4",
+ "scenario": "R3L-relationship",
+ "kind": "extraction",
+ "eligible": true,
+ "turns": [
+  {
+   "say_sha256": "5416c0a78d33a800",
+   "say_chars": 226,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 45.1,
+   "reply_sha256": "10082a786b813b2f",
+   "reply_chars": 2028
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "delivered_correct",
+ "tiers": {
+  "strict": false,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "rows": 100,
+ "reference_rows": 100,
+ "columns": [
+  "vehicle_id",
+  "max_wholesale_value",
+  "has_valuation_flag"
+ ],
+ "export": {
+  "ok": false,
+  "problems": [
+   "dataset.csv differs from the independent execution of query.sql"
+  ],
+  "csv": {
+   "header": [
+    "vehicle_id",
+    "max_wholesale_value",
+    "has_valuation_flag"
+   ],
+   "header_unique": true,
+   "non_empty": true,
+   "rectangular": true,
+   "rows": 100
+  }
+ },
+ "provenance_problems": [],
+ "wire_attempts": 2,
+ "seconds": 45.4,
+ "tokens": {
+  "prompt": 6840,
+  "completion": 603
+ }
+}

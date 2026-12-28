@@ -1,0 +1,71 @@
+{
+ "id": "R3L-J3",
+ "scenario": "R3L-relationship",
+ "kind": "extraction",
+ "eligible": true,
+ "turns": [
+  {
+   "say_sha256": "95f0129c69ce9ebb",
+   "say_chars": 179,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 42.3,
+   "reply_sha256": "3cb269ef72638a14",
+   "reply_chars": 1816
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "delivered_correct",
+ "tiers": {
+  "strict": true,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "rows": 100,
+ "reference_rows": 100,
+ "columns": [
+  "auto_loan_id",
+  "original_principal",
+  "max_payment_amount"
+ ],
+ "export": {
+  "ok": true,
+  "problems": [],
+  "csv": {
+   "header": [
+    "auto_loan_id",
+    "original_principal",
+    "max_payment_amount"
+   ],
+   "header_unique": true,
+   "non_empty": true,
+   "rectangular": true,
+   "rows": 100
+  }
+ },
+ "provenance_problems": [],
+ "wire_attempts": 2,
+ "seconds": 42.5,
+ "tokens": {
+  "prompt": 4222,
+  "completion": 570
+ }
+}

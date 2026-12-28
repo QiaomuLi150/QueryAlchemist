@@ -1,0 +1,15 @@
+documentation check: 151 Markdown files; R1 documents: 0 problem(s); rest of the repository: 14 problem(s)
+  rest docs/articles/first_edition/src/01_inside_queryalchemist.md: broken link ../../../figures/fig0_architecture.png
+  rest docs/articles/first_edition/src/01_inside_queryalchemist.md: broken link ../../../figures/fig8_ep1_paired_outcomes.png
+  rest docs/articles/first_edition/src/02_scaling_the_data_plane.md: broken link ../../../figures/fig1_source_volume_latency.png
+  rest docs/articles/first_edition/src/02_scaling_the_data_plane.md: broken link ../../../figures/fig2_delivered_volume_costs.png
+  rest docs/articles/first_edition/src/02_scaling_the_data_plane.md: broken link ../../../figures/fig3_verification_breakdown.png
+  rest docs/articles/first_edition/src/02_scaling_the_data_plane.md: broken link ../../../figures/fig4_cpu_memory.png
+  rest docs/articles/first_edition/src/03_high_concurrency_llm_analytics.md: broken link ../../../figures/fig5_throughput_concurrency.png
+  rest docs/articles/first_edition/src/03_high_concurrency_llm_analytics.md: broken link ../../../figures/fig6_latency_connections_saturation.png
+  rest docs/articles/first_edition/src/03_high_concurrency_llm_analytics.md: broken link ../../../figures/fig7_live_model_serving.png
+  rest docs/articles/first_edition/src/03_high_concurrency_llm_analytics.md: broken link ../../../figures/fig9_ep3c_workflow_scaling.png
+  rest docs/evaluation/src/COMPREHENSIVE_EVALUATION_REPORT.md: broken link QUESTION_BANK_EVALUATION_V130.md
+  rest docs/r2/R2_OFFLINE_QUALIFICATION_REPORT.md: broken link R2_OFFLINE_RECEIPTS/
+  rest docs/r2/R2_OFFLINE_QUALIFICATION_REPORT.md: broken link R2_OFFLINE_RECEIPTS/offline/demo/
+  rest docs/r2/R2_OFFLINE_QUALIFICATION_REPORT.md: broken link R2_OFFLINE_RECEIPTS/offline/validators/

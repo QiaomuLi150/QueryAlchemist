@@ -1,4 +1,4 @@
-"""Draws the title cards of the four engineering articles (docs/articles/figures/covers): a 1000x420 cover and a 1200x627 card each, in the
+"""Draws the title cards of the five engineering articles (docs/articles/figures/covers): a 1000x420 cover and a 1200x627 card each, in the
 figure style (Inter, thin rules, one accent per article). They carry no data. Usage: python evaluation/tools/make_covers.py"""
 import sys
 from pathlib import Path
@@ -18,6 +18,8 @@ ARTICLES = [
      "Distilling 10,490 construction cases into 192 auditable entries, and why only 66 may ever execute"),
     ("#c8312b", "Governed Analytical Execution: Specifications, Approval, Verification and Deadlines",
      "What must hold before model-written SQL touches data, and what a delivered dataset can honestly claim"),
+    ("#7b5ea7", "Evaluating Architectural Complexity: Learning from What Did Not Help",
+     "Which layers earned their cost against simpler alternatives, and how the results were reported"),
 ]
 
 
@@ -25,9 +27,9 @@ def card(i, accent, title, sub, w, h):
     s = w / 1200                                     # one layout, scaled to the card's width
     x, y = 72 * s, 92 * s
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" {FONT}>',
-           f'<title>Part {i} of 4: {esc(title)}</title><desc>Title card; no data.</desc>',
+           f'<title>Part {i} of {len(ARTICLES)}: {esc(title)}</title><desc>Title card; no data.</desc>',
            f'<rect width="{w}" height="{h}" fill="{BG}"/>', f'<rect width="{10 * s:.1f}" height="{h}" fill="{accent}"/>',
-           f'<text x="{x:.1f}" y="{y:.1f}" font-size="{17 * s:.1f}" font-weight="600" fill="{accent}" letter-spacing="{1.6 * s:.1f}">QUERYALCHEMIST ENGINEERING SERIES · PART {i} OF 4</text>']
+           f'<text x="{x:.1f}" y="{y:.1f}" font-size="{17 * s:.1f}" font-weight="600" fill="{accent}" letter-spacing="{1.6 * s:.1f}">QUERYALCHEMIST ENGINEERING SERIES · PART {i} OF {len(ARTICLES)}</text>']
     size = 54 * s if h / w > 0.45 else 46 * s
     lines = wrap(title, size, w - 2 * x - 40 * s, "600")
     if len(lines) > 3:
@@ -59,7 +61,7 @@ def _matplotlib_card(i, accent, title, sub, w, h, path):
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, w); ax.set_ylim(h, 0); ax.axis("off")
     ax.add_patch(plt.Rectangle((0, 0), w, h, color=BG)); ax.add_patch(plt.Rectangle((0, 0), 10 * w / 1200, h, color=accent))
     s = w / 1200
-    ax.text(72 * s, 92 * s, f"QUERYALCHEMIST ENGINEERING SERIES · PART {i} OF 4", color=accent, fontsize=13 * s, weight="bold")
+    ax.text(72 * s, 92 * s, f"QUERYALCHEMIST ENGINEERING SERIES · PART {i} OF {len(ARTICLES)}", color=accent, fontsize=13 * s, weight="bold")
     y = 150 * s
     for ln in textwrap.wrap(title, 38):
         ax.text(72 * s, y, ln, color=INK, fontsize=34 * s, weight="bold", va="top"); y += 52 * s

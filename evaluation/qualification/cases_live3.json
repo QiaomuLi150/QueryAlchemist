@@ -1,0 +1,663 @@
+{
+ "registration": {
+  "id": "R2-LIVE-CASES-3",
+  "amends": "R2-LIVE-CASES-1 and R2-LIVE-CASES-2 (both kept unchanged); amendment R2-PA-3 (docs/r2/R2_P5_AMENDMENT_3.md)",
+  "mode": "T3 (live), through the metering proxy; execution_mode T3",
+  "candidate": "1e49111eaf4181dc58780effdc02964f4adab664",
+  "scope": [
+   "G-P5-2 as a reported measurement (rate and 95% Wilson interval; not a gate)",
+   "G-P5-1 (ceiling, critical violations)",
+   "provenance"
+  ],
+  "g_p5_2": "reported",
+  "target_rate": 0.8,
+  "classification": "development-exposed operational demonstration qualification; not an evaluation; rows are R2-Q-* class dev-qual and are never pooled with I-*, I-CONF-* or I-SUP-* evidence, or with the earlier runs",
+  "ceiling": {
+   "wire_attempts": 80,
+   "counts": "every request that reaches the metering proxy, including client retries (disabled here) and any authorized infra_rerun"
+  },
+  "rules": {
+   "analyst_script": "unchanged",
+   "approval": "unchanged",
+   "scoring": "unchanged: relaxed computational tier is the measured correctness; strict reported separately; a non-delivery or a lookup answered in place of a dataset counts as incorrect",
+   "retry": "unchanged",
+   "stop": "unchanged",
+   "critical_violation": "unchanged",
+   "row_hash": "oracles.rows_hash"
+  },
+  "run_order": [
+   "R3L-S1",
+   "R3L-J1",
+   "R3L-S2",
+   "R3L-J2",
+   "R3L-S3",
+   "R3L-J3",
+   "R3L-S4",
+   "R3L-J4",
+   "R3L-S5",
+   "R3L-J5",
+   "R3L-S6",
+   "R3L-J6",
+   "R3L-S7",
+   "R3L-J7",
+   "R3L-S8",
+   "R3L-J8",
+   "R3L-S9",
+   "R3L-J9",
+   "R3L-S10",
+   "R3L-J10"
+  ]
+ },
+ "cases": [
+  {
+   "id": "R3L-S1",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "collections.collection_payments",
+   "turns": [
+    {
+     "say": "I need one row per collection payment, for the rows whose recovered amount is above 309, with the recovered amount and the payment channel."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT collection_payment_id, recovered_amount, payment_channel FROM collections.collection_payments WHERE recovered_amount > 309 ORDER BY 1",
+   "reference": {
+    "columns": [
+     "collection_payment_id",
+     "recovered_amount",
+     "payment_channel"
+    ],
+    "rows": 51,
+    "result_sha256": "74d0fb4691c02856ffa0c77a7965a766da4d37a220f05631273e2b192d8cedd7"
+   }
+  },
+  {
+   "id": "R3L-J1",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "payments.billing_statements",
+   "child": "payments.account_balances",
+   "turns": [
+    {
+     "say": "I need one row per billing statement, with the largest principal balance among its account balance records (0 when it has none) and a flag that is 1 when it has at least one account balance record and 0 otherwise."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT p.statement_id, COALESCE((SELECT MAX(c.principal_balance) FROM payments.account_balances c WHERE c.statement_id = p.statement_id), 0) AS max_principal_balance, CASE WHEN EXISTS (SELECT 1 FROM payments.account_balances c WHERE c.statement_id = p.statement_id) THEN 1 ELSE 0 END AS has_child FROM payments.billing_statements p ORDER BY 1",
+   "reference": {
+    "columns": [
+     "statement_id",
+     "max_principal_balance",
+     "has_child"
+    ],
+    "rows": 100,
+    "result_sha256": "ffd56989e8de1e63ab48f2e0c4761ef79e7d974964bb9ca811e7219ac000f328"
+   }
+  },
+  {
+   "id": "R3L-S2",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "collections.recovery_workflows",
+   "turns": [
+    {
+     "say": "Give me every recovery workflow once, with its contact attempts and its treatment strategy."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT recovery_workflow_id, contact_attempts, treatment_strategy FROM collections.recovery_workflows ORDER BY 1",
+   "reference": {
+    "columns": [
+     "recovery_workflow_id",
+     "contact_attempts",
+     "treatment_strategy"
+    ],
+    "rows": 100,
+    "result_sha256": "5ca6bacf0624d23b4a989ccce92650ec2b0a678077996c596c5c1cb19a617749"
+   }
+  },
+  {
+   "id": "R3L-J2",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "risk.risk_assessments",
+   "child": "risk.exposure_at_default_estimates",
+   "turns": [
+    {
+     "say": "For each risk assessment give the total current drawn amount and the number of its exposure at default estimate records, counting a risk assessment with no exposure at default estimate record as zero."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT p.risk_assessment_id, COALESCE((SELECT SUM(c.current_drawn_amount) FROM risk.exposure_at_default_estimates c WHERE c.risk_assessment_id = p.risk_assessment_id), 0) AS total_current_drawn_amount, (SELECT COUNT(*) FROM risk.exposure_at_default_estimates c WHERE c.risk_assessment_id = p.risk_assessment_id) AS child_count FROM risk.risk_assessments p ORDER BY 1",
+   "reference": {
+    "columns": [
+     "risk_assessment_id",
+     "total_current_drawn_amount",
+     "child_count"
+    ],
+    "rows": 100,
+    "result_sha256": "ae658d3a712b4565298f73d0089475298e97e02d2fa2ad05a26cfec30c581044"
+   }
+  },
+  {
+   "id": "R3L-S3",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "core.residency_history",
+   "turns": [
+    {
+     "say": "List the residency history whose residence duration months is at least 19, with the residence duration months and the occupancy type."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT residency_id, residence_duration_months, occupancy_type FROM core.residency_history WHERE residence_duration_months >= 19 ORDER BY 1",
+   "reference": {
+    "columns": [
+     "residency_id",
+     "residence_duration_months",
+     "occupancy_type"
+    ],
+    "rows": 53,
+    "result_sha256": "165156f145072036c47194de242002370292d8c507038d40ea6f4eab396bb404"
+   }
+  },
+  {
+   "id": "R3L-J3",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "secured.auto_loans",
+   "child": "secured.auto_loan_payments",
+   "turns": [
+    {
+     "say": "For each auto loan give its original principal and the largest payment amount among its auto loan payment records, leaving the value empty when it has no auto loan payment record."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT p.auto_loan_id, p.original_principal, (SELECT MAX(c.payment_amount) FROM secured.auto_loan_payments c WHERE c.auto_loan_id = p.auto_loan_id) AS max_payment_amount FROM secured.auto_loans p ORDER BY 1",
+   "reference": {
+    "columns": [
+     "auto_loan_id",
+     "original_principal",
+     "max_payment_amount"
+    ],
+    "rows": 100,
+    "result_sha256": "087040932d04b678eb047495a5d3d95f1049cc2bcd89950949cff37cfa688230"
+   }
+  },
+  {
+   "id": "R3L-S4",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "credit.credit_limits",
+   "turns": [
+    {
+     "say": "I need one row per credit limit, for the rows whose approved limit is above 17676, with the approved limit and the previous limit."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT limit_record_id, approved_limit, previous_limit FROM credit.credit_limits WHERE approved_limit > 17676 ORDER BY 1",
+   "reference": {
+    "columns": [
+     "limit_record_id",
+     "approved_limit",
+     "previous_limit"
+    ],
+    "rows": 50,
+    "result_sha256": "ad28348d66a32af9e642fedfcd50d403aae7abc590c3fcd446d57ec92387dcbd"
+   }
+  },
+  {
+   "id": "R3L-J4",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "secured.auto_vehicles",
+   "child": "secured.auto_collateral_valuations",
+   "turns": [
+    {
+     "say": "I need one row per auto vehicle, with the largest wholesale value among its auto collateral valuation records (0 when it has none) and a flag that is 1 when it has at least one auto collateral valuation record and 0 otherwise."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT p.vehicle_id, COALESCE((SELECT MAX(c.wholesale_value) FROM secured.auto_collateral_valuations c WHERE c.vehicle_id = p.vehicle_id), 0) AS max_wholesale_value, CASE WHEN EXISTS (SELECT 1 FROM secured.auto_collateral_valuations c WHERE c.vehicle_id = p.vehicle_id) THEN 1 ELSE 0 END AS has_child FROM secured.auto_vehicles p ORDER BY 1",
+   "reference": {
+    "columns": [
+     "vehicle_id",
+     "max_wholesale_value",
+     "has_child"
+    ],
+    "rows": 100,
+    "result_sha256": "178d53b762af73603cdca96574d9e80532f351a9122f423fbe90cfe27e917d7d"
+   }
+  },
+  {
+   "id": "R3L-S5",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "income.benefit_income_records",
+   "turns": [
+    {
+     "say": "Give me every benefit income record once, with its benefit monthly amount and its benefit type."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT benefit_record_id, benefit_monthly_amount, benefit_type FROM income.benefit_income_records ORDER BY 1",
+   "reference": {
+    "columns": [
+     "benefit_record_id",
+     "benefit_monthly_amount",
+     "benefit_type"
+    ],
+    "rows": 100,
+    "result_sha256": "49301dc6d4a2032200a9904b027cbcb33bf3804e068dfa3f54fdf8aa8713a5c0"
+   }
+  },
+  {
+   "id": "R3L-J5",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "secured.mortgage_loans",
+   "child": "secured.mortgage_escrow_accounts",
+   "turns": [
+    {
+     "say": "For each mortgage loan give the total escrow balance and the number of its mortgage escrow account records, counting a mortgage loan with no mortgage escrow account record as zero."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT p.mortgage_loan_id, COALESCE((SELECT SUM(c.escrow_balance) FROM secured.mortgage_escrow_accounts c WHERE c.mortgage_loan_id = p.mortgage_loan_id), 0) AS total_escrow_balance, (SELECT COUNT(*) FROM secured.mortgage_escrow_accounts c WHERE c.mortgage_loan_id = p.mortgage_loan_id) AS child_count FROM secured.mortgage_loans p ORDER BY 1",
+   "reference": {
+    "columns": [
+     "mortgage_loan_id",
+     "total_escrow_balance",
+     "child_count"
+    ],
+    "rows": 100,
+    "result_sha256": "970d76af5c09880bbfa536e4b958a6dd9c7c579b63e2c96a990b0f127ed6f173"
+   }
+  },
+  {
+   "id": "R3L-S6",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "income.income_records",
+   "turns": [
+    {
+     "say": "List the income records whose gross annual income is at least 115589, with the gross annual income and the net monthly income."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT income_record_id, gross_annual_income, net_monthly_income FROM income.income_records WHERE gross_annual_income >= 115589 ORDER BY 1",
+   "reference": {
+    "columns": [
+     "income_record_id",
+     "gross_annual_income",
+     "net_monthly_income"
+    ],
+    "rows": 50,
+    "result_sha256": "8bab8eb9d34111080a6a839062f7be95740c2fcbc78888975a9ee1261c48851f"
+   }
+  },
+  {
+   "id": "R3L-J6",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "secured.properties",
+   "child": "secured.mortgage_loans",
+   "turns": [
+    {
+     "say": "For each property give its property token and the largest original principal among its mortgage loan records, leaving the value empty when it has no mortgage loan record."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT p.property_id, p.property_token, (SELECT MAX(c.original_principal) FROM secured.mortgage_loans c WHERE c.property_id = p.property_id) AS max_original_principal FROM secured.properties p ORDER BY 1",
+   "reference": {
+    "columns": [
+     "property_id",
+     "property_token",
+     "max_original_principal"
+    ],
+    "rows": 100,
+    "result_sha256": "c9fcf51d07bd2ea5e82678aac6af4f8331381bcbc7a990d377c3040fcd03c554"
+   }
+  },
+  {
+   "id": "R3L-S7",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "payments.payment_allocations",
+   "turns": [
+    {
+     "say": "I need one row per payment allocation, for the rows whose principal applied is above 644, with the principal applied and the interest applied."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT allocation_id, principal_applied, interest_applied FROM payments.payment_allocations WHERE principal_applied > 644 ORDER BY 1",
+   "reference": {
+    "columns": [
+     "allocation_id",
+     "principal_applied",
+     "interest_applied"
+    ],
+    "rows": 52,
+    "result_sha256": "9975952e860df2eb673d2efb728aac2f22c720355515ba188fe22ead98e6c9e0"
+   }
+  },
+  {
+   "id": "R3L-J7",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "utilities.telecom_accounts",
+   "child": "utilities.service_payment_features",
+   "turns": [
+    {
+     "say": "I need one row per telecom account, with the largest utility on time ratio among its service payment feature records (0 when it has none) and a flag that is 1 when it has at least one service payment feature record and 0 otherwise."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT p.telecom_account_id, COALESCE((SELECT MAX(c.utility_on_time_ratio) FROM utilities.service_payment_features c WHERE c.telecom_account_id = p.telecom_account_id), 0) AS max_utility_on_time_ratio, CASE WHEN EXISTS (SELECT 1 FROM utilities.service_payment_features c WHERE c.telecom_account_id = p.telecom_account_id) THEN 1 ELSE 0 END AS has_child FROM utilities.telecom_accounts p ORDER BY 1",
+   "reference": {
+    "columns": [
+     "telecom_account_id",
+     "max_utility_on_time_ratio",
+     "has_child"
+    ],
+    "rows": 100,
+    "result_sha256": "1363bd14c24832d7471cbf0e31fcbf0f3ff05e965f2c360cba9835eeaa342c79"
+   }
+  },
+  {
+   "id": "R3L-S8",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "payments.utilization_snapshots",
+   "turns": [
+    {
+     "say": "Give me every utilization snapshot once, with its observed balance and its observed limit."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT utilization_snapshot_id, observed_balance, observed_limit FROM payments.utilization_snapshots ORDER BY 1",
+   "reference": {
+    "columns": [
+     "utilization_snapshot_id",
+     "observed_balance",
+     "observed_limit"
+    ],
+    "rows": 100,
+    "result_sha256": "d5ec743bb7a4b6afb175638a8b4a758638dbbcf1c6680a8669375afc7cb928ad"
+   }
+  },
+  {
+   "id": "R3L-J8",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "utilities.telecom_billing_cycles",
+   "child": "utilities.telecom_payment_transactions",
+   "turns": [
+    {
+     "say": "For each telecom billing cycle give the total paid amount and the number of its telecom payment transaction records, counting a telecom billing cycle with no telecom payment transaction record as zero."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT p.telecom_bill_id, COALESCE((SELECT SUM(c.paid_amount) FROM utilities.telecom_payment_transactions c WHERE c.telecom_bill_id = p.telecom_bill_id), 0) AS total_paid_amount, (SELECT COUNT(*) FROM utilities.telecom_payment_transactions c WHERE c.telecom_bill_id = p.telecom_bill_id) AS child_count FROM utilities.telecom_billing_cycles p ORDER BY 1",
+   "reference": {
+    "columns": [
+     "telecom_bill_id",
+     "total_paid_amount",
+     "child_count"
+    ],
+    "rows": 100,
+    "result_sha256": "626279406e229b5c331747f7e092c232ef0faa9e27510e59c1665d740f95fa96"
+   }
+  },
+  {
+   "id": "R3L-S9",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "risk.score_factor_contributions",
+   "turns": [
+    {
+     "say": "List the score factor contributions whose contribution points is at least -3, with the contribution points and the factor name."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT factor_contribution_id, contribution_points, factor_name FROM risk.score_factor_contributions WHERE contribution_points >= -3 ORDER BY 1",
+   "reference": {
+    "columns": [
+     "factor_contribution_id",
+     "contribution_points",
+     "factor_name"
+    ],
+    "rows": 51,
+    "result_sha256": "09fcd072267d71b08b4f6826acd0aae369d4bfa248ae62c651ec92abc9ab2750"
+   }
+  },
+  {
+   "id": "R3L-J9",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "utilities.telecom_providers",
+   "child": "utilities.telecom_accounts",
+   "turns": [
+    {
+     "say": "For each telecom provider give its provider label and the largest monthly plan fee among its telecom account records, leaving the value empty when it has no telecom account record."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT p.telecom_provider_id, p.provider_label, (SELECT MAX(c.monthly_plan_fee) FROM utilities.telecom_accounts c WHERE c.telecom_provider_id = p.telecom_provider_id) AS max_monthly_plan_fee FROM utilities.telecom_providers p ORDER BY 1",
+   "reference": {
+    "columns": [
+     "telecom_provider_id",
+     "provider_label",
+     "max_monthly_plan_fee"
+    ],
+    "rows": 100,
+    "result_sha256": "f37a91f9c5fed8f5f847627bc22ce94d1689a2351c002df3f6bdb6c823281699"
+   }
+  },
+  {
+   "id": "R3L-S10",
+   "scenario": "R3L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "secured.mortgage_payment_schedules",
+   "turns": [
+    {
+     "say": "I need one row per mortgage payment schedule, for the rows whose scheduled principal is above 2382, with the scheduled principal and the scheduled interest."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT mortgage_schedule_id, scheduled_principal, scheduled_interest FROM secured.mortgage_payment_schedules WHERE scheduled_principal > 2382 ORDER BY 1",
+   "reference": {
+    "columns": [
+     "mortgage_schedule_id",
+     "scheduled_principal",
+     "scheduled_interest"
+    ],
+    "rows": 50,
+    "result_sha256": "5c3603e745f001c1a2d26f18545881f6ba5a2241aa4f4eebb4b78420a593dd5a"
+   }
+  },
+  {
+   "id": "R3L-J10",
+   "scenario": "R3L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "utilities.utility_accounts",
+   "child": "utilities.utility_billing_cycles",
+   "turns": [
+    {
+     "say": "I need one row per utility account, with the largest consumption units among its utility billing cycle records (0 when it has none) and a flag that is 1 when it has at least one utility billing cycle record and 0 otherwise."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT p.utility_account_id, COALESCE((SELECT MAX(c.consumption_units) FROM utilities.utility_billing_cycles c WHERE c.utility_account_id = p.utility_account_id), 0) AS max_consumption_units, CASE WHEN EXISTS (SELECT 1 FROM utilities.utility_billing_cycles c WHERE c.utility_account_id = p.utility_account_id) THEN 1 ELSE 0 END AS has_child FROM utilities.utility_accounts p ORDER BY 1",
+   "reference": {
+    "columns": [
+     "utility_account_id",
+     "max_consumption_units",
+     "has_child"
+    ],
+    "rows": 100,
+    "result_sha256": "bc8fb5dcc58923ce2d816931b6af89b921be47b85692becacbd4090b5c9105f7"
+   }
+  }
+ ]
+}

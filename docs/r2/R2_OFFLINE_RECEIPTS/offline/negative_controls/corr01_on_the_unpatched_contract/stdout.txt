@@ -1,0 +1,207 @@
+FFFF.FFFF..F.......FFFF.                                                 [100%]
+=================================== FAILURES ===================================
+_ test_a_key_that_is_also_a_feature_is_one_column_and_the_projection_stays_established _
+
+    def test_a_key_that_is_also_a_feature_is_one_column_and_the_projection_stays_established():
+        c = CT.from_spec(OVERLAP)
+>       assert c.keys == (KEY,) and c.features == ("credit_limit",) and c.overlap == (KEY,) and c.established
+E       AssertionError: assert (('tradeline_id',) == ('tradeline_id',)
+E         
+E         Use -v to get more diff and ('tradeline_i...credit_limit') == ('credit_limit',)
+E         
+E         At index 0 diff: 'tradeline_id' != 'credit_limit'
+E         Left contains one more item: 'credit_limit'
+E         Use -v to get more diff)
+
+tests/test_corr01_output_contract.py:34: AssertionError
+____ test_repeats_are_removed_case_insensitively_keeping_the_first_spelling ____
+
+    def test_repeats_are_removed_case_insensitively_keeping_the_first_spelling():
+        c = CT.from_spec({**OVERLAP, "grain_key": ["credit.credit_tradelines.Tradeline_ID", "credit.credit_tradelines.tradeline_id"],
+                          "features": [{**FEAT_KEY, "name": "TRADELINE_ID"}, {**FEAT_LIMIT, "name": "Credit_Limit"}, {**FEAT_LIMIT, "name": "credit_limit"}]})
+>       assert c.keys == ("Tradeline_ID",) and c.features == ("Credit_Limit",) and c.overlap == ("TRADELINE_ID",) and c.established
+E       AssertionError: assert (('Tradeline_I...tradeline_id') == ('Tradeline_ID',)
+E         
+E         Left contains one more item: 'tradeline_id'
+E         Use -v to get more diff)
+
+tests/test_corr01_output_contract.py:44: AssertionError
+______ test_a_specification_without_keys_or_without_features_is_unchanged ______
+
+    def test_a_specification_without_keys_or_without_features_is_unchanged():
+        assert CT.from_spec({**OVERLAP, "grain_key": []}).established is False
+        assert CT.from_spec({**OVERLAP, "features": []}).established is False
+        assert CT.from_spec({"grain_key": [], "features": []}) is None and CT.from_spec(None) is None
+        plain = CT.from_spec(SPEC_DELINQ)
+>       assert plain.overlap == () and plain.keys == (KEY,) and plain.features == ("credit_limit", "max_days_past_due")
+               ^^^^^^^^^^^^^
+E       AttributeError: 'OutputContract' object has no attribute 'overlap'
+
+tests/test_corr01_output_contract.py:52: AttributeError
+_ test_the_delivered_column_report_says_how_many_written_features_were_the_key _
+
+    def test_the_delivered_column_report_says_how_many_written_features_were_the_key():
+        st, detail = CT.result_property([KEY, "credit_limit"], OVERLAP)
+>       assert st == "no_defect" and "1 key and 1 feature column(s)" in detail and "1 written feature(s) (tradeline_id) name a grain key and appear once" in detail
+E       AssertionError: assert ('no_defect' == 'no_defect'
+E         
+E           no_defect and '1 key and 1 feature column(s)' in 'the result has the 1 key and 2 feature column(s) the specification agreed')
+
+tests/test_corr01_output_contract.py:57: AssertionError
+_ test_synthetic_specification_and_statement_pairs[key-as-feature-returned-twice] _
+
+name = 'key-as-feature-returned-twice'
+spec = {'title': 'Delinquency flag per credit account', 'objective': 'early delinquency risk on credit accounts', 'population': 'all credit accounts', 'grain': 'one row per credit account', ...}
+sql = 'SELECT t.tradeline_id, t.tradeline_id, t.credit_limit FROM credit.credit_tradelines t'
+expected = ['projection_extra']
+
+    @pytest.mark.parametrize("name,spec,sql,expected", PAIRS, ids=[p[0] for p in PAIRS])
+    def test_synthetic_specification_and_statement_pairs(name, spec, sql, expected):
+>       assert codes(sql, spec) == expected
+E       AssertionError: assert ['projection_order'] == ['projection_extra']
+E         
+E         At index 0 diff: 'projection_order' != 'projection_extra'
+E         Use -v to get more diff
+
+tests/test_corr01_output_contract.py:85: AssertionError
+_ test_synthetic_specification_and_statement_pairs[key-as-feature-twice-with-alias] _
+
+name = 'key-as-feature-twice-with-alias'
+spec = {'title': 'Delinquency flag per credit account', 'objective': 'early delinquency risk on credit accounts', 'population': 'all credit accounts', 'grain': 'one row per credit account', ...}
+sql = 'SELECT t.tradeline_id AS account, t.tradeline_id, t.credit_limit FROM credit.credit_tradelines t'
+expected = ['projection_extra']
+
+    @pytest.mark.parametrize("name,spec,sql,expected", PAIRS, ids=[p[0] for p in PAIRS])
+    def test_synthetic_specification_and_statement_pairs(name, spec, sql, expected):
+>       assert codes(sql, spec) == expected
+E       AssertionError: assert ['projection_order'] == ['projection_extra']
+E         
+E         At index 0 diff: 'projection_order' != 'projection_extra'
+E         Use -v to get more diff
+
+tests/test_corr01_output_contract.py:85: AssertionError
+_ test_synthetic_specification_and_statement_pairs[case-variant-feature-returned-once] _
+
+name = 'case-variant-feature-returned-once'
+spec = {'title': 'Delinquency flag per credit account', 'objective': 'early delinquency risk on credit accounts', 'population': 'all credit accounts', 'grain': 'one row per credit account', ...}
+sql = 'SELECT t.tradeline_id, t.credit_limit FROM credit.credit_tradelines t'
+expected = []
+
+    @pytest.mark.parametrize("name,spec,sql,expected", PAIRS, ids=[p[0] for p in PAIRS])
+    def test_synthetic_specification_and_statement_pairs(name, spec, sql, expected):
+>       assert codes(sql, spec) == expected
+E       AssertionError: assert ['projection_missing'] == []
+E         
+E         Left contains one more item: 'projection_missing'
+E         Use -v to get more diff
+
+tests/test_corr01_output_contract.py:85: AssertionError
+_ test_synthetic_specification_and_statement_pairs[case-variant-feature-returned-twice] _
+
+name = 'case-variant-feature-returned-twice'
+spec = {'title': 'Delinquency flag per credit account', 'objective': 'early delinquency risk on credit accounts', 'population': 'all credit accounts', 'grain': 'one row per credit account', ...}
+sql = 'SELECT t.tradeline_id, t.tradeline_id AS TRADELINE_ID, t.credit_limit FROM credit.credit_tradelines t'
+expected = ['projection_extra']
+
+    @pytest.mark.parametrize("name,spec,sql,expected", PAIRS, ids=[p[0] for p in PAIRS])
+    def test_synthetic_specification_and_statement_pairs(name, spec, sql, expected):
+>       assert codes(sql, spec) == expected
+E       AssertionError: assert [] == ['projection_extra']
+E         
+E         Right contains one more item: 'projection_extra'
+E         Use -v to get more diff
+
+tests/test_corr01_output_contract.py:85: AssertionError
+_ test_synthetic_specification_and_statement_pairs[omitted-target-select-k-k] __
+
+name = 'omitted-target-select-k-k'
+spec = {'title': 'Delinquency flag per credit account', 'objective': 'early delinquency risk on credit accounts', 'population': 'all credit accounts', 'grain': 'one row per credit account', ...}
+sql = 'SELECT t.tradeline_id, t.tradeline_id FROM credit.credit_tradelines t'
+expected = ['projection_extra']
+
+    @pytest.mark.parametrize("name,spec,sql,expected", PAIRS, ids=[p[0] for p in PAIRS])
+    def test_synthetic_specification_and_statement_pairs(name, spec, sql, expected):
+>       assert codes(sql, spec) == expected
+E       AssertionError: assert ['projection_order'] == ['projection_extra']
+E         
+E         At index 0 diff: 'projection_order' != 'projection_extra'
+E         Use -v to get more diff
+
+tests/test_corr01_output_contract.py:85: AssertionError
+_____ test_a_repeat_is_reported_with_the_exact_problem_for_the_one_repair ______
+
+    def test_a_repeat_is_reported_with_the_exact_problem_for_the_one_repair():
+        f = CT.projection_findings(f"SELECT t.tradeline_id, t.tradeline_id, t.credit_limit {FROM}", OVERLAP)[0]
+>       assert f.severity == "defect" and "tradeline_id" in f.detail and "more than once" in f.detail and "return exactly: tradeline_id, credit_limit" in f.detail
+E       AssertionError: assert ('advisory' == 'defect'
+E         
+E         - defect
+E         + advisory)
+
+tests/test_corr01_output_contract.py:95: AssertionError
+__________________ test_the_sql_step_is_told_each_column_once __________________
+
+db = OriginalDB(admin_dsn='user=postgres connect_timeout=3 dbname=original_credit host=<TMP>/tmp/pytest-of-<user>/pyte...s', True, 140, 140), ('schemas', True, 10, 10), ('rows', True, 10000, 10000), ('rows_per_table', True, {100}, {100})]))
+
+    @need_pg
+    def test_the_sql_step_is_told_each_column_once(db):
+        c, s = new(db)
+        start(c, s, OVERLAP)
+        s.push("sql", sql_answer(GOOD))
+        c.send("extract")
+        ctx = s.calls("sql")[0][1]["content"].replace(" ", "")
+>       assert '"columns_in_order":["tradeline_id","credit_limit"]' in ctx
+E       assert '"columns_in_order":["tradeline_id","credit_limit"]' in 'CONTEXT\nTABLEcredit.credit_limits[credit_accounts_tradelines]PK(limit_record_id)\nABOUT:Maintainsrevisionstoapproved...,"credit_limit"],"target_column":"none","other_columns":"notallowed"}}\n\nREQUEST:earlydelinquencyriskoncreditaccounts'
+
+tests/test_corr01_output_contract.py:131: AssertionError
+_ test_a_statement_that_returns_the_key_twice_is_repaired_once_and_the_export_has_unique_headers_and_rows _
+
+db = OriginalDB(admin_dsn='user=postgres connect_timeout=3 dbname=original_credit host=<TMP>/tmp/pytest-of-<user>/pyte...s', True, 140, 140), ('schemas', True, 10, 10), ('rows', True, 10000, 10000), ('rows_per_table', True, {100}, {100})]))
+
+    @need_pg
+    def test_a_statement_that_returns_the_key_twice_is_repaired_once_and_the_export_has_unique_headers_and_rows(db):
+        c, s = new(db)
+        start(c, s, OVERLAP)
+        s.push("sql", sql_answer(DOUBLE))
+        s.push("sql", sql_answer(GOOD))
+        r = c.send("extract")
+>       assert len(s.calls("sql")) == 2 and r.run_id and "projection_extra" in s.calls("sql")[1][1]["content"] and "more than once" in s.calls("sql")[1][1]["content"]
+E       assert (1 == 2)
+E        +  where 1 = len([[{'role': 'system', 'content': 'You write ONE PostgreSQL SELECT that builds the dataset described by the specificatio...imit"],"target_column":"none","other_columns":"not allowed"}}\n\nREQUEST: early delinquency risk on credit accounts'}]])
+E        +    where [[{'role': 'system', 'content': 'You write ONE PostgreSQL SELECT that builds the dataset described by the specificatio...imit"],"target_column":"none","other_columns":"not allowed"}}\n\nREQUEST: early delinquency risk on credit accounts'}]] = calls('sql')
+E        +      where calls = <tests.consultation_support.Script object at 0x739f8ee149e0>.calls
+
+tests/test_corr01_output_contract.py:141: AssertionError
+_ test_a_statement_that_still_returns_the_key_twice_after_the_repair_is_refused _
+
+db = OriginalDB(admin_dsn='user=postgres connect_timeout=3 dbname=original_credit host=<TMP>/tmp/pytest-of-<user>/pyte...s', True, 140, 140), ('schemas', True, 10, 10), ('rows', True, 10000, 10000), ('rows_per_table', True, {100}, {100})]))
+
+    @need_pg
+    def test_a_statement_that_still_returns_the_key_twice_after_the_repair_is_refused(db):
+        c, s = new(db)
+        start(c, s, OVERLAP)
+        s.push("sql", sql_answer(DOUBLE))
+        s.push("sql", sql_answer(DOUBLE))
+        r = c.send("extract")
+>       assert r.stop_reason == "checks_failed" and not c.pending and not r.run_id
+E       AssertionError: assert ('done' == 'checks_failed'
+E         
+E         - checks_failed
+E         + done)
+
+tests/test_corr01_output_contract.py:162: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_corr01_output_contract.py::test_a_key_that_is_also_a_feature_is_one_column_and_the_projection_stays_established
+FAILED tests/test_corr01_output_contract.py::test_repeats_are_removed_case_insensitively_keeping_the_first_spelling
+FAILED tests/test_corr01_output_contract.py::test_a_specification_without_keys_or_without_features_is_unchanged
+FAILED tests/test_corr01_output_contract.py::test_the_delivered_column_report_says_how_many_written_features_were_the_key
+FAILED tests/test_corr01_output_contract.py::test_synthetic_specification_and_statement_pairs[key-as-feature-returned-twice]
+FAILED tests/test_corr01_output_contract.py::test_synthetic_specification_and_statement_pairs[key-as-feature-twice-with-alias]
+FAILED tests/test_corr01_output_contract.py::test_synthetic_specification_and_statement_pairs[case-variant-feature-returned-once]
+FAILED tests/test_corr01_output_contract.py::test_synthetic_specification_and_statement_pairs[case-variant-feature-returned-twice]
+FAILED tests/test_corr01_output_contract.py::test_synthetic_specification_and_statement_pairs[omitted-target-select-k-k]
+FAILED tests/test_corr01_output_contract.py::test_a_repeat_is_reported_with_the_exact_problem_for_the_one_repair
+FAILED tests/test_corr01_output_contract.py::test_the_sql_step_is_told_each_column_once
+FAILED tests/test_corr01_output_contract.py::test_a_statement_that_returns_the_key_twice_is_repaired_once_and_the_export_has_unique_headers_and_rows
+FAILED tests/test_corr01_output_contract.py::test_a_statement_that_still_returns_the_key_twice_after_the_repair_is_refused
+13 failed, 11 passed in 3.59s

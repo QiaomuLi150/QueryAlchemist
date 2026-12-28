@@ -1,0 +1,43 @@
+{
+ "id": "Q06-hit-2",
+ "scenario": "Q06",
+ "kind": "reuse_hit",
+ "eligible": false,
+ "turns": [
+  {
+   "say_sha256": "30a83ad1df83da89",
+   "say_chars": 79,
+   "action": "lookup",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 1,
+   "wire_attempts": 1,
+   "seconds": 10.3,
+   "reply_sha256": "ced313907fbce6fa",
+   "reply_chars": 568
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1
+ },
+ "reuse_hit_events": 1,
+ "sql_model_calls": 0,
+ "tiers": {
+  "strict": true,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "outcome": "hit_ok",
+ "wire_attempts": 1,
+ "seconds": 10.6,
+ "tokens": {
+  "prompt": 3474,
+  "completion": 129
+ }
+}

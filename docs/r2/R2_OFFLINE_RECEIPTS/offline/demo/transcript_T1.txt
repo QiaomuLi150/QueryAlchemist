@@ -1,0 +1,272 @@
+Skip to main content
+What the model was given
+
+Last request, tokens
+
+608
+
+path guidance, 2 of 100 tables named
+
+Model requests: 6
+
+Specification
+{...}
+Institutional experience (read-only)
+
+192 entries (A/pattern: 86, A/template: 66, B/recipe: 28, C/playbook: 12). Nothing you do here adds to it: it is built and verified offline.
+
+Use experience references (recipes, playbooks, patterns)
+
+Reuse independently verified templates
+
+Each turn has a 240 s processing deadline; waiting for your approval is not counted.
+
+Start over
+
+Deploy
+AI Data Consultant
+
+Original synthetic consumer-credit database: verified (100 tables, 950 columns, 10,000 rows, 140 foreign keys) | model: scripted demo model (not a language model) (T1)
+
+face
+
+Recommend approaches for delinquency risk
+
+smart_toy
+
+Two directions the retrieved tables can support.
+
+1. Account-level delinquency risk: past-due history and limits per credit account Candidate features: credit limit, worst days past due Tables: collections.delinquency_events Data check: feasible with the tables found
+
+2. Utilisation behaviour: how much of the limit is used over time Candidate features: utilization ratio Tables: collections.delinquency_events, utilities.utility_delinquency_events (+ connecting: credit.credit_tradelines, core.consumers, utilities.utility_accounts) Data check: feasible with the tables found
+
+face
+
+Write a specification for a delinquency dataset
+
+smart_toy
+
+Specification v2: Delinquency flag per credit account Population: all credit accounts One row per: one row per credit account (key: credit.credit_tradelines.tradeline_id) Target: the account has a delinquency event ← collections.delinquency_events.delinquency_id Features:
+
+credit_limit: the account's credit limit ← credit.credit_tradelines.credit_limit
+max_days_past_due: the most days past due on any delinquency event of the account ← collections.delinquency_events.days_past_due
+
+Data feasibility (computed from the catalogue, not by the model): feasible with conditions
+
+the joins walk to many rows per parent: aggregate before joining, or the grain will be multiplied Join paths from declared foreign keys:
+credit.credit_tradelines → collections.delinquency_events
+
+Say extract to build the dataset, or tell me what to change.
+
+face
+
+extract
+
+smart_toy
+
+Here is the statement I propose for specification v2:
+
+SELECT t.tradeline_id, t.credit_limit, COALESCE(d.max_days_past_due, 0) AS max_days_past_due, (d.tradeline_id IS NOT NULL) AS has_delinquency FROM credit.credit_tradelines t LEFT JOIN (SELECT tradeline_id, MAX(days_past_due) AS max_days_past_due FROM collections.delinquency_events GROUP BY tradeline_id) d ON d.tradeline_id = t.tradeline_id
+
+Assumptions: left join so every account is kept; delinquency events are aggregated per account first so the account grain is not multiplied It passed the static schema and relationship checks and the gateway's dry run. It has not run. Approving runs exactly this statement, read-only, once.
+
+smart_toy
+
+The statement ran: 100 row(s), 4 column(s).
+
+Columns: tradeline_id, credit_limit, max_days_past_due, has_delinquency First rows: 1300001 | 9605.82 | 120 | True 1300002 | 5923.51 | 90 | True 1300003 | 23290.68 | 0 | False 1300004 | 22761.63 | 0 | False 1300005 | 29684.55 | 0 | False
+
+What has and has not been established:
+
+execution: established — the approved statement ran read-only and returned 100 row(s)
+authorization: established — admitted by the gateway for principal analyst under approval f57216c9cffd
+schema_validity: no_defect — every table and column named exists in the catalogue available to you
+relationship_validity: no_defect — every join uses a declared foreign key
+arithmetic: no_defect — no integer division or unguarded denominator found
+temporal_handling: no_defect — no dates are stated or used; this does not show the window is the intended one
+grain: no_defect — the declared key is unique in the result
+population: no_defect — 100 row(s)
+features: no_defect — all 2 declared feature column(s) are present and use their declared source columns; this does not show they compute what was meant
+projection: no_defect — the result has the 1 key and 2 feature column(s) the specification agreed and one further column for the target
+semantic_fidelity: unestablished — whether the statement computes what you meant (population, definitions, windows) is not established by any check here; review the SQL and the sample rows
+
+You can export the dataset with its SQL, specification and provenance.
+
+face
+
+guide me
+
+smart_toy
+
+Modelling guidance (written by the model from the dataset profile; not verified):
+
+Target: Define delinquency on a window that ends before the features are observed; this dataset has no observation dates, so it cannot show that yet.
+Missing values: Accounts with no delinquency event have max_days_past_due 0 by construction, not by observation.
+
+Limits it names:
+
+no outcome window
+one snapshot of the catalogue
+
+What the checks established is listed with the dataset.
+
+Delivered 100 row(s)
+
+name
+
+	
+
+status
+
+	
+
+detail
+
+
+
+
+execution
+
+	
+
+established
+
+	
+
+the approved statement ran read-only and returned 100 row(s)
+
+
+
+
+authorization
+
+	
+
+established
+
+	
+
+admitted by the gateway for principal analyst under approval f57216c9cffd
+
+
+
+
+schema_validity
+
+	
+
+no_defect
+
+	
+
+every table and column named exists in the catalogue available to you
+
+
+
+
+relationship_validity
+
+	
+
+no_defect
+
+	
+
+every join uses a declared foreign key
+
+
+
+
+arithmetic
+
+	
+
+no_defect
+
+	
+
+no integer division or unguarded denominator found
+
+
+
+
+temporal_handling
+
+	
+
+no_defect
+
+	
+
+no dates are stated or used; this does not show the window is the intended one
+
+
+
+
+grain
+
+	
+
+no_defect
+
+	
+
+the declared key is unique in the result
+
+
+
+
+population
+
+	
+
+no_defect
+
+	
+
+100 row(s)
+
+
+
+
+features
+
+	
+
+no_defect
+
+	
+
+all 2 declared feature column(s) are present and use their declared source columns; this does not show they compute what was meant
+
+
+
+
+projection
+
+	
+
+no_defect
+
+	
+
+the result has the 1 key and 2 feature column(s) the specification agreed and one further column for the target
+
+
+
+
+semantic_fidelity
+
+	
+
+unestablished
+
+	
+
+whether the statement computes what you meant (population, definitions, windows) is not established by any check here; review the SQL and the sample rows
+
+Export dataset, SQL, specification, verification and provenance (zip)
+
+Confirming records that this definition is what you meant. It does not verify that the SQL computes it correctly and it adds nothing to institutional experience: only an offline independent verification does.
+
+This is the definition I meant (records my intent only)

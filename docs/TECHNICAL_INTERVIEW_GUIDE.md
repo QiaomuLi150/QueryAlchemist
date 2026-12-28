@@ -201,7 +201,7 @@ All rows are about 7249200 unless marked.
 | References on, 12 new cases | leaks 5/6 to 0/2; relevant recipe 5/6; downstream SQL 0/2 against 0/2; +17% prompt tokens | No benefit shown: opt-in confirmed |
 | Strict relationship diagnostic | 1/6 in every variant; 30% fewer prompt tokens without the text | The block is redundant for accuracy; graph unaffected |
 | Reliability | bare timeout handled; 0.351 s deadline abort; no leak | Confirmed |
-| New finding | `CORR-01`: a key column also listed as a feature is requested twice | Minor; documented limitation, deliberately not fixed (owner decision) |
+| New finding | `CORR-01`: a key column also listed as a feature is requested twice | Minor; documented limitation of v2.0.0, deliberately not fixed there (owner decision); corrected in 2.0.1 |
 
 ### 12.1 Requirements, architecture and evidence in one trace
 
@@ -242,14 +242,14 @@ All rows are about 7249200 unless marked.
 | Static checker | 0/59 valid statements blocked, 10/10 probes, 74/75 semantic mutants pass; 14 live advisories on 64 statements, none adjudicated [I-SUP-E13b, I-SUP-E13c] | Structural, not semantic; advisory precision unknown |
 | Extraction, typed against direct validated SQL, 40 requests (all attempts counted) | strict 2/40 against 6/40 (0:4, p = 0.125); relaxed computational 32/40 each (2:2, p = 1.0: equal observed counts, not distinguishable); counting CORR-01 as a failure 27/40 against 32/40 (not tested); wrong values 3 against 8, duplicated key columns 5 against 0, not delivered 5 against 0; 2.26 times the prompt tokens, 2.7 times the wall time [I-SUP-E11a] | The typed layer's value on single-shot extraction is not shown |
 | Governance by matched replay | 0 of 40 statements triggered a blocking defect; 0 withheld [I-SUP-E11b] | The checks changed nothing on a strong model |
-| `CORR-01` | duplicated key columns on 5 of 35 typed deliveries, 0 of 40 direct [I-SUP-E11c] | Documented limitation, frequency now measured |
+| `CORR-01` | duplicated key columns on 5 of 35 typed deliveries, 0 of 40 direct [I-SUP-E11c] | Documented limitation of v2.0.0, frequency measured; corrected in 2.0.1 |
 | Reuse, live | 4/4 hits correct, 0/6 false; calls -50%, prompt tokens -42.1%, wall time -32.6% per hit [I-SUP-E14b] | Strong but narrow; the natural recurrence rate is still unknown |
 | Typed against a tool-equipped conversation, 30 cases | no forced dataset SQL in either arm; governed profiling on 19 of 20 requests that call for none, against 2 (24 against 2 over all 30 consultation cases; C1 has one governed SQL statement per turn, one-table profiling and no repair loop); answerable partial requests 5 against 4 (1:2, p = 1.0); about 2.5 times the wall time for the typed layer [I-SUP-E15a, I-SUP-E15b] | The typed layer's advantage over that baseline is not shown; reply quality was not graded |
 | Versioned against history-only state, 4 live revisions | stale artifacts presented as current 2 against 0; 3 against 0 in the replay; nothing stale executed in either [I-SUP-E15c] | The best remaining justification for the typed state |
 
 **What it cannot say.** Nothing about weaker models; nothing about the relationship-critical and recurring categories under a direct-against-typed comparison (the 450-request ceiling); nothing about whether profiling was the *appropriate* action or the replies were good (the harness kept no message text); nothing about how often analysts repeat a question; and a natural hit rate was not estimated. The evaluators' cases were built and scored by an automated, model-based process with no human peer review.
 
-**What I would change, in order, if I were allowed another build.** (1) Persist conversation text so exploratory replies can be graded. (2) Route fully specified single-shot extraction to the validated direct path and keep the typed flow for partial, exploratory and revised requests. (3) Fix `CORR-01` (one line) and qualify the build. (4) Adjudicate the live fan-out advisories and tighten the rule for parent-to-child joins that share a grandparent. (5) Add a per-candidate relevance test to graph expansion, which now has a measured 0.89 irrelevant share. None of these is made here; each needs its own qualification and, for (3), the owner's decision.
+**What I would change, in order, if I were allowed another build.** (1) Persist conversation text so exploratory replies can be graded. (2) Route fully specified single-shot extraction to the validated direct path and keep the typed flow for partial, exploratory and revised requests. (3) Fix `CORR-01` (one line) and qualify the build (done since, in 2.0.1). (4) Adjudicate the live fan-out advisories and tighten the rule for parent-to-child joins that share a grandparent. (5) Add a per-candidate relevance test to graph expansion, which now has a measured 0.89 irrelevant share. The others are not made; each needs its own qualification.
 
 ## 13. Failure cases and corrections
 
@@ -264,7 +264,7 @@ All rows are about 7249200 unless marked.
 | Bare `TimeoutError` escaped the turn | Not in the controller's exception list | Translated to a provider timeout in the gateway |
 | 62/283 mutants undetected | Fixtures lack NULL-heavy or boundary rows | Measured, disclosed; not closed |
 | Retrieval-insufficiency stops; hesitation despite sufficient context | Vocabulary gaps; model action choice | Known limits |
-| The contract asks for a key column twice (`CORR-01`) | `from_spec` de-duplicates keys and features separately; the model lists the grain key among the features | Minor, confirmed live (twice), reproduced offline; **not fixed, by the owner's decision**: the one-line fix would change the confirmed runtime and needs its own qualification; the published build is exactly the confirmed one |
+| The contract asks for a key column twice (`CORR-01`) | `from_spec` de-duplicates keys and features separately; the model lists the grain key among the features | Minor, confirmed live (twice), reproduced offline; **not fixed, by the owner's decision**: the one-line fix would change the confirmed runtime and needs its own qualification; the published v2.0.0 build is exactly the confirmed one. Corrected in 2.0.1 |
 | A wrong grain chosen at the specification step | One multi-turn confirmation case kept its own contract but returned 45 rows instead of 3 | The contract checks specification-to-SQL, not request-to-specification |
 | A specification that adds a requirement the analyst did not state | The model's own specification restricted a population to 'Current' accounts; the SQL kept it (live smoke, one of three) | Known limit: the output contract protects specification-to-SQL, not request-to-specification; the analyst sees both before approving, and `semantic_fidelity` stays unestablished |
 | Slow live inference | Shared server, about 8 tokens per second per stream | Deadlines, concise replies; no capacity claim |

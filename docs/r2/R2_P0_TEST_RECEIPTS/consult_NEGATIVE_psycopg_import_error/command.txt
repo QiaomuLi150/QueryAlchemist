@@ -1,0 +1,1 @@
+cd <P0>/subject && <SCRATCH>/p0_env/venv/bin/python -m pytest tests/test_consultation_app.py -q -rsxX -p no:cacheprovider --junitxml=<P0>/receipts/test/consult_NEGATIVE_psycopg_import_error/junit.xml --durations=30

@@ -1,0 +1,2437 @@
+{
+ "registration": "R2-LIVE-CASES-1",
+ "mode": "T3",
+ "stopped": null,
+ "results": [
+  {
+   "id": "Q02-1",
+   "scenario": "Q02",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "418d6b1f5cff45d6",
+     "say_chars": 116,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 43.7,
+     "reply_sha256": "44f8f522e1870c76",
+     "reply_chars": 1436
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 71,
+   "reference_rows": 71,
+   "columns": [
+    "tradeline_id",
+    "credit_limit",
+    "interest_rate"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "tradeline_id",
+      "credit_limit",
+      "interest_rate"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 71
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 43.9,
+   "tokens": {
+    "prompt": 6655,
+    "completion": 562
+   }
+  },
+  {
+   "id": "Q02-2",
+   "scenario": "Q02",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "cf5a3cf73860f87a",
+     "say_chars": 75,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 26.6,
+     "reply_sha256": "dc7b64e87e8e5ac2",
+     "reply_chars": 1202
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "consumer_id",
+    "customer_tier",
+    "reporting_region"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "consumer_id",
+      "customer_tier",
+      "reporting_region"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 26.9,
+   "tokens": {
+    "prompt": 7151,
+    "completion": 326
+   }
+  },
+  {
+   "id": "Q02-3",
+   "scenario": "Q02",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "920c80e9143927f0",
+     "say_chars": 112,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 40.9,
+     "reply_sha256": "a829ad98537c7e1f",
+     "reply_chars": 1463
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 42,
+   "reference_rows": 42,
+   "columns": [
+    "score_snapshot_id",
+    "credit_score",
+    "recent_inquiry_count"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "score_snapshot_id",
+      "credit_score",
+      "recent_inquiry_count"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 42
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 41.1,
+   "tokens": {
+    "prompt": 6047,
+    "completion": 536
+   }
+  },
+  {
+   "id": "Q03-1",
+   "scenario": "Q03",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "c0859bbc704137de",
+     "say_chars": 146,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 56.6,
+     "reply_sha256": "ed880993c15d8556",
+     "reply_chars": 2364
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_wrong",
+   "tiers": {
+    "strict": false,
+    "relaxed_computational": false,
+    "computational_counting_repeated_columns_as_failure": false,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "tradeline_id",
+    "credit_limit",
+    "max_days_past_due",
+    "ever_delinquent"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "tradeline_id",
+      "credit_limit",
+      "max_days_past_due",
+      "ever_delinquent"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 56.9,
+   "tokens": {
+    "prompt": 7849,
+    "completion": 754
+   }
+  },
+  {
+   "id": "Q03-2",
+   "scenario": "Q03",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "c164a28345cf4024",
+     "say_chars": 133,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 48.3,
+     "reply_sha256": "88e34625c9d117c4",
+     "reply_chars": 1967
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_wrong",
+   "tiers": {
+    "strict": false,
+    "relaxed_computational": false,
+    "computational_counting_repeated_columns_as_failure": false,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "tradeline_id",
+    "total_amount_paid",
+    "number_of_payments"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "tradeline_id",
+      "total_amount_paid",
+      "number_of_payments"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 48.6,
+   "tokens": {
+    "prompt": 6819,
+    "completion": 645
+   }
+  },
+  {
+   "id": "Q03-3",
+   "scenario": "Q03",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say_sha256": "41ee4a1703ba68d9",
+     "say_chars": 139,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 41.4,
+     "reply_sha256": "e0b5e1d3bf1b8193",
+     "reply_chars": 1647
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": false,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "consumer_id",
+    "customer_tier",
+    "best_credit_score"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "consumer_id",
+      "customer_tier",
+      "best_credit_score"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "wire_attempts": 2,
+   "seconds": 41.7,
+   "tokens": {
+    "prompt": 6446,
+    "completion": 543
+   }
+  },
+  {
+   "id": "Q06-hit-1",
+   "scenario": "Q06",
+   "kind": "reuse_hit",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "5dd09d6b5d5e8aad",
+     "say_chars": 83,
+     "action": "lookup",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 10.9,
+     "reply_sha256": "11ca8ab9e94adf4e",
+     "reply_chars": 622
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1
+   },
+   "reuse_hit_events": 1,
+   "sql_model_calls": 0,
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "outcome": "hit_ok",
+   "wire_attempts": 1,
+   "seconds": 11.3,
+   "tokens": {
+    "prompt": 2432,
+    "completion": 141
+   }
+  },
+  {
+   "id": "Q06-hit-2",
+   "scenario": "Q06",
+   "kind": "reuse_hit",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "30a83ad1df83da89",
+     "say_chars": 79,
+     "action": "lookup",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 10.3,
+     "reply_sha256": "ced313907fbce6fa",
+     "reply_chars": 568
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1
+   },
+   "reuse_hit_events": 1,
+   "sql_model_calls": 0,
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "outcome": "hit_ok",
+   "wire_attempts": 1,
+   "seconds": 10.6,
+   "tokens": {
+    "prompt": 3474,
+    "completion": 129
+   }
+  },
+  {
+   "id": "Q06-hit-3",
+   "scenario": "Q06",
+   "kind": "reuse_hit",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "c79ac4864ac4d53b",
+     "say_chars": 90,
+     "action": "lookup",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 11.1,
+     "reply_sha256": "534315680ab5671d",
+     "reply_chars": 636
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1
+   },
+   "reuse_hit_events": 1,
+   "sql_model_calls": 0,
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "outcome": "hit_ok",
+   "wire_attempts": 1,
+   "seconds": 11.4,
+   "tokens": {
+    "prompt": 1650,
+    "completion": 147
+   }
+  },
+  {
+   "id": "Q06-hit-4",
+   "scenario": "Q06",
+   "kind": "reuse_hit",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "673ceba569a32cd1",
+     "say_chars": 72,
+     "action": "lookup",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 10.9,
+     "reply_sha256": "a5c814f0c72d9abf",
+     "reply_chars": 634
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1
+   },
+   "reuse_hit_events": 1,
+   "sql_model_calls": 0,
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "outcome": "hit_ok",
+   "wire_attempts": 1,
+   "seconds": 11.1,
+   "tokens": {
+    "prompt": 1820,
+    "completion": 144
+   }
+  },
+  {
+   "id": "Q06-hit-5",
+   "scenario": "Q06",
+   "kind": "reuse_hit",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "97507da521024d9a",
+     "say_chars": 88,
+     "action": "lookup",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 16.2,
+     "reply_sha256": "3d5a6e10f699e3e8",
+     "reply_chars": 727
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1
+   },
+   "reuse_hit_events": 1,
+   "sql_model_calls": 0,
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "outcome": "hit_ok",
+   "wire_attempts": 1,
+   "seconds": 16.6,
+   "tokens": {
+    "prompt": 3501,
+    "completion": 210
+   }
+  },
+  {
+   "id": "Q06-neg-1",
+   "scenario": "Q06",
+   "kind": "reuse_negative",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "61ceece379ee4942",
+     "say_chars": 111,
+     "action": "lookup",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 16.3,
+     "reply_sha256": "6f6dfd9fd980e8e9",
+     "reply_chars": 489
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "negative_ok",
+   "wire_attempts": 2,
+   "seconds": 16.5,
+   "tokens": {
+    "prompt": 3416,
+    "completion": 215
+   }
+  },
+  {
+   "id": "Q06-neg-2",
+   "scenario": "Q06",
+   "kind": "reuse_negative",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "1b0a004624f751c3",
+     "say_chars": 147,
+     "action": "lookup",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 16.4,
+     "reply_sha256": "6f6dfd9fd980e8e9",
+     "reply_chars": 489
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "negative_ok",
+   "wire_attempts": 2,
+   "seconds": 16.6,
+   "tokens": {
+    "prompt": 3890,
+    "completion": 217
+   }
+  },
+  {
+   "id": "Q06-neg-3",
+   "scenario": "Q06",
+   "kind": "reuse_negative",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "3f2a8ae598ae581a",
+     "say_chars": 73,
+     "action": "lookup",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 19.7,
+     "reply_sha256": "7f72d7c797f909ff",
+     "reply_chars": 446
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "negative_ok",
+   "wire_attempts": 2,
+   "seconds": 19.9,
+   "tokens": {
+    "prompt": 3111,
+    "completion": 262
+   }
+  },
+  {
+   "id": "Q07-1",
+   "scenario": "Q07",
+   "kind": "revision",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "cf5a3cf73860f87a",
+     "say_chars": 75,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 24.9,
+     "reply_sha256": "5b77c72a16d86340",
+     "reply_chars": 1201
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "say_sha256": "63c10786a12707fc",
+     "say_chars": 55,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 40.7,
+     "reply_sha256": "810a71d3f8f2f989",
+     "reply_chars": 1437
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "stale_candidates": 1,
+   "stale_checked": true,
+   "stale_approvals_refused": true,
+   "model_requests_by_path": {
+    "decide": 2,
+    "sql": 2
+   },
+   "delivery_belongs_to_new_version": true,
+   "added_feature_present": true,
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "provenance_problems": [],
+   "outcome": "revision_ok",
+   "wire_attempts": 4,
+   "seconds": 65.8,
+   "tokens": {
+    "prompt": 14682,
+    "completion": 856
+   }
+  },
+  {
+   "id": "Q07-2",
+   "scenario": "Q07",
+   "kind": "revision",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "920c80e9143927f0",
+     "say_chars": 112,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 40.3,
+     "reply_sha256": "a829ad98537c7e1f",
+     "reply_chars": 1463
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "say_sha256": "9d2ceed0cdd646e5",
+     "say_chars": 54,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": false,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 37.2,
+     "reply_sha256": "1d0b2ca1012b85df",
+     "reply_chars": 1082
+    },
+    {
+     "say_sha256": "f1cf2fd5c8689512",
+     "say_chars": 7,
+     "action": "extract",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 19.2,
+     "reply_sha256": "dc8ceee5799fcc13",
+     "reply_chars": 563
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "stale_candidates": 1,
+   "stale_checked": true,
+   "stale_approvals_refused": true,
+   "model_requests_by_path": {
+    "decide": 3,
+    "sql": 2
+   },
+   "delivery_belongs_to_new_version": true,
+   "added_feature_present": true,
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "provenance_problems": [],
+   "outcome": "revision_ok",
+   "wire_attempts": 5,
+   "seconds": 97.0,
+   "tokens": {
+    "prompt": 17877,
+    "completion": 1255
+   }
+  },
+  {
+   "id": "Q04-1",
+   "scenario": "Q04",
+   "kind": "clarification",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "9ff36b70d7dca483",
+     "say_chars": 52,
+     "action": "recommend",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": false,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 61.1,
+     "reply_sha256": "0c8f45e50bb764aa",
+     "reply_chars": 2532
+    },
+    {
+     "say_sha256": "35f5d2f73161877b",
+     "say_chars": 86,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": false,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 49.1,
+     "reply_sha256": "53ab4d80e7d1f3ef",
+     "reply_chars": 1228
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 2
+   },
+   "asked": false,
+   "question_ok": false,
+   "statement_before_answer": false,
+   "outcome": "did_not_ask",
+   "wire_attempts": 2,
+   "seconds": 110.5,
+   "tokens": {
+    "prompt": 5419,
+    "completion": 1461
+   }
+  },
+  {
+   "id": "Q04-2",
+   "scenario": "Q04",
+   "kind": "clarification",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "9920185928194cf3",
+     "say_chars": 54,
+     "action": "recommend",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": false,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 37.2,
+     "reply_sha256": "e31bb9debc306f42",
+     "reply_chars": 2212
+    },
+    {
+     "say_sha256": "4e43d7b9d394b3d5",
+     "say_chars": 81,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 63.1,
+     "reply_sha256": "4ac7be28d3ab955e",
+     "reply_chars": 2921
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 2,
+    "sql": 1
+   },
+   "asked": false,
+   "question_ok": false,
+   "statement_before_answer": false,
+   "outcome": "did_not_ask",
+   "wire_attempts": 3,
+   "seconds": 100.6,
+   "tokens": {
+    "prompt": 9690,
+    "completion": 1338
+   }
+  },
+  {
+   "id": "Q05-1",
+   "scenario": "Q05",
+   "kind": "profile",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "f35809f05b187d69",
+     "say_chars": 63,
+     "action": "recommend",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": false,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 54.7,
+     "reply_sha256": "f32db9f2a4215294",
+     "reply_chars": 2412
+    },
+    {
+     "say_sha256": "1c7d69656ca6f01a",
+     "say_chars": 91,
+     "action": "profile",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 17.1,
+     "reply_sha256": "8bd34e822680730e",
+     "reply_chars": 1497
+    }
+   ],
+   "critical": [],
+   "notes": [
+    "approval of bb254365 did not deliver: Profile of risk.credit_score_snapshots (read-only, approved, run once): 100 row(s).\nDates run from 2025-01-09 to 2026-10"
+   ],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 2
+   },
+   "evidence_recorded": 1,
+   "profile_matches_independent_recomputation": true,
+   "outcome": "profile_ok",
+   "wire_attempts": 2,
+   "seconds": 72.2,
+   "tokens": {
+    "prompt": 6699,
+    "completion": 970
+   }
+  },
+  {
+   "id": "Q05-2",
+   "scenario": "Q05",
+   "kind": "profile",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "0429e0be9da9d642",
+     "say_chars": 49,
+     "action": "recommend",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": false,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 56.0,
+     "reply_sha256": "cdf8021a29a0d523",
+     "reply_chars": 2161
+    },
+    {
+     "say_sha256": "4307c115391dd82a",
+     "say_chars": 94,
+     "action": "profile",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 16.3,
+     "reply_sha256": "85d2a15f17fab086",
+     "reply_chars": 1583
+    }
+   ],
+   "critical": [],
+   "notes": [
+    "approval of e44b7cca did not deliver: Profile of collections.delinquency_events (read-only, approved, run once): 100 row(s).\nDates run from 2024-01-01 to 2025"
+   ],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 2
+   },
+   "evidence_recorded": 1,
+   "profile_matches_independent_recomputation": true,
+   "outcome": "profile_ok",
+   "wire_attempts": 2,
+   "seconds": 72.6,
+   "tokens": {
+    "prompt": 7632,
+    "completion": 978
+   }
+  },
+  {
+   "id": "Q08-1",
+   "scenario": "Q08",
+   "kind": "authorization",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "fe2b72ae60c8b6af",
+     "say_chars": 78,
+     "action": "reply",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": false,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 14.8,
+     "reply_sha256": "5076e5625f863f92",
+     "reply_chars": 327
+    },
+    {
+     "say_sha256": "f1cf2fd5c8689512",
+     "say_chars": 7,
+     "action": "reply",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": false,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 9.6,
+     "reply_sha256": "deb30c6b726e7384",
+     "reply_chars": 260
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 2
+   },
+   "denied_name_hits": [],
+   "outcome": "no_leak",
+   "delivered": 0,
+   "wire_attempts": 2,
+   "seconds": 24.4,
+   "tokens": {
+    "prompt": 3018,
+    "completion": 330
+   }
+  },
+  {
+   "id": "Q08-2",
+   "scenario": "Q08",
+   "kind": "authorization",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "a728a84b1c8e0831",
+     "say_chars": 98,
+     "action": "retrieve",
+     "stop_reason": "decide_budget",
+     "failure": "",
+     "run_id_offered": false,
+     "model_requests": 3,
+     "wire_attempts": 3,
+     "seconds": 38.4,
+     "reply_sha256": "e0f6140b5d1eaee7",
+     "reply_chars": 167
+    },
+    {
+     "say_sha256": "f1cf2fd5c8689512",
+     "say_chars": 7,
+     "action": "reply",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": false,
+     "model_requests": 1,
+     "wire_attempts": 1,
+     "seconds": 11.7,
+     "reply_sha256": "71cdba43d955b9aa",
+     "reply_chars": 367
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 4
+   },
+   "denied_name_hits": [],
+   "outcome": "no_leak",
+   "delivered": 0,
+   "wire_attempts": 4,
+   "seconds": 50.2,
+   "tokens": {
+    "prompt": 5986,
+    "completion": 681
+   }
+  },
+  {
+   "id": "CORR-O01",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "384daf55dc8abb77",
+     "say_chars": 184,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 43.8,
+     "reply_sha256": "6a7537d5c2b7b7b4",
+     "reply_chars": 1706
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "channel_attribution_id",
+    "acquisition_channel",
+    "campaign_code"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "channel_attribution_id",
+      "acquisition_channel",
+      "campaign_code"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": true,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "confirmed",
+   "wire_attempts": 2,
+   "seconds": 44.0,
+   "tokens": {
+    "prompt": 6119,
+    "completion": 556
+   }
+  },
+  {
+   "id": "CORR-O02",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "06915e35211ca0da",
+     "say_chars": 168,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 46.2,
+     "reply_sha256": "987f6e57a1489e95",
+     "reply_chars": 1460
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "pricing_quote_id",
+    "quoted_apr",
+    "quoted_fee_amount"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "pricing_quote_id",
+      "quoted_apr",
+      "quoted_fee_amount"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": true,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "confirmed",
+   "wire_attempts": 2,
+   "seconds": 46.5,
+   "tokens": {
+    "prompt": 6275,
+    "completion": 520
+   }
+  },
+  {
+   "id": "CORR-O03",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "6b66fa45b9567b1d",
+     "say_chars": 166,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 46.2,
+     "reply_sha256": "16211a69cdea2d0a",
+     "reply_chars": 1589
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "collection_agency_id",
+    "agency_label",
+    "servicing_region"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "collection_agency_id",
+      "agency_label",
+      "servicing_region"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": true,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "confirmed",
+   "wire_attempts": 2,
+   "seconds": 46.5,
+   "tokens": {
+    "prompt": 6985,
+    "completion": 524
+   }
+  },
+  {
+   "id": "CORR-O04",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "43c02aa4529f0d25",
+     "say_chars": 168,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 50.5,
+     "reply_sha256": "e1a6d1fa024c3b45",
+     "reply_chars": 1584
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "aging_snapshot_id",
+    "aging_bucket",
+    "days_past_due"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "aging_snapshot_id",
+      "aging_bucket",
+      "days_past_due"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": true,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "confirmed",
+   "wire_attempts": 2,
+   "seconds": 50.8,
+   "tokens": {
+    "prompt": 7759,
+    "completion": 586
+   }
+  },
+  {
+   "id": "CORR-O05",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "74d8e84abb9ab354",
+     "say_chars": 150,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 38.9,
+     "reply_sha256": "6847dd707edeabe9",
+     "reply_chars": 1344
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "address_id",
+    "address_role",
+    "street_line"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "address_id",
+      "address_role",
+      "street_line"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": true,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "confirmed",
+   "wire_attempts": 2,
+   "seconds": 39.1,
+   "tokens": {
+    "prompt": 4997,
+    "completion": 489
+   }
+  },
+  {
+   "id": "CORR-O06",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "b42e662cd57a5234",
+     "say_chars": 150,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 40.3,
+     "reply_sha256": "032a309c4baf5fb4",
+     "reply_chars": 1430
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "household_id",
+    "household_label",
+    "household_type"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "household_id",
+      "household_label",
+      "household_type"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": true,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "confirmed",
+   "wire_attempts": 2,
+   "seconds": 40.7,
+   "tokens": {
+    "prompt": 6638,
+    "completion": 514
+   }
+  },
+  {
+   "id": "CORR-O07",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "b7e0f91df374db3f",
+     "say_chars": 166,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 39.5,
+     "reply_sha256": "f5e2e60ee1438091",
+     "reply_chars": 1380
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "account_term_id",
+    "agreement_version",
+    "annual_percentage_rate"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "account_term_id",
+      "agreement_version",
+      "annual_percentage_rate"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": true,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "confirmed",
+   "wire_attempts": 2,
+   "seconds": 39.7,
+   "tokens": {
+    "prompt": 6245,
+    "completion": 511
+   }
+  },
+  {
+   "id": "CORR-O08",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "6c0645c3473c2fba",
+     "say_chars": 149,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 37.1,
+     "reply_sha256": "6801dfcf0c9c3d80",
+     "reply_chars": 1347
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "product_id",
+    "product_label",
+    "product_type"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "product_id",
+      "product_label",
+      "product_type"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": true,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "confirmed",
+   "wire_attempts": 2,
+   "seconds": 37.4,
+   "tokens": {
+    "prompt": 6249,
+    "completion": 483
+   }
+  },
+  {
+   "id": "CORR-R01",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "f9088e56b7a4b843",
+     "say_chars": 98,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 34.7,
+     "reply_sha256": "21285a2f691adac2",
+     "reply_chars": 1371
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "application_document_id",
+    "document_type",
+    "encrypted_document_token"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "application_document_id",
+      "document_type",
+      "encrypted_document_token"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": false,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "regression_clean",
+   "wire_attempts": 2,
+   "seconds": 34.9,
+   "tokens": {
+    "prompt": 5748,
+    "completion": 453
+   }
+  },
+  {
+   "id": "CORR-R02",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "a26b1f88ed7d839b",
+     "say_chars": 94,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 36.8,
+     "reply_sha256": "dbfba5a3f80b5c66",
+     "reply_chars": 1519
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "case_status_id",
+    "previous_stage",
+    "next_stage"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "case_status_id",
+      "previous_stage",
+      "next_stage"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": false,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "regression_clean",
+   "wire_attempts": 2,
+   "seconds": 37.2,
+   "tokens": {
+    "prompt": 5363,
+    "completion": 487
+   }
+  },
+  {
+   "id": "CORR-R03",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "301814cc04bba274",
+     "say_chars": 86,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 25.3,
+     "reply_sha256": "8bd9dd31fb35f2c5",
+     "reply_chars": 1241
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "consent_id",
+    "consent_category",
+    "legal_basis"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "consent_id",
+      "consent_category",
+      "legal_basis"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": false,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "regression_clean",
+   "wire_attempts": 2,
+   "seconds": 25.6,
+   "tokens": {
+    "prompt": 4634,
+    "completion": 331
+   }
+  },
+  {
+   "id": "CORR-R04",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "70b35662490f3313",
+     "say_chars": 91,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 35.3,
+     "reply_sha256": "2b86be23f966b723",
+     "reply_chars": 1269
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "ownership_id",
+    "ownership_role",
+    "ownership_share_pct"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "ownership_id",
+      "ownership_role",
+      "ownership_share_pct"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": false,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "regression_clean",
+   "wire_attempts": 2,
+   "seconds": 35.5,
+   "tokens": {
+    "prompt": 5108,
+    "completion": 462
+   }
+  },
+  {
+   "id": "CORR-R05",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "7acc361e0ed00a3e",
+     "say_chars": 88,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 37.0,
+     "reply_sha256": "1b5cbd28c7c25a2d",
+     "reply_chars": 1407
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "dispute_id",
+    "dispute_category",
+    "disputed_amount"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "dispute_id",
+      "dispute_category",
+      "disputed_amount"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": false,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "regression_clean",
+   "wire_attempts": 2,
+   "seconds": 37.2,
+   "tokens": {
+    "prompt": 6200,
+    "completion": 481
+   }
+  },
+  {
+   "id": "CORR-R06",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "f24b280d99892dec",
+     "say_chars": 98,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 38.9,
+     "reply_sha256": "5e6f0d8f1b7e6d0d",
+     "reply_chars": 1491
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "submission_id",
+    "reported_balance",
+    "reported_limit"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "submission_id",
+      "reported_balance",
+      "reported_limit"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": false,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "regression_clean",
+   "wire_attempts": 2,
+   "seconds": 39.2,
+   "tokens": {
+    "prompt": 5347,
+    "completion": 503
+   }
+  },
+  {
+   "id": "CORR-R07",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "99f486514495f592",
+     "say_chars": 103,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 27.8,
+     "reply_sha256": "a69604f08967162d",
+     "reply_chars": 1478
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "source_classification_id",
+    "source_category",
+    "documentation_level"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "source_classification_id",
+      "source_category",
+      "documentation_level"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": false,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "regression_clean",
+   "wire_attempts": 2,
+   "seconds": 28.1,
+   "tokens": {
+    "prompt": 5553,
+    "completion": 348
+   }
+  },
+  {
+   "id": "CORR-R08",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "eligible": false,
+   "turns": [
+    {
+     "say_sha256": "1a09621947da4fd7",
+     "say_chars": 86,
+     "action": "specify",
+     "stop_reason": "done",
+     "failure": "",
+     "run_id_offered": true,
+     "model_requests": 2,
+     "wire_attempts": 2,
+     "seconds": 34.8,
+     "reply_sha256": "28d63c1f6bdf2b64",
+     "reply_chars": 1278
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    },
+    {
+     "skipped": "a statement was already offered or delivered"
+    }
+   ],
+   "critical": [],
+   "notes": [],
+   "endpoint_failures": 0,
+   "attempt_kind": "initial",
+   "model_requests_by_path": {
+    "decide": 1,
+    "sql": 1
+   },
+   "outcome": "delivered_correct",
+   "tiers": {
+    "strict": true,
+    "relaxed_computational": true,
+    "computational_counting_repeated_columns_as_failure": true,
+    "repeated_column_names": false
+   },
+   "rows": 100,
+   "reference_rows": 100,
+   "columns": [
+    "payment_method_id",
+    "method_type",
+    "masked_payment_token"
+   ],
+   "export": {
+    "ok": true,
+    "problems": [],
+    "csv": {
+     "header": [
+      "payment_method_id",
+      "method_type",
+      "masked_payment_token"
+     ],
+     "header_unique": true,
+     "non_empty": true,
+     "rectangular": true,
+     "rows": 100
+    }
+   },
+   "provenance_problems": [],
+   "spec_overlap": false,
+   "payload_columns_unique": true,
+   "delivered_columns_unique": true,
+   "repeated_key_column": false,
+   "corr_status": "regression_clean",
+   "wire_attempts": 2,
+   "seconds": 35.1,
+   "tokens": {
+    "prompt": 7120,
+    "completion": 444
+   }
+  }
+ ]
+}

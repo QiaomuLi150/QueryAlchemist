@@ -1,0 +1,73 @@
+{
+ "id": "R2L-J2",
+ "scenario": "R2L-relationship",
+ "kind": "extraction",
+ "eligible": true,
+ "turns": [
+  {
+   "say_sha256": "95f4f2faeedb6def",
+   "say_chars": 164,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 36.8,
+   "reply_sha256": "e1f690140f6c0226",
+   "reply_chars": 1693
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "delivered_correct",
+ "tiers": {
+  "strict": false,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "rows": 100,
+ "reference_rows": 100,
+ "columns": [
+  "lender_id",
+  "total_proposed_limit",
+  "offer_count"
+ ],
+ "export": {
+  "ok": false,
+  "problems": [
+   "dataset.csv differs from the independent execution of query.sql"
+  ],
+  "csv": {
+   "header": [
+    "lender_id",
+    "total_proposed_limit",
+    "offer_count"
+   ],
+   "header_unique": true,
+   "non_empty": true,
+   "rectangular": true,
+   "rows": 100
+  }
+ },
+ "provenance_problems": [],
+ "wire_attempts": 2,
+ "seconds": 37.1,
+ "tokens": {
+  "prompt": 3092,
+  "completion": 492
+ }
+}

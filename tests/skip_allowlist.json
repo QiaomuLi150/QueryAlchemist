@@ -1,0 +1,95 @@
+{
+ "purpose": "The exact public-clone skips. A skip not listed here, or listed with another reason, fails the run; a skip for missing mandatory infrastructure always fails. Every listed skip is a check that could not run because a restricted asset is absent: it is reported NOT_VERIFIED, never passed.",
+ "source": "CI run 52162354870 and the P0 baseline run at 5fd97bb (11 skips, 1 xfail)",
+ "skips": [
+  {
+   "nodeid": "tests/test_diag_live.py::test_packet_is_deterministic_and_bounded",
+   "reason": "eval/e2e30/bundle.json is intentionally absent from the clean-source distribution (restricted fixture); see release/EXCLUSIONS.md",
+   "verification_status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_diag_live.py::test_run_against_stub_endpoint",
+   "reason": "eval/e2e30/bundle.json is intentionally absent from the clean-source distribution (restricted fixture); see release/EXCLUSIONS.md",
+   "verification_status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_knowledge_pack.py::test_the_construction_never_read_the_reserved_splits",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "verification_status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_knowledge_verification.py::test_a_correct_reference_statement_is_accepted_with_evidence",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "verification_status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_knowledge_verification.py::test_a_question_no_oracle_parses_is_not_verified",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "verification_status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_knowledge_verification.py::test_a_statement_equal_on_the_original_data_but_not_on_a_perturbed_copy_is_rejected",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "verification_status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_knowledge_verification.py::test_a_statement_that_counts_the_wrong_thing_is_rejected_on_every_condition",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "verification_status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_knowledge_verification.py::test_a_wrong_operator_is_rejected_at_a_stored_value_even_if_the_original_threshold_hides_it",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "verification_status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_retrieval_stage1.py::test_evaluation_assets_are_verified_by_hash_when_present",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "verification_status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_retrieval_stage1.py::test_question_bank_diagnostic_smoke",
+   "reason": "QA_ORIGINAL_ASSETS_DIR not set",
+   "verification_status": "NOT_VERIFIED"
+  },
+  {
+   "nodeid": "tests/test_v121_corrections.py::test_real_20_table_catalog_has_no_calendar_time_and_the_capability_gate_fires",
+   "reason": "acceptance catalog generator not available",
+   "verification_status": "NOT_VERIFIED"
+  }
+ ],
+ "xfails": [
+  {
+   "nodeid": "tests/test_retrieval_stage1.py::test_known_miss_payment_amounts_by_lender_bm25f",
+   "reason": "known limitation recorded in the Stage 1 report: with the recovered BM25F the phrase 'payment amounts' ranks credit_tradelines and credit_applications above payment_transactions (the shared word 'payment' has a low weight across the payments schema); the plain BM25 of the adaptive context finds it, but is no better on the development material"
+  }
+ ],
+ "minimum_passed_by_file": {
+  "tests/test_consultation_app.py": 2,
+  "tests/test_consultation_a.py": 13,
+  "tests/test_consultation_b.py": 14,
+  "tests/test_consultation_c.py": 13,
+  "tests/test_consultation_audit.py": 3,
+  "tests/test_knowledge_controller.py": 19,
+  "tests/test_knowledge_pack.py": 15,
+  "tests/test_knowledge_reuse.py": 14,
+  "tests/test_knowledge_sql_lineage.py": 15,
+  "tests/test_knowledge_template_eligibility.py": 2,
+  "tests/test_release_correction_context.py": 5,
+  "tests/test_release_correction_projection.py": 13,
+  "tests/test_release_correction_references.py": 8,
+  "tests/test_release_correction_retrieval.py": 6,
+  "tests/test_release_correction_timeout.py": 3,
+  "tests/test_retrieval_stage1.py": 36
+ },
+ "infrastructure_reason_patterns": [
+  "no PostgreSQL binaries",
+  "PostgreSQL",
+  "pgserver",
+  "psycopg",
+  "streamlit",
+  "No module named",
+  "not installed",
+  "cannot import"
+ ]
+}

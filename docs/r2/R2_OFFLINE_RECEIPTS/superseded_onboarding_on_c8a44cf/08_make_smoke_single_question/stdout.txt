@@ -1,0 +1,4 @@
+.venv/bin/python scripts/run_demo.py --smoke
+using the fake LLM at http://127.0.0.1:39343/v1 (canned answers, no model)
+smoke: app health ok
+smoke: arm D6: question -> approval -> read-only execution -> published ok

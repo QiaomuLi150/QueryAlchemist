@@ -1,0 +1,76 @@
+{
+ "id": "CORR-O03",
+ "scenario": "CORR-01",
+ "kind": "corr_overlap",
+ "eligible": false,
+ "turns": [
+  {
+   "say_sha256": "6b66fa45b9567b1d",
+   "say_chars": 166,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 46.2,
+   "reply_sha256": "16211a69cdea2d0a",
+   "reply_chars": 1589
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "delivered_correct",
+ "tiers": {
+  "strict": true,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "rows": 100,
+ "reference_rows": 100,
+ "columns": [
+  "collection_agency_id",
+  "agency_label",
+  "servicing_region"
+ ],
+ "export": {
+  "ok": true,
+  "problems": [],
+  "csv": {
+   "header": [
+    "collection_agency_id",
+    "agency_label",
+    "servicing_region"
+   ],
+   "header_unique": true,
+   "non_empty": true,
+   "rectangular": true,
+   "rows": 100
+  }
+ },
+ "provenance_problems": [],
+ "spec_overlap": true,
+ "payload_columns_unique": true,
+ "delivered_columns_unique": true,
+ "repeated_key_column": false,
+ "corr_status": "confirmed",
+ "wire_attempts": 2,
+ "seconds": 46.5,
+ "tokens": {
+  "prompt": 6985,
+  "completion": 524
+ }
+}

@@ -1,0 +1,1 @@
+<QUAL>/cand/.venv/bin/python -m pytest tests -q -rs -p no:cacheprovider --junitxml=<QUAL>/receipts/offline/full/junit.xml --durations=30

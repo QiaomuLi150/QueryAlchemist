@@ -1,0 +1,24 @@
+{
+ "flows": {
+  "reuse_hit": {
+   "ok": true,
+   "seconds": 15.0
+  },
+  "profile": {
+   "ok": true,
+   "seconds": 18.3
+  },
+  "extraction_and_export": {
+   "ok": true,
+   "seconds": 29.3
+  },
+  "revision": {
+   "ok": true,
+   "seconds": 110.7
+  }
+ },
+ "manifest_problems": [],
+ "screenshots": 6,
+ "export_verified": true,
+ "wire_attempts": 7
+}

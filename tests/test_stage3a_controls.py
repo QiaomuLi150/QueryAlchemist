@@ -11,6 +11,7 @@ import psycopg
 import pytest
 
 from evaluation.live import harness as H
+from nl2sql.consultation import contract as CT
 from nl2sql.consultation.controller import Consultation
 from nl2sql.experience.service import ExperienceService
 from nl2sql.original_db import loader as L
@@ -117,7 +118,7 @@ def test_a_wrong_statement_cannot_become_reusable_experience_by_confirmation(db,
     c3 = Consultation(engine_for(db.reader_dsn, s3), s3, experience=exp)
     c3.send("Build the dataset")
     r3 = c3.send("extract")
-    assert not any(e["kind"] == "hit" for e in exp.events) and r3.run_id and c3.pending[r3.run_id]["sql"].strip() == GOOD.strip()
+    assert not any(e["kind"] == "hit" for e in exp.events) and r3.run_id and c3.pending[r3.run_id]["sql"] == CT.in_key_order(GOOD.strip(), SPEC)
     RESULTS["cache_wrong"] = {**out, "reused_after_confirmation": False, "message_to_analyst": r3.text[:900]}
 
 

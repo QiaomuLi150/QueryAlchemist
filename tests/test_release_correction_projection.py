@@ -135,7 +135,7 @@ def test_an_off_contract_statement_is_repaired_once_with_the_exact_problem_and_n
     assert len(s.calls("sql")) == 2 and r.run_id and r.run_id in c.pending
     repair = s.calls("sql")[1][1]["content"]
     assert "projection_extra" in repair and "account_status" in repair and "interest_rate" in repair and "tradeline_id, credit_limit, max_days_past_due" in repair
-    assert c.pending[r.run_id]["sql"].strip() == SQL_GOOD.strip()
+    assert c.pending[r.run_id]["sql"] == CT.in_key_order(SQL_GOOD, SPEC_DELINQ)
     c.approve(r.run_id)
     d = c.delivered[r.run_id]
     assert list(d["columns"]) == ["tradeline_id", "credit_limit", "max_days_past_due", "has_delinquency"]          # exactly what the statement returned: no column added or removed afterwards

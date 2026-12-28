@@ -1,0 +1,195 @@
+{
+ "schema_version": "r2-protocol-findings-disposition-1",
+ "audit": "R2-V0 (independent protocol review of 95ca91f)",
+ "reconciled_against": "6568b9a17df3d65d5725252a2504be307646b395",
+ "amendment": "R2-PA-1",
+ "counts": {
+  "P1": 3,
+  "P2": 6,
+  "P3": 3
+ },
+ "unresolved_p0_or_p1": 0,
+ "owner_instructions": [
+  {
+   "item": "1",
+   "instruction": "80% floor, 5/6, coarse gate label",
+   "where": "G-P5-2"
+  },
+  {
+   "item": "2",
+   "instruction": "at least 8 actual overlap cases, non-delivery cannot mask",
+   "where": "G-P5-3; RULE-8"
+  },
+  {
+   "item": "3",
+   "instruction": "unavailable restricted-asset verification is NOT_VERIFIED",
+   "where": "RULE-1; status_vocabulary; G-P4-4; G-P1-2"
+  },
+  {
+   "item": "4",
+   "instruction": "synthetic multi-query verification",
+   "where": "G-P4-4"
+  },
+  {
+   "item": "5",
+   "instruction": "served page rendered, database-verified, no exception",
+   "where": "G-P1-1; RULE-6"
+  },
+  {
+   "item": "6",
+   "instruction": "exact nodeid and reason allowlist; infrastructure skips fail",
+   "where": "G-P1-2; RULE-2"
+  },
+  {
+   "item": "7",
+   "instruction": "remaining reviewer P2 amendments",
+   "where": "R2P-F04 to F09"
+  },
+  {
+   "item": "8",
+   "instruction": "execution_mode T0..T3",
+   "where": "RULE-3"
+  },
+  {
+   "item": "9",
+   "instruction": "pre-registration of cases, oracles, scoring, retries",
+   "where": "RULE-4; G-P3-8"
+  },
+  {
+   "item": "10",
+   "instruction": "wire attempts against the 150 ceiling including infrastructure re-run",
+   "where": "RULE-5; G-P5-1"
+  }
+ ],
+ "findings": [
+  {
+   "id": "R2P-F01",
+   "severity": "P1",
+   "topic": "G-P5-2 floor 50% vs 80%; n=6",
+   "status_at_6568b9a": "partly resolved (80% adopted, but no integer threshold, no denominator rule, no coarse-gate label)",
+   "disposition": "resolved by amendment: at least 5 of 6 over the 6 eligible Q02+Q03 cases, ceil(0.8N) in general; Q07 and CORR-01 probes excluded from the denominator; labelled a coarse development-demonstration qualification gate, not generalization evidence",
+   "amended_in": "G-P5-2; D-R2-8; protocol section 3 items 4 and 8",
+   "verified_in_phase": "P5 (live, not authorized)",
+   "offline_verification": "live only: the 5-of-6 floor and the coarse-gate label are in G-P5-2 and the live handoff; nothing to verify offline (G-P5-2 not_started)"
+  },
+  {
+   "id": "R2P-F02",
+   "severity": "P1",
+   "topic": "G-P5-3 vacuous pass; G-P4-4 'not run' escape; SELECT k, k with omitted target; case-insensitive dedup",
+   "status_at_6568b9a": "open",
+   "disposition": "resolved by amendment: spec_overlap_count >= 8 on the produced specification, non-delivery cannot mask (RULE-8), fewer than 8 is inconclusive; G-P4-4 records NOT_VERIFIED when restricted assets are absent and adds a 12-pair synthetic multi-query verification; G-P4-1 names the omitted-target and case-variant regressions",
+   "amended_in": "G-P5-3; G-P4-1; G-P4-4; RULE-1; RULE-8",
+   "verified_in_phase": "P4 offline; P5 live",
+   "offline_verification": "G-P4-1 passed (the regression tests fail on the unpatched contract and pass on the patched one); G-P4-4 not_verified (C-J01 and C-J02 need restricted assets: NOT_VERIFIED; the synthetic multi-query verification passed); G-P5-3 not_started (live, at least 8 actual overlap cases)"
+  },
+  {
+   "id": "R2P-F03",
+   "severity": "P1",
+   "topic": "G-P1-1 rendered check; G-P1-2 exact allowlist; G-P2-5 empty string and secret leak; G-P2-4 model_id and execution_mode; Q01 pip check",
+   "status_at_6568b9a": "partly resolved (page session and id-and-reason matching adopted; five provenance fields adopted)",
+   "disposition": "resolved by amendment: rendered database-verified text with no exception element (RULE-6); exact (nodeid, reason) allowlist with zero other skips and no infrastructure skip (RULE-2); empty-string fallback and negative secret-leak tests; model_id and execution_mode in T0..T3; new G-P1-6 for pip check and runtime-only requirements",
+   "amended_in": "G-P1-1; G-P1-2; G-P1-6; G-P2-4; G-P2-5; Q01",
+   "verified_in_phase": "P1, P2 offline",
+   "offline_verification": "G-P1-1 not_verified and G-P1-2 not_verified (executed locally; the CI jobs need a push); G-P1-6 passed; G-P2-4 passed; G-P2-5 passed"
+  },
+  {
+   "id": "R2P-F04",
+   "severity": "P2",
+   "topic": "Q08 split and post-failure recovery turn",
+   "status_at_6568b9a": "open",
+   "disposition": "resolved by amendment: (a) live type, (b) and (c) API-level role tests, (d) T2 fault injection only; mandatory recovery turn; budget composition stated",
+   "amended_in": "Q08; G-P3-5; budgets.case_composition",
+   "verified_in_phase": "P3 offline",
+   "offline_verification": "G-P3-5 passed: the failure injections are scripted-endpoint only, each followed by a recovery turn"
+  },
+  {
+   "id": "R2P-F05",
+   "severity": "P2",
+   "topic": "hard-gate list of the protocol",
+   "status_at_6568b9a": "partly resolved (G-P2-1..5 added; G-P6 and conditional P4 missing)",
+   "disposition": "resolved by amendment: G-P1-1..6, G-P2-1..8, G-P3 list, G-P6-1..4, and G-P4-1..5 with G-P5-3 conditional on P4 (dropped together)",
+   "amended_in": "protocol section 9; minimal_scope.conditional_on_p4",
+   "verified_in_phase": "Stage C report",
+   "offline_verification": "the planning validator checks the protocol against the matrix; section 9 of the protocol lists the amended hard gates"
+  },
+  {
+   "id": "R2P-F06",
+   "severity": "P2",
+   "topic": "Q09 CSV header uniqueness, non-empty rows, hash rule; Q06 negatives",
+   "status_at_6568b9a": "open",
+   "disposition": "resolved by amendment: Q09 asserts unique raw CSV headers (bytes), non-empty rows and a stated canonical row hash; Q06 requires reuse_hit plus zero sql calls on hits and zero reuse_hit on negatives without requiring a statement",
+   "amended_in": "Q06; Q09",
+   "verified_in_phase": "P3 offline; P5 live",
+   "offline_verification": "G-P3-1 passed: the export verifier checks unique raw CSV headers, non-empty rows and the canonical hash; the reuse tests check reuse_hit, zero sql calls and no reuse_hit on negatives"
+  },
+  {
+   "id": "R2P-F07",
+   "severity": "P2",
+   "topic": "execution_mode enum",
+   "status_at_6568b9a": "open",
+   "disposition": "resolved by amendment: exactly T0, T1, T2, T3 with an optional mode_label (RULE-3); G-P3-1 corrected",
+   "amended_in": "RULE-3; G-P3-1; protocol section 2",
+   "verified_in_phase": "P2, P3 offline",
+   "offline_verification": "G-P3-2 passed and G-P2-4 passed: execution_mode is exactly T1, T2 or T3 in provenance, the page and the manifest; the checker rejects anything else"
+  },
+  {
+   "id": "R2P-F08",
+   "severity": "P2",
+   "topic": "Q10 scope; wire-attempt ceiling",
+   "status_at_6568b9a": "open",
+   "disposition": "resolved by amendment: Q10 is one representative case per flow, five turns; Q01 and Q09 make no model call; the 150 ceiling counts wire attempts with attempt_kind (RULE-5)",
+   "amended_in": "Q10; budgets.rules; RULE-5; G-P5-1",
+   "verified_in_phase": "P5 (live, not authorized); ledger tooling P3 offline",
+   "offline_verification": "scripted tier only: the endpoint ledger counts every wire attempt including a client retry (tested); the metering proxy for the live tier is on r2/p5-readiness-tooling, unreviewed, not part of the candidate; the Q10 composition is in the live handoff"
+  },
+  {
+   "id": "R2P-F09",
+   "severity": "P2",
+   "topic": "Q04 and Q05 structured oracles",
+   "status_at_6568b9a": "open",
+   "disposition": "resolved by amendment: structured workspace assertions for Q04; kind == profile, qa_reader, count match and semantic_fidelity unestablished for Q05",
+   "amended_in": "Q04; Q05",
+   "verified_in_phase": "P3 offline",
+   "offline_verification": "G-P3-7 passed: Q04 and Q05 use structured workspace and report assertions; the static gate does not refuse a star projection, so that part of the review's expectation is recorded as behaviour, not asserted"
+  },
+  {
+   "id": "R2P-F10",
+   "severity": "P3",
+   "topic": "claim prefix for developer-authored rows",
+   "status_at_6568b9a": "open",
+   "disposition": "resolved by amendment: R2-Q-* class dev-qual (RULE-7)",
+   "amended_in": "RULE-7; G-P6-2",
+   "verified_in_phase": "P6",
+   "offline_verification": "applies when claim rows are added (G-P6-2, not executed); the prefix R2-Q-* is reserved in RULE-7"
+  },
+  {
+   "id": "R2P-F11",
+   "severity": "P3",
+   "topic": "wording '0 feature column(s)'",
+   "status_at_6568b9a": "open",
+   "disposition": "carried into G-P4-1 and implemented in P4 (report states the deduplicated overlap count)",
+   "amended_in": "G-P4-1",
+   "verified_in_phase": "P4 offline",
+   "offline_verification": "G-P4-1 passed: the delivered-column report states how many written features were the key"
+  },
+  {
+   "id": "R2P-F12",
+   "severity": "P3",
+   "topic": "OG-24 confirmed statically",
+   "status_at_6568b9a": "resolved at 6568b9a (observed on a P0 export, 29 keys, none naming the build); the amendment adds the static confirmation",
+   "disposition": "no further protocol change",
+   "amended_in": "OG-24 update",
+   "verified_in_phase": "P2 offline",
+   "offline_verification": "resolved at 6568b9a; no further action"
+  }
+ ],
+ "already_resolved_before_the_amendment": [
+  "R2P-F12 (observed in P0)",
+  "the 80% value of R2P-F01",
+  "page-session and id-and-reason parts of R2P-F03",
+  "five provenance fields of R2P-F03 including execution mode and model identity",
+  "G-P2-1..5 in the section 9 list of R2P-F05"
+ ],
+ "defect_found_in_6568b9a": "one receipt (full/net/3484155.jsonl) was left out of that commit by an ignore rule for *.jsonl; the validator fails in a clean checkout of 6568b9a; the file is added with force in the amendment commit",
+ "collection_reconciliation": "R2_COLLECTION_RECEIPTS/consultation_collection_reconciliation.json: pytest collects 190 tests in the 17 consultation-path files; static top-level counts are 187 (the independent review counted 155, the R1 report 187); the difference between 187 and 190 is parametrisation in test_retrieval_stage1; executed counts, not static counts, are authoritative"
+}

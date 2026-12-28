@@ -1,0 +1,9 @@
+01_venv: exit 0, 0:07.82
+02_pip_install: exit 0, 2:06.63
+03_pip_freeze: exit 0, 0:01.10
+04_make_check_install: exit 0, 0:07.23
+05_make_test_fast: exit 0, 1:44.77
+06_make_smoke_consultation: exit 0, 0:08.46
+07_make_lint: exit 0, 0:00.63
+08_make_smoke_single_question: exit 0, 0:05.04
+STAGE1 DONE

@@ -1,0 +1,15 @@
+{
+ "processes_logged": 1,
+ "events": 14,
+ "unix_socket_connects": 0,
+ "inet_connects": 7,
+ "inet_connects_to_non_loopback_hosts": [],
+ "inet_connects_to_known_model_or_embedding_ports(8006,8011,8001,8002)": [],
+ "loopback_ports_contacted": 3,
+ "name_lookups": {
+  "127.0.0.1": 7
+ },
+ "interpreters": {
+  "__main__.py": 14
+ }
+}

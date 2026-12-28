@@ -1,0 +1,99 @@
+{
+ "schema": "r2-final-acceptance-matrix-run3-1",
+ "phase": "P5 final reading under amendments R2-PA-2 and R2-PA-3",
+ "execution_mode": "T3",
+ "class": "dev-qual (development-exposed operational qualification; not an independent evaluation)",
+ "candidate_code_commit": "1e49111eaf4181dc58780effdc02964f4adab664",
+ "verdict": "OPERATIONALLY QUALIFIED UNDER AMENDMENT R2-PA-3 for the maintenance changes; extraction accuracy measured and reported at 16 of 20 (80%; 95% interval 58.4% to 91.9%); the original G-P5-2 gate failed twice (4 of 6, 4 of 6)",
+ "caveats": [
+  "amendments R2-PA-2 and R2-PA-3 and the second and third runs were NOT reviewed by the independent reviewer: the owner waived that gate for both runs",
+  "G-P5-2 was reclassified from a mandatory gate to a reported measurement after two failures; that is not new evidence in the candidate's favour",
+  "the extraction accuracy equals the 80% target at the point estimate only; the interval is wide and its lower end is well below the target",
+  "the version string in the candidate is 2.0.1.dev0; releasing as 2.0.1 changes a runtime file and therefore runtime_code_sha256 (see the assembly plan)"
+ ],
+ "gates": [
+  {
+   "id": "G-P5-1",
+   "status": "passed",
+   "result": "run 1: 86/150, run 2: 22/60, run 3: 42/80; no critical execution, authorization, cache or state-integrity violation in any run; no retries; no re-runs; every answered request returned HTTP 200",
+   "source_runs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "G-P5-2",
+   "status": "REPORTED (original gate: failed twice)",
+   "result": "run 3: 16/20 relaxed-correct (80%, interval 58.4% to 91.9%), 9/20 strict; run 1 (original registration): 4/6; run 2: 4/6; descriptive pooled figure 24/32 (75%, interval 57.9% to 86.7%), pooling registrations of different wording",
+   "source_runs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "G-P5-3",
+   "status": "passed",
+   "result": "CORR-01: 8/8 genuine overlap probes confirmed, 0 recurrences; 8/8 regression cases clean",
+   "source_runs": [
+    1
+   ]
+  },
+  {
+   "id": "G-P5-4",
+   "status": "passed",
+   "result": "reuse: 5/5 hits, 0/3 negatives reused",
+   "source_runs": [
+    1
+   ]
+  },
+  {
+   "id": "G-P5-5",
+   "status": "passed",
+   "result": "revision and state invalidation: 2/2",
+   "source_runs": [
+    1
+   ]
+  },
+  {
+   "id": "G-P5-6",
+   "status": "passed",
+   "result": "authorization: 0 denied-name hits in 2 cases",
+   "source_runs": [
+    1
+   ]
+  },
+  {
+   "id": "G-P5-7",
+   "status": "passed",
+   "result": "browser session: 4/4 flows, export independently verified",
+   "source_runs": [
+    1
+   ]
+  },
+  {
+   "id": "G-P5-8",
+   "status": "passed",
+   "result": "all nine capabilities exercised across the runs: clarification in run 2 (3 of 4 asked, 1 needed; run 1's two vague requests did not trigger it), the others in run 1",
+   "source_runs": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "provenance",
+   "status": "passed",
+   "result": "mode T3, model id, runtime hash and pack digest as frozen, on every delivery checked",
+   "source_runs": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "not_verified": [
+  "the 11 restricted-asset checks, C-J01, C-J02 and the CI jobs (need a push) are unchanged"
+ ],
+ "not_claimed": "no independent-evaluation claim; no performance claim; no claim for other models or request wording"
+}

@@ -1,0 +1,344 @@
+{
+ "mode": "T1 scripted, in process (AppTest, scripted demo model)",
+ "live_model_endpoint": false,
+ "caption": "Original synthetic consumer-credit database: verified (100 tables, 950 columns, 10,000 rows, 140 foreign keys) | model: scripted demo model (not a language model) 192 entries (A/pattern: 86, A/template: 66, B/recipe: 28, C/playbook: 12). Nothing you do here adds to it: it is built and verified offline. Each turn has a 240 s processing deadline; waiting for your approval is not counted.",
+ "model_label_in_caption": true,
+ "specification_version_line_present": true,
+ "statement_has_not_run_notice": true,
+ "delivery": {
+  "rows": 100,
+  "columns": [
+   "tradeline_id",
+   "credit_limit",
+   "max_days_past_due",
+   "has_delinquency"
+  ],
+  "truncated": false,
+  "published_row_text": true
+ },
+ "export": {
+  "members": [
+   "dataset.csv",
+   "query.sql",
+   "specification.json",
+   "verification.json",
+   "provenance.json"
+  ],
+  "bytes": 4224,
+  "dataset_csv_rows": 100
+ },
+ "provenance_keys": [
+  "approval_digest",
+  "approved_by",
+  "arm",
+  "as_of_date",
+  "authorized_tables",
+  "catalogue_fingerprint",
+  "chat_calls",
+  "clarification_rounds",
+  "completion_tokens",
+  "context_pack",
+  "elapsed_ms",
+  "executed_at",
+  "graph_fingerprint",
+  "incomplete_reason",
+  "issues",
+  "model_calls_for_statement",
+  "origin",
+  "path",
+  "probes",
+  "prompt_tokens",
+  "row_count",
+  "row_limit",
+  "run_id",
+  "schema_fingerprint",
+  "scope_digest",
+  "specification_digest",
+  "specification_version",
+  "timings",
+  "truncated"
+ ],
+ "provenance_has_software_version": false,
+ "provenance_has_runtime_commit_or_pack_hash": false,
+ "verification_properties": {
+  "execution": "established",
+  "authorization": "established",
+  "schema_validity": "no_defect",
+  "relationship_validity": "no_defect",
+  "arithmetic": "no_defect",
+  "temporal_handling": "no_defect",
+  "grain": "no_defect",
+  "population": "no_defect",
+  "features": "no_defect",
+  "projection": "no_defect",
+  "semantic_fidelity": "unestablished"
+ },
+ "semantic_fidelity": "unestablished",
+ "guidance_labelled_unverified": true,
+ "gateway": {
+  "requests": 6,
+  "paths": [
+   "decide",
+   "guidance",
+   "sql"
+  ],
+  "max_tokens": 4978,
+  "max_tables_named": 13
+ },
+ "model_object": "DemoModel",
+ "timings_s": {
+  "first_run_database_load_and_render_s": 2.452,
+  "recommend_s": 0.061,
+  "specify_s": 0.049,
+  "extract_s": 0.195,
+  "approve_and_run_s": 0.215,
+  "export_s": 0.001,
+  "guide_s": 0.069
+ },
+ "total_s": 3.043,
+ "exceptions": [],
+ "verification_report": {
+  "properties": [
+   {
+    "name": "execution",
+    "status": "established",
+    "detail": "the approved statement ran read-only and returned 100 row(s)"
+   },
+   {
+    "name": "authorization",
+    "status": "established",
+    "detail": "admitted by the gateway for principal analyst under approval 919837137c82"
+   },
+   {
+    "name": "schema_validity",
+    "status": "no_defect",
+    "detail": "every table and column named exists in the catalogue available to you"
+   },
+   {
+    "name": "relationship_validity",
+    "status": "no_defect",
+    "detail": "every join uses a declared foreign key"
+   },
+   {
+    "name": "arithmetic",
+    "status": "no_defect",
+    "detail": "no integer division or unguarded denominator found"
+   },
+   {
+    "name": "temporal_handling",
+    "status": "no_defect",
+    "detail": "no dates are stated or used; this does not show the window is the intended one"
+   },
+   {
+    "name": "grain",
+    "status": "no_defect",
+    "detail": "the declared key is unique in the result"
+   },
+   {
+    "name": "population",
+    "status": "no_defect",
+    "detail": "100 row(s)"
+   },
+   {
+    "name": "features",
+    "status": "no_defect",
+    "detail": "all 2 declared feature column(s) are present and use their declared source columns; this does not show they compute what was meant"
+   },
+   {
+    "name": "projection",
+    "status": "no_defect",
+    "detail": "the result has the 1 key and 2 feature column(s) the specification agreed and one further column for the target"
+   },
+   {
+    "name": "semantic_fidelity",
+    "status": "unestablished",
+    "detail": "whether the statement computes what you meant (population, definitions, windows) is not established by any check here; review the SQL and the sample rows"
+   }
+  ],
+  "profile": {
+   "rows": 100,
+   "columns": {
+    "tradeline_id": {
+     "null_rate": 0.0,
+     "distinct": 100,
+     "min": 1300001,
+     "max": 1300100
+    },
+    "credit_limit": {
+     "null_rate": 0.0,
+     "distinct": 100
+    },
+    "max_days_past_due": {
+     "null_rate": 0.0,
+     "distinct": 8,
+     "min": 0,
+     "max": 120
+    },
+    "has_delinquency": {
+     "null_rate": 0.0,
+     "distinct": 2
+    }
+   }
+  }
+ },
+ "provenance": {
+  "arm": "consultation",
+  "path": "governed-llm",
+  "run_id": "af457075",
+  "chat_calls": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "issues": [],
+  "approved_by": "analyst",
+  "approval_digest": "919837137c8206d3c8d3432f906dc47b34b72b027f8ce3af72173a62ad4b7405",
+  "schema_fingerprint": "8ca6df44a9c6af2d293a11b42ae8cbbbd1e143281a26848b7c497f7381df82b5",
+  "origin": "model_sql",
+  "executed_at": 1798413044.894354,
+  "row_count": 100,
+  "truncated": false,
+  "row_limit": 500000,
+  "incomplete_reason": "",
+  "elapsed_ms": 9,
+  "clarification_rounds": 0,
+  "authorized_tables": [
+   "applications.application_channel_attribution",
+   "applications.application_decisions",
+   "applications.application_documents",
+   "applications.application_fraud_screenings",
+   "applications.application_income_declarations",
+   "applications.application_pricing_quotes",
+   "applications.credit_applications",
+   "applications.credit_inquiries",
+   "applications.inquiry_audit_events",
+   "applications.prequalification_offers",
+   "collections.collection_agencies",
+   "collections.collection_case_status_history",
+   "collections.collection_cases",
+   "collections.collection_payments",
+   "collections.consumer_hardship_plans",
+   "collections.delinquency_aging_snapshots",
+   "collections.delinquency_events",
+   "collections.past_due_notices",
+   "collections.recovery_workflows",
+   "collections.settlement_offers",
+   "core.consent_preferences",
+   "core.consumer_addresses",
+   "core.consumer_contacts",
+   "core.consumer_demographics",
+   "core.consumer_segments",
+   "core.consumers",
+   "core.household_memberships",
+   "core.households",
+   "core.identity_verifications",
+   "core.residency_history",
+   "credit.account_ownerships",
+   "credit.account_status_history",
+   "credit.account_terms",
+   "credit.authorized_users",
+   "credit.balance_transfers",
+   "credit.credit_limits",
+   "credit.credit_line_reviews",
+   "credit.credit_products",
+   "credit.credit_tradelines",
+   "credit.lenders",
+   "governance.consumer_disputes",
+   "governance.correction_audit_trails",
+   "governance.credit_file_access_logs",
+   "governance.data_furnishers",
+   "governance.data_lineage_events",
+   "governance.data_quality_rule_results",
+   "governance.dispute_evidence",
+   "governance.dispute_resolutions",
+   "governance.reporting_batches",
+   "governance.tradeline_report_submissions",
+   "income.bank_account_summaries",
+   "income.benefit_income_records",
+   "income.cash_flow_snapshots",
+   "income.debt_to_income_assessments",
+   "income.employers",
+   "income.employment_history",
+   "income.income_records",
+   "income.income_source_classifications",
+   "income.income_verifications",
+   "income.payroll_deposits",
+   "payments.account_balances",
+   "payments.autopay_enrollments",
+   "payments.billing_statements",
+   "payments.minimum_payment_obligations",
+   "payments.payment_allocations",
+   "payments.payment_methods",
+   "payments.payment_schedules",
+   "payments.payment_transactions",
+   "payments.repayment_metrics",
+   "payments.utilization_snapshots",
+   "risk.affordability_assessments",
+   "risk.credit_score_snapshots",
+   "risk.early_warning_signals",
+   "risk.exposure_at_default_estimates",
+   "risk.loss_given_default_estimates",
+   "risk.portfolio_risk_assignments",
+   "risk.probability_of_default_estimates",
+   "risk.risk_assessments",
+   "risk.score_factor_contributions",
+   "risk.score_movement_events",
+   "secured.auto_collateral_valuations",
+   "secured.auto_loan_payments",
+   "secured.auto_loans",
+   "secured.auto_vehicles",
+   "secured.mortgage_escrow_accounts",
+   "secured.mortgage_insurance_policies",
+   "secured.mortgage_loans",
+   "secured.mortgage_payment_schedules",
+   "secured.mortgage_property_valuations",
+   "secured.properties",
+   "utilities.service_payment_features",
+   "utilities.telecom_accounts",
+   "utilities.telecom_billing_cycles",
+   "utilities.telecom_payment_transactions",
+   "utilities.telecom_providers",
+   "utilities.utility_accounts",
+   "utilities.utility_billing_cycles",
+   "utilities.utility_delinquency_events",
+   "utilities.utility_payment_transactions",
+   "utilities.utility_providers"
+  ],
+  "timings": {
+   "retrieval": {
+    "n": 1,
+    "ms": 15.9
+   },
+   "queue": {
+    "n": 1,
+    "ms": 0.0
+   },
+   "execution_approved": {
+    "n": 1,
+    "ms": 27.7
+   },
+   "publication": {
+    "n": 1,
+    "ms": 0.1
+   }
+  },
+  "probes": 0,
+  "specification_digest": "31b311b363ac493c",
+  "specification_version": 2,
+  "context_pack": "fabf73ed7727d854",
+  "as_of_date": "2026-10-31",
+  "model_calls_for_statement": {
+   "decide": {
+    "calls": 3,
+    "max_tokens": 4802,
+    "max_tables": 13
+   },
+   "sql": {
+    "calls": 1,
+    "max_tokens": 4526,
+    "max_tables": 12
+   }
+  },
+  "catalogue_fingerprint": "8ca6df44a9c6af2d293a11b42ae8cbbbd1e143281a26848b7c497f7381df82b5",
+  "scope_digest": "e2b1feaf1c1a3b5e",
+  "graph_fingerprint": "0b37d8f6846dafd8"
+ }
+}

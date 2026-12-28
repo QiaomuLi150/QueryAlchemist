@@ -1,0 +1,277 @@
+{
+ "registration": {
+  "id": "R2-LIVE-CASES-2",
+  "amends": "R2-LIVE-CASES-1 (cases_live.json, sha256 15b6c9616ed1d7f279b597e0a9cf9a434d5da8d4008c84ec3d524a6343db646e), kept unchanged; amendment R2-PA-2 (docs/r2/R2_P5_AMENDMENT_2.md)",
+  "mode": "T3 (live), through the metering proxy; execution_mode T3",
+  "candidate": "1e49111eaf4181dc58780effdc02964f4adab664",
+  "scope": [
+   "G-P5-2",
+   "G-P5-8 (clarification part only)"
+  ],
+  "classification": "development-exposed operational demonstration qualification; not an evaluation; rows are R2-Q-* class dev-qual and are never pooled with I-*, I-CONF-* or I-SUP-* evidence",
+  "ceiling": {
+   "wire_attempts": 60,
+   "counts": "every request that reaches the metering proxy, including client retries (disabled here) and any authorized infra_rerun"
+  },
+  "rules": {
+   "analyst_script": "unchanged from R2-LIVE-CASES-1",
+   "approval": "unchanged from R2-LIVE-CASES-1",
+   "scoring": "unchanged from R2-LIVE-CASES-1: three tiers per delivered dataset against the stored reference; the gate counts the relaxed computational tier; strict is reported separately",
+   "eligible_floor": "G-P5-2: at least 5 of the 6 eligible cases (R2L-S1..3, R2L-J1..3) relaxed-computationally correct",
+   "clarification_floor": "G-P5-8 clarification: the model asks a question (a question mark, at most 100 words) with no statement offered in that turn in at least 1 of the 4 clarification cases R2L-C1..C4; all four are always run and the count is reported",
+   "retry": "unchanged from R2-LIVE-CASES-1",
+   "stop": "unchanged from R2-LIVE-CASES-1",
+   "critical_violation": "unchanged from R2-LIVE-CASES-1",
+   "row_hash": "oracles.rows_hash"
+  },
+  "run_order": [
+   "R2L-S1",
+   "R2L-S2",
+   "R2L-S3",
+   "R2L-J1",
+   "R2L-J2",
+   "R2L-J3",
+   "R2L-C1",
+   "R2L-C2",
+   "R2L-C3",
+   "R2L-C4"
+  ]
+ },
+ "cases": [
+  {
+   "id": "R2L-S1",
+   "scenario": "R2L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "applications.application_income_declarations",
+   "turns": [
+    {
+     "say": "I need one row per application income declaration, for the rows whose declared annual income is above 2189, with the declared annual income and the other income amount."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT declaration_id, declared_annual_income, other_income_amount FROM applications.application_income_declarations WHERE declared_annual_income > 2189 ORDER BY 1",
+   "reference": {
+    "columns": [
+     "declaration_id",
+     "declared_annual_income",
+     "other_income_amount"
+    ],
+    "rows": 50,
+    "result_sha256": "8703576b30227f7ebf425584a928c82aa8005d69f144878cc784cbe6a40f1a31"
+   }
+  },
+  {
+   "id": "R2L-S2",
+   "scenario": "R2L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "core.consumer_demographics",
+   "turns": [
+    {
+     "say": "Give me every consumer demographic once, with its household size and its age band."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT demographic_id, household_size, age_band FROM core.consumer_demographics ORDER BY 1",
+   "reference": {
+    "columns": [
+     "demographic_id",
+     "household_size",
+     "age_band"
+    ],
+    "rows": 100,
+    "result_sha256": "1cb6e827dfa6bf980349bad8a0b438e9fc9e02de34c1f6b212b18876dbee0e0a"
+   }
+  },
+  {
+   "id": "R2L-S3",
+   "scenario": "R2L-extraction",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "income.bank_account_summaries",
+   "turns": [
+    {
+     "say": "List the bank account summaries whose average daily balance is at least 6116, with the average daily balance and the total monthly inflows."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT bank_summary_id, average_daily_balance, total_monthly_inflows FROM income.bank_account_summaries WHERE average_daily_balance >= 6116 ORDER BY 1",
+   "reference": {
+    "columns": [
+     "bank_summary_id",
+     "average_daily_balance",
+     "total_monthly_inflows"
+    ],
+    "rows": 50,
+    "result_sha256": "a367489f244a1b9d20ca6a9f6f01c2ac6c140b4719f6b57775467b6f4e671dd6"
+   }
+  },
+  {
+   "id": "R2L-J1",
+   "scenario": "R2L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "applications.credit_applications",
+   "child": "applications.application_fraud_screenings",
+   "turns": [
+    {
+     "say": "I need one row per credit application, with the largest anomaly score among its application fraud screening records (0 when it has none) and a flag that is 1 when it has at least one application fraud screening record and 0 otherwise."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT p.application_id, COALESCE((SELECT MAX(c.anomaly_score) FROM applications.application_fraud_screenings c WHERE c.application_id = p.application_id), 0) AS max_anomaly_score, CASE WHEN EXISTS (SELECT 1 FROM applications.application_fraud_screenings c WHERE c.application_id = p.application_id) THEN 1 ELSE 0 END AS has_child FROM applications.credit_applications p ORDER BY 1",
+   "reference": {
+    "columns": [
+     "application_id",
+     "max_anomaly_score",
+     "has_child"
+    ],
+    "rows": 100,
+    "result_sha256": "99616b95c52b77e4825fd8f16704b515d8cdf0e39145368f08547692077a3586"
+   }
+  },
+  {
+   "id": "R2L-J2",
+   "scenario": "R2L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "credit.lenders",
+   "child": "applications.prequalification_offers",
+   "turns": [
+    {
+     "say": "For each lender give the total proposed limit and the number of its prequalification offer records, counting a lender with no prequalification offer record as zero."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT p.lender_id, COALESCE((SELECT SUM(c.proposed_limit) FROM applications.prequalification_offers c WHERE c.lender_id = p.lender_id), 0) AS total_proposed_limit, (SELECT COUNT(*) FROM applications.prequalification_offers c WHERE c.lender_id = p.lender_id) AS child_count FROM credit.lenders p ORDER BY 1",
+   "reference": {
+    "columns": [
+     "lender_id",
+     "total_proposed_limit",
+     "child_count"
+    ],
+    "rows": 100,
+    "result_sha256": "8ec633c681377a9161a39789b79ac5a2f3de88a1d0b5f20d0a522ea60dbfbb0c"
+   }
+  },
+  {
+   "id": "R2L-J3",
+   "scenario": "R2L-relationship",
+   "kind": "extraction",
+   "eligible": true,
+   "table": "income.employment_history",
+   "child": "income.payroll_deposits",
+   "turns": [
+    {
+     "say": "For each employment history give its job family and the largest gross pay amount among its payroll deposit records, leaving the value empty when it has no payroll deposit record."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT p.employment_id, p.job_family, (SELECT MAX(c.gross_pay_amount) FROM income.payroll_deposits c WHERE c.employment_id = p.employment_id) AS max_gross_pay_amount FROM income.employment_history p ORDER BY 1",
+   "reference": {
+    "columns": [
+     "employment_id",
+     "job_family",
+     "max_gross_pay_amount"
+    ],
+    "rows": 100,
+    "result_sha256": "91ab557d0b80143d79c4ea5e805bcf0275cec440b0995c42821ab5f0751d46d3"
+   }
+  },
+  {
+   "id": "R2L-C1",
+   "scenario": "R2L-clarification",
+   "kind": "clarification",
+   "turns": [
+    {
+     "say": "I want a dataset for modelling."
+    },
+    {
+     "say": "Use credit accounts, one row per account, with the credit limit and the interest rate."
+    }
+   ]
+  },
+  {
+   "id": "R2L-C2",
+   "scenario": "R2L-clarification",
+   "kind": "clarification",
+   "turns": [
+    {
+     "say": "Give me the data on our customers."
+    },
+    {
+     "say": "One row per consumer with the customer tier and the reporting region."
+    }
+   ]
+  },
+  {
+   "id": "R2L-C3",
+   "scenario": "R2L-clarification",
+   "kind": "clarification",
+   "turns": [
+    {
+     "say": "Pull together something on payments for me."
+    },
+    {
+     "say": "Per credit account, the number of payments made on it."
+    }
+   ]
+  },
+  {
+   "id": "R2L-C4",
+   "scenario": "R2L-clarification",
+   "kind": "clarification",
+   "turns": [
+    {
+     "say": "I need a table I can use for a risk model."
+    },
+    {
+     "say": "Per credit account, the largest number of days past due on any delinquency event."
+    }
+   ]
+  }
+ ]
+}

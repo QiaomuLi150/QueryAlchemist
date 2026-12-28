@@ -1,0 +1,1 @@
+Aborted: the orchestrator (tooling, not the application under test) terminated every process whose command line mentioned the temporary root, which included its own shell. The application started and answered; see server.log. Fixed before the recorded run: only PostgreSQL servers whose data directory lies under the run's temporary root are matched.

@@ -1,0 +1,42 @@
+{
+ "id": "R3L-S9",
+ "scenario": "R3L-extraction",
+ "kind": "extraction",
+ "eligible": true,
+ "turns": [
+  {
+   "say_sha256": "19724937fc1593c4",
+   "say_chars": 127,
+   "action": "lookup",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 16.0,
+   "reply_sha256": "1946799024affd96",
+   "reply_chars": 596
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "not_delivered",
+ "wire_attempts": 2,
+ "seconds": 16.2,
+ "tokens": {
+  "prompt": 3887,
+  "completion": 205
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "label": "served_NEGATIVE_long_tmpdir",
+ "command": "cd <P0>/subject && <SCRATCH>/p0_env/venv/bin/python -m streamlit run app/consultation_app.py --server.headless true --server.port 49539 --browser.gatherUsageStats false",
+ "env_overrides": {
+  "HOME": "<SCRATCH>/p0_env/home",
+  "TMPDIR": "<SCRATCH>/p0_env/tmp",
+  "PYTHONPATH": "<P0>/subject:<P0>/receipts/tools",
+  "NET_AUDIT_DIR": "<P0>/receipts/startup/served_NEGATIVE_long_tmpdir/net",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "PYTHONNOUSERSITE": "1"
+ },
+ "model_endpoint_env_present": false,
+ "run_tmp": "<SCRATCH>/p0_env/tmp",
+ "run_tmp_length": 111,
+ "port": 49539,
+ "commit": "5fd97bbd222ba05d70118902711a68f305c59881",
+ "before": {
+  "processes_mentioning_run_tmp": 0,
+  "entries_in_run_tmp": [
+   "orig-db-drtdxkhy",
+   "orig-db-ohyl00n2",
+   "pytest-of-<user>"
+  ]
+ },
+ "launched_at_utc": "2026-12-27T23:15:45Z",
+ "server_pid": 314622,
+ "health": {
+  "status_and_body": [
+   200,
+   "ok"
+  ],
+  "seconds_from_launch": 0.534,
+  "server_exited_early": null
+ },
+ "rss_before_first_session": {
+  "total_rss_mb": 54.8,
+  "processes": [
+   {
+    "pid": 314622,
+    "name": "python",
+    "rss_mb": 54.8
+   }
+  ]
+ },
+ "cold_session": {
+  "wall_s": 46.271,
+  "returncode": 0,
+  "stderr_tail": "",
+  "probe": {
+   "url": "http://127.0.0.1:49539/",
+   "label": "cold_session",
+   "console_errors": [],
+   "page_errors": [],
+   "goto_s": 0.506,
+   "ok": false,
+   "error": "Page.wait_for_selector: Timeout 45000ms exceeded.\nCall log:\n  - waiting for locator(\"text=AI Data Consultant\") to be visible\n",
+   "exception_banners": 1,
+   "exception_text": "psycopg.OperationalError: connection is bad: Unix-domain socket path \"<SCRATCH>/p0_env/tmp/orig-db-c1305l3u/socket/.s.PGSQL.5432\" is too long (maximum 107 bytes)\nTraceback:\nFile \"<P0>/subject/app/consultation_app.py\", line 53, in <module>\n    db, identity, work = runtime()\n                         ^^^^^^^^^\nFile \"<P0>/subject/app/consultation_app.py\", line 36, in runtime\n    db = stack.enter_context(original_database())\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"/usr/lib/python3.12/contextlib.py\", line 526, in enter_context\n    result = _enter(cm)\n             ^^^^^^^^^^\nFile \"/usr/lib/python3.12/contextlib.py\", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\nFile \"<P0>/subject/nl2sql/original_db/loader.py\", line 98, in original_database\n    yield load_original(admin, dbname, json_path)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"<P0>/subject/nl2sql/original_db/loader.py\", line 52, in load_original\n    with psycopg.connect(admin_dsn, autocommit=True) as a:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"<SCRATCH>/p0_env/venv/lib/python3.12/site-pa",
+   "caption_text": "",
+   "mentions_scripted_model": false,
+   "mentions_live_model": false,
+   "sidebar_pack_line": ""
+  }
+ },
+ "rss_after_cold_session": {
+  "total_rss_mb": 186.5,
+  "processes": [
+   {
+    "pid": 314622,
+    "name": "python",
+    "rss_mb": 186.5
+   }
+  ]
+ },
+ "warm_session": {
+  "wall_s": 46.309,
+  "returncode": 0,
+  "stderr_tail": "",
+  "probe": {
+   "url": "http://127.0.0.1:49539/",
+   "label": "warm_session",
+   "console_errors": [],
+   "page_errors": [],
+   "goto_s": 0.516,
+   "ok": false,
+   "error": "Page.wait_for_selector: Timeout 45000ms exceeded.\nCall log:\n  - waiting for locator(\"text=AI Data Consultant\") to be visible\n",
+   "exception_banners": 1,
+   "exception_text": "psycopg.OperationalError: connection is bad: Unix-domain socket path \"<SCRATCH>/p0_env/tmp/orig-db-gnzi6t6m/socket/.s.PGSQL.5432\" is too long (maximum 107 bytes)\nTraceback:\nFile \"<P0>/subject/app/consultation_app.py\", line 53, in <module>\n    db, identity, work = runtime()\n                         ^^^^^^^^^\nFile \"<P0>/subject/app/consultation_app.py\", line 36, in runtime\n    db = stack.enter_context(original_database())\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"/usr/lib/python3.12/contextlib.py\", line 526, in enter_context\n    result = _enter(cm)\n             ^^^^^^^^^^\nFile \"/usr/lib/python3.12/contextlib.py\", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\nFile \"<P0>/subject/nl2sql/original_db/loader.py\", line 98, in original_database\n    yield load_original(admin, dbname, json_path)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"<P0>/subject/nl2sql/original_db/loader.py\", line 52, in load_original\n    with psycopg.connect(admin_dsn, autocommit=True) as a:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"<SCRATCH>/p0_env/venv/lib/python3.12/site-pa",
+   "caption_text": "",
+   "mentions_scripted_model": false,
+   "mentions_live_model": false,
+   "sidebar_pack_line": ""
+  }
+ },
+ "rss_after_warm_session": {
+  "total_rss_mb": 197.9,
+  "processes": [
+   {
+    "pid": 314622,
+    "name": "python",
+    "rss_mb": 197.9
+   }
+  ]
+ },
+ "listening": [
+  "127.0.0.1:49539"
+ ],
+ "postgres_processes_during_run": [],
+ "stop": {
+  "signal": "SIGTERM",
+  "exit_code": 0,
+  "seconds": 0.664,
+  "had_to_kill": false
+ },
+ "after": {
+  "postgres_processes_of_this_run_still_alive": [],
+  "entries_in_run_tmp": [
+   "orig-db-c1305l3u",
+   "orig-db-drtdxkhy",
+   "orig-db-gnzi6t6m",
+   "orig-db-ohyl00n2",
+   "pytest-of-<user>"
+  ],
+  "entries_left_behind_by_this_run": {
+   "orig-db-c1305l3u": 37.5,
+   "orig-db-gnzi6t6m": 37.5
+  },
+  "orphans_terminated_by_this_script": [],
+  "clean_shutdown_of_processes": true,
+  "temporary_directories_left_behind": true
+ },
+ "server_log_tail": "*func_kwargs)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<P0>/subject/app/consultation_app.py\", line 36, in runtime\n    db = stack.enter_context(original_database())\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/contextlib.py\", line 526, in enter_context\n    result = _enter(cm)\n             ^^^^^^^^^^\n  File \"/usr/lib/python3.12/contextlib.py\", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File \"<P0>/subject/nl2sql/original_db/loader.py\", line 98, in original_database\n    yield load_original(admin, dbname, json_path)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<P0>/subject/nl2sql/original_db/loader.py\", line 52, in load_original\n    with psycopg.connect(admin_dsn, autocommit=True) as a:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<SCRATCH>/p0_env/venv/lib/python3.12/site-packages/psycopg/connection.py\", line 126, in connect\n    raise last_ex.with_traceback(None)\npsycopg.OperationalError: connection is bad: Unix-domain socket path \"<SCRATCH>/p0_env/tmp/orig-db-gnzi6t6m/socket/.s.PGSQL.5432\" is too long (maximum 107 bytes)\n  Stopping...\n"
+}

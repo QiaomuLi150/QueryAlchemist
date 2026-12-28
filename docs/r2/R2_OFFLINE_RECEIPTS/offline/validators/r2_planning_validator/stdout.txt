@@ -1,0 +1,1 @@
+R2 planning check: 33 findings, 10 scenarios, 9 phases, 46 gates, 13 decisions; OK

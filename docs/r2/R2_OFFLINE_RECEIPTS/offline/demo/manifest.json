@@ -1,0 +1,134 @@
+{
+ "purpose": "scripted demonstration capture; nothing here is a live model",
+ "viewport": "1280x800",
+ "timings_seconds": {
+  "T1:first_load_to_verified_caption": 3.89,
+  "T1:02_recommendations": 0.82,
+  "T1:03_specification": 0.8,
+  "T1:04_statement_awaiting_approval": 1.07,
+  "T1:05_delivered_dataset_and_verification": 0.32,
+  "T1:06_modelling_guidance": 0.34,
+  "T2:09_t2_specification": 1.81,
+  "T2:10_t2_statement_awaiting_approval": 1.3,
+  "T2:11_t2_delivered_dataset": 0.33
+ },
+ "entries": [
+  {
+   "file": "01_start.png",
+   "sha256": "5201dc1e447b7b9782ea5e895ee669d508473ccee225e6fd93835f24d8d80aa3",
+   "execution_mode": "T1",
+   "mode_label": "scripted demo model",
+   "model_id": "scripted",
+   "scenario": "Q10",
+   "note": ""
+  },
+  {
+   "file": "02_recommendations.png",
+   "sha256": "69450ba8f6faeaa9c697d54f8e8cc60982a28edf6d5f1434aad9c7a688acbc60",
+   "execution_mode": "T1",
+   "mode_label": "scripted demo model",
+   "model_id": "scripted",
+   "scenario": "Q10",
+   "note": ""
+  },
+  {
+   "file": "03_specification.png",
+   "sha256": "76f8a946ca4262ad7b05b1fbe98db858fb1d3ee951f6f16dd87fe4f79cd6298b",
+   "execution_mode": "T1",
+   "mode_label": "scripted demo model",
+   "model_id": "scripted",
+   "scenario": "Q10",
+   "note": ""
+  },
+  {
+   "file": "04_statement_awaiting_approval.png",
+   "sha256": "fb2392fb395b7bca84a6f0ab46367ebca73825aaf49cccba383d7a50b367c2b4",
+   "execution_mode": "T1",
+   "mode_label": "scripted demo model",
+   "model_id": "scripted",
+   "scenario": "Q10",
+   "note": ""
+  },
+  {
+   "file": "05_delivered_dataset_and_verification.png",
+   "sha256": "ec3f426df45726cb863a67e2cf17fced63be7f4c0b9283a56b1f21cdd5217806",
+   "execution_mode": "T1",
+   "mode_label": "scripted demo model",
+   "model_id": "scripted",
+   "scenario": "Q10",
+   "note": ""
+  },
+  {
+   "file": "06_modelling_guidance.png",
+   "sha256": "59b152b10cddc1f0f8fdec8493a38a5ac8037a596419c4b3cfb3cc914b98cc97",
+   "execution_mode": "T1",
+   "mode_label": "scripted demo model",
+   "model_id": "scripted",
+   "scenario": "Q10",
+   "note": ""
+  },
+  {
+   "file": "07_sidebar_pack_and_switches.png",
+   "sha256": "9b5ce613ae9cee237922512da5ed2234f18754619ffec4778e9295381c7d56c8",
+   "execution_mode": "T1",
+   "mode_label": "scripted demo model",
+   "model_id": "scripted",
+   "scenario": "Q10",
+   "note": ""
+  },
+  {
+   "file": "08_t2_start_scripted_endpoint.png",
+   "sha256": "f71f16630002661566e0b5defca4041a64e853bb149e8181f2c5fa535c0de012",
+   "execution_mode": "T2",
+   "mode_label": "scripted endpoint",
+   "model_id": "scripted/qualification",
+   "scenario": "Q10",
+   "note": ""
+  },
+  {
+   "file": "09_t2_specification.png",
+   "sha256": "a2901b43217e5ef0f4aca995eb22df36825d0f5f44fdfe02a7d83baae57ccaa1",
+   "execution_mode": "T2",
+   "mode_label": "scripted endpoint",
+   "model_id": "scripted/qualification",
+   "scenario": "Q10",
+   "note": ""
+  },
+  {
+   "file": "10_t2_statement_awaiting_approval.png",
+   "sha256": "a66db02a31d74aec5177fbf27103bbffa2450e68d5e4aa782e569ea66ef47e50",
+   "execution_mode": "T2",
+   "mode_label": "scripted endpoint",
+   "model_id": "scripted/qualification",
+   "scenario": "Q10",
+   "note": ""
+  },
+  {
+   "file": "11_t2_delivered_dataset.png",
+   "sha256": "22a75ae9e91925fe35b7a0066248f3e832a8a6b3e97f6eabb8b928ac1e2d7566",
+   "execution_mode": "T2",
+   "mode_label": "scripted endpoint",
+   "model_id": "scripted/qualification",
+   "scenario": "Q10",
+   "note": ""
+  },
+  {
+   "file": "transcript_T1.txt",
+   "sha256": "0921b55a65773d95954a4cfe297aae8d5fe273dd67b8c99cbb41d073f621575c",
+   "execution_mode": "T1",
+   "mode_label": "scripted demo model",
+   "model_id": "scripted",
+   "scenario": "Q10",
+   "note": "page text at the end of the flow"
+  },
+  {
+   "file": "transcript_T2.txt",
+   "sha256": "a9696bec6d7f53d773367d9049df3ef06f100253fb7711d966d54a58bfee84dd",
+   "execution_mode": "T2",
+   "mode_label": "scripted endpoint",
+   "model_id": "scripted/qualification",
+   "scenario": "Q10",
+   "note": "page text at the end of the flow"
+  }
+ ]
+}

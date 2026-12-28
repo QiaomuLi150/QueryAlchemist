@@ -1,0 +1,71 @@
+{
+ "id": "R2L-S1",
+ "scenario": "R2L-extraction",
+ "kind": "extraction",
+ "eligible": true,
+ "turns": [
+  {
+   "say_sha256": "ae2ed50526af26bb",
+   "say_chars": 168,
+   "action": "specify",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 2,
+   "wire_attempts": 2,
+   "seconds": 44.0,
+   "reply_sha256": "a435ff65cbc9b11c",
+   "reply_chars": 1787
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  },
+  {
+   "skipped": "a statement was already offered or delivered"
+  }
+ ],
+ "critical": [],
+ "notes": [],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 1,
+  "sql": 1
+ },
+ "outcome": "delivered_correct",
+ "tiers": {
+  "strict": true,
+  "relaxed_computational": true,
+  "computational_counting_repeated_columns_as_failure": true,
+  "repeated_column_names": false
+ },
+ "rows": 50,
+ "reference_rows": 50,
+ "columns": [
+  "declaration_id",
+  "declared_annual_income",
+  "other_income_amount"
+ ],
+ "export": {
+  "ok": true,
+  "problems": [],
+  "csv": {
+   "header": [
+    "declaration_id",
+    "declared_annual_income",
+    "other_income_amount"
+   ],
+   "header_unique": true,
+   "non_empty": true,
+   "rectangular": true,
+   "rows": 50
+  }
+ },
+ "provenance_problems": [],
+ "wire_attempts": 2,
+ "seconds": 44.2,
+ "tokens": {
+  "prompt": 4801,
+  "completion": 574
+ }
+}

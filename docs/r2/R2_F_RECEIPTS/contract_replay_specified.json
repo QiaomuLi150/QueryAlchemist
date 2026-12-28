@@ -1,0 +1,488 @@
+{
+ "what": "the 48 specified P5 statements through the corrected contract and key order",
+ "statements": 48,
+ "absent_target_read_as_declared_before": 46,
+ "newly_refused": 0,
+ "rows": [
+  {
+   "id": "CORR-O01",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-O02",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-O03",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-O04",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-O05",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-O06",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-O07",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-O08",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-R01",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-R02",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-R03",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-R04",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-R05",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-R06",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-R07",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "CORR-R08",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "Q02-1",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "Q02-2",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "Q02-3",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "Q03-1",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": false,
+   "relaxed_with_key_order": false,
+   "same_rows": true
+  },
+  {
+   "id": "Q03-2",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": false,
+   "relaxed_with_key_order": false,
+   "same_rows": true
+  },
+  {
+   "id": "Q03-3",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "Q04-2",
+   "target_declared_before": true,
+   "target_declared_after": true,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": null,
+   "relaxed_with_key_order": null,
+   "same_rows": null
+  },
+  {
+   "id": "Q07-1",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "Q07-2",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R2L-C2",
+   "target_declared_before": false,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": null,
+   "relaxed_with_key_order": null,
+   "same_rows": null
+  },
+  {
+   "id": "R2L-J1",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": false,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R2L-J2",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": false,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R2L-J3",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": false,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R2L-S1",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R2L-S2",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": false,
+   "relaxed_with_key_order": false,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-J1",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-J10",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": false,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-J2",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": false,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-J3",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-J4",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": false,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-J5",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": false,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-J6",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": false,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-J7",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": false,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-J8",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": false,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-J9",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": false,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-S1",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-S10",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-S2",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-S4",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-S5",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-S7",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  },
+  {
+   "id": "R3L-S8",
+   "target_declared_before": true,
+   "target_declared_after": false,
+   "new_contract_defects": [],
+   "key_order_added": true,
+   "relaxed_unordered": true,
+   "relaxed_with_key_order": true,
+   "same_rows": true
+  }
+ ]
+}

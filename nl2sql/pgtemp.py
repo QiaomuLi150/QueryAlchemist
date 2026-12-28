@@ -10,6 +10,24 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 
+SOCKET_PATH_LIMIT = 107                          # bytes usable in a Unix-domain socket path (sun_path is 108 including the final NUL)
+SOCKET_SUFFIX = "/socket/.s.PGSQL.5432"
+
+
+class TempPathTooLong(RuntimeError):
+    """The directory the throwaway PostgreSQL would live in is too long for its Unix-domain socket."""
+
+
+def check_socket_path(root: Path | str, name_length: int = 0) -> None:
+    """Refuse a root whose socket path (root + /socket/.s.PGSQL.5432) cannot be used, saying what to change. `name_length` is the length of a directory name still to be appended to `root`."""
+    base = os.fsencode(str(Path(root).resolve()))
+    n = len(base) + name_length + len(SOCKET_SUFFIX)
+    if n > SOCKET_PATH_LIMIT:
+        room = SOCKET_PATH_LIMIT - len(SOCKET_SUFFIX) - name_length
+        raise TempPathTooLong(f"the temporary directory is too long for PostgreSQL's Unix-domain socket: the socket path would be {n} bytes and the limit is {SOCKET_PATH_LIMIT}. "
+                              f"Set TMPDIR to a shorter existing directory (at most {room} characters including the leading slash, for example TMPDIR=/tmp/qa) and start again.")
+
+
 def default_pg_bin() -> str | None:
     env = os.environ.get("QA_PG_BIN")
     if env:
@@ -32,6 +50,7 @@ def disposable_postgres(root: Path, binary_dir: str | None, *, max_connections: 
         raise ValueError("connection cap must be between 5 and 64")
     binaries = Path(binary_dir).resolve()
     root = Path(root)
+    check_socket_path(root)                      # before anything is created: a long path must end in one clear error, not a half-started server
     data, sock, log = root / "pgdata", root / "socket", root / "postgres.log"
     sock.mkdir(mode=0o700)
     env = {k: v for k, v in os.environ.items() if not k.startswith("PG")}

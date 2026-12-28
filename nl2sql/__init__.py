@@ -1,3 +1,3 @@
-"""QueryAlchemist: governed natural-language-to-SQL question answering (demo subset)."""
+"""QueryAlchemist: an experience-augmented, knowledge-grounded AI data consultant for consumer-credit modelling (governed dataset engineering)."""
 
-__version__ = "1.3.0"           # keep equal to pyproject.toml's version (tests/test_provenance.py checks it)
+__version__ = "2.0.1"           # keep equal to pyproject.toml's version (tests/test_provenance.py checks it)

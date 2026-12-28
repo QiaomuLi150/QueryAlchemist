@@ -119,12 +119,13 @@ class LLMChat:
     RETRY_STATUS = frozenset({429, 500, 502, 503, 504})     # transient server answers worth one more try
     BACKOFF_S, BACKOFF_CAP_S, RETRY_AFTER_CAP_S = 1.0, 8.0, 30.0
 
-    def __init__(self, url: str | None = None, model: str | None = None, timeout: float | None = None, max_tokens: int = 1500, api_key: str = "EMPTY",
+    def __init__(self, url: str | None = None, model: str | None = None, timeout: float | None = None, max_tokens: int = 1500, api_key: str | None = None,
                  retries: int | None = None):
         self.url = url or os.environ.get("NL2SQL_LLM_URL", "http://localhost:8006/v1")
         self.model = model or os.environ.get("NL2SQL_LLM_MODEL", "Qwen/Qwen3.8-27B-INT4")
         self.timeout = timeout or float(os.environ.get("NL2SQL_LLM_TIMEOUT", "90"))
-        self.max_tokens, self.api_key = max_tokens, api_key
+        self.max_tokens = max_tokens
+        self.api_key = api_key or os.environ.get("NL2SQL_LLM_API_KEY") or "EMPTY"     # unset or empty: the constant the client has always sent (a local server ignores it)
         # Transient failures (connection refused or reset, 429, 5xx) are retried with jittered exponential backoff; a timeout is not, because it has already
         # waited the whole timeout and a retry would double the wait and the load. NL2SQL_LLM_RETRIES=0 restores the single-attempt behaviour.
         self.retries = max(0, int(os.environ.get("NL2SQL_LLM_RETRIES", "2")) if retries is None else retries)
@@ -132,6 +133,13 @@ class LLMChat:
         self.last_usage: dict | None = None
         self._client = None
         self._sleep = time.sleep
+
+    def __repr__(self) -> str:
+        return f"LLMChat(url={self.url!r}, model={self.model!r})"                         # never the credential
+
+    def _redact(self, text: str) -> str:
+        k = self.api_key
+        return text.replace(k, "[redacted]") if k != "EMPTY" and len(k) >= 4 else text
 
     def _transient(self, e) -> bool:
         import openai
@@ -174,7 +182,7 @@ class LLMChat:
                 break
             except (openai.APITimeoutError, openai.APIConnectionError, openai.APIStatusError) as e:
                 if self.attempts > self.retries or not self._transient(e):
-                    raise ProviderError(f"{type(e).__name__}: {str(e)[:200]}" + (f" (after {self.attempts} attempts)" if self.attempts > 1 else "")) from e
+                    raise ProviderError(f"{type(e).__name__}: {self._redact(str(e))[:200]}" + (f" (after {self.attempts} attempts)" if self.attempts > 1 else "")) from None
                 wait = self._backoff(self.attempts - 1, e)
                 if deadline is not None:
                     wait = min(wait, max(0.0, deadline - time.monotonic() - 1.0))

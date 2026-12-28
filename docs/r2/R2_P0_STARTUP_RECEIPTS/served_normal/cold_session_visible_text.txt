@@ -1,0 +1,22 @@
+Skip to main content
+keyboard_double_arrow_left
+What the model was given
+
+Model requests: 0
+
+Institutional experience (read-only)
+
+192 entries (A/pattern: 86, A/template: 66, B/recipe: 28, C/playbook: 12). Nothing you do here adds to it: it is built and verified offline.
+
+Use experience references (recipes, playbooks, patterns)
+
+Reuse independently verified templates
+
+Each turn has a 240 s processing deadline; waiting for your approval is not counted.
+
+Start over
+
+Deploy
+AI Data Consultant
+
+Original synthetic consumer-credit database: verified (100 tables, 950 columns, 10,000 rows, 140 foreign keys) | model: scripted demo model (not a language model)

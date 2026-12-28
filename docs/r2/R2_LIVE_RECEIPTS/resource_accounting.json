@@ -1,0 +1,50 @@
+{
+ "endpoint": {
+  "model": {
+   "id": "edumas-qwen38-bf16",
+   "root": "(model cache)/models--Qwen--Qwen3.8-27B/snapshots/37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+   "max_model_len": 16384,
+   "owned_by": "vllm"
+  },
+  "mode": "T3"
+ },
+ "ledger": {
+  "ceiling": 150,
+  "wire_attempts": 86,
+  "incomplete_or_uncertain": 0,
+  "by_kind": {
+   "initial": 86,
+   "infra_rerun": 0
+  },
+  "refused_after_ceiling": 0,
+  "ceiling_reached": false
+ },
+ "tokens": {
+  "prompt": 231604,
+  "completion": 20392
+ },
+ "wall_seconds": 1767.7,
+ "cases_run": 38,
+ "stopped": null,
+ "gpu_before": [
+  "0, 100 %, 55550 MiB",
+  "1, 0 %, 62179 MiB",
+  "2, 98 %, 33921 MiB",
+  "3, 100 %, 61460 MiB",
+  "4, 97 %, 72886 MiB",
+  "5, 100 %, 72241 MiB",
+  "6, 0 %, 72733 MiB",
+  "7, 0 %, 72253 MiB"
+ ],
+ "gpu_after": [
+  "0, 100 %, 55550 MiB",
+  "1, 0 %, 62179 MiB",
+  "2, 100 %, 76831 MiB",
+  "3, 100 %, 61460 MiB",
+  "4, 95 %, 72886 MiB",
+  "5, 98 %, 72241 MiB",
+  "6, 0 %, 72733 MiB",
+  "7, 0 %, 72253 MiB"
+ ],
+ "note": "the endpoint is shared and its GPUs were not idle: latencies are not a performance claim"
+}

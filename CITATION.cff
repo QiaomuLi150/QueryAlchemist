@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 message: "If you use or refer to this software, please cite it as below."
-title: "QueryAlchemist: a conversational AI data consultant for governed dataset engineering"
+title: "QueryAlchemist: an experience-augmented, knowledge-grounded AI data consultant for consumer-credit modelling"
 type: software
 authors:
   - alias: QiaomuLi150
-version: 1.3.0
+version: 2.0.1
+date-released: 2026-12-28
 license: Apache-2.0
 repository-code: "https://github.com/QiaomuLi150/QueryAlchemist"
 keywords:

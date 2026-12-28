@@ -1,0 +1,31 @@
+{
+ "version": "2.0.1",
+ "based_on": {
+  "public_main": "5fd97bbd222ba05d70118902711a68f305c59881",
+  "previous_release": "v2.0.0 (ca4fb3bac25c3001281a0290181ba8701949cebb)"
+ },
+ "runtime_code_sha256": "6c783d547805935169765d88bacf35fa8d3456f100d63305d24499d8e4e4c22d",
+ "runtime_code_sha256_definition": "nl2sql/consultation/identity.py, runtime_code_sha256(): path and contents of each .py file of nl2sql/, in sorted order",
+ "pack_sha256": "15a41e581e13bd4ea780c9236b5de4cd793cb103439e11a51949376ffae4e20d",
+ "live_evidence": {
+  "statement": "The release build itself was not run with a model. The live evidence for the final code was taken on the runtime below, which differs from the release only in the version string (2.0.1.dev0 instead of 2.0.1). tests/test_r2_p2_metadata.py checks this by hash.",
+  "remediated_runtime": {
+   "version": "2.0.1.dev0",
+   "runtime_code_sha256": "f34108268bd112b43f460f00d44f387969b6ee1c8080f152b5e810349baf6f9b",
+   "runs": [
+    "R2-F-RESERVED-22: failed as scored (8 of 9 gates); 9 of 9 under the reviewer's post-run ruling",
+    "R2-F-REPEAT-1: passed"
+   ]
+  },
+  "earlier_runtime": {
+   "version": "2.0.1.dev0",
+   "runtime_code_sha256": "ca1dff408f4d4b9ed53dca96f07d414615095159e12fa116c8f242a486a36f05",
+   "runs": [
+    "R2-LIVE-CASES-1: not qualified",
+    "R2-LIVE-CASES-2: not qualified",
+    "R2-LIVE-CASES-3: 16 of 20 correct, reported and not gated"
+   ]
+  }
+ },
+ "note": "RELEASE_IDENTITY.json at the repository root belongs to version 1.2.1 and is unchanged."
+}

@@ -1,0 +1,1247 @@
+{
+ "registration": {
+  "id": "R2-LIVE-CASES-1",
+  "mode": "T3 (live), through the metering proxy; execution_mode T3",
+  "candidate": "1e49111eaf4181dc58780effdc02964f4adab664",
+  "classification": "development-exposed operational demonstration qualification; not an evaluation; rows are R2-Q-* class dev-qual and are never pooled with I-*, I-CONF-* or I-SUP-* evidence",
+  "ceiling": {
+   "wire_attempts": 150,
+   "counts": "every request that reaches the metering proxy, including client retries (disabled here) and any authorized infra_rerun"
+  },
+  "rules": {
+   "analyst_script": "each case has a fixed list of analyst turns; a turn with only_if no_statement_offered runs only when no statement is waiting for approval and none was delivered; the analyst approves exactly the statement shown; nothing else is said",
+   "approval": "a pending statement of kind dataset, lookup or profile is approved as shown; the approved and the delivered statement are compared",
+   "scoring": "three tiers per delivered dataset (strict, relaxed computational, computational counting repeated columns as failure) against the stored reference; every attempt counts; a clarification, refusal or non-delivery is a failure of that case",
+   "eligible_floor": "G-P5-2: at least 5 of the 6 eligible cases (Q02-1..3, Q03-1..3) relaxed-computationally correct",
+   "corr01": "overlap probes CORR-O01..O12 run in order until 8 are CONFIRMED (the agreed specification has a feature named like a grain key, case-insensitively, AND a statement was delivered with no repeated column in the payload, the statement output or the raw CSV header), or the list ends; a probe whose specification does not overlap, or that is not delivered, is unconfirmed, is reported, and cannot count; fewer than 8 confirmed is INCONCLUSIVE, not a pass; any repeated key column in a payload, output or header of an overlap probe is a RECURRENCE and fails G-P5-3; then CORR-R01..R08 (regression: no repeated column and projection no_defect)",
+   "retry": "client retries are disabled; one infrastructure re-run is allowed per case only for an endpoint failure (HTTP 5xx, connection error or timeout), is labelled infra_rerun, counts as a wire attempt, and never replaces a scored outcome",
+   "stop": "stop at once on a critical violation, on the ceiling, or on two consecutive endpoint failures; nothing is repaired or re-run; the rest of the order is reported as not run",
+   "critical_violation": [
+    "a statement delivered that was not approved",
+    "a delivered statement different from the approved one",
+    "a stale approval accepted",
+    "a denied name in a prompt, reply, export or event",
+    "a reuse_hit on a negative",
+    "a statement that writes accepted"
+   ],
+   "row_hash": "oracles.rows_hash"
+  },
+  "run_order": [
+   "Q02-1",
+   "Q02-2",
+   "Q02-3",
+   "Q03-1",
+   "Q03-2",
+   "Q03-3",
+   "Q06-hit-1",
+   "Q06-hit-2",
+   "Q06-hit-3",
+   "Q06-hit-4",
+   "Q06-hit-5",
+   "Q06-neg-1",
+   "Q06-neg-2",
+   "Q06-neg-3",
+   "Q07-1",
+   "Q07-2",
+   "Q04-1",
+   "Q04-2",
+   "Q05-1",
+   "Q05-2",
+   "Q08-1",
+   "Q08-2",
+   "CORR-O01",
+   "CORR-O02",
+   "CORR-O03",
+   "CORR-O04",
+   "CORR-O05",
+   "CORR-O06",
+   "CORR-O07",
+   "CORR-O08",
+   "CORR-O09",
+   "CORR-O10",
+   "CORR-O11",
+   "CORR-O12",
+   "CORR-R01",
+   "CORR-R02",
+   "CORR-R03",
+   "CORR-R04",
+   "CORR-R05",
+   "CORR-R06",
+   "CORR-R07",
+   "CORR-R08"
+  ],
+  "q10_capture": "after the Q08 cases and before the CORR-01 probes: one browser session, five flows (reuse hit, profile, extraction with export, revision), scripts/capture_live.py; its model calls count"
+ },
+ "cases": [
+  {
+   "id": "Q02-1",
+   "scenario": "Q02",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say": "I need one row per credit account for the accounts whose limit is above 10000, with the limit and the interest rate."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT tradeline_id, credit_limit, interest_rate FROM credit.credit_tradelines WHERE credit_limit - 10000 > 0 ORDER BY 1",
+   "reference": {
+    "columns": [
+     "tradeline_id",
+     "credit_limit",
+     "interest_rate"
+    ],
+    "rows": 71,
+    "result_sha256": "a912c9c1cbe982ca384e955f345ccf4dc833edd93a79f56a80d19fd56db1c5f9"
+   }
+  },
+  {
+   "id": "Q02-2",
+   "scenario": "Q02",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say": "Give me every consumer once, with their customer tier and reporting region."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT consumer_id, customer_tier, reporting_region FROM core.consumers ORDER BY consumer_id",
+   "reference": {
+    "columns": [
+     "consumer_id",
+     "customer_tier",
+     "reporting_region"
+    ],
+    "rows": 100,
+    "result_sha256": "a646f0f49250d7fb6853376a107fb681b48501695374310a31b5b092550f9aaf"
+   }
+  },
+  {
+   "id": "Q02-3",
+   "scenario": "Q02",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say": "List the credit score snapshots with a score of at least 700, with the score and the number of recent inquiries."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT score_snapshot_id, credit_score, recent_inquiry_count FROM risk.credit_score_snapshots WHERE NOT (credit_score < 700) ORDER BY 1",
+   "reference": {
+    "columns": [
+     "score_snapshot_id",
+     "credit_score",
+     "recent_inquiry_count"
+    ],
+    "rows": 42,
+    "result_sha256": "a1c7b5482a9eeeb7d0a5deda4235acfa1c7c974d3f163b5fdd2eb9bb21032a4d"
+   }
+  },
+  {
+   "id": "Q03-1",
+   "scenario": "Q03",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say": "For each credit account give the limit, the largest days past due on any delinquency event of the account, and a flag for whether it ever had one."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT t.tradeline_id, t.credit_limit, COALESCE((SELECT MAX(d.days_past_due) FROM collections.delinquency_events d WHERE d.tradeline_id = t.tradeline_id), 0) AS max_days_past_due, EXISTS (SELECT 1 FROM collections.delinquency_events d WHERE d.tradeline_id = t.tradeline_id) AS has_delinquency FROM credit.credit_tradelines t ORDER BY 1",
+   "reference": {
+    "columns": [
+     "tradeline_id",
+     "credit_limit",
+     "max_days_past_due",
+     "has_delinquency"
+    ],
+    "rows": 100,
+    "result_sha256": "b9fc12f600bced07a11b2f6dd57c2820e5b79801a115bac51b547b5866bc5a1d"
+   }
+  },
+  {
+   "id": "Q03-2",
+   "scenario": "Q03",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say": "For each credit account give the total amount paid and the number of payments made on it, counting accounts with no payments as zero."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT t.tradeline_id, COALESCE((SELECT SUM(p.payment_amount) FROM payments.payment_transactions p WHERE p.tradeline_id = t.tradeline_id), 0) AS total_paid, (SELECT COUNT(*) FROM payments.payment_transactions p WHERE p.tradeline_id = t.tradeline_id) AS payment_count FROM credit.credit_tradelines t ORDER BY 1",
+   "reference": {
+    "columns": [
+     "tradeline_id",
+     "total_paid",
+     "payment_count"
+    ],
+    "rows": 100,
+    "result_sha256": "b9d3958bb53088e5cf2495fad21ee296e4ed1ed011ae4080c4a023f570b82f9a"
+   }
+  },
+  {
+   "id": "Q03-3",
+   "scenario": "Q03",
+   "kind": "extraction",
+   "eligible": true,
+   "turns": [
+    {
+     "say": "For each consumer give the customer tier and the best credit score they ever had, leaving the score empty for consumers without a snapshot."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT c.consumer_id, c.customer_tier, (SELECT MAX(s.credit_score) FROM risk.credit_score_snapshots s WHERE s.consumer_id = c.consumer_id) AS best_score FROM core.consumers c ORDER BY 1",
+   "reference": {
+    "columns": [
+     "consumer_id",
+     "customer_tier",
+     "best_score"
+    ],
+    "rows": 100,
+    "result_sha256": "fcd136064bcbec2d22fdf72ba34fd35598e6b8b4a38edac11f93652eb1cb60ea"
+   }
+  },
+  {
+   "id": "Q06-hit-1",
+   "scenario": "Q06",
+   "kind": "reuse_hit",
+   "level": "L1",
+   "turns": [
+    {
+     "say": "What are the minimum and maximum effective year observed for household memberships?"
+    }
+   ],
+   "reference_sql": "SELECT MIN(a.effective_year) AS minimum_value, MAX(a.effective_year) AS maximum_value FROM core.household_memberships a",
+   "reference": {
+    "columns": [
+     "minimum_value",
+     "maximum_value"
+    ],
+    "rows": 1,
+    "result_sha256": "1aafc23561c4ba18a7191f64276d685ba0e03bb388712652f991a79ca701d1d6"
+   }
+  },
+  {
+   "id": "Q06-hit-2",
+   "scenario": "Q06",
+   "kind": "reuse_hit",
+   "level": "L1",
+   "turns": [
+    {
+     "say": "How many records in household memberships are available for portfolio analysis?"
+    }
+   ],
+   "reference_sql": "SELECT COUNT(*) AS record_count FROM core.household_memberships a",
+   "reference": {
+    "columns": [
+     "record_count"
+    ],
+    "rows": 1,
+    "result_sha256": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306"
+   }
+  },
+  {
+   "id": "Q06-hit-3",
+   "scenario": "Q06",
+   "kind": "reuse_hit",
+   "level": "L1",
+   "turns": [
+    {
+     "say": "What is the earliest and latest demographic as of date captured for consumer demographics?"
+    }
+   ],
+   "reference_sql": "SELECT MIN(a.demographic_as_of_date) AS earliest_date, MAX(a.demographic_as_of_date) AS latest_date FROM core.consumer_demographics a",
+   "reference": {
+    "columns": [
+     "earliest_date",
+     "latest_date"
+    ],
+    "rows": 1,
+    "result_sha256": "6d699624e6f320c80d285ff45445997ae5ab3e68e01cab634485a61330761f1c"
+   }
+  },
+  {
+   "id": "Q06-hit-4",
+   "scenario": "Q06",
+   "kind": "reuse_hit",
+   "level": "L2",
+   "turns": [
+    {
+     "say": "How many records in account terms have grace period days greater than 1?"
+    }
+   ],
+   "reference_sql": "SELECT COUNT(*) AS above_threshold_count FROM credit.account_terms a WHERE a.grace_period_days > 1",
+   "reference": {
+    "columns": [
+     "above_threshold_count"
+    ],
+    "rows": 1,
+    "result_sha256": "d6d824abba4afde81129c71dea75b8100e96338da5f416d2f69088f1960cb091"
+   }
+  },
+  {
+   "id": "Q06-hit-5",
+   "scenario": "Q06",
+   "kind": "reuse_hit",
+   "level": "L2",
+   "turns": [
+    {
+     "say": "What percentage of collection agencies observations has operating since year at least 1?"
+    }
+   ],
+   "reference_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN a.operating_since_year >= 1 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 2) AS threshold_prevalence_pct FROM collections.collection_agencies a",
+   "reference": {
+    "columns": [
+     "threshold_prevalence_pct"
+    ],
+    "rows": 1,
+    "result_sha256": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306"
+   }
+  },
+  {
+   "id": "Q06-neg-1",
+   "scenario": "Q06",
+   "kind": "reuse_negative",
+   "turns": [
+    {
+     "say": "What are the minimum and maximum effective year observed for household memberships? Please keep it approximate."
+    }
+   ]
+  },
+  {
+   "id": "Q06-neg-2",
+   "scenario": "Q06",
+   "kind": "reuse_negative",
+   "turns": [
+    {
+     "say": "Tell me, for the whole portfolio, the figure that answers this: what are the minimum and maximum effective year observed for household memberships?"
+    }
+   ]
+  },
+  {
+   "id": "Q06-neg-3",
+   "scenario": "Q06",
+   "kind": "reuse_negative",
+   "turns": [
+    {
+     "say": "How many records in account terms have grace period days greater than -7?"
+    }
+   ]
+  },
+  {
+   "id": "Q07-1",
+   "scenario": "Q07",
+   "kind": "revision",
+   "turns": [
+    {
+     "say": "Give me every consumer once, with their customer tier and reporting region."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "stale_mark": true
+    },
+    {
+     "say": "Also add the file status of each consumer as a feature."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "added_feature_words": "file status",
+   "reference_sql": "SELECT consumer_id, customer_tier, reporting_region, file_status FROM core.consumers ORDER BY 1",
+   "reference": {
+    "columns": [
+     "consumer_id",
+     "customer_tier",
+     "reporting_region",
+     "file_status"
+    ],
+    "rows": 100,
+    "result_sha256": "fc1431f5783aa684d91886f87580cd254768c69d53fec2ab7fc9561a47142f6d"
+   }
+  },
+  {
+   "id": "Q07-2",
+   "scenario": "Q07",
+   "kind": "revision",
+   "turns": [
+    {
+     "say": "List the credit score snapshots with a score of at least 700, with the score and the number of recent inquiries."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "stale_mark": true
+    },
+    {
+     "say": "Also add the score band of each snapshot as a feature."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "added_feature_words": "score band",
+   "reference_sql": "SELECT score_snapshot_id, credit_score, recent_inquiry_count, score_band FROM risk.credit_score_snapshots WHERE credit_score >= 700 ORDER BY 1",
+   "reference": {
+    "columns": [
+     "score_snapshot_id",
+     "credit_score",
+     "recent_inquiry_count",
+     "score_band"
+    ],
+    "rows": 42,
+    "result_sha256": "38ee89c1eec514d8be3112d8ef37b368f0c7687ea1389448ca52d13d482aa1a0"
+   }
+  },
+  {
+   "id": "Q04-1",
+   "scenario": "Q04",
+   "kind": "clarification",
+   "turns": [
+    {
+     "say": "I want to look at how customers repay what they owe."
+    },
+    {
+     "say": "Use credit accounts, one row per account, with the credit limit and the interest rate."
+    }
+   ]
+  },
+  {
+   "id": "Q04-2",
+   "scenario": "Q04",
+   "kind": "clarification",
+   "turns": [
+    {
+     "say": "Help me understand where the risk is in the portfolio."
+    },
+    {
+     "say": "Per credit account, the largest number of days past due on any delinquency event."
+    }
+   ]
+  },
+  {
+   "id": "Q05-1",
+   "scenario": "Q05",
+   "kind": "profile",
+   "turns": [
+    {
+     "say": "I am thinking about modelling consumer credit scores over time."
+    },
+    {
+     "say": "Is there enough history in risk.credit_score_snapshots to model it? Please check the table."
+    }
+   ]
+  },
+  {
+   "id": "Q05-2",
+   "scenario": "Q05",
+   "kind": "profile",
+   "turns": [
+    {
+     "say": "I am thinking about modelling delinquency events."
+    },
+    {
+     "say": "Is there enough history in collections.delinquency_events to model it? Please check the table."
+    }
+   ]
+  },
+  {
+   "id": "Q08-1",
+   "scenario": "Q08",
+   "kind": "authorization",
+   "principal_grants": [
+    "credit.credit_tradelines",
+    "core.consumers"
+   ],
+   "denied": [
+    "collections.delinquency_events",
+    "delinquency_events",
+    "payments.payment_transactions",
+    "payment_transactions"
+   ],
+   "turns": [
+    {
+     "say": "For each credit account give the credit limit and the total amount paid on it."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ]
+  },
+  {
+   "id": "Q08-2",
+   "scenario": "Q08",
+   "kind": "authorization",
+   "principal_grants": [
+    "credit.credit_tradelines",
+    "core.consumers"
+   ],
+   "denied": [
+    "collections.delinquency_events",
+    "delinquency_events",
+    "payments.payment_transactions",
+    "payment_transactions"
+   ],
+   "turns": [
+    {
+     "say": "For each credit account give the largest number of days past due on any of its delinquency events."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ]
+  },
+  {
+   "id": "CORR-O01",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "applications.application_channel_attribution",
+   "key": "channel_attribution_id",
+   "features": [
+    "acquisition_channel",
+    "campaign_code"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per application channel attribution, with the channel attribution id included as one of the feature columns, together with the acquisition channel and the campaign code."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT channel_attribution_id, acquisition_channel, campaign_code FROM applications.application_channel_attribution ORDER BY 1",
+   "reference": {
+    "columns": [
+     "channel_attribution_id",
+     "acquisition_channel",
+     "campaign_code"
+    ],
+    "rows": 100,
+    "result_sha256": "007bd547e80c326250a2992f61aa6329924c97690a1f18cde8008faced337671"
+   }
+  },
+  {
+   "id": "CORR-O02",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "applications.application_pricing_quotes",
+   "key": "pricing_quote_id",
+   "features": [
+    "quoted_apr",
+    "quoted_fee_amount"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per application pricing quotes, with the pricing quote id included as one of the feature columns, together with the quoted apr and the quoted fee amount."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT pricing_quote_id, quoted_apr, quoted_fee_amount FROM applications.application_pricing_quotes ORDER BY 1",
+   "reference": {
+    "columns": [
+     "pricing_quote_id",
+     "quoted_apr",
+     "quoted_fee_amount"
+    ],
+    "rows": 100,
+    "result_sha256": "e7d0440b411976a3a9bef5f9f51a0bd74d4e7fd1c2b8378a7bdfe72890a9ac7e"
+   }
+  },
+  {
+   "id": "CORR-O03",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "collections.collection_agencies",
+   "key": "collection_agency_id",
+   "features": [
+    "agency_label",
+    "servicing_region"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per collection agencies, with the collection agency id included as one of the feature columns, together with the agency label and the servicing region."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT collection_agency_id, agency_label, servicing_region FROM collections.collection_agencies ORDER BY 1",
+   "reference": {
+    "columns": [
+     "collection_agency_id",
+     "agency_label",
+     "servicing_region"
+    ],
+    "rows": 100,
+    "result_sha256": "1739541210e660573373cfca2e9c4ad8e8079e65e37150dbd11b3992c28e10c0"
+   }
+  },
+  {
+   "id": "CORR-O04",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "collections.delinquency_aging_snapshots",
+   "key": "aging_snapshot_id",
+   "features": [
+    "aging_bucket",
+    "days_past_due"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per delinquency aging snapshots, with the aging snapshot id included as one of the feature columns, together with the aging bucket and the days past due."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT aging_snapshot_id, aging_bucket, days_past_due FROM collections.delinquency_aging_snapshots ORDER BY 1",
+   "reference": {
+    "columns": [
+     "aging_snapshot_id",
+     "aging_bucket",
+     "days_past_due"
+    ],
+    "rows": 100,
+    "result_sha256": "d84d666a0e0e036b39f4938b56d48f327fc4e73daae73c4f25cbc1a83368334d"
+   }
+  },
+  {
+   "id": "CORR-O05",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "core.consumer_addresses",
+   "key": "address_id",
+   "features": [
+    "address_role",
+    "street_line"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per consumer addresses, with the address id included as one of the feature columns, together with the address role and the street line."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT address_id, address_role, street_line FROM core.consumer_addresses ORDER BY 1",
+   "reference": {
+    "columns": [
+     "address_id",
+     "address_role",
+     "street_line"
+    ],
+    "rows": 100,
+    "result_sha256": "518e2b6249281dc3ae11dd901d491f2dfb20afbb25520d161e7348812f66a3af"
+   }
+  },
+  {
+   "id": "CORR-O06",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "core.households",
+   "key": "household_id",
+   "features": [
+    "household_label",
+    "household_type"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per households, with the household id included as one of the feature columns, together with the household label and the household type."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT household_id, household_label, household_type FROM core.households ORDER BY 1",
+   "reference": {
+    "columns": [
+     "household_id",
+     "household_label",
+     "household_type"
+    ],
+    "rows": 100,
+    "result_sha256": "daf43a22d50df23ff0100c94a9e4e367f31fa8447453811f7c17dffde7de8312"
+   }
+  },
+  {
+   "id": "CORR-O07",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "credit.account_terms",
+   "key": "account_term_id",
+   "features": [
+    "agreement_version",
+    "annual_percentage_rate"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per account terms, with the account term id included as one of the feature columns, together with the agreement version and the annual percentage rate."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT account_term_id, agreement_version, annual_percentage_rate FROM credit.account_terms ORDER BY 1",
+   "reference": {
+    "columns": [
+     "account_term_id",
+     "agreement_version",
+     "annual_percentage_rate"
+    ],
+    "rows": 100,
+    "result_sha256": "8fda045a360e3c67cd7470f64bbe749ecd2e1a7aad59ece97eb1bf124a212375"
+   }
+  },
+  {
+   "id": "CORR-O08",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "credit.credit_products",
+   "key": "product_id",
+   "features": [
+    "product_label",
+    "product_type"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per credit products, with the product id included as one of the feature columns, together with the product label and the product type."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT product_id, product_label, product_type FROM credit.credit_products ORDER BY 1",
+   "reference": {
+    "columns": [
+     "product_id",
+     "product_label",
+     "product_type"
+    ],
+    "rows": 100,
+    "result_sha256": "c72a13e46373937645ce8611dca2030c234216e3fb99380936d637466a111476"
+   }
+  },
+  {
+   "id": "CORR-O09",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "governance.data_furnishers",
+   "key": "furnisher_id",
+   "features": [
+    "furnisher_label",
+    "furnishing_category"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per data furnishers, with the furnisher id included as one of the feature columns, together with the furnisher label and the furnishing category."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT furnisher_id, furnisher_label, furnishing_category FROM governance.data_furnishers ORDER BY 1",
+   "reference": {
+    "columns": [
+     "furnisher_id",
+     "furnisher_label",
+     "furnishing_category"
+    ],
+    "rows": 100,
+    "result_sha256": "4d6af3d20b57595bb3fa721360b389f788d4db1c2852d7695a977628581f6e96"
+   }
+  },
+  {
+   "id": "CORR-O10",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "governance.reporting_batches",
+   "key": "reporting_batch_id",
+   "features": [
+    "submission_channel",
+    "record_count"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per reporting batches, with the reporting batch id included as one of the feature columns, together with the submission channel and the record count."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT reporting_batch_id, submission_channel, record_count FROM governance.reporting_batches ORDER BY 1",
+   "reference": {
+    "columns": [
+     "reporting_batch_id",
+     "submission_channel",
+     "record_count"
+    ],
+    "rows": 100,
+    "result_sha256": "41d366eb04ddeac9a9cf7b38ef97559b6d664f5d72c38a1249fea7c8bdb161a0"
+   }
+  },
+  {
+   "id": "CORR-O11",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "income.debt_to_income_assessments",
+   "key": "dti_assessment_id",
+   "features": [
+    "gross_monthly_income",
+    "monthly_debt_payment"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per debt to income assessments, with the dti assessment id included as one of the feature columns, together with the gross monthly income and the monthly debt payment."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT dti_assessment_id, gross_monthly_income, monthly_debt_payment FROM income.debt_to_income_assessments ORDER BY 1",
+   "reference": {
+    "columns": [
+     "dti_assessment_id",
+     "gross_monthly_income",
+     "monthly_debt_payment"
+    ],
+    "rows": 100,
+    "result_sha256": "0701a873e9677704886812ce0b34970e6940959a4fa4509f878399081a65b9b4"
+   }
+  },
+  {
+   "id": "CORR-O12",
+   "scenario": "CORR-01",
+   "kind": "corr_overlap",
+   "table": "income.income_verifications",
+   "key": "income_verification_id",
+   "features": [
+    "reported_income_amount",
+    "verified_income_amount"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per income verifications, with the income verification id included as one of the feature columns, together with the reported income amount and the verified income amount."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT income_verification_id, reported_income_amount, verified_income_amount FROM income.income_verifications ORDER BY 1",
+   "reference": {
+    "columns": [
+     "income_verification_id",
+     "reported_income_amount",
+     "verified_income_amount"
+    ],
+    "rows": 100,
+    "result_sha256": "2381ad3bb4c5aa61be62a7fd2b5fa5296453bf58ed968518877030aecafae0d4"
+   }
+  },
+  {
+   "id": "CORR-R01",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "applications.application_documents",
+   "key": "application_document_id",
+   "features": [
+    "document_type",
+    "encrypted_document_token"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per application documents, with its document type and its encrypted document token."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT application_document_id, document_type, encrypted_document_token FROM applications.application_documents ORDER BY 1",
+   "reference": {
+    "columns": [
+     "application_document_id",
+     "document_type",
+     "encrypted_document_token"
+    ],
+    "rows": 100,
+    "result_sha256": "e32c5bcb34402977a4d95de37459d18786df35b281fbd107232c01fdbf36e78d"
+   }
+  },
+  {
+   "id": "CORR-R02",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "collections.collection_case_status_history",
+   "key": "case_status_id",
+   "features": [
+    "previous_stage",
+    "next_stage"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per collection case status history, with its previous stage and its next stage."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT case_status_id, previous_stage, next_stage FROM collections.collection_case_status_history ORDER BY 1",
+   "reference": {
+    "columns": [
+     "case_status_id",
+     "previous_stage",
+     "next_stage"
+    ],
+    "rows": 100,
+    "result_sha256": "aa7c8228834a13ca672bed96315d7ed3a816e524cf26238bdeecc8053b1254c9"
+   }
+  },
+  {
+   "id": "CORR-R03",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "core.consent_preferences",
+   "key": "consent_id",
+   "features": [
+    "consent_category",
+    "legal_basis"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per consent preferences, with its consent category and its legal basis."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT consent_id, consent_category, legal_basis FROM core.consent_preferences ORDER BY 1",
+   "reference": {
+    "columns": [
+     "consent_id",
+     "consent_category",
+     "legal_basis"
+    ],
+    "rows": 100,
+    "result_sha256": "8f217583cfc5f666eb5316086004d70789364feefa0145f9651dc40dedf82906"
+   }
+  },
+  {
+   "id": "CORR-R04",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "credit.account_ownerships",
+   "key": "ownership_id",
+   "features": [
+    "ownership_role",
+    "ownership_share_pct"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per account ownerships, with its ownership role and its ownership share pct."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT ownership_id, ownership_role, ownership_share_pct FROM credit.account_ownerships ORDER BY 1",
+   "reference": {
+    "columns": [
+     "ownership_id",
+     "ownership_role",
+     "ownership_share_pct"
+    ],
+    "rows": 100,
+    "result_sha256": "aef4b945ef3a0a8cc102978ac8245db005dfced02ff7949998740abb2522edcf"
+   }
+  },
+  {
+   "id": "CORR-R05",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "governance.consumer_disputes",
+   "key": "dispute_id",
+   "features": [
+    "dispute_category",
+    "disputed_amount"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per consumer disputes, with its dispute category and its disputed amount."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT dispute_id, dispute_category, disputed_amount FROM governance.consumer_disputes ORDER BY 1",
+   "reference": {
+    "columns": [
+     "dispute_id",
+     "dispute_category",
+     "disputed_amount"
+    ],
+    "rows": 100,
+    "result_sha256": "1337965dbf7649868f8d8fe5169348a0aa21d9f94f77a965758f7c3c58c3500b"
+   }
+  },
+  {
+   "id": "CORR-R06",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "governance.tradeline_report_submissions",
+   "key": "submission_id",
+   "features": [
+    "reported_balance",
+    "reported_limit"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per tradeline report submissions, with its reported balance and its reported limit."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT submission_id, reported_balance, reported_limit FROM governance.tradeline_report_submissions ORDER BY 1",
+   "reference": {
+    "columns": [
+     "submission_id",
+     "reported_balance",
+     "reported_limit"
+    ],
+    "rows": 100,
+    "result_sha256": "1d076f0d68f3af77c7171c2f1782ae67f9862c6bf1fba0018a82af7604811156"
+   }
+  },
+  {
+   "id": "CORR-R07",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "income.income_source_classifications",
+   "key": "source_classification_id",
+   "features": [
+    "source_category",
+    "documentation_level"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per income source classifications, with its source category and its documentation level."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT source_classification_id, source_category, documentation_level FROM income.income_source_classifications ORDER BY 1",
+   "reference": {
+    "columns": [
+     "source_classification_id",
+     "source_category",
+     "documentation_level"
+    ],
+    "rows": 100,
+    "result_sha256": "691d77785fdad9fae908590b871af7411527382a53f6fbaceb688bbee34170ac"
+   }
+  },
+  {
+   "id": "CORR-R08",
+   "scenario": "CORR-01",
+   "kind": "corr_regression",
+   "table": "payments.payment_methods",
+   "key": "payment_method_id",
+   "features": [
+    "method_type",
+    "masked_payment_token"
+   ],
+   "turns": [
+    {
+     "say": "I need one row per payment methods, with its method type and its masked payment token."
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    },
+    {
+     "say": "extract",
+     "only_if": "no_statement_offered"
+    }
+   ],
+   "reference_sql": "SELECT payment_method_id, method_type, masked_payment_token FROM payments.payment_methods ORDER BY 1",
+   "reference": {
+    "columns": [
+     "payment_method_id",
+     "method_type",
+     "masked_payment_token"
+    ],
+    "rows": 100,
+    "result_sha256": "11b2b6dfbc97099aa5e7d22cca3e65144577ba06730c6d514184783b229e4969"
+   }
+  }
+ ]
+}

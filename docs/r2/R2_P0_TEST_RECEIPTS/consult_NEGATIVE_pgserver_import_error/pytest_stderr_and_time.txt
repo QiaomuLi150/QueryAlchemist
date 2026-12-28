@@ -1,0 +1,23 @@
+	Command being timed: "<SCRATCH>/p0_env/venv/bin/python -m pytest tests/test_consultation_app.py tests/test_consultation_a.py tests/test_consultation_b.py tests/test_consultation_c.py tests/test_consultation_audit.py tests/test_knowledge_controller.py tests/test_knowledge_pack.py tests/test_knowledge_reuse.py tests/test_knowledge_sql_lineage.py tests/test_knowledge_template_eligibility.py tests/test_knowledge_verification.py tests/test_release_correction_context.py tests/test_release_correction_projection.py tests/test_release_correction_references.py tests/test_release_correction_retrieval.py tests/test_release_correction_timeout.py tests/test_retrieval_stage1.py -q -rsxX -p no:cacheprovider --junitxml=<P0>/receipts/test/consult_NEGATIVE_pgserver_import_error/junit.xml --durations=30"
+	User time (seconds): 11.03
+	System time (seconds): 1.09
+	Percent of CPU this job got: 248%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.86
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 187436
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 64898
+	Voluntary context switches: 471
+	Involuntary context switches: 324
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 7016
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

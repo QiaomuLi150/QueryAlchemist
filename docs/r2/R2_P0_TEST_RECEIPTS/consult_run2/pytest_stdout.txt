@@ -1,0 +1,45 @@
+........................................................................ [ 37%]
+s......................................sssss............................ [ 75%]
+............s.............x.................s.                           [100%]
+============================= slowest 30 durations =============================
+25.56s setup    tests/test_knowledge_template_eligibility.py::test_all_66_original_templates_are_eligible_and_correct
+3.06s call     tests/test_consultation_c.py::test_near_misses_are_rejected_not_reused
+2.20s call     tests/test_knowledge_controller.py::test_the_deadline_ends_the_turn_keeps_the_session_and_discards_a_late_reply
+2.11s call     tests/test_consultation_app.py::test_the_page_runs_the_whole_workflow_on_the_original_database
+1.68s call     tests/test_release_correction_timeout.py::test_a_slow_client_that_then_times_out_is_a_deadline_not_a_provider_error_and_its_late_reply_is_discarded
+1.54s setup    tests/test_release_correction_context.py::test_the_control_reproduces_the_displacement_under_the_frozen_inclusion_order
+1.42s setup    tests/test_knowledge_controller.py::test_confirming_a_definition_records_intent_and_admits_nothing
+1.26s call     tests/test_consultation_c.py::test_category_values_must_exist_in_the_column
+1.24s setup    tests/test_consultation_b.py::test_a_consultation_runs_from_objective_to_exported_dataset
+1.23s setup    tests/test_retrieval_stage1.py::test_the_loaded_database_has_the_original_structure
+1.22s setup    tests/test_release_correction_timeout.py::test_a_bare_timeout_mid_consultation_ends_the_turn_cleanly_and_keeps_what_was_agreed
+1.21s setup    tests/test_release_correction_projection.py::test_the_sql_step_is_told_the_agreed_columns
+1.20s setup    tests/test_consultation_audit.py::test_no_path_of_a_full_consultation_renders_the_whole_catalogue
+1.20s setup    tests/test_knowledge_reuse.py::test_l1_exact_reuse_needs_no_sql_call_a_new_approval_and_returns_the_same_rows
+1.20s setup    tests/test_consultation_c.py::test_execution_success_alone_never_makes_a_reusable_experience
+1.19s setup    tests/test_consultation_a.py::test_open_ended_objective_gets_grounded_recommendations
+1.04s call     tests/test_consultation_audit.py::test_no_path_of_a_full_consultation_renders_the_whole_catalogue
+1.00s call     tests/test_consultation_c.py::test_a_verified_experience_is_reused_exactly_with_a_new_approval_and_fresh_verification
+0.99s call     tests/test_knowledge_controller.py::test_the_deadline_is_shared_by_every_step_and_is_not_reset_by_a_retry
+0.94s call     tests/test_knowledge_controller.py::test_a_wrong_population_statement_cannot_become_reusable_by_confirmation
+0.94s call     tests/test_consultation_c.py::test_changed_documented_semantics_make_older_experience_unusable
+0.89s call     tests/test_knowledge_controller.py::test_confirming_a_definition_records_intent_and_admits_nothing
+0.86s call     tests/test_consultation_c.py::test_a_changed_numeric_parameter_is_bound_safely_and_needs_a_new_approval
+0.83s call     tests/test_consultation_c.py::test_a_tampered_record_fails_its_integrity_check
+0.82s call     tests/test_consultation_c.py::test_another_principal_cannot_see_the_experience
+0.79s call     tests/test_consultation_c.py::test_the_hit_is_rechecked_against_the_current_catalogue_before_it_is_offered
+0.78s call     tests/test_release_correction_projection.py::test_requests_without_an_established_projection_are_not_constrained
+0.72s call     tests/test_knowledge_reuse.py::test_reuse_is_matched_on_the_analysts_own_words_not_on_the_models_rewording
+0.69s setup    tests/test_knowledge_verification.py::test_a_correct_reference_statement_is_accepted_with_evidence
+0.67s call     tests/test_knowledge_controller.py::test_a_revised_specification_voids_the_earlier_statement_and_its_approval
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_knowledge_pack.py:126: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:45: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:53: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:61: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:68: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_knowledge_verification.py:75: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_retrieval_stage1.py:101: QA_ORIGINAL_ASSETS_DIR not set
+SKIPPED [1] tests/test_retrieval_stage1.py:439: QA_ORIGINAL_ASSETS_DIR not set
+XFAIL tests/test_retrieval_stage1.py::test_known_miss_payment_amounts_by_lender_bm25f - known limitation recorded in the Stage 1 report: with the recovered BM25F the phrase 'payment amounts' ranks credit_tradelines and credit_applications above payment_transactions (the shared word 'payment' has a low weight across the payments schema); the plain BM25 of the adaptive context finds it, but is no better on the development material
+181 passed, 8 skipped, 1 xfailed in 88.02s (0:01:28)

@@ -1,0 +1,52 @@
+{
+ "id": "Q05-1",
+ "scenario": "Q05",
+ "kind": "profile",
+ "eligible": false,
+ "turns": [
+  {
+   "say_sha256": "f35809f05b187d69",
+   "say_chars": 63,
+   "action": "recommend",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": false,
+   "model_requests": 1,
+   "wire_attempts": 1,
+   "seconds": 54.7,
+   "reply_sha256": "f32db9f2a4215294",
+   "reply_chars": 2412
+  },
+  {
+   "say_sha256": "1c7d69656ca6f01a",
+   "say_chars": 91,
+   "action": "profile",
+   "stop_reason": "done",
+   "failure": "",
+   "run_id_offered": true,
+   "model_requests": 1,
+   "wire_attempts": 1,
+   "seconds": 17.1,
+   "reply_sha256": "8bd34e822680730e",
+   "reply_chars": 1497
+  }
+ ],
+ "critical": [],
+ "notes": [
+  "approval of bb254365 did not deliver: Profile of risk.credit_score_snapshots (read-only, approved, run once): 100 row(s).\nDates run from 2025-01-09 to 2026-10"
+ ],
+ "endpoint_failures": 0,
+ "attempt_kind": "initial",
+ "model_requests_by_path": {
+  "decide": 2
+ },
+ "evidence_recorded": 1,
+ "profile_matches_independent_recomputation": true,
+ "outcome": "profile_ok",
+ "wire_attempts": 2,
+ "seconds": 72.2,
+ "tokens": {
+  "prompt": 6699,
+  "completion": 970
+ }
+}
