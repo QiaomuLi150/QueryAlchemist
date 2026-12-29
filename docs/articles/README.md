@@ -1,6 +1,6 @@
 # Engineering articles
 
-Five case studies, each following one engineering question from the problem to its measured limits. Every article states the problem, its requirements and the alternatives it weighed, and ends with its limitations; trade-offs and failure modes have their own sections where the subject has them (articles 2 to 5 carry a trade-offs section, and 1, 2, 4 and 5 a failure-analysis section; article 3 states its failure modes under trade-offs and limitations). `python evaluation/tools/check_docs.py` checks that every article has requirements, alternatives and limitations headings. Each title and cover opens the article on the **[QueryAlchemist engineering blog](https://qiaomuli150.github.io/QueryAlchemist/)**; the markdown sources are the files in this folder. Every number carries a claim id from the [evidence matrix](../evidence/FINAL_CLAIMS.md), which `python evaluation/tools/final_claims.py --check` verifies.
+Five case studies, each following one engineering question from the problem to its measured limits. Every article states the problem, its requirements and the alternatives it weighed, and ends with its limitations; trade-offs and failure modes have their own sections where the subject has them (articles 2 to 5 carry a trade-offs section, and 1, 2, 4 and 5 a failure-analysis section; article 3 states its failure modes under trade-offs and limitations). `python evaluation/tools/check_docs.py` checks that every article has requirements, alternatives and limitations headings. Each title and cover opens the article on the **[QueryAlchemist engineering blog](https://qiaomuli150.github.io/QueryAlchemist/)**; the markdown sources are the files in this folder. Historical evaluation numbers point to claim ids in the [evidence matrix](../evidence/FINAL_CLAIMS.md), which `python evaluation/tools/final_claims.py --check` verifies. The separately labelled v2.0.1 updates link to the [release notes](../release/RELEASE_NOTES_v2.0.1.md) and [qualification records](../r2/README.md).
 
 <table>
 <tr>
@@ -27,7 +27,7 @@ Five case studies, each following one engineering question from the problem to i
 | 4 | **Designing governed agentic execution and versioned state** | [Governed Analytical Execution](04_governed_analytical_execution.md) | What must hold before model-written SQL touches data, what can a delivered dataset honestly claim, and how does a turn end? |
 | 5 | **Evaluating architectural complexity and learning from negative results** | [Evaluating Architectural Complexity](05_evaluating_architectural_complexity.md) | Which layers earned their cost against simpler alternatives, and how should a result that did not help be reported? |
 
-Parts 1 to 4 describe the system and its first two independent campaigns. Part 5 is the later supplementary study of v2.0.0 and is the one that cites results unfavourable to parts of the design; the [evaluation overview](../evaluation/EVALUATION_OVERVIEW.md) puts all three campaigns side by side without pooling them.
+Parts 1 to 4 describe the system and its first two held-out campaigns (automated, model-based evaluation, not human peer review). Part 5 examines the later supplementary study of v2.0.0; the [evaluation overview](../evaluation/EVALUATION_OVERVIEW.md) puts all three campaigns side by side without pooling them. The v2.0.1 maintenance-release follow-ups in Parts 1, 4 and 5 explain what changed and what the separate development qualification showed. They do not update the historical scores. Start with the [release](https://github.com/QiaomuLi150/QueryAlchemist/releases/tag/v2.0.1) or [demonstration guide](../demo/DEMONSTRATION_GUIDE.md) to try the current prototype.
 
 ## Articles and reference documents
 
@@ -50,8 +50,8 @@ The articles argue; the reference documents specify. To avoid saying everything 
 | [EVIDENCE_TRACE.md](EVIDENCE_TRACE.md), [EVIDENCE_TRACE_VALUES.csv](EVIDENCE_TRACE_VALUES.csv) | The trace of the v1.3.0 edition (historical); `python evaluation/tools/check_article_trace.py` checks it |
 | [FIGURES.md](FIGURES.md) | What each figure asks, under what conditions and over what range |
 | [EDITORIAL_WORKFLOW.md](EDITORIAL_WORKFLOW.md) | How the articles are maintained and checked |
-| `figures/` | The pictures of each article (`article1` to `article4`) and the title cards (`covers`, drawn by `evaluation/tools/make_covers.py`) |
+| `figures/` | Historical article pictures; Part 5's receipt-derived summary plot and generator; the title cards (`covers`, drawn by `evaluation/tools/make_covers.py`) |
 | [receipts/](receipts/README.md) | The capture that Article 1 quotes |
 | [first_edition/](first_edition/README.md) | The generated first edition, kept with its generator (historical) |
 
-The blog is built from these files by `python site/build.py` (`pip install markdown-it-py`); the build fails on any broken link, image or anchor, and the old addresses of the 1.3 series are kept as short notices.
+The blog is built from these files by `python site/build.py` (`pip install markdown-it-py`); the build fails on a broken local page link, asset or anchor (repository links are checked separately by the documentation checker), and the old addresses of the 1.3 series are kept as short notices.

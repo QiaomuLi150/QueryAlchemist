@@ -4,7 +4,7 @@
 
 *A published system was compared, layer by layer, with simpler alternatives. Some layers earned their cost, some did not show it, and the way the results were reported mattered as much as the results.*
 
-<sub>About 9 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [Supplementary study](../supplementary/README.md)</sub>
+<sub>About 10 min read · [All articles](README.md) · [Evidence matrix](../evidence/FINAL_CLAIMS.md) · [Supplementary study](../supplementary/README.md)</sub>
 
 <table><tr><td>
 
@@ -62,9 +62,13 @@ Retrieval was compared separately (R0 the published BM25, R1 BM25F, R2 dense, R3
 
 The harness is deliberately plain: a request ledger and a metered chat wrapper count every attempt; the frozen retrieval parameters were fixed on development material and **not** re-selected for the held-out run; the separate evaluator ran the frozen commit and returned aggregates only.
 
-Building it found six defects in the evaluator itself before the freeze, each pinned by a test: a metric that could mark a missing table as found, duplicate texts embedded twice, per-query embedding requests that would have meant hundreds of calls, two mislabelled controls, a reuse control that misread the policy, and a development command that never saved its embedding cache (194 paid requests lost on the first live run). The cache bug is the reason the freeze was re-cut. [Test report](../supplementary/SUPPLEMENTARY_COMPARATOR_TEST_REPORT.md).
+Building it found six defects in the evaluator itself before the freeze, each pinned by a test: a metric that could mark a missing table as found, duplicate texts embedded twice, per-query embedding requests that would have meant hundreds of calls, two mislabelled controls, a reuse control that misread the policy, and a development command that never saved its embedding cache (194 embedding requests whose cache was lost on the first development live run). The cache bug is the reason the freeze was re-cut. [Test report](../supplementary/SUPPLEMENTARY_COMPARATOR_TEST_REPORT.md).
 
 ## Results
+
+![Three extraction scoring tiers and schema retrieval coverage](figures/article5/supplementary_summary.png)
+
+**Figure 1. Two separate v2.0.0 comparisons.** *Measured, from the [published aggregate receipt](../../evaluation/receipts/independent/independent_aggregates_supplementary_788524a.json).* Top: all 40 extraction attempts in each arm, including non-deliveries. Bottom: complete schema packs on 88 retrieval requests, not SQL correctness. The panels use different denominators and are not pooled. [Full-size chart](figures/article5/supplementary_summary.png) · [Figure source](figures/article5/make_summary.py).
 
 ### Extraction: the typed layer did not show an accuracy benefit
 
@@ -83,7 +87,7 @@ A3 was wrong less often *when it delivered* (3 of 35 against 8 of 40) but delive
 
 ### Retrieval: the graph helps; a better ranker on top of it is not visible
 
-On 88 held-out requests the retrieved pack was complete for 76.14% of requests with BM25 alone and 94.32% with graph services added (the shipped pipeline; 16 discordant requests in favour, 0 against, p = 3.1e-5). Hybrid retrieval with the graph against the shipped pipeline was 1:0 in favour (p = 1.0) at +15.7% tokens; BM25F with the graph was 3:1 (p = 0.63). **Without** the graph, hybrid beat BM25 (9:0, p = 0.0039) [I-SUP-E12a, I-SUP-E12b]. The aggregates do not record which tables each configuration recovered, so "the graph and the hybrid ranker recover the same tables" is **not** a supportable statement. Coverage of the pack is not downstream correctness.
+On 88 held-out requests the retrieved pack was complete for 76.14% of requests with BM25 alone and 94.32% with graph services added (the shipped pipeline; 16 discordant requests in favour, 0 against, p = 3.1e-5). BM25F, dense and hybrid with graph services gave 96.59%, 96.59% and 95.45% complete packs, respectively. Hybrid retrieval with the graph against the shipped pipeline was 1:0 in favour (p = 1.0) at +15.7% tokens; BM25F with the graph was 3:1 (p = 0.63). **Without** the graph, hybrid beat BM25 (9:0, p = 0.0039) [I-SUP-E12a, I-SUP-E12b]. The aggregates do not record which tables each configuration recovered, so "the graph and the hybrid ranker recover the same tables" is **not** a supportable statement. Coverage of the pack is not downstream correctness.
 
 ### Graph services: valuable, and expensive
 
@@ -99,7 +103,7 @@ On the 20 requests that call for no dataset query, the conversation with governe
 
 ## Failure modes, of the system and of the study
 
-- **CORR-01** reproduced: duplicated key columns on 5 of 35 typed deliveries, 0 of 40 on the direct path. It is a documented limitation, not fixed, so the published build stays exactly the confirmed one [I-SUP-E11a, I-CONF-C3].
+- **CORR-01** reproduced: duplicated key columns on 5 of 35 typed deliveries, 0 of 40 on the direct path. It remained a documented limitation of the frozen v2.0.0 subject; v2.0.1 later corrected it (see the maintenance release follow-up) [I-SUP-E11a, I-CONF-C3].
 - **A scoring error was caught and corrected**: governed profiling statements had been counted as forced dataset queries; a statement-kind audit showed the true forced dataset SQL was 0 of 20 in both conversations [I-SUP-L01].
 - **A final separate audit** found documentation errors, not data errors: a reversed refusal count, an offline and a live invalidation label that had been conflated, and wording that implied equivalence from a non-significant difference. They were corrected in a documentation-only pass; no receipt and no measurement changed.
 
@@ -112,16 +116,31 @@ On the 20 requests that call for no dataset query, the conversation with governe
 
 ## What changed, and what did not
 
-No code, default or decision changed. The register gained a *Supplementary study* line on each decision it bears on. The reading that follows is a design hypothesis, not a result: **a future build could choose an execution path per request** (reuse first, a direct governed path for fully specified requests, a tool-equipped conversation over versioned state for requests that call for no dataset query, the full typed turn as the fallback), each admitted only after its own qualified, held-out evaluation. That is [proposed, not implemented](../design/WEAKNESSES_AND_FUTURE_DESIGN.md).
+No code, default or decision changed as part of the v2.0.0 study. The register gained a *Supplementary study* line on each decision it bears on. The reading that follows is a design hypothesis, not a result: **a future build could choose an execution path per request** (reuse first, a direct governed path for fully specified requests, a tool-equipped conversation over versioned state for requests that call for no dataset query, the full typed turn as the fallback), each admitted only after its own qualified, held-out evaluation. That is [proposed, not implemented](../design/WEAKNESSES_AND_FUTURE_DESIGN.md).
+
+## Maintenance release follow-up (v2.0.1)
+
+The study above is a frozen v2.0.0 result. It did not qualify the later release. The next change was driven by a concrete failure: the original instructions sent some table requests down the lookup path even when the rows were correct, so the output lacked the agreed dataset contract. A separate development qualification missed its original extraction floor twice (4/6 each, 5/6 required); after that gate was reclassified as a reported measurement, a new set scored 16/20 relaxed and 9/20 strict. The original failures stand, and the 16/20 interval is wide (58%–92%). [Root cause](../r2/R2_F_ROOT_CAUSE_ANALYSIS.md) · [Qualification record](../r2/README.md).
+
+The typed delivery field in v2.0.1 separates the requested form from the action. On a sealed 22-case paired development set, correct table deliveries rose from 5/10 to 10/10 (p = 0.0625); in four gained cases the old code had the right rows and returned an answer instead. Exact lookups remained 4/4. Clarification was 2/3 versus 1/3 as scored, and the whole comparison failed (8/9 gates). A post-run word-count ruling gave 9/9, not a new run or a clean preregistered pass. Prompt and completion tokens increased by 8.5% and 17.8%. A separate repeat of already-known overlap, profiling and browser cases passed its gates; CORR-01 did not recur. [Sealed comparison](../r2/R2_F_RESERVED22_RESULT.md) · [Live repeat](../r2/R2_F_LIVE_REPEAT_RESULT.md).
+
+The release build itself was not run against a model: the final live-tested application differed only in its version string, verified by hash. These are development qualification results, not new held-out generalization evidence; the earlier architectural complexity comparisons and their negative results remain unchanged. Adaptive lightweight execution is still a proposal, not a shipped feature. See [v2.0.1 release notes](../release/RELEASE_NOTES_v2.0.1.md).
 
 ## Reproduce
 
-```
+Use a separate checkout of the [supplementary-study merge](https://github.com/QiaomuLi150/QueryAlchemist/commit/610618e73e975a97b000ce68da8919d82d9c1dbc), which contains the frozen harness and the same runtime tree as the v2.0.0 tag. The tag alone predates the supplementary evaluator, and the verifier is expected to reject the changed v2.0.1 runtime on current main. From a clone with the history available:
+
+```bash
+git worktree add --detach ../queryalchemist-supplementary 610618e73e975a97b000ce68da8919d82d9c1dbc
+cd ../queryalchemist-supplementary
+# Set up the environment for this checkout (see the reproduction guide below).
 python -m evaluation.supplementary --help                  # the frozen evaluator; the only live command refuses without --authorized-by
 python -m evaluation.supplementary verify                  # the 30 hashed evaluator files are unchanged
 python evaluation/tools/final_claims.py --check            # the 111-row matrix, including the I-SUP rows
-python -m pytest evaluation/supplementary/tests -q         # 108 pass in a bare run; the 109th needs QA_ORIGINAL_ASSETS_DIR
+python -m pytest evaluation/supplementary/tests -q         # recorded bare run: 108 pass; the 109th requires QA_ORIGINAL_ASSETS_DIR
 ```
+
+Use the [reproduction guide](../REPRODUCE.md) and the [supplementary test report](../supplementary/SUPPLEMENTARY_COMPARATOR_TEST_REPORT.md). The restricted held-out assets and raw responses are not distributed; these commands verify the frozen harness and public records, not reproduce every held-out score from scratch. No live request is necessary for these checks.
 
 ## Limitations
 

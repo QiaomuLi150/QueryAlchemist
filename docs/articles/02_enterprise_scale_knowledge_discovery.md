@@ -37,8 +37,8 @@ Three requirements follow from those numbers:
 | Ranking | dense + BM25 hybrid with reranker (earlier private default); field-aware BM25F with consumer-credit aliases; plain BM25 with aliases | plain BM25 (BM25F selectable) |
 | Joins | model infers from names; declared PK/FK graph | declared keys only |
 | Coverage | one retrieval; agent loop; bounded deterministic loop + model-directed `retrieve` | bounded loop + one action |
-| Budget | whole catalogue; fixed budget with recorded fallback | 4,000 tokens, fallback only if the whole catalogue fits (it never does here) |
-| Experience | none; recipes add tables freely; recipes add graph-validated tables | graph-validated expansion |
+| Budget | whole catalogue; nominal budget with recorded fallback | 4,000 tokens, with specification pinning taking precedence; fallback only if the whole catalogue fits (it never does here) |
+| Experience | none; recipes add tables freely; recipes add graph-validated tables | opt-in graph-validated expansion |
 
 ## The design
 
@@ -63,7 +63,7 @@ The pack carries fingerprints of the catalogue, the principal's scope and the gr
 
 It always reports a stop reason. The model can also ask for more with a `retrieve` action, which code validates against the scope.
 
-**Experience-guided expansion.** A retrieved recipe lists tables its topic usually needs. A table is added only if:
+**Experience-guided expansion (off by default).** When experience references are enabled, a retrieved recipe lists tables its topic usually needs. A table is added only if:
 - it is in the scope;
 - a column the recipe relies on is permitted;
 - the graph connects it to the selected anchors.
@@ -91,7 +91,7 @@ Every acceptance and rejection is recorded with its reason ([Article 3](03_insti
 - The deterministic loop adds bookkeeping, not recall.
 - The flag is the weak signal the controller acts on, and it is weak.
 
-On the context-cost side, the pack is held to 4,000 tokens for the catalogue part; the whole catalogue would be 26,660 [R-05].
+On the context-cost side, the nominal budget is 4,000 tokens for the catalogue part; the whole catalogue would be 26,660 [R-05]. The corrected build prioritizes required specification tables, so a pinned pack can exceed the nominal budget [C-X01]; the model request still has its own overall context limit.
 
 **Experience retrieval, offline (final candidate).**
 - The own-topic recipe is the top retrieval for 477 of 490 construction first messages [F-R01]. This is in-sample: those topics built the recipes.
@@ -107,7 +107,7 @@ On the context-cost side, the pack is held to 4,000 tokens for the catalogue par
 
 ## Trade-offs
 
-- **BM25 against dense retrieval.** It is deterministic and offline, with no embedding service, and the cost is paraphrase recall. A later held-out study compared dense and hybrid retrieval on this database. With the graph services on, neither showed a benefit over the shipped BM25 pipeline (hybrid 1:0, p = 1.0, at +15.7% tokens); without the graph, hybrid beat BM25 (9:0, p = 0.0039) [I-SUP-E12b]. On this catalogue the graph, not the ranker, closed the gap.
+- **BM25 against dense retrieval.** It is deterministic and offline, with no embedding service, and the cost is paraphrase recall. A later held-out study compared dense and hybrid retrieval on this database. With graph services on, neither was distinguishable from the shipped BM25 pipeline (dense 2:0, p = 0.50; hybrid 1:0, p = 1.0, at +15.7% tokens); without the graph, hybrid beat BM25 (9:0, p = 0.0039) [I-SUP-E12b]. The graph was the larger measured contribution to pack completeness; this does not prove ranker equivalence. Dense and hybrid were evaluator-only, not runtime options.
 - **Declared keys only.** Relationships that exist in the data but not in the constraints are invisible. The gain is that undeclared and cartesian joins are defects the checks can stop.
 - **Bounded loops.** A turn never spends more than six retrieval operations, so a hard objective can end with an honest "insufficient" rather than more searching.
 - **Graph-validated expansion.** It checks existence and connectivity, not relevance.
@@ -129,7 +129,7 @@ python -m pytest tests/test_retrieval_stage1.py tests/test_knowledge_controller.
 
 ## Limitations and what is pending
 
-- Held-out results for the evaluated build: complete-context recall 0.4257 single-shot (0.625 on name-masked questions) [I-E1], [I-E1M]; context stays near 2.5K tokens from 100 to 5,000 metadata-only tables with median retrieval 6.2 to 218.9 ms [I-E7]; the verbose relationship text block tied (11/18 against 11/18) at 37% more prompt tokens, which says nothing against the graph's other functions [I-E5]. The corrected build's retrieval defaults are checked on development material only [C-R01].
+- Held-out results for the evaluated build: complete-context recall 0.4257 single-shot (0.625 on name-masked questions) [I-E1], [I-E1M]; context stays near 2.5K tokens from 100 to 5,000 metadata-only tables with median retrieval 6.2 to 218.9 ms [I-E7]; the verbose relationship text block tied (11/18 against 11/18) at 37% more prompt tokens, which says nothing against the graph's other functions [I-E5]. The corrected build's specific default-selection diagnostics were on development material [C-R01]; the subsequent v2.0.0 study tested the shipped pipeline on held-out requests [I-SUP-E12a]. The 5,000-table measurement is metadata-only, not an end-to-end production workload.
 - Offline recall figures come from generated questions and generated first messages; real analysts' wording may differ.
 - The token estimator over-counts by about 20% against the server's tokenizer (Stage 3A), which makes budgets conservative.
 
