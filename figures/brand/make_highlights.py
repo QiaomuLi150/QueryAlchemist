@@ -14,16 +14,16 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 S = 3
-W, H = 1100, 176
+W, H = 1100, 196
 OKABE = {"orange": "#E69F00", "blue": "#0072B2", "green": "#009E73", "purple": "#CC79A7"}
 THEMES = {
     "light": {"card": "#ffffff", "line": "#d0d7de", "ink": "#1f2328", "sub": "#59636e", "good": "#1a7f37", "accent": {"blue": OKABE["blue"]}},
     "dark": {"card": "#0d1117", "line": "#30363d", "ink": "#e6edf3", "sub": "#9198a1", "good": "#3fb950", "accent": {"blue": "#56B4E9"}},
 }
 TILES = [  # (accent, value, label lines, delta)
-    ("blue", "94%", ["complete schema retrieval", "with the foreign-key graph"], "↑ from 76%  ·  76% fewer misses"),
+    ("blue", "94%", ["complete schema retrieval", "with the foreign-key graph"], "↑ from 76%  ·  misses −76%"),
     ("blue", "97%", ["required tables found", "with no model call"], "↑ from 77%"),
-    ("green", "−50%", ["model calls when a request", "matches a verified query"], "−42% prompt tokens  ·  −33% time"),
+    ("green", "−50%", ["model calls when a request", "matches a verified query"], "−42% tokens  ·  −33% time"),
     ("orange", "80%", ["consultations profiled by the", "lean governed path"], "vs 7% for the full pipeline"),
 ]
 
@@ -40,10 +40,10 @@ def draw(theme: dict, fonts: Path) -> Image.Image:
         d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], radius=10 * S, fill=theme["card"], outline=theme["line"], width=S)
         colour = theme["accent"].get(acc, OKABE[acc])
         d.rounded_rectangle([(x0 + 18) * S, 20 * S, (x0 + 46) * S, 24 * S], radius=2 * S, fill=colour)
-        d.text(((x0 + 18) * S, 34 * S), value, font=f("Inter-SemiBold.otf", 40), fill=theme["ink"])
+        d.text(((x0 + 18) * S, 32 * S), value, font=f("Inter-SemiBold.otf", 44), fill=theme["ink"])
         for j, line in enumerate(label):
-            d.text(((x0 + 18) * S, (96 + 19 * j) * S), line, font=f("Inter-Regular.otf", 14), fill=theme["sub"])
-        d.text(((x0 + 18) * S, 146 * S), delta, font=f("Inter-SemiBold.otf", 13), fill=theme["good"])
+            d.text(((x0 + 18) * S, (98 + 22 * j) * S), line, font=f("Inter-Regular.otf", 17), fill=theme["sub"])
+        d.text(((x0 + 18) * S, 160 * S), delta, font=f("Inter-SemiBold.otf", 15), fill=theme["good"])
     return im
 
 
