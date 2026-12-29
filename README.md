@@ -22,16 +22,17 @@
   <a href="docs/README.md">Docs</a>
 </p>
 
-**QueryAlchemist is an LLM agent that turns a credit-modelling objective into a verified, analysis-ready dataset.** It combines retrieval-augmented generation over a 100-table PostgreSQL schema (BM25 plus a graph of declared foreign keys), a versioned dataset specification agreed with the analyst, and a governed execution path: every SQL statement is statically checked, approved by the analyst as written, run read-only and verified, and requests that match a verified query reuse it instead of generating new SQL.
+**QueryAlchemist is an LLM agent that turns a credit-modelling objective into a verified, analysis-ready dataset.** It combines retrieval-augmented generation over a relational credit schema (BM25 plus a graph of declared foreign keys), a versioned dataset specification agreed with the analyst, and a governed execution path: every SQL statement is statically checked, approved by the analyst as written, run read-only and verified, and requests that match a verified query reuse it instead of generating new SQL.
 
 **Highlights** (v2.0.0, held-out evaluation):
 
-- **94% schema coverage.** Graph-assisted retrieval raised the share of requests whose retrieved context holds every required table from 76% to 94% on 88 held-out requests.
-- **Cheaper, faster repeat work.** On a verified-query hit, the agent makes half the model calls, uses 42% fewer prompt tokens and finishes 33% faster, with zero false reuses across the negative controls.
-- **Governed by design.** Approval is bound to the exact statement, schema and user; execution is read-only; every turn runs under a budget of 240 s, 4 model calls, 6 retrievals and 1 repair.
-- **Ablation-driven architecture.** 705 live requests across three held-out campaigns measured each layer against a simpler alternative. A lightweight conversational path with the same governed tools ran governed profiling in 24 of 30 consultation cases against 2 of 30 for the full typed pipeline, at lower cost; that finding drives the adaptive request routing on the [roadmap](docs/design/WEAKNESSES_AND_FUTURE_DESIGN.md).
+- **76% fewer schema-retrieval misses.** Adding the foreign-key graph to BM25 raised complete-schema retrieval from 76% to 94% of requests, a statistically significant gain (paired test, p < 0.001).
+- **97% of required tables found without a model call.** On relationship-heavy extraction requests, graph discovery alone recovers every required table in 97% of cases, up from 77%.
+- **50% fewer model calls on repeat work.** When a request matches a verified query, the agent makes half the model calls, uses 42% fewer prompt tokens and finishes 33% faster, with every reused answer correct and no false reuse.
+- **Governed by design.** Approval is bound to the exact statement, schema and user; execution is read-only; every turn runs under hard budgets on time, model calls, retrievals and repairs.
+- **Ablation-driven architecture.** Each layer was measured live against a simpler alternative. On consultation requests, a lightweight conversational path with the same governed tools ran governed data profiling in 80% of cases against 7% for the full typed pipeline, and used 38% fewer model calls on answerable requests; that finding drives the adaptive request routing on the [roadmap](docs/design/WEAKNESSES_AND_FUTURE_DESIGN.md).
 
-Built as a research system on a synthetic 100-table credit database and evaluated with Qwen3.8-27B on vLLM; the evaluation's scope and open questions are under [Trade-offs and limitations](#trade-offs-and-limitations).
+Built as a research system on a synthetic credit database and evaluated with Qwen3.8-27B on vLLM; sample sizes are in [Selected results](#selected-results), and the evaluation's scope and open questions are under [Trade-offs and limitations](#trade-offs-and-limitations).
 
 <p align="center">
   <picture>
@@ -90,7 +91,7 @@ As the diagram at the top of this page shows, a model-free build offline distils
 
 ## Selected results
 
-Each row names its comparator, denominator and candidate; `I-*` ids are rows of the [evidence matrix](docs/evidence/FINAL_CLAIMS.md) (111 rows, checked by `python evaluation/tools/final_claims.py --check`). The three campaigns are reported separately and **never pooled**. The cases were built, validated and scored by an automated, **model-based** process, with no human review. Every result, every negative finding and the conditions they inherit: [evaluation overview](docs/evaluation/EVALUATION_OVERVIEW.md).
+Each row names its comparator, denominator and candidate; `I-*` ids are rows of the [evidence matrix](docs/evidence/FINAL_CLAIMS.md) (111 rows, checked by `python evaluation/tools/final_claims.py --check`). The three campaigns (705 live requests in all) are reported separately and **never pooled**. The cases were built, validated and scored by an automated, **model-based** process, with no human review. Every result, every negative finding and the conditions they inherit: [evaluation overview](docs/evaluation/EVALUATION_OVERVIEW.md).
 
 | Question | Result | Comparator and denominator | Claim |
 |---|---|---|---|
@@ -112,7 +113,7 @@ Version 2.0.1 was checked by development qualification only, on small sets with 
 - **Meaning is not established.** A wrong population passes every structural check; the analyst's approval is the control for meaning.
 - **State and identity are prototype-grade.** Process-local state; the principal is configuration; no authentication.
 - **Not a deployed service.** It is a research system on an artificial database; the evaluation cases were written and scored by an automated, model-based process, not graded by people.
-- **The evidence is small.** One model, one run per case and arm, 4 to 40 cases per slice, shared GPUs, an artificial and regular database. Natural recurrence of real requests is unknown.
+- **The evidence is small.** One model, one run per case and arm, 4 to 40 cases per slice, shared GPUs, an artificial and regular 100-table database. Natural recurrence of real requests is unknown.
 - **Next.** The evidence motivates *adaptive execution paths*: reuse first, a direct governed path for fully specified requests, a tool-equipped conversation over versioned state, the full turn as fallback. **This is a proposal, not implemented.** [Weaknesses and future design](docs/design/WEAKNESSES_AND_FUTURE_DESIGN.md).
 
 ## Documentation and engineering articles
