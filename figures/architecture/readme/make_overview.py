@@ -109,8 +109,8 @@ def draw(theme: dict, fonts: Path) -> Image.Image:
     c = Canvas(theme, fonts)
     # ---------------------------------------------------------------- offline
     c.band(20, 14, 1080, 138, "OFFLINE  ·  KNOWLEDGE CONSTRUCTION", "no model call; rebuilt byte for byte")
-    ob = [(40, 240, "Exposed cases", ["10,490 questions and scenarios"]), (290, 490, "Parse and verify", ["sqlglot ASTs, pandas oracle"]),
-          (540, 740, "Distil", ["patterns, recipes, playbooks"]), (860, 1060, "Knowledge pack", ["192 entries, 66 verified", "templates; read-only"])]
+    ob = [(40, 240, "Exposed cases", ["curated questions and scenarios"]), (290, 490, "Parse and verify", ["sqlglot ASTs, pandas oracle"]),
+          (540, 740, "Distil", ["patterns, recipes, playbooks"]), (860, 1060, "Knowledge pack", ["patterns and verified", "templates; read-only"])]
     for x0, x1, t, ls in ob:
         c.box(x0, 46, x1, 122, "offline", t, ls)
     for (a, b) in zip(ob, ob[1:]):
@@ -171,7 +171,7 @@ def draw(theme: dict, fonts: Path) -> Image.Image:
     c.arrow([(1060, 246), (1070, 246), (1070, 452), (267, 452), (267, 500)], "one SQL statement", (660, 437, "ma"))
     c.d.line([(1060 * S, 378 * S), (1070 * S, 378 * S)], fill=theme["arrow"], width=round(1.5 * S))
     # ---------------------------------------------------------------- database
-    c.cylinder(25, 470, 135, 586, ["PostgreSQL", "100 tables", "140 foreign keys"])
+    c.cylinder(25, 470, 135, 586, ["PostgreSQL", "credit schema", "foreign keys"])
     c.arrow([(80, 470), (80, 404), (190, 404)], "catalogue", (88, 388, "la"))
     c.arrow([(80, 586), (80, 616), (625, 616), (625, 584)], "executes approved SQL only", (352, 622, "ma"))
     # ---------------------------------------------------------------- legend

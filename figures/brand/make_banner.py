@@ -27,7 +27,7 @@ def draw(theme: dict, fonts: Path) -> Image.Image:
     d.text(p(40, 38), "Query", font=title, fill=theme["ink"])
     d.text((40 * S + d.textlength("Query", font=title), 38 * S), "Alchemist", font=title, fill=theme["accent"])
     d.text(p(42, 128), "An LLM agent that turns a credit-modelling goal into a verified dataset", font=f("Inter-Regular.otf", 25), fill=theme["body"])
-    d.text(p(42, 178), "RAG over a 100-table schema  ·  foreign-key graph  ·  approval-bound read-only SQL  ·  verified reuse",
+    d.text(p(42, 178), "RAG over a relational schema  ·  foreign-key graph  ·  approval-bound read-only SQL  ·  verified reuse",
            font=f("Inter-Regular.otf", 18), fill=theme["muted"])
     nodes = [(930, 95, "blue"), (1005, 58, "purple"), (1005, 135, "purple"), (1080, 95, "blue"), (965, 195, "purple"), (1055, 195, "blue")]
     for a, b in [(0, 1), (0, 2), (1, 3), (2, 3), (2, 4), (4, 5), (3, 5)]:
