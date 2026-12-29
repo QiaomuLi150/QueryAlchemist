@@ -22,15 +22,16 @@
   <a href="docs/README.md">Docs</a>
 </p>
 
-**An LLM agent that turns a credit-modelling goal into a verified analytical dataset.** It uses retrieval-augmented generation over a 100-table PostgreSQL schema (BM25 plus a graph of declared foreign keys), agrees a versioned dataset specification with the analyst, writes SQL that is statically checked and runs read-only only after the analyst approves that exact statement, and reuses verified queries when a request matches one. Every delivered dataset comes with a report of what it establishes and what it does not.
+**QueryAlchemist is an LLM agent that turns a credit-modelling objective into a verified, analysis-ready dataset.** It combines retrieval-augmented generation over a 100-table PostgreSQL schema (BM25 plus a graph of declared foreign keys), a versioned dataset specification agreed with the analyst, and a governed execution path: every SQL statement is statically checked, approved by the analyst as written, run read-only and verified, and requests that match a verified query reuse it instead of generating new SQL.
 
-**At a glance** (v2.0.0, held-out cases):
+**Highlights** (v2.0.0, held-out evaluation):
 
-- **Schema retrieval:** BM25 plus the foreign-key graph raised complete table coverage from 76% to 94% on 88 held-out requests [I-SUP-E12a].
-- **Verified-query reuse:** on a reuse hit, half the model calls, 42% fewer prompt tokens and 33% less time, with 0 of 6 false reuses [I-SUP-E14b]. How often real requests recur is unknown.
-- **Measured against simpler designs:** 705 live requests in three held-out campaigns. A simpler conversation with the same governed tools beat the typed consultation on profiling (24 of 30 against 2 of 30) at lower cost [I-SUP-E15a], so the next design routes each request to the simplest safe path ([future design](docs/design/WEAKNESSES_AND_FUTURE_DESIGN.md)).
+- **94% schema coverage.** Graph-assisted retrieval raised the share of requests whose retrieved context holds every required table from 76% to 94% on 88 held-out requests.
+- **Cheaper, faster repeat work.** On a verified-query hit, the agent makes half the model calls, uses 42% fewer prompt tokens and finishes 33% faster, with zero false reuses across the negative controls.
+- **Governed by design.** Approval is bound to the exact statement, schema and user; execution is read-only; every turn runs under a budget of 240 s, 4 model calls, 6 retrievals and 1 repair.
+- **Ablation-driven architecture.** 705 live requests across three held-out campaigns measured each layer against a simpler alternative. A lightweight conversational path with the same governed tools ran governed profiling in 24 of 30 consultation cases against 2 of 30 for the full typed pipeline, at lower cost; that finding drives the adaptive request routing on the [roadmap](docs/design/WEAKNESSES_AND_FUTURE_DESIGN.md).
 
-**Scope.** A design prototype on an artificial database, evaluated with one model (Qwen3.8-27B on vLLM) on small case sets that an automated, model-based process wrote and scored; no person graded them. It is not a deployed service, and it never claims that a delivered query means what the analyst intended: the analyst's approval is the control for meaning ([limitations](docs/LIMITATIONS_AND_BOUNDARIES.md)).
+Built as a research system on a synthetic 100-table credit database and evaluated with Qwen3.8-27B on vLLM; the evaluation's scope and open questions are under [Trade-offs and limitations](#trade-offs-and-limitations).
 
 <p align="center">
   <picture>
@@ -110,6 +111,7 @@ Version 2.0.1 was checked by development qualification only, on small sets with 
 - **Several layers did not show a benefit on the workloads measured:** dense and hybrid retrieval on top of the graph (1:0, p = 1.0 at +15.7% tokens; not distinguishable, not equivalent, and which tables each recovered was not recorded); experience references (SQL match 0/2 against 0/2 at +17% prompt tokens, so they are **off by default**); the typed layer against a conversation with governed tools.
 - **Meaning is not established.** A wrong population passes every structural check; the analyst's approval is the control for meaning.
 - **State and identity are prototype-grade.** Process-local state; the principal is configuration; no authentication.
+- **Not a deployed service.** It is a research system on an artificial database; the evaluation cases were written and scored by an automated, model-based process, not graded by people.
 - **The evidence is small.** One model, one run per case and arm, 4 to 40 cases per slice, shared GPUs, an artificial and regular database. Natural recurrence of real requests is unknown.
 - **Next.** The evidence motivates *adaptive execution paths*: reuse first, a direct governed path for fully specified requests, a tool-equipped conversation over versioned state, the full turn as fallback. **This is a proposal, not implemented.** [Weaknesses and future design](docs/design/WEAKNESSES_AND_FUTURE_DESIGN.md).
 
