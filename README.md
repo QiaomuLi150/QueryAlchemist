@@ -19,20 +19,30 @@
   <a href="#selected-results">Results</a> ·
   <a href="#trade-offs-and-limitations">Limitations</a> ·
   <a href="https://qiaomuli150.github.io/QueryAlchemist/">Blog</a> ·
-  <a href="docs/README.md">Docs</a>
+  <a href="docs/README.md">Docs</a> ·
+  <a href="#citation">Citation</a>
 </p>
 
-**QueryAlchemist is an LLM agent that turns a credit-modelling objective into a verified, analysis-ready dataset.** It combines retrieval-augmented generation over a relational credit schema (BM25 plus a graph of declared foreign keys), a versioned dataset specification agreed with the analyst, and a governed execution path: every SQL statement is statically checked, approved by the analyst as written, run read-only and verified, and requests that match a verified query reuse it instead of generating new SQL.
+**QueryAlchemist is an LLM agent that turns a credit-modelling objective into a verified, analysis-ready dataset.** It grounds every decision in retrieval over the database schema and its foreign-key graph, agrees a versioned dataset specification with the analyst, and runs SQL only through a governed path, reusing a verified query whenever a request matches one.
 
-**Highlights** (v2.0.0, held-out evaluation):
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="figures/brand/highlights-dark.png">
+    <img alt="Held-out results, v2.0.0: 94% complete schema retrieval with the foreign-key graph, up from 76% (76% fewer misses); 97% of required tables found with no model call, up from 77%; 50% fewer model calls, 42% fewer prompt tokens and 33% less time when a request matches a verified query; governed profiling in 80% of consultations on the lean governed path against 7% for the full pipeline" src="figures/brand/highlights-light.png" width="100%">
+  </picture>
+</p>
 
-- **76% fewer schema-retrieval misses.** Adding the foreign-key graph to BM25 raised complete-schema retrieval from 76% to 94% of requests, a statistically significant gain (paired test, p < 0.001).
-- **97% of required tables found without a model call.** On relationship-heavy extraction requests, graph discovery alone recovers every required table in 97% of cases, up from 77%.
-- **50% fewer model calls on repeat work.** When a request matches a verified query, the agent makes half the model calls, uses 42% fewer prompt tokens and finishes 33% faster, with every reused answer correct and no false reuse.
-- **Governed by design.** Approval is bound to the exact statement, schema and user; execution is read-only; every turn runs under hard budgets on time, model calls, retrievals and repairs.
-- **Ablation-driven architecture.** Each layer was measured live against a simpler alternative. On consultation requests, a lightweight conversational path with the same governed tools ran governed data profiling in 80% of cases against 7% for the full typed pipeline, and used 38% fewer model calls on answerable requests; that finding drives the adaptive request routing on the [roadmap](docs/design/WEAKNESSES_AND_FUTURE_DESIGN.md).
+<p align="center"><sub>v2.0.0, held-out evaluation with Qwen3.8-27B on a synthetic credit database. Sample sizes: <a href="#selected-results">Selected results</a> · scope: <a href="#trade-offs-and-limitations">Trade-offs and limitations</a></sub></p>
 
-Built as a research system on a synthetic credit database and evaluated with Qwen3.8-27B on vLLM; sample sizes are in [Selected results](#selected-results), and the evaluation's scope and open questions are under [Trade-offs and limitations](#trade-offs-and-limitations).
+### Key capabilities
+
+| Capability | What it does |
+|---|---|
+| **Graph-assisted schema RAG** | BM25 over tables and columns plus a graph of declared foreign keys finds bridge tables and join paths that lexical retrieval alone misses. |
+| **Verified-query reuse** | A request that matches a verified query, exactly or with typed parameters, reuses it instead of generating new SQL. |
+| **Governed execution** | Every statement is statically checked, approved by the analyst as written, run read-only and verified; each turn runs under hard budgets. |
+| **Versioned specification** | Targets, populations, features and windows live in a versioned specification; a changed requirement marks dependent work stale. |
+| **Ablation-driven design** | Each layer was measured live against a simpler alternative, and the findings drive the [adaptive routing roadmap](docs/design/WEAKNESSES_AND_FUTURE_DESIGN.md). |
 
 <p align="center">
   <picture>
@@ -41,7 +51,7 @@ Built as a research system on a synthetic credit database and evaluated with Qwe
   </picture>
 </p>
 
-*Design diagram, no measurement: one consultation turn in steps 1 to 8. Experience references, off by default, are left out here; the [six detailed diagrams](figures/architecture/README.md) show every component and switch.*
+<p align="center"><sub>One consultation turn in steps 1 to 8 (design diagram). Experience references, off by default, are left out; the <a href="figures/architecture/README.md">six detailed diagrams</a> show every component and switch.</sub></p>
 
 ## Quick start
 
@@ -49,18 +59,23 @@ Built as a research system on a synthetic credit database and evaluated with Qwe
 git clone https://github.com/QiaomuLi150/QueryAlchemist.git && cd QueryAlchemist
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-python -m streamlit run app/consultation_app.py       # the application, with a scripted demo model unless a real one is set
+python -m streamlit run app/consultation_app.py       # opens the app with a scripted demo model
 ```
 
-A scripted two-minute session (recommend, specify, extract, approve, inspect the delivery and its verification report) runs offline with no model. Reuse, profiling and revision need a deployed model; each is backed by a recorded live run, a deterministic test, or both. The [demonstration guide](docs/demo/DEMONSTRATION_GUIDE.md) maps eight scenarios to what exists, says which are scripted and which are live records, and lists what was **not** captured.
+Or with Docker: `docker build -t queryalchemist . && docker run --rm -p 8501:8501 queryalchemist`.
 
-- **Container.** `docker build -t queryalchemist .` then `docker run --rm -p 8501:8501 queryalchemist`; the image runs as a non-root user, because the embedded PostgreSQL refuses root. The [Dockerfile](Dockerfile) lists the test commands.
-- **Real model.** Set `NL2SQL_LLM_URL` and `NL2SQL_LLM_MODEL` to any OpenAI-compatible endpoint with strict JSON-schema output (the development runs used Qwen3.8-27B on vLLM).
-- **Tests.** `make test` runs the offline suite on an embedded PostgreSQL (no GPU, no model) and then an exact skip guard; `make test-fast` is the two-minute check. A public clone skips 11 checks that need restricted assets and reports them `NOT_VERIFIED`. Setup, the model contract and troubleshooting: [getting started](docs/guide/GETTING_STARTED.md), [model requirements](docs/guide/MODEL_REQUIREMENTS.md), [troubleshooting](docs/guide/TROUBLESHOOTING.md).
+The scripted session (recommend, specify, extract, approve, inspect the delivery and its verification report) runs offline with no model. To use a real model, set `NL2SQL_LLM_URL` and `NL2SQL_LLM_MODEL` to any OpenAI-compatible endpoint with strict JSON-schema output.
+
+<details>
+<summary>Tests, evidence checks and the knowledge build</summary>
+
+- **Tests.** `make test` runs the offline suite on an embedded PostgreSQL (no GPU, no model) and then an exact skip guard; `make test-fast` is the two-minute check. A public clone skips 11 checks that need restricted assets and reports them `NOT_VERIFIED`. The container runs as a non-root user, because the embedded PostgreSQL refuses root; the [Dockerfile](Dockerfile) lists the test commands.
 - **Evidence.** `make claims` recomputes the evidence matrix; `python evaluation/tools/make_architecture_diagrams.py --check` checks the diagrams.
-- **Rebuilding the knowledge pack** needs evaluation files that are not redistributed: `QA_ORIGINAL_ASSETS_DIR=… python scripts/build_knowledge.py --out DIR`.
+- **Knowledge pack.** Rebuilding it needs evaluation files that are not redistributed: `QA_ORIGINAL_ASSETS_DIR=… python scripts/build_knowledge.py --out DIR`.
+- **Scenarios.** Reuse, profiling and revision need a deployed model; each is backed by a recorded live run, a deterministic test, or both. The [demonstration guide](docs/demo/DEMONSTRATION_GUIDE.md) maps eight scenarios to what exists and lists what was **not** captured.
+- **Guides.** [Getting started](docs/guide/GETTING_STARTED.md) · [model requirements](docs/guide/MODEL_REQUIREMENTS.md) · [troubleshooting](docs/guide/TROUBLESHOOTING.md) · [reproduction guide](docs/REPRODUCE.md)
 
-[Quick start and demonstration guide](docs/demo/DEMONSTRATION_GUIDE.md) · [Reproduction guide](docs/REPRODUCE.md)
+</details>
 
 ## Problem and motivation
 
@@ -76,7 +91,7 @@ A data scientist building a credit model needs more than a query. They choose a 
 
 ## System architecture
 
-As the diagram at the top of this page shows, a model-free build offline distils 10,490 construction cases into a read-only pack of 192 verified entries. Online, one consultation turn gathers a budgeted context (BM25 over the principal's authorised catalogue plus a relational graph over declared keys), takes **one typed decision** from the model, and carries it out with deterministic code under a 240 s deadline, at most 4 model calls, 6 retrieval operations and 1 repair. Every statement is checked, shown, approved once, executed read-only and verified. It is one model-driven controller with deterministic services around it, not a multi-agent system. More diagrams: [the detailed overview](figures/architecture/arch_01_system_overview.png), [the sequence of a turn](figures/architecture/arch_02_online_sequence.png), [knowledge construction](figures/architecture/arch_03_knowledge_construction.png), [retrieval and the graph](figures/architecture/arch_04_schema_retrieval_graph.png), [verified reuse](figures/architecture/arch_05_verified_reuse.png), [versioned state](figures/architecture/arch_06_versioned_state.png) ([notes](figures/architecture/README.md)).
+As the overview diagram above shows, a model-free build offline distils 10,490 construction cases into a read-only pack of 192 verified entries. Online, one consultation turn gathers a budgeted context (BM25 over the principal's authorised catalogue plus a relational graph over declared keys), takes **one typed decision** from the model, and carries it out with deterministic code under a 240 s deadline, at most 4 model calls, 6 retrieval operations and 1 repair. Every statement is checked, shown, approved once, executed read-only and verified. It is one model-driven controller with deterministic services around it, not a multi-agent system. More diagrams: [the detailed overview](figures/architecture/arch_01_system_overview.png), [the sequence of a turn](figures/architecture/arch_02_online_sequence.png), [knowledge construction](figures/architecture/arch_03_knowledge_construction.png), [retrieval and the graph](figures/architecture/arch_04_schema_retrieval_graph.png), [verified reuse](figures/architecture/arch_05_verified_reuse.png), [versioned state](figures/architecture/arch_06_versioned_state.png) ([notes](figures/architecture/README.md)).
 
 **Defaults of the released configuration:** BM25 is the shipped ranker; verified-template reuse **on**; experience references **off** (opt-in); the deterministic clause loop **off**; output contract **on**.
 
@@ -95,13 +110,13 @@ Each row names its comparator, denominator and candidate; `I-*` ids are rows of 
 
 | Question | Result | Comparator and denominator | Claim |
 |---|---|---|---|
-| Is the retrieved schema complete? | 76.14% to 94.32% of requests (16 discordant in favour, none against) | BM25 alone against BM25 + graph services; 88 held-out requests | I-SUP-E12a |
-| Are the required tables found? | 46/60 to 58/60 complete | no graph assistance against graph services; 60 held-out cases, no model | I-SUP-E13a |
-| What does reuse save per hit? | calls 2.0 to 1.0, prompt tokens −42.1%, time −32.6%; 4/4 eligible hits correct, 0/6 false reuse; natural recurrence unknown | reuse off against on; 10 recurring-request controls | I-SUP-E14b |
-| Does a revision leave stale work? | 2 of 4 stale artifacts presented as current, against 0 | history only against versioned state; 4 live revision cases | I-SUP-E15c |
-| Typed consultation or a simpler conversation? | the conversation with governed tools did better: 24 of 30 against 2 of 30, with fewer model calls; 0 forced dataset statements in either; reply quality not graded | C1 against C3; 30 consultation cases | I-SUP-E15a |
+| Is the retrieved schema complete? | 76% to 94% of requests, 76% fewer misses (76.14% to 94.32%; 16 discordant in favour, none against) | BM25 alone against BM25 + graph services; 88 held-out requests | I-SUP-E12a |
+| Are the required tables found? | 77% to 97% complete (46/60 to 58/60) | no graph assistance against graph services; 60 held-out cases, no model | I-SUP-E13a |
+| What does reuse save per hit? | calls −50% (2.0 to 1.0), prompt tokens −42.1%, time −32.6%; 100% of eligible hits correct (4/4), 0% false reuse (0/6); natural recurrence unknown | reuse off against on; 10 recurring-request controls | I-SUP-E14b |
+| Does a revision leave stale work? | 50% of stale artifacts presented as current, against 0% (2 of 4 against 0) | history only against versioned state; 4 live revision cases | I-SUP-E15c |
+| Typed consultation or a simpler conversation? | the conversation with governed tools did better: governed profiling in 80% of cases against 7% (24 of 30 against 2 of 30), with fewer model calls; 0 forced dataset statements in either; reply quality not graded | C1 against C3; 30 consultation cases | I-SUP-E15a |
 | What does the full architecture cost? | 2.26 times the prompt tokens and 2.7 times the wall time, with no accuracy gain on fully specified extraction | A3 typed consultation against A1 direct validated SQL; 40 extraction requests | I-SUP-E11a |
-| Wrong datasets published | 3 against 7, at 2.1 times the calls; correct 13/20 each; directional only at this size | full system against direct SQL; 20 requests, first candidate `7249200` | I-E2 |
+| Wrong datasets published | 15% against 35% of requests (3 against 7), at 2.1 times the calls; 65% correct each (13/20); directional only at this size | full system against direct SQL; 20 requests, first candidate `7249200` | I-E2 |
 | Offline regression | 2,190 tests; public CI on a clean clone: 2,178 passed, 11 skipped (restricted assets), 1 expected failure | the whole `tests/` suite | C-M01, I-CONF-E1 |
 
 Version 2.0.1 was checked by development qualification only, on small sets with one model; its results, including two failed gates, are in the [release notes](docs/release/RELEASE_NOTES_v2.0.1.md).
@@ -149,6 +164,21 @@ A full classification, including what is historical, is in [REPOSITORY_INVENTORY
 
 </details>
 
+## Citation
+
+If you refer to QueryAlchemist, please cite it with GitHub's *Cite this repository* button (it reads [CITATION.cff](CITATION.cff)) or:
+
+```bibtex
+@software{queryalchemist2026,
+  author  = {{QiaomuLi150}},
+  title   = {QueryAlchemist: an LLM agent for verified dataset engineering in consumer-credit modelling},
+  version = {2.0.1},
+  year    = {2026},
+  url     = {https://github.com/QiaomuLi150/QueryAlchemist},
+  license = {Apache-2.0}
+}
+```
+
 ## Release, reproducibility and licence
 
 - **Releases.** [v2.0.1](docs/release/RELEASE_NOTES_v2.0.1.md), a maintenance release that stops a key column from being repeated in some datasets and corrects the routing of table requests ([identity](docs/release/RELEASE_IDENTITY_v2.0.1.json)). The v2.0.0 runtime commit and knowledge-pack digest are in [publication preparation](docs/release/PUBLICATION_PREPARATION.md). Every release is listed in the [changelog](CHANGELOG.md).
@@ -157,4 +187,3 @@ A full classification, including what is historical, is in [REPOSITORY_INVENTORY
 - **Data.** The original database is artificial (seed 20261121, SHA-256-verified on every load): its values were fabricated or altered so that no record corresponds to a real person, account or organisation, and its schema and documentation reflect consumer-credit analytics practice. The program that produced it was not recovered. The evaluation question and scenario files are not redistributed; only their hashes are in the repository.
 - **Evaluation.** The held-out campaigns were written and scored by an automated, model-based process, not by human peer review or third-party replication. No legal clearance and no production-readiness claim is made.
 - **Licence.** Apache-2.0 ([LICENSE](LICENSE)). [Security](docs/guide/SECURITY.md) · [Changelog](CHANGELOG.md) · [Limitations](docs/LIMITATIONS_AND_BOUNDARIES.md)
-- **Citation.** [CITATION.cff](CITATION.cff); GitHub's *Cite this repository* button reads it.

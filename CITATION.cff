@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use or refer to this software, please cite it as below."
-title: "QueryAlchemist: an experience-augmented, knowledge-grounded AI data consultant for consumer-credit modelling"
+title: "QueryAlchemist: an LLM agent for verified dataset engineering in consumer-credit modelling"
 type: software
 authors:
   - alias: QiaomuLi150
@@ -9,6 +9,9 @@ date-released: 2026-12-28
 license: Apache-2.0
 repository-code: "https://github.com/QiaomuLi150/QueryAlchemist"
 keywords:
+  - retrieval-augmented generation
+  - llm agents
+  - knowledge graph
   - llm
   - text-to-sql
   - data engineering
