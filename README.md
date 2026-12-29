@@ -16,7 +16,7 @@
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#system-architecture">Architecture</a> ·
-  <a href="#selected-results">Results</a> ·
+  <a href="#contributions-and-results">Results</a> ·
   <a href="#trade-offs-and-scope">Scope</a> ·
   <a href="https://qiaomuli150.github.io/QueryAlchemist/">Blog</a> ·
   <a href="docs/README.md">Docs</a> ·
@@ -32,7 +32,7 @@
   </picture>
 </p>
 
-<p align="center"><sub>v2.0.0, held-out evaluation with Qwen3.8-27B on a synthetic credit database. Sample sizes: <a href="#selected-results">Selected results</a> · scope: <a href="#trade-offs-and-scope">Trade-offs and scope</a></sub></p>
+<p align="center"><sub>v2.0.0, held-out evaluation with Qwen3.8-27B on a synthetic credit database. Sample sizes: <a href="#contributions-and-results">Contributions and results</a> · scope: <a href="#trade-offs-and-scope">Trade-offs and scope</a></sub></p>
 
 ### Key capabilities
 
@@ -43,6 +43,8 @@
 | **Governed execution** | Every statement is statically checked, approved by the analyst as written, run read-only and verified; each turn runs under hard budgets. |
 | **Versioned specification** | Targets, populations, features and windows live in a versioned specification; a changed requirement marks dependent work stale. |
 | **Ablation-driven design** | Each layer was measured live against a simpler alternative, and the findings drive the [adaptive routing roadmap](docs/design/WEAKNESSES_AND_FUTURE_DESIGN.md). |
+
+**Built with** Python 3.12 · PostgreSQL · vLLM serving Qwen3.8-27B through an OpenAI-compatible API · Pydantic strict JSON schemas · sqlglot · BM25 retrieval · pandas · Streamlit · pytest · Docker · GitHub Actions
 
 <p align="center">
   <picture>
@@ -79,7 +81,7 @@ The scripted session (recommend, specify, extract, approve, inspect the delivery
 
 ## Problem and motivation
 
-A data scientist building a credit model needs more than a query. They choose a target, a population, one row per *what*, features, and observation windows that do not leak the future, and they must find out whether the data supports any of it. The request may be complete, partial or exploratory, and a plausible wrong population passes every structural check. So the system is judged on safety and discipline as well as accuracy: how often a wrong dataset is *published*, whether a request that is not a SQL request is forced into SQL, and whether a changed requirement voids what depended on it.
+A data scientist building a credit model needs more than a query. They choose a target, a population, the unit of each row, features and time windows that keep future data out, and they need to know whether the data supports each choice. Requests arrive complete, partial or exploratory, so the system is judged on safety as well as accuracy: how often a wrong dataset is *published*, whether an open question is answered without forcing SQL, and whether a changed requirement updates everything that depended on it.
 
 | The analyst arrives with | QueryAlchemist |
 |---|---|
@@ -91,42 +93,42 @@ A data scientist building a credit model needs more than a query. They choose a 
 
 ## System architecture
 
-As the overview diagram above shows, a model-free offline build distils 10,490 exposed analytical cases into a read-only pack of 192 entries, including 66 independently verified executable templates. Online, one consultation turn gathers a budgeted context (BM25 over the principal's authorised catalogue plus a relational graph over declared keys), takes **one typed decision** from the model, and carries it out with deterministic code under a 240 s deadline, at most 4 model calls, 6 retrieval operations and 1 repair. Every statement is checked, shown, approved once, executed read-only and verified. It is a single model-driven controller with deterministic services around it. More diagrams: [the detailed overview](figures/architecture/arch_01_system_overview.png), [the sequence of a turn](figures/architecture/arch_02_online_sequence.png), [knowledge construction](figures/architecture/arch_03_knowledge_construction.png), [retrieval and the graph](figures/architecture/arch_04_schema_retrieval_graph.png), [verified reuse](figures/architecture/arch_05_verified_reuse.png), [versioned state](figures/architecture/arch_06_versioned_state.png) ([notes](figures/architecture/README.md)).
+As the overview diagram above shows, a model-free offline build distils 10,490 exposed analytical cases into a read-only pack of 192 entries, including 66 independently verified executable templates. Online, each consultation turn gathers context within a budget (BM25 over the tables this user may see, plus a graph of declared foreign keys), takes **one typed decision** from the model, and carries it out in deterministic code, within 240 s, 4 model calls, 6 retrievals and 1 repair. Every statement is checked, shown to the analyst, approved once, run read-only and verified. One model-driven controller sits at the centre, with deterministic services around it. More diagrams: [the detailed overview](figures/architecture/arch_01_system_overview.png), [the sequence of a turn](figures/architecture/arch_02_online_sequence.png), [knowledge construction](figures/architecture/arch_03_knowledge_construction.png), [retrieval and the graph](figures/architecture/arch_04_schema_retrieval_graph.png), [verified reuse](figures/architecture/arch_05_verified_reuse.png), [versioned state](figures/architecture/arch_06_versioned_state.png) ([notes](figures/architecture/README.md)).
 
-**Defaults of the released configuration:** BM25 is the shipped ranker; verified-template reuse **on**; experience references **off** (opt-in); the deterministic clause loop **off**; output contract **on**.
+**Release defaults:** BM25 ranking; verified-template reuse **on**; output contract **on**; experience references and the deterministic clause loop **off** (opt-in).
 
-## Technical contributions
+## Contributions and results
 
-1. **Graph-assisted schema discovery.** A 100-table, 950-column catalogue with 140 declared foreign keys is too large for a single prompt. BM25 retrieval plus a graph over declared keys (bridge tables, fan-out notes, computed feasibility) raised the pipeline-complete coverage of the retrieved pack on 88 held-out requests from 76.14% to 94.32%, and complete required-table coverage in a separate 60-case experiment from 46/60 to 58/60. Both measure *table discovery*, the input to SQL generation; graph expansion adds context tokens. [Article 2](docs/articles/02_enterprise_scale_knowledge_discovery.md)
-2. **Institutional knowledge engineering.** 10,490 exposed analytical cases are parsed to SQL ASTs, grouped into patterns and distilled, with no model call, into 192 entries (86 computational patterns, 66 independently verified executable templates, 28 analytical recipes, 12 consultation playbooks). The knowledge entries and the 192 held-out evaluation cases are separate sets. [Article 3](docs/articles/03_institutional_experience_and_trusted_reuse.md)
-3. **Verified executable reuse.** Exact and typed-parameter matching of the analyst's own words, gated by authorization, schema and documentation digests and an AST guard, then a fresh approval and execution, so each reuse runs on current data.
-4. **Versioned analytical state.** A specification, its artifacts and their dependencies; a changed requirement marks dependents stale. In the comparison, versioned state presented no stale artifact as current, against 2 of 4 with history alone.
-5. **Governed analytical computation.** Structural checks, one bounded repair, approval bound to the exact statement, read-only execution, an output contract, per-property verification and provenance. Verification establishes *structural validity*, and the analyst's approval confirms meaning. Release 2.0.1 corrects **CORR-01**, a key column also listed as a feature being requested twice in v2.0.0 (8 of 8 live overlap cases now without a repeated column). [Article 4](docs/articles/04_governed_analytical_execution.md)
-6. **Evidence-driven architectural selection.** A supplementary study compared each layer with a simpler alternative and identified where the simpler path performs as well (see the trade-offs below). [Article 5](docs/articles/05_evaluating_architectural_complexity.md)
+Each result below gives its sample size and its row in the [evidence matrix](docs/evidence/FINAL_CLAIMS.md) (111 rows, checked by `python evaluation/tools/final_claims.py --check`).
 
-## Selected results
+1. **Graph-assisted schema discovery:** BM25 plus a graph of 140 declared foreign keys finds the bridge tables and join paths in a 100-table, 950-column catalogue. [Article 2](docs/articles/02_enterprise_scale_knowledge_discovery.md)
+2. **Institutional knowledge engineering:** 10,490 exposed cases distilled, with no model call, into 192 entries, including 66 independently verified executable templates. [Article 3](docs/articles/03_institutional_experience_and_trusted_reuse.md)
+3. **Verified executable reuse:** an exact or typed-parameter match reuses a template after access, schema, documentation and syntax-tree checks, then a fresh approval.
+4. **Versioned analytical state:** a changed requirement marks every dependent artifact stale.
+5. **Governed analytical computation:** static checks, approval bound to the exact statement, read-only execution, per-property verification and provenance; 2.0.1 corrects CORR-01, a repeated key column (8 of 8 live cases clean). [Article 4](docs/articles/04_governed_analytical_execution.md)
+6. **Evidence-driven architecture:** each layer compared live with a simpler alternative. [Article 5](docs/articles/05_evaluating_architectural_complexity.md)
 
-Each row names its comparator, denominator and candidate; `I-*` ids are rows of the [evidence matrix](docs/evidence/FINAL_CLAIMS.md) (111 rows, checked by `python evaluation/tools/final_claims.py --check`). The three campaigns (705 live requests in all) are reported separately and **never pooled**. The cases were built, validated and scored by an automated, **model-based** process. Every result and the conditions it inherits: [evaluation overview](docs/evaluation/EVALUATION_OVERVIEW.md).
+The three held-out campaigns (705 live requests in all) are reported separately and **never pooled**; their cases were built, validated and scored by an automated, **model-based** process. Every result and the conditions it inherits: [evaluation overview](docs/evaluation/EVALUATION_OVERVIEW.md).
 
-| Question | Result | Comparator and denominator | Claim |
+| Question | Result | Compared with, and sample | Evidence |
 |---|---|---|---|
-| Is the retrieved schema complete? | 76% to 94% of requests, 76% fewer misses (76.14% to 94.32%; 16 discordant in favour, none against) | BM25 alone against BM25 + graph services; 88 held-out requests | I-SUP-E12a |
-| Are the required tables found? | 77% to 97% complete (46/60 to 58/60) | no graph assistance against graph services; 60 held-out cases, no model | I-SUP-E13a |
-| What does reuse save per hit? | calls −50% (2.0 to 1.0), prompt tokens −42.1%, time −32.6%; 100% of eligible hits correct (4/4), 0% false reuse (0/6) | reuse off against on; 10 recurring-request controls | I-SUP-E14b |
-| Does a revision leave stale work? | 50% of stale artifacts presented as current, against 0% (2 of 4 against 0) | history only against versioned state; 4 live revision cases | I-SUP-E15c |
-| Typed consultation or a simpler conversation? | the conversation with governed tools did better: governed profiling in 80% of cases against 7% (24 of 30 against 2 of 30), with fewer model calls; 0 forced dataset statements in either; reply quality outside the scoring | C1 against C3; 30 consultation cases | I-SUP-E15a, I-SUP-E15b |
-| What does the full architecture cost? | 2.26 times the prompt tokens and 2.7 times the wall time, with the same relaxed computational match on fully specified extraction (80% each, 32/40) | A3 typed consultation against A1 direct validated SQL; 40 extraction requests | I-SUP-E11a |
-| Wrong datasets published | 15% against 35% of requests (3 against 7), at 2.1 times the calls; 65% correct each (13/20); directional at this sample size | full system against direct SQL; 20 requests, first candidate `7249200` | I-E2 |
-| Offline regression | 2,384 tests; public CI on a clean clone of `main`: 2,372 passed, 11 skipped (restricted assets), 1 expected failure | the whole `tests/` suite | [CI](https://github.com/QiaomuLi150/QueryAlchemist/actions/workflows/ci.yml) |
+| Is the retrieved schema complete? (1) | 76% to 94% of requests, 76% fewer misses; 16 improved, none worse | BM25 alone against BM25 plus the graph; 88 held-out requests | I-SUP-E12a |
+| Are the required tables found? (1) | 77% to 97% complete (46/60 to 58/60) | without against with graph assistance; 60 held-out cases, no model | I-SUP-E13a |
+| What does reuse save per match? (3) | model calls −50%, prompt tokens −42%, time −33%; 100% of matches correct (4/4), 0% false reuse (0/6) | reuse off against on; 10 recurring-request controls | I-SUP-E14b |
+| Does a revision leave stale work? (4) | stale artifacts shown as current: 0% against 50% with history alone (0 against 2 of 4) | history alone against versioned state; 4 live revision cases | I-SUP-E15c |
+| Typed consultation or a simpler conversation? (6) | the conversation profiled the data in 80% of cases against 7% (24 against 2 of 30), with fewer model calls | conversation with governed tools against the typed consultation; 30 consultation cases | I-SUP-E15a, I-SUP-E15b |
+| What does the full architecture cost? (6) | 2.26 times the prompt tokens and 2.7 times the time, same match rate on fully specified extraction (80% each, 32/40) | typed consultation against direct validated SQL; 40 extraction requests | I-SUP-E11a |
+| Wrong datasets published (5) | 15% against 35% of requests (3 against 7) at 2.1 times the calls; 65% correct each; directional at this size | full system against direct SQL; 20 requests, pre-release build `7249200` | I-E2 |
+| Offline regression | 2,384 tests on a clean clone in CI: 2,372 passed, 11 skipped (restricted assets), 1 expected failure | the whole `tests/` suite | [CI](https://github.com/QiaomuLi150/QueryAlchemist/actions/workflows/ci.yml) |
 
 Version 2.0.1's development qualification, gate by gate, is in the [release notes](docs/release/RELEASE_NOTES_v2.0.1.md).
 
 ## Trade-offs and scope
 
 - **Governance has a measured cost.** The full consultation architecture used 2.1 times the calls and 4.0 times the prompt tokens of direct SQL on 20 requests (first candidate) and 2.26 times the prompt tokens on 40 (v2.0.0). On fully specified single-shot extraction, direct validated SQL reached the same relaxed match rate, which is why the roadmap routes those requests to a direct governed path.
-- **Ablations show where a simpler path is enough:** dense and hybrid retrieval on top of the graph (1:0 discordant, p = 1.0, at +15.7% tokens); experience references (SQL match 0/2 against 0/2 at +17% prompt tokens, so they ship **off by default**); and a conversation with governed tools in place of the typed layer for consultation.
+- **Ablations show where a simpler path is enough:** dense and hybrid retrieval on top of the graph (one request in its favour, p = 1.0, at +15.7% tokens); experience references (SQL match 0/2 against 0/2 at +17% prompt tokens, so they ship **off by default**); and a conversation with governed tools in place of the typed layer for consultation.
 - **Meaning stays with the analyst.** Structural checks confirm names, joins and the output contract; the analyst's approval confirms that a population means what they intended.
-- **Prototype-grade state and identity.** State is process-local and the principal comes from configuration; authentication is outside the prototype's scope.
+- **Prototype-grade state and identity.** State lives in the running process and the user identity comes from configuration; authentication is outside the prototype's scope.
 - **Research scope.** A research system on a synthetic 100-table credit database, evaluated with one model, one run per case and arm, 4 to 88 cases per slice, on shared GPUs; the cases were written and scored by an automated, model-based process. How often real requests recur is the next measurement.
 - **Next.** The evidence motivates *adaptive execution paths*: reuse first, a direct governed path for fully specified requests, a tool-equipped conversation over versioned state, and the full turn as fallback. This is the proposed next design: [weaknesses and future design](docs/design/WEAKNESSES_AND_FUTURE_DESIGN.md).
 
@@ -138,7 +140,7 @@ Version 2.0.1's development qualification, gate by gate, is in the [release note
 | [Design story](docs/design/DESIGN_STORY.md) | motivation to future work in one page, with a card per mechanism |
 | [System design](docs/SYSTEM_DESIGN.md), [decision register](docs/ARCHITECTURE_DECISIONS.md) (23 decisions) | components, algorithms, complexity, alternatives |
 | [Traceability map](docs/design/TRACEABILITY_MAP.md) | requirement, design, evidence |
-| [Technical interview guide](docs/TECHNICAL_INTERVIEW_GUIDE.md) | hard questions with code references |
+| [Design Q&A](docs/TECHNICAL_INTERVIEW_GUIDE.md) | design questions answered with code references |
 
 <a id="engineering-articles"></a>Five engineering case studies ([index](docs/articles/README.md), also on the [engineering blog](https://qiaomuli150.github.io/QueryAlchemist/)): [1 Inside QueryAlchemist](docs/articles/01_inside_queryalchemist.md) · [2 Enterprise-scale knowledge discovery](docs/articles/02_enterprise_scale_knowledge_discovery.md) · [3 Institutional experience and trusted reuse](docs/articles/03_institutional_experience_and_trusted_reuse.md) · [4 Governed analytical execution](docs/articles/04_governed_analytical_execution.md) · [5 Evaluating architectural complexity](docs/articles/05_evaluating_architectural_complexity.md).
 
