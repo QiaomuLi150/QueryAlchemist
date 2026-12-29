@@ -1,199 +1,222 @@
-"""Draws the README's system overview (light and dark) with Pillow and the Inter typeface.
+"""Draws the README's system overview as SVG (the vector source) and PNG, in light and dark.
 
-    python figures/architecture/readme/make_overview.py [--fonts DIR]     # DIR holds Inter-SemiBold.otf and Inter-Regular.otf
+    PYTHONPATH=<dir with cairosvg> python figures/architecture/readme/make_overview.py
 
-A simplified view of arch_01 for the README: the same components and defaults (runtime 2.0.1), fewer words. Colours keep the
-visual language of figures/architecture/: orange a model reasons, blue deterministic code, green offline construction, grey the
-analyst, purple the database. Coordinates are in display pixels; the image is drawn at three times that size."""
+A simplified view of arch_01 for the README: the same components and defaults (runtime 2.0.1), fewer words. Three panels read
+top-down: (a) offline knowledge construction, (b) one online consultation turn, (c) governed execution. Node colour says who acts:
+orange a model reasons, blue deterministic code, green offline knowledge, grey the analyst, purple the database. Solid edges carry
+data or artifacts; dashed edges carry control (one component invoking another). The PNG is rendered from the SVG with cairosvg and
+the Inter typeface; without cairosvg only the SVG is written."""
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
+from xml.sax.saxutils import escape
 
-from PIL import Image, ImageDraw, ImageFont
-
-S = 3
-W, H = 1100, 690
-OKABE = {"orange": "#E69F00", "blue": "#0072B2", "green": "#009E73", "purple": "#CC79A7"}
+W, H, SCALE = 1200, 716, 3
+FONT = "Inter, 'Helvetica Neue', Arial, sans-serif"
+KIND = {  # light fill, light stroke, dark fill, dark stroke
+    "model": ("#fdf4e3", "#d98e00", "#2b2111", "#e6a23c"),
+    "code": ("#eaf2f9", "#2f74b5", "#11243a", "#5aa8e0"),
+    "knowledge": ("#e8f5f0", "#16936b", "#0f2a22", "#3cb58a"),
+    "analyst": ("#f0f1f3", "#6e7781", "#22272e", "#8b949e"),
+    "db": ("#f8edf4", "#b3608f", "#2a1a24", "#cf7fae"),
+}
 THEMES = {
-    "light": {"band": "#f5f6f8", "band_title": "#57606a", "ink": "#1f2328", "sub": "#59636e", "arrow": "#57606a", "label": "#59636e", "badge": "#1f2328", "badge_ink": "#ffffff",
-              "pill": "#ffffff", "pill_line": "#d0d7de",
-              "kinds": {"code": ("#e8f1f8", OKABE["blue"]), "model": ("#fdf3e1", OKABE["orange"]), "offline": ("#e5f4ef", OKABE["green"]),
-                        "analyst": ("#eeeff1", "#6e7781"), "db": ("#f8ecf3", OKABE["purple"])}},
-    "dark": {"band": "#161b22", "band_title": "#8b949e", "ink": "#e6edf3", "sub": "#9198a1", "arrow": "#8b949e", "label": "#9198a1", "badge": "#e6edf3", "badge_ink": "#0d1117",
-             "pill": "#0d1117", "pill_line": "#30363d",
-             "kinds": {"code": ("#10263a", "#56B4E9"), "model": ("#2d2210", OKABE["orange"]), "offline": ("#0f2a22", OKABE["green"]),
-                       "analyst": ("#22272e", "#8b949e"), "db": ("#2a1a24", OKABE["purple"])}},
+    "light": {"i": 0, "panel": "#f6f8fa", "panel_line": "#e1e4e8", "ink": "#1f2328", "sub": "#57606a", "muted": "#6e7781",
+              "edge": "#57606a", "chip": "#ffffff", "badge": "#1f2328", "badge_ink": "#ffffff", "label_bg": "#ffffff"},
+    "dark": {"i": 2, "panel": "#161b22", "panel_line": "#30363d", "ink": "#e6edf3", "sub": "#9da7b3", "muted": "#8b949e",
+             "edge": "#9da7b3", "chip": "#0d1117", "badge": "#e6edf3", "badge_ink": "#0d1117", "label_bg": "#0d1117"},
 }
 
 
-class Canvas:
-    def __init__(self, theme: dict, fonts: Path):
-        self.t, self.fonts = theme, fonts
-        self.im = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
-        self.d = ImageDraw.Draw(self.im)
+class Svg:
+    def __init__(self, t: dict):
+        self.t, self.out = t, []
 
-    def font(self, size, bold=False):
-        return ImageFont.truetype(str(self.fonts / ("Inter-SemiBold.otf" if bold else "Inter-Regular.otf")), round(size * S))
+    def fill(self, kind):
+        return KIND[kind][self.t["i"]]
 
-    def text(self, x, y, s, size=12.5, bold=False, color=None, anchor="la"):
-        self.d.text((x * S, y * S), s, font=self.font(size, bold), fill=color or self.t["ink"], anchor=anchor)
+    def stroke(self, kind):
+        return KIND[kind][self.t["i"] + 1]
 
-    def width(self, s, size=12.5, bold=False):
-        return self.d.textlength(s, font=self.font(size, bold)) / S
+    def add(self, s):
+        self.out.append(s)
 
-    def band(self, x0, y0, x1, y1, title, note=None):
-        self.d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], radius=10 * S, fill=self.t["band"])
-        self.text(x0 + 14, y0 + 10, title, size=11.5, bold=True, color=self.t["band_title"])
-        if note:
-            self.text(x0 + 14 + self.width(title, 11.5, True) + 10, y0 + 10, note, size=11.5, color=self.t["band_title"])
+    def text(self, x, y, s, size=11, weight=400, color=None, anchor="start"):
+        self.add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" font-weight="{weight}" fill="{color or self.t["ink"]}" '
+                 f'text-anchor="{anchor}">{escape(s)}</text>')
 
-    def box(self, x0, y0, x1, y1, kind, title, lines=(), step=None, dashed=False):
-        fill, line = self.t["kinds"][kind]
-        self.d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], radius=7 * S, fill=fill, outline=line, width=round(1.6 * S))
-        block = 18 + 15 * len(lines)
-        y = (y0 + y1) / 2 - block / 2
+    # ------------------------------------------------------------------ shapes
+    def panel(self, y0, y1, letter, title, notes):
+        self.add(f'<rect x="156" y="{y0}" width="{W - 172}" height="{y1 - y0}" rx="12" fill="{self.t["panel"]}" stroke="{self.t["panel_line"]}"/>')
+        self.text(172, y0 + 24, f"({letter})", 12, 600, self.t["muted"])
+        for i, line in enumerate(title):
+            self.text(172, y0 + 44 + 16 * i, line, 12.5, 600)
+        y = y0 + 44 + 16 * len(title) + 8
+        for line in notes:
+            self.text(172, y, line, 10.2, 400, self.t["sub"])
+            y += 14
+
+    def box(self, x0, y0, x1, y1, kind, title, lines=(), step=None, icon=True):
+        self.add(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" rx="8" fill="{self.fill(kind)}" stroke="{self.stroke(kind)}" stroke-width="1.3"/>')
+        block = 16 + 14.5 * len(lines)
+        y = (y0 + y1) / 2 - block / 2 + 12
         cx = (x0 + x1) / 2
-        self.text(cx, y, title, size=14, bold=True, anchor="ma")
+        self.text(cx, y, title, 13.5, 600, anchor="middle")
         for i, s in enumerate(lines):
-            self.text(cx, y + 20 + 15 * i, s, size=11.5, color=self.t["sub"], anchor="ma")
+            self.text(cx, y + 19 + 14.5 * i, s, 10.8, 400, self.t["sub"], "middle")
+        if icon:
+            self.icon(x1 - 14, y0 + 14, kind)
         if step is not None:
-            self.badge(x0 + 2, y0 + 2, step)
+            self.badge(x0, y0, step)
 
     def badge(self, cx, cy, n):
-        r = 9.5
-        self.d.ellipse([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], fill=self.t["badge"])
-        self.text(cx, cy + 0.5, str(n), size=11, bold=True, color=self.t["badge_ink"], anchor="mm")
+        self.add(f'<circle cx="{cx}" cy="{cy}" r="9" fill="{self.t["badge"]}"/>')
+        self.text(cx, cy + 3.8, str(n), 10.5, 700, self.t["badge_ink"], "middle")
 
-    def arrow(self, pts, label=None, at=None, both=False, dashed=False, color=None):
-        c = color or self.t["arrow"]
-        pts = [(x * S, y * S) for x, y in pts]
-        w = round(1.5 * S)
-        for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
-            self.d.line([(xa, ya), (xb, yb)], fill=c, width=w)
-        for (xa, ya), (xb, yb) in ([(pts[-2], pts[-1])] + ([(pts[1], pts[0])] if both else [])):
-            self.head(xa, ya, xb, yb, c)
-        if label:
-            x, y, anchor = at
-            self.text(x, y, label, size=11, color=self.t["label"], anchor=anchor)
+    def icon(self, cx, cy, kind):
+        c = self.stroke(kind)
+        if kind == "model":    # a four-point spark
+            self.add(f'<path d="M{cx},{cy - 6} Q{cx + 1},{cy - 1} {cx + 6},{cy} Q{cx + 1},{cy + 1} {cx},{cy + 6} Q{cx - 1},{cy + 1} {cx - 6},{cy} '
+                     f'Q{cx - 1},{cy - 1} {cx},{cy - 6}Z" fill="{c}"/>')
+        elif kind == "code":   # angle brackets
+            self.add(f'<path d="M{cx - 2},{cy - 5} L{cx - 6},{cy} L{cx - 2},{cy + 5} M{cx + 2},{cy - 5} L{cx + 6},{cy} L{cx + 2},{cy + 5}" '
+                     f'fill="none" stroke="{c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>')
+        elif kind == "knowledge":  # stacked layers
+            for dy in (-3.5, 0.5, 4.5):
+                self.add(f'<path d="M{cx - 6},{cy + dy} L{cx},{cy + dy - 3} L{cx + 6},{cy + dy} L{cx},{cy + dy + 3}Z" fill="{self.fill(kind)}" '
+                         f'stroke="{c}" stroke-width="1.2" stroke-linejoin="round"/>')
+        elif kind == "analyst":
+            self.person(cx, cy, c, 0.45)
 
-    def head(self, xa, ya, xb, yb, c):
-        import math
-        a = math.atan2(yb - ya, xb - xa)
-        L, Wd = 9 * S, 4.2 * S
-        p1 = (xb - L * math.cos(a) + Wd * math.sin(a), yb - L * math.sin(a) - Wd * math.cos(a))
-        p2 = (xb - L * math.cos(a) - Wd * math.sin(a), yb - L * math.sin(a) + Wd * math.cos(a))
-        self.d.polygon([(xb, yb), p1, p2], fill=c)
-
-    def person(self, cx, cy, color):
-        self.d.ellipse([(cx - 7) * S, (cy - 16) * S, (cx + 7) * S, (cy - 2) * S], fill=color)
-        self.d.pieslice([(cx - 14) * S, (cy + 1) * S, (cx + 14) * S, (cy + 27) * S], 180, 360, fill=color)
+    def person(self, cx, cy, color, s=1.0):
+        self.add(f'<circle cx="{cx}" cy="{cy - 7 * s}" r="{6.5 * s}" fill="{color}"/>')
+        self.add(f'<path d="M{cx - 13 * s},{cy + 14 * s} Q{cx - 13 * s},{cy + 1 * s} {cx},{cy + 1 * s} Q{cx + 13 * s},{cy + 1 * s} {cx + 13 * s},{cy + 14 * s}Z" fill="{color}"/>')
 
     def cylinder(self, x0, y0, x1, y1, lines):
-        fill, line = self.t["kinds"]["db"]
-        e = 9
-        w = round(1.6 * S)
-        self.d.rectangle([x0 * S, (y0 + e) * S, x1 * S, (y1 - e) * S], fill=fill)
-        self.d.ellipse([x0 * S, (y1 - 2 * e) * S, x1 * S, y1 * S], fill=fill, outline=line, width=w)
-        self.d.rectangle([x0 * S + w, (y0 + e) * S, x1 * S - w, (y1 - e) * S], fill=fill)
-        self.d.line([x0 * S, (y0 + e) * S, x0 * S, (y1 - e) * S], fill=line, width=w)
-        self.d.line([x1 * S, (y0 + e) * S, x1 * S, (y1 - e) * S], fill=line, width=w)
-        self.d.ellipse([x0 * S, y0 * S, x1 * S, (y0 + 2 * e) * S], fill=fill, outline=line, width=w)
-        cx = (x0 + x1) / 2
-        self.text(cx, y0 + 30, lines[0], size=14, bold=True, anchor="ma")
+        f, c = self.fill("db"), self.stroke("db")
+        e, cx = 8, (x0 + x1) / 2
+        rx = (x1 - x0) / 2
+        self.add(f'<path d="M{x0},{y0 + e} L{x0},{y1 - e} A{rx},{e} 0 0 0 {x1},{y1 - e} L{x1},{y0 + e}" fill="{f}" stroke="{c}" stroke-width="1.3"/>')
+        self.add(f'<ellipse cx="{cx}" cy="{y0 + e}" rx="{rx}" ry="{e}" fill="{f}" stroke="{c}" stroke-width="1.3"/>')
+        self.text(cx, y0 + 40, lines[0], 13.5, 600, anchor="middle")
         for i, s in enumerate(lines[1:]):
-            self.text(cx, y0 + 50 + 15 * i, s, size=11.5, color=self.t["sub"], anchor="ma")
+            self.text(cx, y0 + 59 + 14.5 * i, s, 10.8, 400, self.t["sub"], "middle")
+
+    # ------------------------------------------------------------------ edges
+    def edge(self, pts, dashed=False, both=False, label=None, at=None, anchor="middle", on_line=False):
+        d = "M" + " L".join(f"{x},{y}" for x, y in pts)
+        dash = ' stroke-dasharray="5 4"' if dashed else ""
+        start = ' marker-start="url(#head)"' if both else ""
+        self.add(f'<path d="{d}" fill="none" stroke="{self.t["edge"]}" stroke-width="1.4" stroke-linejoin="round"{dash}{start} marker-end="url(#head)"/>')
+        if label:
+            x, y = at
+            if on_line:
+                w = len(label) * 5.9 + 14
+                self.add(f'<rect x="{x - w / 2:.1f}" y="{y - 9}" width="{w:.1f}" height="16" rx="8" fill="{self.t["label_bg"]}" stroke="{self.t["panel_line"]}"/>')
+                self.text(x, y + 3, label, 10.2, 500, self.t["sub"], "middle")
+            else:
+                self.text(x, y, label, 10.2, 500, self.t["sub"], anchor)
+
+    def svg(self):
+        head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">'
+                f'<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+                f'<path d="M0,0.8 L10,5 L0,9.2 Z" fill="{self.t["edge"]}"/></marker></defs>')
+        return head + "".join(self.out) + "</svg>"
 
 
-def draw(theme: dict, fonts: Path) -> Image.Image:
-    c = Canvas(theme, fonts)
-    # ---------------------------------------------------------------- offline
-    c.band(20, 14, 1080, 138, "OFFLINE  ·  KNOWLEDGE CONSTRUCTION", "no model call; rebuilt byte for byte")
-    ob = [(40, 240, "Exposed cases", ["curated questions and scenarios"]), (290, 490, "Parse and verify", ["sqlglot ASTs, pandas oracle"]),
-          (540, 740, "Distil", ["patterns, recipes, playbooks"]), (860, 1060, "Knowledge pack", ["patterns and verified", "templates; read-only"])]
-    for x0, x1, t, ls in ob:
-        c.box(x0, 46, x1, 122, "offline", t, ls)
-    for (a, b) in zip(ob, ob[1:]):
-        c.arrow([(a[1], 84), (b[0], 84)])
-    # ---------------------------------------------------------------- online
-    c.band(170, 162, 1080, 440, "ONLINE  ·  ONE CONSULTATION TURN")
-    pill = "≤ 240 s   ·   ≤ 4 model calls   ·   ≤ 6 retrievals   ·   ≤ 1 repair"
-    pw = c.width(pill, 11) + 22
-    px = 182 + c.width("ONLINE  ·  ONE CONSULTATION TURN", 11.5, True) + 14
-    c.d.rounded_rectangle([px * S, 167 * S, (px + pw) * S, 187 * S], radius=10 * S, fill=theme["pill"], outline=theme["pill_line"], width=S)
-    c.text(px + 11, 177, pill, size=11, color=theme["sub"], anchor="lm")
-    # 1 gather: a panel with three services
-    fill, line = theme["kinds"]["code"]
-    c.d.rounded_rectangle([190 * S, 202 * S, 380 * S, 424 * S], radius=7 * S, fill=fill, outline=line, width=round(1.6 * S))
-    c.badge(192, 204, 1)
-    c.text(285, 212, "Gather context", size=14, bold=True, anchor="ma")
-    c.text(285, 231, "progressive, under a budget", size=11.5, color=theme["sub"], anchor="ma")
+def draw(t: dict) -> str:
+    g = Svg(t)
+    # (a) offline ------------------------------------------------------------------------------------------------------
+    g.panel(12, 132, "a", ["Offline knowledge", "construction"], ["no model call;", "rebuilt byte for byte"])
+    xs = [300, 526, 752, 978]
+    ob = [("Exposed cases", ["curated questions", "and scenarios"]), ("Parse and verify", ["sqlglot ASTs,", "pandas oracle"]),
+          ("Distil", ["patterns, recipes,", "playbooks"]), ("Knowledge pack", ["patterns and verified", "templates; read-only"])]
+    for x, (title, lines) in zip(xs, ob):
+        g.box(x, 34, x + 190, 110, "knowledge", title, lines)
+    for a, b in zip(xs, xs[1:]):
+        g.edge([(a + 190, 72), (b - 2, 72)])
+    # (b) online -------------------------------------------------------------------------------------------------------
+    g.panel(156, 456, "b", ["One consultation", "turn"], ["≤ 240 s · ≤ 4 model calls", "≤ 6 retrievals · ≤ 1 repair"])
+    # 1 gather: a panel of three services
+    g.add(f'<rect x="300" y="172" width="170" height="268" rx="8" fill="{g.fill("code")}" stroke="{g.stroke("code")}" stroke-width="1.3"/>')
+    g.badge(300, 172, 1)
+    g.icon(456, 186, "code")
+    g.text(385, 198, "Gather context", 13.5, 600, anchor="middle")
+    g.text(385, 216, "progressive, budgeted", 10.8, 400, t["sub"], "middle")
     chips = [("Catalogue and scope", "per principal"), ("Schema RAG", "BM25 over tables, columns"), ("PK/FK graph", "declared keys only")]
-    for i, (t, s) in enumerate(chips):
-        y = 254 + 56 * i
-        c.d.rounded_rectangle([204 * S, y * S, 366 * S, (y + 46) * S], radius=6 * S, fill=theme["pill"], outline=line, width=S)
-        c.text(285, y + 8, t, size=12.5, bold=True, anchor="ma")
-        c.text(285, y + 26, s, size=11, color=theme["sub"], anchor="ma")
+    for i, (title, sub) in enumerate(chips):
+        y = 232 + 66 * i
+        g.add(f'<rect x="312" y="{y}" width="146" height="54" rx="6" fill="{t["chip"]}" stroke="{g.stroke("code")}" stroke-opacity="0.55"/>')
+        g.text(385, y + 22, title, 12, 600, anchor="middle")
+        g.text(385, y + 39, sub, 10.3, 400, t["sub"], "middle")
     # 2 decide (model)
-    c.box(436, 228, 596, 344, "model", "Decide", ["LLM picks one typed", "action (9 kinds)", "strict JSON schema"], step=2)
-    c.arrow([(380, 262), (436, 262)])
-    c.arrow([(436, 312), (380, 312)], "retrieve", (408, 318, "ma"))
-    # 3 act (code) and the workspace
-    c.box(630, 202, 820, 300, "code", "Act", ["code carries it out:", "recommend, specify, profile,", "extract, lookup"], step=3)
-    c.arrow([(596, 262), (630, 262)])
-    c.box(630, 344, 820, 424, "code", "Versioned workspace", ["specification and artifacts;", "a revision marks them stale"])
-    c.arrow([(725, 300), (725, 344)], both=True)
-    # SQL source
-    c.box(860, 202, 1060, 290, "offline", "Verified template", ["analyst's words match:", "reuse, no SQL written"])
-    c.box(860, 326, 1060, 424, "model", "LLM writes SQL", ["from the retrieved context;", "profiling SQL is built by code"])
-    c.arrow([(820, 236), (860, 236)])
-    c.arrow([(820, 280), (840, 280), (840, 378), (860, 378)])
-    c.arrow([(960, 122), (960, 202)], "templates", (966, 150, "la"))
-    # ---------------------------------------------------------------- analyst
-    ga = theme["kinds"]["analyst"]
-    c.d.rounded_rectangle([20 * S, 222 * S, 140 * S, 352 * S], radius=7 * S, fill=ga[0], outline=ga[1], width=round(1.6 * S))
-    c.person(80, 256, ga[1])
-    c.text(80, 296, "Analyst", size=14, bold=True, anchor="ma")
-    c.text(80, 316, "states the goal,", size=11.5, color=theme["sub"], anchor="ma")
-    c.text(80, 331, "decides, approves", size=11.5, color=theme["sub"], anchor="ma")
-    c.arrow([(140, 262), (190, 262)], "goal", (165, 246, "ma"))
-    c.arrow([(190, 312), (140, 312)], "replies", (165, 318, "ma"))
-    # ---------------------------------------------------------------- governed execution
-    c.band(170, 466, 1080, 600, "GOVERNED EXECUTION", "nothing runs unseen")
-    ex = [("code", "Static checks", ["names, joins, output", "contract; ≤ 1 repair"]), ("analyst", "Approval", ["bound to the exact", "SQL, schema, principal"]),
+    g.box(518, 246, 668, 366, "model", "Decide", ["LLM picks one typed", "action (9 kinds),", "strict JSON schema"], step=2)
+    g.edge([(470, 280), (516, 280)], label="context", at=(494, 272))
+    g.edge([(518, 334), (472, 334)], dashed=True, label="retrieve", at=(494, 352))
+    # 3 act (code) and the versioned workspace
+    g.box(704, 172, 884, 276, "code", "Act", ["code carries it out:", "recommend, specify,", "profile, extract, lookup"], step=3)
+    g.edge([(668, 280), (686, 280), (686, 224), (702, 224)], dashed=True)
+    g.box(704, 330, 884, 440, "code", "Versioned workspace", ["specification and", "artifacts; a revision", "marks them stale"])
+    g.edge([(794, 278), (794, 328)], both=True)
+    # where the SQL comes from
+    g.box(926, 172, 1168, 270, "knowledge", "Verified template", ["the analyst's words match:", "reuse it, no SQL written"])
+    g.box(926, 330, 1168, 440, "model", "LLM writes SQL", ["from the retrieved context;", "profiling SQL is built by code"])
+    g.edge([(884, 210), (924, 210)], dashed=True, label="lookup", at=(904, 202))
+    g.edge([(884, 250), (904, 250), (904, 385), (924, 385)], dashed=True, label="extract", at=(898, 300), anchor="end")
+    g.edge([(1073, 110), (1073, 170)], label="templates", at=(1081, 150), anchor="start")
+    # the analyst
+    g.add(f'<rect x="16" y="226" width="120" height="132" rx="8" fill="{g.fill("analyst")}" stroke="{g.stroke("analyst")}" stroke-width="1.3"/>')
+    g.person(76, 262, g.stroke("analyst"))
+    g.text(76, 306, "Analyst", 13.5, 600, anchor="middle")
+    g.text(76, 324, "states the goal,", 10.8, 400, t["sub"], "middle")
+    g.text(76, 338, "decides, approves", 10.8, 400, t["sub"], "middle")
+    g.edge([(136, 270), (298, 270)], label="goal", at=(150, 262), anchor="start")
+    g.edge([(300, 320), (138, 320)], label="replies", at=(150, 336), anchor="start")
+    # (c) governed execution -------------------------------------------------------------------------------------------
+    g.panel(480, 608, "c", ["Governed", "execution"], ["nothing runs unseen"])
+    ex = [("code", "Static checks", ["names, joins, output", "contract; ≤ 1 repair"]), ("analyst", "Approval", ["bound to the exact SQL,", "schema and principal"]),
           ("code", "Read-only run", ["read-only role,", "timeout, row cap"]), ("code", "Verify", ["per property; meaning", "stays unestablished"]),
           ("code", "Export", ["dataset, SQL, spec,", "provenance"])]
-    xs = [190 + 179 * i for i in range(5)]
-    for i, (k, t, ls) in enumerate(ex):
-        c.box(xs[i], 500, xs[i] + 154, 584, k, t, ls, step=i + 4)
+    xe = [300 + 179 * i for i in range(5)]
+    for i, (kind, title, lines) in enumerate(ex):
+        g.box(xe[i], 504, xe[i] + 152, 588, kind, title, lines, step=i + 4)
     for i in range(4):
-        c.arrow([(xs[i] + 154, 542), (xs[i + 1], 542)])
-    c.arrow([(1060, 246), (1070, 246), (1070, 452), (267, 452), (267, 500)], "one SQL statement", (660, 437, "ma"))
-    c.d.line([(1060 * S, 378 * S), (1070 * S, 378 * S)], fill=theme["arrow"], width=round(1.5 * S))
-    # ---------------------------------------------------------------- database
-    c.cylinder(25, 470, 135, 586, ["PostgreSQL", "credit schema", "foreign keys"])
-    c.arrow([(80, 470), (80, 404), (190, 404)], "catalogue", (88, 388, "la"))
-    c.arrow([(80, 586), (80, 616), (625, 616), (625, 584)], "executes approved SQL only", (352, 622, "ma"))
-    # ---------------------------------------------------------------- legend
-    items = [("model", "a model reasons"), ("code", "deterministic code"), ("offline", "offline knowledge"), ("analyst", "the analyst"), ("db", "database")]
-    x = 190
-    for k, label in items:
-        f, l = theme["kinds"][k]
-        c.d.rounded_rectangle([x * S, 652 * S, (x + 22) * S, 668 * S], radius=4 * S, fill=f, outline=l, width=round(1.4 * S))
-        c.text(x + 30, 660, label, size=11.5, color=theme["sub"], anchor="lm")
-        x += 30 + c.width(label, 11.5) + 34
-    c.badge(x + 6, 660, 1)
-    c.text(x + 22, 660, "steps of a turn, in order", size=11.5, color=theme["sub"], anchor="lm")
-    return c.im
+        g.edge([(xe[i] + 152, 546), (xe[i + 1] - 2, 546)])
+    # the one SQL statement, from either source, into the checks
+    g.add(f'<path d="M1168,221 L1176,221 M1168,385 L1176,385" stroke="{t["edge"]}" stroke-width="1.4" fill="none"/>')
+    g.edge([(1176, 221), (1176, 468), (376, 468), (376, 502)], label="one SQL statement", at=(760, 468), on_line=True)
+    # the database
+    g.cylinder(26, 492, 126, 600, ["PostgreSQL", "credit schema", "foreign keys"])
+    g.edge([(76, 492), (76, 424), (298, 424)], label="catalogue", at=(150, 416), anchor="start")
+    g.edge([(76, 600), (76, 632), (734, 632), (734, 590)], label="executes approved SQL only", at=(405, 626))
+    # legend -----------------------------------------------------------------------------------------------------------
+    y, x = 678, 300
+    for kind, label in [("model", "a model reasons"), ("code", "deterministic code"), ("knowledge", "offline knowledge"), ("analyst", "the analyst"), ("db", "database")]:
+        g.add(f'<rect x="{x}" y="{y - 9}" width="20" height="14" rx="3.5" fill="{g.fill(kind)}" stroke="{g.stroke(kind)}" stroke-width="1.2"/>')
+        g.text(x + 27, y + 2, label, 10.8, 400, t["sub"])
+        x += 27 + len(label) * 5.8 + 22
+    y2 = 700
+    g.edge([(300, y2 - 3), (330, y2 - 3)])
+    g.text(338, y2 + 1, "data or artifact", 10.8, 400, t["sub"])
+    g.edge([(450, y2 - 3), (480, y2 - 3)], dashed=True)
+    g.text(488, y2 + 1, "control: one component invokes another", 10.8, 400, t["sub"])
+    g.badge(732, y2 - 3, 1)
+    g.text(746, y2 + 1, "steps of a turn, in order", 10.8, 400, t["sub"])
+    return g.svg()
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--fonts", default="/usr/share/fonts/opentype/inter")
-    a = ap.parse_args()
     out = Path(__file__).resolve().parent
+    try:
+        import cairosvg
+    except ImportError:
+        cairosvg = None
     for name, theme in THEMES.items():
-        draw(theme, Path(a.fonts)).save(out / f"overview-{name}.png", optimize=True)
+        svg = draw(theme)
+        (out / f"overview-{name}.svg").write_text(svg)
+        if cairosvg:
+            cairosvg.svg2png(bytestring=svg.encode(), write_to=str(out / f"overview-{name}.png"), output_width=W * SCALE, output_height=H * SCALE)
 
 
 if __name__ == "__main__":

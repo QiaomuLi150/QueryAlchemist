@@ -13,7 +13,7 @@ Six diagrams in one visual language. They describe the **released configuration*
 
 ![System overview](arch_01_system_overview.png)
 
-The README shows a simplified overview of diagram 1 in the same colours ([light](readme/overview-light.png), [dark](readme/overview-dark.png)), drawn by `python figures/architecture/readme/make_overview.py` with Pillow and Inter. It names the same components and defaults with fewer words, and leaves out the experience references, which are off by default.
+The README shows a simplified overview of diagram 1 in the same colours ([light](readme/overview-light.png), [dark](readme/overview-dark.png)), drawn as SVG by `figures/architecture/readme/make_overview.py` ([light](readme/overview-light.svg) and [dark](readme/overview-dark.svg) vector sources) and rendered to PNG with cairosvg and Inter. Solid edges carry data or artifacts; dashed edges carry control. It names the same components and defaults with fewer words, and leaves out the experience references, which are off by default.
 
 ## Visual language
 
